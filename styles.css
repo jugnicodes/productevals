@@ -659,10 +659,18 @@ h1, h2, h3, h4, p {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 30px;
-  display: flex;
+}
+
+.stage-pane {
+  display: none;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  height: 100%;
+}
+
+.stage-pane.is-active {
+  display: flex;
 }
 
 .stage-kicker {

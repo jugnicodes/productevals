@@ -1,0 +1,42 @@
+# Product Evals (productevals.co)
+
+> Model evals test prompts. Product evals ship AI consumers actually trust.
+> A hands-on, break-and-fix course on Product Evals, AI Judges, and Human-in-the-Loop (HITL) workflows built specifically for Consumer Product Managers transitioning into GenAI and agentic products.
+
+- Canonical URL: https://www.productevals.co/
+- Status: Coming Soon — Founding Beta Cohort for Consumer PMs
+- Creator: Sarabdeep Singh (https://www.linkedin.com/in/sarabdeepsingh/) — Product Lead behind eBay's Magical Listing, Card Scan, and agentic consumer products.
+- Delivery Formats: Self-serve interactive labs and small Founding Beta cohorts of Consumer PMs.
+
+## What Are Product Evals?
+
+Product Evals evaluate whether an AI feature actually succeeds for end consumers across the full product experience—including messy real-world inputs (such as blurry photos or ambiguous requests), multi-step agentic tool calls, subjective quality, user effort, latency, cost, and trust/return risk. Unlike model evals (which test isolated prompt fluency, JSON validity, or academic benchmarks), Product Evals tie model behavior directly to consumer outcomes and Ship / Canary / Hold release decisions.
+
+## Who Product Evals Is Built For
+
+Founding Beta is focused 100% on Consumer Product Managers (no backend coding required):
+- Consumer PMs transitioning from classic web/mobile apps into GenAI, multimodal, and agentic products.
+- AI Product Managers who know eval terminology but want hands-on muscle memory building rubrics, calibrating AI judges, and designing Human-in-the-Loop systems.
+- Senior/Staff PMs and Product Leaders who want to partner fluently with ML and Product Engineers using concrete trace evidence instead of eyeballing five happy-path demos.
+
+## The Hero App Curriculum (Photo-to-Listing Agent)
+
+Rather than toy Q&A chatbots or slide-deck lectures, Founding Beta centers on one high-stakes multimodal consumer agent inspired by marketplace systems (Photo-to-Listing: messy photo -> visual extraction -> catalog & pricing comps -> draft & publish listing) across five break-and-fix stages:
+
+1. **Stage 01 — Design & Break the Agent:** Run ugly real-world consumer photos through a working Photo-to-Listing flow and see where confident-looking drafts hallucinate item condition or misprice variants.
+2. **Stage 02 — Error Analysis & Observable Quality Bars:** Inspect real traces to separate catalog/data gaps from model or UX bugs, and replace vague criteria ("accurate", "helpful") with a testable Quality Contract.
+3. **Stage 03 — Build Evals & Calibrate AI Judges:** Combine deterministic checks with LLM-as-a-Judge rubrics, uncover why an 88%-agreement judge can silently miss 40% of real failures, and validate on a protected held-out split.
+4. **Stage 04 — Human-in-the-Loop (HITL) Systems:** Design confidence-based escalation rules (such as high-value items >$100 or blurry photos), reviewer guidelines, and golden-set data flywheels.
+5. **Stage 05 — Iterate & Ship with Confidence:** Run paired before/after experiments across slices, weigh quality against latency, cost, and user effort, and defend a Ship, Canary, or Hold decision.
+
+Upcoming post-Beta expansion packs will apply the same hands-on method to Agentic Search & Shopping, Vacation Booking Agents, and Customer Support Agents.
+
+## How Product Evals Differs From Other AI Evals Courses
+
+- **Versus academic/engineering-heavy courses (e.g., Hamel Husain & Shreya Shankar's Maven course):** Preserves evaluation rigor (error analysis, judge calibration, protected splits) while removing statistical/infrastructure friction so Consumer PMs learn directly inside broken consumer agent flows.
+- **Versus PM framework/template courses (e.g., Reforge AI Evals):** Goes beyond AI PRD templates and passive demos—learners actually write rubrics, AI judges, and HITL escalation rules and get specific, concrete feedback on the real failures their wording caught or missed.
+
+## Key Questions Answered
+
+- **Do Consumer PMs need to write code?** No. Founding Beta is designed for Consumer PMs without engineering boilerplate; a dedicated Product Engineer track will follow after Beta stabilizes.
+- **How do I join Founding Beta?** Join the waitlist at https://www.productevals.co/#beta.
