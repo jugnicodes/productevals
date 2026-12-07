@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Evals — Hands-On Evals for Consumer AI PMs</title>
+  <meta name="description" content="Model evals test prompts. Product evals ship AI consumers trust. A hands-on, break-and-fix course on evals, AI judges, and Human-in-the-Loop workflows built specifically for Consumer PMs." />
+  <link rel="canonical" href="https://productevals.co/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://productevals.co/" />
+  <meta property="og:title" content="Product Evals — Hands-On Evals for Consumer AI PMs" />
+  <meta property="og:description" content="Stop reading theoretical eval frameworks. Break and fix a real consumer agentic product, write calibrated AI judges, and design Human-in-the-Loop workflows." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Product Evals — Coming Soon (Founding Beta for Consumer PMs)" />
+  <meta name="twitter:description" content="Hands-on, break-and-fix Product Evals built specifically for Consumer PMs." />
+
+  <!-- Crisp Minimal SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f9f8f5' font-family='Georgia,serif' font-size='16' font-weight='700'%3EPE%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography with Graceful System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Minimal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-mark">PE</span>
+        <span class="wordmark-text">productevals<span class="wordmark-tld">.co</span></span>
+        <span class="status-pill">Coming Soon</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#why">Why Product Evals</a>
+        <a href="#hero-app">The Hero App</a>
+        <a href="#skills">What You'll Master</a>
+        <a href="#instructor">Instructor</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#beta" class="btn btn-ink btn-sm">Join Founding Beta</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Coming Soon · Founding Beta for Consumer PMs
+          </div>
+          <h1>
+            Model evals test prompts.<br />
+            <em>Product evals</em> ship AI consumers actually trust.
+          </h1>
+          <p class="hero-lead">
+            A hands-on, break-and-fix course built for <strong>Consumer PMs</strong> transitioning into GenAI &amp; agentic products. Stop reading theoretical eval frameworks. Step into a real consumer agent, break it on ugly inputs, build calibrated AI judges and Human-in-the-Loop workflows, and get concrete feedback on every decision.
+          </p>
+
+          <!-- Primary Inline Beta Waitlist Form -->
+          <form class="beta-form" id="hero-beta-form" data-waitlist-form novalidate>
+            <div class="beta-form-row">
+              <input
+                type="email"
+                name="email"
+                class="field-input"
+                placeholder="you@company.com"
+                aria-label="Work email"
+                required
+              />
+              <select name="role" class="field-select" aria-label="Your PM stage">
+                <option value="pm-transitioning-ai">Consumer PM → AI</option>
+                <option value="ai-pm">AI Product Manager</option>
+                <option value="senior-staff-pm">Senior / Staff PM</option>
+                <option value="gpm-vp-product">Product Leader (GPM/VP)</option>
+                <option value="founder-builder">Founder / Builder</option>
+              </select>
+              <button type="submit" class="btn btn-ink">Join Beta Waitlist</button>
+            </div>
+            <div class="form-feedback" aria-live="polite"></div>
+            <p class="form-note">
+              Founding Beta opens soon for self-serve &amp; small PM cohorts. Zero spam—only beta invites and early break-and-fix labs.
+            </p>
+          </form>
+
+          <div class="credibility-bar">
+            <span class="cred-label">Operator-Built</span>
+            <p id="credibility-copy">
+              Built from real consumer AI launches at marketplace scale—including eBay’s <strong>Magical Listing</strong>, <strong>Card Scan</strong>, and agentic consumer flows.
+            </p>
+          </div>
+        </div>
+
+        <!-- Concrete Artifact: Model Eval vs. Product Eval -->
+        <aside class="artifact-card" aria-label="Example comparison of a Model Eval versus a Product Eval">
+          <div class="artifact-header">
+            <span class="mono-label">REAL CONSUMER FAILURE · PHOTO-TO-LISTING AGENT</span>
+            <span class="artifact-tag">Case #04</span>
+          </div>
+
+          <div class="artifact-input">
+            <div class="artifact-input-meta">
+              <span class="mono-label">MESSY USER INPUT</span>
+              <span class="mono-subtle">photo_card_04.jpg · dim kitchen light</span>
+            </div>
+            <p>
+              Seller snaps a tilted photo of a <strong>2022 Prizm Silver trading card</strong> with a small crease on the bottom-left corner and asks the agent to draft &amp; price the listing.
+            </p>
+          </div>
+
+          <div class="eval-compare">
+            <div class="eval-box eval-box-naive">
+              <div class="eval-box-top">
+                <span class="mono-label">WHAT A NAIVE MODEL EVAL SAYS</span>
+                <span class="verdict verdict-pass">PASS · 94%</span>
+              </div>
+              <ul>
+                <li>Valid JSON schema &amp; required fields present</li>
+                <li>Fluent, persuasive listing description (4.8/5)</li>
+                <li>Latency 1.9s within budget</li>
+              </ul>
+            </div>
+
+            <div class="eval-box eval-box-product">
+              <div class="eval-box-top">
+                <span class="mono-label">WHAT A PRODUCT EVAL CATCHES</span>
+                <span class="verdict verdict-fail">BLOCK LAUNCH</span>
+              </div>
+              <ul>
+                <li><strong>Hallucinated condition:</strong> Claimed <em>"Near Mint"</em> despite visible corner crease.</li>
+                <li><strong>Wrong edition comp:</strong> Priced at $240 (Rookie Parallel) instead of $38 Base—seller loses trust on buyer return.</li>
+                <li><strong>Missing HITL gate:</strong> High-variance price (&gt;$100) auto-published without human/seller confirmation.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="artifact-footer">
+            <span>This is what you learn to catch, measure, and fix—hands-on.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: Why Product Evals (Market Critique without fluff) -->
+    <section class="section section-tinted" id="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why Product Evals</div>
+          <h2>Most eval courses teach theory.<br />None prepare you for Monday morning.</h2>
+          <p class="section-lead">
+            Everyone knows the buzzwords—<em>golden datasets, LLM-as-a-judge, traces, rubrics</em>. Yet consumer AI teams still ship flaky features because existing courses miss how consumer products actually fail.
+          </p>
+        </div>
+
+        <div class="three-col">
+          <article class="editorial-card">
+            <div class="card-num">01 · THE THEORY TRAP</div>
+            <h3>Academic &amp; Stats-Heavy Courses</h3>
+            <p>
+              Great for terminology and statistical rigor, but high-friction and dry for builders. You spend hours reading frameworks before you ever feel a real consumer flow break in your hands.
+            </p>
+            <div class="card-takeaway">Result: You know the math, but evals still feel like an academic tax.</div>
+          </article>
+
+          <article class="editorial-card">
+            <div class="card-num">02 · THE SLIDE-DECK TRAP</div>
+            <h3>PM Framework &amp; Template Courses</h3>
+            <p>
+              Filling out an AI PRD template or watching a recorded demo doesn't build judgment. PMs finish knowing how to <em>talk</em> about evals—not how to build a judge or debug failures with engineers.
+            </p>
+            <div class="card-takeaway">Result: PMs go right back to eyeballing 5 happy-path examples.</div>
+          </article>
+
+          <article class="editorial-card editorial-card-featured">
+            <div class="card-num">03 · PRODUCT EVALS (THIS COURSE)</div>
+            <h3>Break, Evaluate, Calibrate &amp; Ship</h3>
+            <p>
+              You step inside a real agentic consumer product, watch it fail on messy real-world inputs, write real evals, judges, and Human-in-the-Loop rules, and get sharp feedback on what your eval missed.
+            </p>
+            <div class="card-takeaway">Result: Muscle memory you can immediately apply to ship higher-quality AI products.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The Hero App (One Deep Consumer Agent End-to-End) -->
+    <section class="section" id="hero-app">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The Hero App · v1 Beta</div>
+          <h2>One real consumer agent.<br />From broken prototype to confident launch.</h2>
+          <p class="section-lead">
+            Instead of toy Q&amp;A bots, Founding Beta anchors on one high-stakes multimodal consumer flow inspired by real marketplace systems: a <strong>Photo-to-Listing Agent</strong> (snap a messy item → identify edition &amp; condition → pull pricing comps → draft &amp; publish).
+          </p>
+        </div>
+
+        <div class="flow-explorer">
+          <div class="flow-steps-nav" role="tablist" aria-label="Product Evals learning stages">
+            <button class="flow-tab active" role="tab" aria-selected="true" data-stage="0">
+              <span class="flow-tab-num">01</span>
+              <span class="flow-tab-title">Design &amp; Break the Agent</span>
+            </button>
+            <button class="flow-tab" role="tab" aria-selected="false" data-stage="1">
+              <span class="flow-tab-num">02</span>
+              <span class="flow-tab-title">Error Analysis &amp; Quality Bars</span>
+            </button>
+            <button class="flow-tab" role="tab" aria-selected="false" data-stage="2">
+              <span class="flow-tab-num">03</span>
+              <span class="flow-tab-title">Build Evals &amp; AI Judges</span>
+            </button>
+            <button class="flow-tab" role="tab" aria-selected="false" data-stage="3">
+              <span class="flow-tab-num">04</span>
+              <span class="flow-tab-title">Human-in-the-Loop (HITL)</span>
+            </button>
+            <button class="flow-tab" role="tab" aria-selected="false" data-stage="4">
+              <span class="flow-tab-num">05</span>
+              <span class="flow-tab-title">Iterate &amp; Ship with Confidence</span>
+            </button>
+          </div>
+
+          <div class="flow-stage-panel" id="flow-stage-panel">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="roadmap-strip">
+          <span class="mono-label">POST-BETA EXPANSION PACKS</span>
+          <p>
+            Once you master the core loop on the Hero App, upcoming Break-and-Fix packs will transfer the method to <strong>Agentic Search &amp; Shopping</strong>, <strong>Vacation Booking Agents</strong>, and <strong>Customer Support Agents</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: What Consumer PMs Actually Master -->
+    <section class="section section-tinted" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Built Specifically for Consumer PMs</div>
+          <h2>From vibe-checking 5 demos to<br />owning product quality end-to-end.</h2>
+          <p class="section-lead">
+            No engineering boilerplate required—and no watered-down slideware either. You build the five hands-on muscles that let a Consumer PM lead AI quality with real evidence.
+          </p>
+        </div>
+
+        <div class="seam-grid">
+          <div class="seam-card seam-shared">
+            <div class="seam-badge">The 5 Hands-On PM Skills</div>
+            <h3>What you practice until it’s second nature</h3>
+            <ul class="check-list">
+              <li><strong>The real role of evals in shipping</strong> — treating evals as your living product spec and iteration engine, not post-launch QA paperwork.</li>
+              <li><strong>Error analysis on real consumer traces</strong> — separating catalog/data gaps from model hallucinations or UX friction before asking engineers to tweak prompts.</li>
+              <li><strong>Building &amp; calibrating AI judges</strong> — writing plain-English judge rubrics that hold up on messy edge cases, and catching when an "88% agreement" judge silently misses 40% of real failures.</li>
+              <li><strong>Designing Human-in-the-Loop (HITL) workflows</strong> — setting confidence gates, escalation UX, reviewer guidelines, and golden-set flywheels for high-stakes consumer actions.</li>
+              <li><strong>Turning evals into launch &amp; roadmap calls</strong> — weighing quality slices, user friction, latency, and cost to make confident Ship / Canary / Hold decisions.</li>
+            </ul>
+          </div>
+
+          <div class="seam-split">
+            <div class="seam-card seam-pm">
+              <div class="seam-badge badge-pm">Who Founding Beta Is For</div>
+              <h3>Consumer PMs stepping into GenAI &amp; Agents</h3>
+              <ul class="compact-list">
+                <li>Consumer PMs transitioning from classic web/mobile products into GenAI, multimodal, or agentic features.</li>
+                <li>AI PMs who already know the eval vocabulary, but want real hands-on reps writing rubrics, judges, and HITL loops.</li>
+                <li>Product leaders who want to sit beside ML &amp; Product Engineers and debug quality with evidence instead of vibes.</li>
+              </ul>
+            </div>
+
+            <div class="seam-card">
+              <div class="seam-badge" style="background:var(--bg-tinted); color:var(--ink); border:1px solid var(--border-strong);">How You’ll Partner With Engineers</div>
+              <h3>Lead quality without needing to code infra</h3>
+              <ul class="compact-list">
+                <li>No Python pipelines or evaluation frameworks to set up—you work directly in guided consumer-agent labs.</li>
+                <li>You learn exactly which failures belong to deterministic code checks vs. AI judges vs. Human-in-the-Loop review.</li>
+                <li>You leave able to hand engineering crystal-clear failure evidence, slice priorities, and release gates they immediately respect.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="format-strip">
+          <div>
+            <span class="mono-label">DELIVERY FORMATS</span>
+            <strong>Self-Serve Practice &amp; Small PM Cohorts</strong>
+          </div>
+          <p>
+            Work solo at your own pace with real feedback on every written eval, judge, and HITL rule—or join a small Founding Beta cohort of Consumer PMs for blind rubric calibration and live launch reviews.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Instructor / Operator Note -->
+    <section class="section" id="instructor">
+      <div class="container">
+        <div class="instructor-card">
+          <div class="instructor-left">
+            <div class="eyebrow">Why I'm Building Product Evals</div>
+            <h2>Written from real consumer AI launches—not theory.</h2>
+            <p>
+              Building <strong>Magical Listing</strong>, <strong>Card Scan</strong>, and agentic consumer products at eBay taught me one lesson the hard way: getting an impressive AI demo takes an afternoon; getting a consumer product reliable enough for millions of messy photos, listings, and real-money transactions is an entirely different craft.
+            </p>
+            <p>
+              Most PMs transitioning into GenAI don't struggle because they lack product sense—they struggle because nobody has taught them <em>hands-on</em> how evals, AI judges, and Human-in-the-Loop loops actually work together to ship quality. Every course I looked at felt either too academic or too theoretical.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>Product Evals</strong> is the practical, break-and-fix studio I wish existed for every Consumer PM shipping AI products today.
+            </p>
+          </div>
+          <div class="instructor-right">
+            <div class="instructor-box">
+              <div class="mono-label">CREATOR</div>
+              <div class="instructor-name" id="instructor-name">Sarabdeep Singh</div>
+              <div class="instructor-role" id="instructor-role">
+                Product Lead behind eBay’s Magical Listing, Card Scan &amp; agentic consumer products
+              </div>
+              <div class="instructor-links" id="instructor-links">
+                <a class="instructor-link" href="https://www.linkedin.com/in/sarabdeepsingh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              </div>
+              <div class="instructor-stats">
+                <div>
+                  <span class="stat-k">Focus</span>
+                  <span class="stat-v">Consumer GenAI &amp; Agentic Flows</span>
+                </div>
+                <div>
+                  <span class="stat-k">Pedagogy</span>
+                  <span class="stat-v">Break-and-Fix Labs + Real Feedback</span>
+                </div>
+                <div>
+                  <span class="stat-k">Status</span>
+                  <span class="stat-v">Founding Beta Opening Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: FAQ -->
+    <section class="section section-tinted" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head center">
+          <div class="eyebrow">Frequently Asked</div>
+          <h2>Straight answers before you join Beta</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do I need to write code to take Product Evals?</summary>
+            <p>
+              No. Founding Beta is designed 100% for Consumer PMs. You do real, hands-on work—designing agentic flows, inspecting real traces, writing concrete rubrics, authoring &amp; calibrating LLM judges, and designing Human-in-the-Loop rules—without getting blocked by engineering boilerplate.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How is this different from Hamel’s Maven course or Reforge’s AI Evals course?</summary>
+            <p>
+              Hamel &amp; Shreya’s course is the gold standard for deep statistical/engineering methodology, and Reforge focuses on PM templates and frameworks. Product Evals sits in the missing middle for Consumer PMs: you learn strictly by breaking and fixing a real agentic consumer product, getting immediate concrete feedback on the evals, judges, and HITL loops you actually write.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens during the Founding Beta?</summary>
+            <p>
+              Founding Beta members get early access to the flagship Hero App (Photo-to-Listing Agent) labs, direct feedback as we polish every exercise, founding member pricing, and early input into which consumer agent pack we build next (Shopping, Vacation Booking, or Customer Support).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will there be a track for Product Engineers too?</summary>
+            <p>
+              Yes—on the roadmap. We’re focusing Founding Beta strictly on Consumer PMs so the core hands-on flow is rock-solid first, and will expand with a dedicated Product Engineer harness &amp; pipeline track once Beta stabilizes.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Beta CTA -->
+    <section class="section" id="beta">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="eyebrow">Coming Soon · Founding Beta for Consumer PMs</div>
+          <h2>Ready to ship consumer AI you can actually prove works?</h2>
+          <p>
+            Join the Founding Beta list for <strong>productevals.co</strong>. Tell us where you are in your AI PM journey and what you’re building—we’ll reach out as the first break-and-fix labs open.
+          </p>
+
+          <form class="beta-form beta-form-centered" id="footer-beta-form" data-waitlist-form novalidate>
+            <div class="beta-form-row">
+              <input
+                type="email"
+                name="email"
+                class="field-input"
+                placeholder="you@company.com"
+                aria-label="Work email"
+                required
+              />
+              <select name="role" class="field-select" aria-label="Your PM stage">
+                <option value="pm-transitioning-ai">Consumer PM → AI</option>
+                <option value="ai-pm">AI Product Manager</option>
+                <option value="senior-staff-pm">Senior / Staff PM</option>
+                <option value="gpm-vp-product">Product Leader (GPM/VP)</option>
+                <option value="founder-builder">Founder / Builder</option>
+              </select>
+              <button type="submit" class="btn btn-ink">Request Beta Access</button>
+            </div>
+            <input
+              type="text"
+              name="building"
+              class="field-input field-optional"
+              placeholder="Optional: What consumer AI feature or agent are you working on?"
+              aria-label="Optional: What consumer AI feature or agent are you working on?"
+            />
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>productevals.co</strong> · Hands-On Product Evals for Consumer PMs
+      </div>
+      <div class="footer-meta">
+        Coming Soon · Founding Beta 2026
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
