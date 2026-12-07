@@ -128,12 +128,19 @@ function initWaitlistForms() {
       const emailInput = form.querySelector('input[name="email"]');
       const roleSelect = form.querySelector('select[name="role"]');
       const buildingInput = form.querySelector('input[name="building"]');
+      const gotchaInput = form.querySelector('input[name="_gotcha"]');
       const submitBtn = form.querySelector('button[type="submit"]');
       const feedback = form.querySelector('.form-feedback');
+
+      if (gotchaInput && gotchaInput.value) {
+        return;
+      }
 
       const email = (emailInput?.value || '').trim();
       const role = roleSelect?.value || 'pm-transitioning-ai';
       const building = (buildingInput?.value || '').trim();
+      const formLocation = form.dataset.formLocation || 'page';
+      const targetEndpoint = endpoint || form.getAttribute('action') || '';
 
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         feedback.className = 'form-feedback err';
@@ -148,20 +155,29 @@ function initWaitlistForms() {
 
       const payload = {
         email,
-        role,
-        building,
+        pm_stage: role,
+        building: building || '(not provided)',
+        form_location: formLocation,
         source: cfg.domain || 'productevals.co',
-        submittedAt: new Date().toISOString()
+        _subject: `Founding Beta Signup (${role}) — productevals.co`,
+        submitted_at: new Date().toISOString()
       };
 
       try {
-        if (endpoint) {
-          const res = await fetch(endpoint, {
+        if (targetEndpoint) {
+          const res = await fetch(targetEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error('Submission failed');
+          if (!res.ok) {
+            const errData = await res.json().catch(() => null);
+            const msg =
+              errData && Array.isArray(errData.errors)
+                ? errData.errors.map((item) => item.message).join(' ')
+                : 'Could not submit right now. Please try again in a moment.';
+            throw new Error(msg);
+          }
         } else {
           // Local preview fallback until Formspree/webhook endpoint is configured in config.js
           const existing = JSON.parse(localStorage.getItem('productevals_waitlist_preview') || '[]');
@@ -172,9 +188,9 @@ function initWaitlistForms() {
         feedback.className = 'form-feedback ok';
         feedback.textContent = `You're on the Founding Beta list (${email}). We'll reach out with early access to the first break-and-fix labs.`;
         form.reset();
-      } catch {
+      } catch (err) {
         feedback.className = 'form-feedback err';
-        feedback.textContent = 'Could not submit right now. Please try again in a moment.';
+        feedback.textContent = err?.message || 'Could not submit right now. Please try again in a moment.';
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = origText;
