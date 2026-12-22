@@ -115,7 +115,7 @@ function analyzeLocally(rules, baselineCases) {
   if (vagueCount > 0) {
     coachSummary = `${vagueCount} of your rules were flagged as too vague (reviewers disagreed). Replace subjective adjectives with observable pass/fail checks—currently catching ${caught.length}/${actualFails.length} real failures.`;
   } else if (missed.length === 0) {
-    coachSummary = `Strong rubric! Your observable rules caught all ${caught.length}/${actualFails.length} real failures with crisp evidence criteria. You're ready to use this scoreboard to fix your feature in Step 4.`;
+    coachSummary = `Strong rubric! Your observable rules caught all ${caught.length}/${actualFails.length} real failures with crisp evidence criteria. You're ready to fix the product in Round 4.`;
   } else {
     const missingTypes = [...new Set(missed.map((m) => m.faultType))].join(', ');
     coachSummary = `Caught ${caught.length}/${actualFails.length} real failures, but missed ${missed.length} (${missingTypes}). Add a concrete rule targeting the missed fault type so your scoreboard catches every failure.`;
