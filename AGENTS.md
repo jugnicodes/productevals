@@ -25,14 +25,14 @@ description: Core product strategy, positioning, design standards, stack, and li
 - **Hands-On Lab Rule (Goal 2+):** Never build fake checkbox simulators that bump hardcoded numbers. Real exercises must stress-test the learner's *actual written* failure taxonomy, rubric, judge prompt, or HITL rule against messy consumer cases and return specific evidence-based coaching on what they missed.
 - **SEO & AEO Standard:** Every public page must ship pre-rendered semantic HTML (readable by non-JS crawlers like `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`), clean JSON-LD schema, `sitemap.xml` entry, and updated `llms.txt`.
 
-## 4. Hero App & Course Scope
-- **v1 Hero App:** **Photo-to-Listing Agent** (messy photo → visual extraction → catalog & pricing comps → draft listing & publish/escalate). Covers 5 break-and-fix stages:
-  1. Design & Break the Agent
-  2. Error Analysis & Observable Quality Bars
-  3. Build Evals & Calibrate AI Judges
-  4. Human-in-the-Loop (HITL) Systems
-  5. Iterate & Ship with Confidence
-- **Post-Beta Roadmap:** Additional consumer Break-and-Fix packs (Agentic Search & Shopping, Vacation Booking Agent, Customer Support Agent) + dedicated Product Engineer harness/pipeline track.
+## 4. Core Product Architecture: The 3-App Ladder
+- **Design Ethos:** Ruthlessly simple—NO 10-station mazes, 60-trace fatigue cliffs, streaks, 52-week heatmaps, XP bars, or multi-tab dashboards. One repeatable **split-screen workbench** (`Left: Quick-Assemble App Blocks` · `Right: Live Scoreboard & Golden Dataset` · `Bottom Drawer: Just-in-Time "Concept Unlocked"`) with a 4-step linear bar: **`1. Assemble → 2. Break → 3. Evaluate → 4. Ship`**.
+- **The 3-App Ladder (v1):**
+  1. **Level 1 · Review Summarizer (~12 min · Beginner):** 3 clean demos → Ship trap → 12 messy real reviews → fault tagging (`Hallucinated`, `Flipped Sentiment`, `Missed Safety Issue`) → observable plain-English rubric rules → fix & catch first regression.
+  2. **Level 2 · Customer Support Refund Agent (~15 min · Intermediate):** 15 messy tickets → root-cause separation (`Missing Policy/Data` vs. `Model Behavior`) → deterministic checks vs. LLM-as-a-Judge → protected held-out split revealing the 88%-agreement / 60%-recall trap.
+  3. **Level 3 · Photo-to-Listing Agent (~20 min · Hero Boss Level):** 15 messy item photos (including flagship Case #04 dim kitchen 2022 Prizm Silver card) → deterministic checks + calibrated judge → Human-in-the-Loop (HITL) escalation gate under 15% ops budget → slice regression (Trading Cards +14pp vs. Vintage Electronics -6pp, +400ms latency) → Canary 10% / Hold call.
+- **Growth Funnel:** Level 1 playable free with zero signup (`/play`), followed by email unlock (Formspree) for Levels 2 & 3.
+- **Post-Beta Roadmap:** Additional consumer Break-and-Fix packs (Product Q&A / Search, Vacation Booking Agent) + dedicated Product Engineer harness/pipeline track.
 
 ## 5. Production Stack & Infrastructure
 - **GitHub Repo:** `https://github.com/jugnicodes/productevals` (branch: `main`)

@@ -23,10 +23,12 @@
   - *Evaluating Multimodal & Photo-to-Listing Agents at Marketplace Scale*
 - [ ] Lightweight Markdown/JSON → static HTML build script (`build.py`) that auto-updates `sitemap.xml`, `llms.txt`, and `rss.xml`.
 
-### Goal 2 · Founding Beta Hero App (Photo-to-Listing Break-and-Fix Labs)
-- [ ] Design real messy Photo-to-Listing dataset (real/permitted photos, subtle damage, edition mismatches, missing catalog specs, ground-truth human labels).
-- [ ] Build real interactive lab runner (Next.js on Vercel + real LLM calls) where Consumer PMs write actual rubrics, judge prompts, and HITL escalation rules and get evidence-backed feedback on missed failures & false alarms.
-- [ ] Pilot with first 12–20 Founding Beta Consumer PMs (self-serve + small cohort).
+### Goal 2 · Core Product v1 — The 3-App Ladder (`/play`)
+- [ ] **Shared Split-Screen Workbench:** `1. Assemble → 2. Break → 3. Evaluate → 4. Ship`, stakeholder Slack tension card, keyboard shortcuts for tagging, just-in-time `Concept Unlocked` drawer, and `Dispute verdict` button.
+- [ ] **Level 1 · Review Summarizer (~12 min):** 3 clean demos + 12 indisputable messy real reviews, 3-button fault tagging, plain-English observable rubric evaluation, regression trap.
+- [ ] **Level 2 · Customer Support Refund Agent (~15 min):** 15 messy support tickets, Data/Policy vs. Model root-cause sort, deterministic vs. LLM-judge split, protected held-out judge calibration (88% agreement / 60% recall trap).
+- [ ] **Level 3 · Photo-to-Listing Agent (~20 min · Boss Level):** 15 messy item photos (anchored by Case #04 trading card), HITL escalation threshold under 15% ops budget, slice regression + latency tradeoff, Ship / Canary / Hold verdict.
+- [ ] **Pilot:** Test with 10–20 Founding Beta Consumer PMs; gate Levels 2 & 3 behind email unlock once Level 1 loop is validated.
 
 ### Goal 3 · Post-Beta Expansion
 - [ ] Additional Consumer Agent Break-and-Fix packs: Agentic Search & Shopping, Vacation Booking Agent, Customer Support Agent.

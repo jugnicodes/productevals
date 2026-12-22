@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Level 1: Review Summarizer — Product Evals</title>
+  <meta name="description" content="Playable Level 1 of the Product Evals 3-App Ladder: assemble a Review Summarizer, break it on 12 messy real reviews, write observable rubrics, catch regressions, and ship with confidence." />
+  <link rel="canonical" href="https://www.productevals.co/play" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f9f8f5' font-family='Georgia,serif' font-size='16' font-weight='700'%3EPE%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./play.css" />
+</head>
+<body>
+  <header class="play-header">
+    <div class="play-header-inner">
+      <div class="header-left">
+        <a href="../" class="wordmark" title="Back to productevals.co">
+          <span class="wordmark-mark">PE</span>
+          <span class="wordmark-text">productevals<span class="wordmark-tld">.co</span></span>
+        </a>
+        <span class="header-sep">/</span>
+        <div class="ladder-pills" role="navigation" aria-label="3-App Ladder">
+          <span class="ladder-pill active">L1 · Review Summarizer</span>
+          <button class="ladder-pill locked" id="btn-l2-peek" type="button" title="Unlocks after shipping Level 1">L2 · Support Refund 🔒</button>
+          <button class="ladder-pill locked" id="btn-l3-peek" type="button" title="Boss Level · Unlocks after Level 2">L3 · Photo-to-Listing 🔒</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <ol class="stepper" id="stepper" aria-label="Mission steps"></ol>
+        <button class="btn-reset" id="btn-reset" type="button" title="Restart Level 1">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workbench" id="workbench">
+    <aside class="pane-left" id="pane-left"></aside>
+    <section class="pane-right" id="pane-right"></section>
+  </main>
+
+  <!-- Just-in-Time "Concept Unlocked" Bottom Drawer (hidden until triggered) -->
+  <div class="concept-drawer" id="concept-drawer" hidden aria-live="polite"></div>
+
+  <!-- Modal Root (Dispute Verdict & Level 2/3 Preview) -->
+  <div id="modal-root"></div>
+
+  <script src="../config.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
