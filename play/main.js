@@ -906,7 +906,7 @@ function renderVictory(stage) {
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <button type="button" class="text-link" id="btn-replay">Replay Level 1</button>
-          <a href="../" class="text-link">Back to productevals.co →</a>
+          <a href="/" class="text-link">Back to productevals.co →</a>
         </div>
       </div>
     </div>
