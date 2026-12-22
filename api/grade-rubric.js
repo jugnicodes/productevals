@@ -2,7 +2,7 @@
 // Evaluates a Consumer PM's plain-English rubric rules against a level's golden dataset
 // using a live LLM (Gemini, OpenAI, or Anthropic) when an API key is configured in Vercel Env Vars.
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
