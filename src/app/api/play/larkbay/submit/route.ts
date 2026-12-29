@@ -12,7 +12,7 @@ const KEY = "larkbay-a1";
 
 export async function POST(req: Request) {
   const u = await getUser();
-  if (!u || u.is_guest) return Response.json({ error: "Sign in to submit the assignment." }, { status: 401 });
+  if (!u || u.is_guest) return Response.json({ error: "Sign in or join as a guest to send this to a mentor. You can skip it and download your metrics instead." }, { status: 401 });
   let b: { markdown?: unknown; metrics?: unknown };
   try { b = await req.json(); } catch { return Response.json({ error: "Bad request." }, { status: 400 }); }
   const md = typeof b.markdown === "string" ? b.markdown.slice(0, 30000).trim() : "";

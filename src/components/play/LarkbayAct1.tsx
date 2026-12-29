@@ -857,7 +857,7 @@ function End({ s, pts }: { s: State; pts: number }) {
     <div className="pl-card pl-note" style={I(8)}><b>This week at work:</b> pull 20 real outputs from your own model and read each one field by field with a teammate. Note the first cause, and count the passes.</div>
     <Link href="/play/ask-larkbay/act-2" className="pl-node" style={{ ...I(9), textDecoration: "none", color: "inherit" }}>
       <span className="pl-ico" style={{ background: "var(--sage)" }}><Arrow /></span>
-      <div><b>Next · Act 2: Define</b><small>Group the mistakes, build metrics with the right denominator, write the guidelines. Free account.</small></div>
+      <div><b>Next · Act 2: Define</b><small>Group the mistakes, build metrics with the right denominator, write the guidelines.</small></div>
       <span />
     </Link>
   </>;

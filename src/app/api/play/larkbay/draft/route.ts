@@ -1,4 +1,4 @@
-import { getUser } from "@/lib/auth";
+import { playUser } from "@/lib/play-user";
 import { CapError, LIVE, callClaude } from "@/lib/gateway";
 import { JUDGE500, type Judge500Row } from "@/content/play/larkbay/key";
 
@@ -87,8 +87,8 @@ function score(rows: Judge500Row[], verdicts: string[], set: Set | "upload") {
 }
 
 export async function POST(req: Request) {
-  const u = await getUser();
-  if (!u || u.is_guest) return Response.json({ error: "Sign in to run your judge." }, { status: 401 });
+  // open without an account: signed-out runs count against the shared demo account's credits
+  const u = await playUser();
   let b: { prompt?: unknown; set?: unknown; upload?: unknown };
   try { b = await req.json(); } catch { return Response.json({ error: "Bad request." }, { status: 400 }); }
 

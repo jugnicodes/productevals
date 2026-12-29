@@ -1,5 +1,5 @@
+import { playUser } from "@/lib/play-user";
 import { randomBytes } from "node:crypto";
-import { getUser } from "@/lib/auth";
 import { one, q } from "@/lib/db";
 import { CapError, callClaude } from "@/lib/gateway";
 import { CALL_KEY } from "@/content/play/larkbay/key";
@@ -43,8 +43,8 @@ function checkMessage(m: string) {
 }
 
 export async function POST(req: Request) {
-  const u = await getUser();
-  if (!u || u.is_guest) return Response.json({ error: "Sign in to submit the launch call." }, { status: 401 });
+  // open without an account: signed-out calls are scored but not stored
+  const u = await playUser();
   let b: Body;
   try { b = await req.json(); } catch { return Response.json({ error: "Bad request." }, { status: 400 }); }
 
@@ -87,6 +87,7 @@ export async function POST(req: Request) {
 
   const out = { score, parts, groups: groupRows, excl: { pick: excl, answer: CALL_KEY.excl }, gates: gateRows, stops: { picks: stops, answer: CALL_KEY.stops }, consequences: consequences(g, excl, gates, stops), feedback, by };
 
+  if (u.anon) return Response.json({ ...out, best: score });
   await q(`create table if not exists play_progress (user_id text not null, story text not null, act int not null, state jsonb not null, updated_at timestamptz not null default now(), primary key (user_id, story, act))`);
   const prev = await one<{ state: { best?: number } | string }>(`select state from play_progress where user_id=$1 and story=$2 and act=4`, [u.id, STORE]);
   const prevBest = prev ? (typeof prev.state === "string" ? JSON.parse(prev.state) : prev.state).best ?? 0 : 0;

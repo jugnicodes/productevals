@@ -16,9 +16,9 @@ export const STORIES: Story[] = [
     id: "ask-larkbay", caseNo: "13-0201", title: "Ask Ecomz (US search)", product: "A shopper typed “coach purse outlet brown leather crossbody” and the model understood a couch. The dashboard says 97.6%; experts found 67% right.",
     acts: [
       { n: 1, name: "Read", blurb: "Read 30 real outputs field by field and name the first mistake, passes included.", href: "/play/ask-larkbay", minutes: 20 },
-      { n: 2, name: "Define", blurb: "Group mistakes by fix, pick the right denominator, and write guidelines and metrics a team can apply.", href: "/play/ask-larkbay/act-2", minutes: 25, account: true },
-      { n: 3, name: "Automate", blurb: "Write an LLM judge, score it against expert verdicts, and find its blind spot.", href: "/play/ask-larkbay/act-3", minutes: 25, account: true },
-      { n: 4, name: "Decide", blurb: "Spend 10 engineering days, set gates for each group, and make the launch call.", href: "/play/ask-larkbay/act-4", minutes: 25, account: true },
+      { n: 2, name: "Define", blurb: "Group mistakes by fix, pick the right denominator, and write guidelines and metrics a team can apply.", href: "/play/ask-larkbay/act-2", minutes: 25 },
+      { n: 3, name: "Automate", blurb: "Write an LLM judge, score it against expert verdicts, and find its blind spot.", href: "/play/ask-larkbay/act-3", minutes: 25 },
+      { n: 4, name: "Decide", blurb: "Spend 10 engineering days, set gates for each group, and make the launch call.", href: "/play/ask-larkbay/act-4", minutes: 25 },
     ],
   },
   { id: "recipe-creator", title: "Recipe creator", product: "A cook asks for a recipe in English or Hinglish; the app parses diet and allergy limits." },

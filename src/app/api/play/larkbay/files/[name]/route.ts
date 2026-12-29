@@ -21,8 +21,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ name: s
   const f = FILES[name];
   if (!f) return Response.json({ error: "Unknown file." }, { status: 404 });
   const u = await getUser();
-  if (!u || u.is_guest) return Response.json({ error: "Sign in to download the case files." }, { status: 401 });
   if (f.locked) {
+    // the answers file needs an account: it opens after that account's launch call
+    if (!u || u.is_guest) return Response.json({ error: "Sign in to download this file: it holds every answer." }, { status: 401 });
     const done = await one(`select 1 from play_progress where user_id=$1 and story='larkbay-call' and act=4`, [u.id]).catch(() => null);
     if (!done) return Response.json({ error: "Submit your launch call first: this file holds every answer." }, { status: 403 });
   }

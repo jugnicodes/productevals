@@ -12,6 +12,7 @@ import { CONCEPTS, DATA, pct, type View } from "@/content/play/larkbay/shared";
 import { Deck, type A, type DeckSpec, type Res } from "./deck";
 import { Confetti, FloatPts, FxButton } from "./fx";
 import { Arrow, ConceptCard, Cta, Head, I, Label, Lock, toTop } from "./kit";
+import { loadProgress, saveProgress } from "./progress";
 import { Fields, InlineQ, BreakNudge, ThinkCard } from "./larkbay-kit";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
 import "./play.css";
@@ -55,7 +56,7 @@ async function grade<T>(url: string, body: object): Promise<T> {
   return r.json();
 }
 
-export default function LarkbayAct3({ name }: { name: string }) {
+export default function LarkbayAct3({ name, local = false }: { name: string; local?: boolean }) {
   const [s, setS] = useState<State>(blank);
   const [loaded, setLoaded] = useState(false);
   const [saved, setSaved] = useState<State | null>(null);
@@ -68,13 +69,13 @@ export default function LarkbayAct3({ name }: { name: string }) {
 
   useEffect(() => {
     fetch("/api/play/larkbay/judge").then((r) => r.json()).then((d) => d?.final && setFinal(d.final)).catch(() => {});
-    fetch("/api/play/progress?story=larkbay&act=3").then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (d?.state && d.state.step > 0) setSaved({ ...blank(), ...d.state });
+    loadProgress<State>("larkbay", 3, local).then((st) => {
+      if (st && st.step > 0) setSaved({ ...blank(), ...st });
     }).catch(() => {}).finally(() => setLoaded(true));
   }, []);
   useEffect(() => {
     if (!loaded || saved) return;
-    const t = setTimeout(() => { fetch("/api/play/progress", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ story: "larkbay", act: 3, state: s }) }).catch(() => {}); }, 700);
+    const t = setTimeout(() => { saveProgress("larkbay", 3, s, local); }, 700);
     return () => clearTimeout(t);
   }, [s, loaded, saved]);
 

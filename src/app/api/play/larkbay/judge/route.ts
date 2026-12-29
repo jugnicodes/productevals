@@ -1,3 +1,4 @@
+import { playUser } from "@/lib/play-user";
 import { getUser } from "@/lib/auth";
 import { one, q } from "@/lib/db";
 import { CapError, LIVE, callClaude } from "@/lib/gateway";
@@ -79,8 +80,8 @@ function sample(set: Set) {
 }
 
 export async function POST(req: Request) {
-  const u = await getUser();
-  if (!u || u.is_guest) return Response.json({ error: "Sign in to run your judge." }, { status: 401 });
+  // open without an account: signed-out runs use the shared demo account's credits and store nothing
+  const u = await playUser();
   let b: { prompt?: unknown; examples?: unknown; set?: unknown };
   try { b = await req.json(); } catch { return Response.json({ error: "Bad request." }, { status: 400 }); }
   const set = b.set as Set;
@@ -91,7 +92,7 @@ export async function POST(req: Request) {
   const examples = PRACTICE.filter((p) => ex.includes(p.id)); // only the public practice sample can be an example
 
   await q(`create table if not exists play_progress (user_id text not null, story text not null, act int not null, state jsonb not null, updated_at timestamptz not null default now(), primary key (user_id, story, act))`);
-  if (set === "final") {
+  if (set === "final" && !u.anon) {
     const prev = await one<{ state: unknown }>(`select state from play_progress where user_id=$1 and story=$2 and act=3`, [u.id, FINAL_KEY]);
     if (prev) return Response.json({ ...(typeof prev.state === "string" ? JSON.parse(prev.state) : prev.state as object), already: true });
   }
@@ -132,7 +133,7 @@ export async function POST(req: Request) {
     misses: set === "practice" ? misses.slice(0, 8) : [], by, note, at: new Date().toISOString(),
     ...(set === "final" ? { prompt, examples: examples.map((e) => e.id) } : {}),
   };
-  if (set === "final") {
+  if (set === "final" && !u.anon) {
     // two runs at once: whichever was stored first is the one that counts
     await q(`insert into play_progress (user_id, story, act, state) values ($1,$2,3,$3) on conflict do nothing`, [u.id, FINAL_KEY, JSON.stringify(out)]);
     const kept = await one<{ state: unknown }>(`select state from play_progress where user_id=$1 and story=$2 and act=3`, [u.id, FINAL_KEY]);

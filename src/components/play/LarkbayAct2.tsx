@@ -18,6 +18,7 @@ import {
 import { DATA } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton } from "./fx";
 import { Arrow, Cta, Head, I, Label, toTop } from "./kit";
+import { loadProgress, saveProgress } from "./progress";
 import { BreakNudge, Nudge, ThinkCard } from "./larkbay-kit";
 import { ChainScene, CommonScene, COMMON_MIX, CoverScene, DropScene, FamiliesScene, FamilyIcon, GuideToJudgeScene, RareScene } from "./larkbay-define-scenes";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
@@ -77,7 +78,7 @@ async function post<T>(url: string, body: object): Promise<T> {
 const md = (t: string) => t.split("**").map((x, k) => (k % 2 ? <b key={k}>{x}</b> : <span key={k}>{x}</span>));
 const pctTxt = (x: number) => `${Math.round(x * 1000) / 10}%`;
 
-export default function LarkbayAct2({ name }: { name: string }) {
+export default function LarkbayAct2({ name, local = false }: { name: string; local?: boolean }) {
   const [s, setS] = useState<State>(blank);
   const [loaded, setLoaded] = useState(false);
   const [saved, setSaved] = useState<State | null>(null);
@@ -87,7 +88,8 @@ export default function LarkbayAct2({ name }: { name: string }) {
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch("/api/play/progress?story=larkbay&act=2").then((r) => (r.ok ? r.json() : null)).then((d) => {
+    loadProgress("larkbay", 2, local).then((st) => {
+      const d = st ? { state: st as any } : null;
       // older saves (the 12-step act) don't have the new fields: start fresh for those
       if (d?.state && d.state.step > 0 && "sPh" in d.state) {
         // metrics are now the four groups after the example; fill names and tags into older blank drafts
@@ -99,7 +101,7 @@ export default function LarkbayAct2({ name }: { name: string }) {
   }, []);
   useEffect(() => {
     if (!loaded || saved) return;
-    const t = setTimeout(() => { fetch("/api/play/progress", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ story: "larkbay", act: 2, state: s }) }).catch(() => {}); }, 700);
+    const t = setTimeout(() => { saveProgress("larkbay", 2, s, local); }, 700);
     return () => clearTimeout(t);
   }, [s, loaded, saved]);
 
