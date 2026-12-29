@@ -23,9 +23,10 @@ const g = globalThis as unknown as { __evalsDb?: Promise<Db> };
 
 async function open(): Promise<Db> {
   if (process.env.DATABASE_URL) {
-    const modName = "pg";
-    const pg: any = await import(/* webpackIgnore: true */ modName);
-    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 });
+    const pg: any = await import("pg");
+    // One connection per server instance: tx() sends begin/commit as separate queries,
+    // so they must land on the same connection.
+    const pool = new (pg.default ?? pg).Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
     const db: Db = {
       query: (t, p) => pool.query(t, p as any[]),
       exec: (t) => pool.query(t),
