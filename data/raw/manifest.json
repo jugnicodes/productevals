@@ -1,0 +1,72 @@
+[
+ {
+  "caseId": "recipe",
+  "file": "data/raw/recipe.json",
+  "count": 160,
+  "sourceName": "Wikibooks Cookbook (via gossminn/wikibooks-cookbook on Hugging Face)",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "caseId": "reviews",
+  "file": "data/raw/reviews.json",
+  "count": 12,
+  "sourceName": "Amazon Reviews 2023 (McAuley Lab, UC San Diego)",
+  "license": "Research use (no explicit open license; dataset released by McAuley Lab for research purposes)"
+ },
+ {
+  "caseId": "support",
+  "file": "data/raw/support.json",
+  "count": 240,
+  "sourceName": "Bitext Customer Support LLM Chatbot Training Dataset (v11, 27K)",
+  "license": "CDLA-Sharing-1.0"
+ },
+ {
+  "caseId": "sql",
+  "file": "data/raw/sql.json",
+  "count": 150,
+  "sourceName": "Spider 1.0 (Yale LILY text-to-SQL benchmark)",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "caseId": "contracts",
+  "file": "data/raw/contracts.json",
+  "count": 150,
+  "sourceName": "CUAD v1 - Contract Understanding Atticus Dataset",
+  "license": "CC BY 4.0"
+ },
+ {
+  "caseId": "retail",
+  "file": "data/raw/retail.json",
+  "count": 60,
+  "sourceName": "tau-bench retail domain (test split)",
+  "license": "MIT"
+ },
+ {
+  "caseId": "travel",
+  "file": "data/raw/travel.json",
+  "count": 50,
+  "sourceName": "tau-bench airline domain (test split)",
+  "license": "MIT"
+ },
+ {
+  "caseId": "listing",
+  "file": "data/raw/listing.json",
+  "count": 240,
+  "source": "Amazon Berkeley Objects (ABO)",
+  "license": "CC BY 4.0"
+ },
+ {
+  "caseId": "foodlabel",
+  "file": "data/raw/foodlabel.json",
+  "count": 120,
+  "source": "Open Food Facts",
+  "license": "ODbL 1.0 (database); CC BY-SA 3.0 (images); DbCL (contents)"
+ },
+ {
+  "caseId": "receipts",
+  "file": "data/raw/receipts.json",
+  "count": 120,
+  "source": "CORD v2 (Consolidated Receipt Dataset)",
+  "license": "CC BY 4.0"
+ }
+]

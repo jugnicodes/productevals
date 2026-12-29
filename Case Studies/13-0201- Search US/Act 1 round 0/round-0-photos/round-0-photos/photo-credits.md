@@ -1,0 +1,154 @@
+# Photo credits
+
+## Free to use with credit
+
+These 37 photos come from Amazon Berkeley Objects. Credit Amazon.com and link the [license, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [About the collection](https://amazon-berkeley-objects.s3.amazonaws.com/index.html). They were resized.
+
+- 01-mattress/01-good-extra-comfort-pocket-spring-mattress-wit.jpg: AmazonBasics Extra Comfort Pocket Spring Mattress with Cold Foam
+- 01-mattress/02-good-movian-hypoallergenic-high-resilience-du.jpg: Movian Hypoallergenic High Resilience Dual Side Mattress
+- 01-mattress/03-good-comfort-foam-mattress-with-7-zones.jpg: AmazonBasics Comfort Foam Mattress with 7 Zones
+- 01-mattress/13-poor-cooling-gel-infused-medium-firm-memory-f.jpg: AmazonBasics Cooling Gel-Infused, Medium-Firm, Memory Foam Mattress, CertiPUR-US Certified - 12 Inch, Queen
+- 01-mattress/14-poor-superb-memory-foam-mattress-120x200cm.jpg: AmazonBasics Superb Memory Foam Mattress, 120x200cm
+- 05-earbuds/07-good-umi-essentials-tws-bluetooth-5-0-ipx7-w5.jpg: Umi. Essentials TWS Bluetooth 5.0 IPX7 W5s Wireless In-Ear Headphones for iPhone Samsung, Huawei with Patented Smart Metal Charging Case .
+- 05-earbuds/08-poor-ultra-light-true-wireless-bluetooth-earb.jpg: AmazonBasics Ultra-Light True Wireless Bluetooth Earbuds Headphones - Black (Renewed)
+- 06-zapatos-de-vestir/01-good-burwood-men-s-black-leather-formal-shoes.jpg: Burwood Men's Black Leather Formal Shoes-6 UK (40 EU) (BW 397)
+- 06-zapatos-de-vestir/02-good-symbol-men-s-black-formal-shoes-11-uk-45.jpg: Amazon Brand - Symbol Men's Black Formal Shoes-11 UK (45 EU) (12 US) (AZ-KY-326A)
+- 06-zapatos-de-vestir/03-good-symbol-men-s-derby-leather-formal-shoes.jpg: Amazon Brand - Symbol Men's Derby leather formal shoes - 10 UK/India (44 EU)(AZ-WS-114A)
+- 06-zapatos-de-vestir/04-good-nubeno-men-s-black-formal-shoes-9-uk-43.jpg: Nubeno Men's Black Formal Shoes-9 UK (43 EU) (2371)
+- 06-zapatos-de-vestir/05-good-206-collective-men-s-maxelton-slip-on-dr.jpg: Amazon Brand - 206 Collective Men's Maxelton Slip On Dress Loafer, Black Leather, 9 D US
+- 06-zapatos-de-vestir/06-good-symbol-men-s-black-synthetic-formal-shoe.jpg: Amazon Brand - Symbol Men's Black Synthetic Formal Shoes - 9 UK (AZ-KY-341A)
+- 06-zapatos-de-vestir/07-good-symbol-men-s-black-1-formal-shoes-6-uk-i.jpg: Amazon Brand - Symbol Men's Black 1 Formal Shoes-6 UK/India (40 EU)
+- 06-zapatos-de-vestir/08-good-symbol-men-s-formal-derby-shoes-with-win.jpg: Amazon Brand - Symbol Men's Formal Derby Shoes with Wing Tip
+- 08-gluten-free-pasta/01-good-365-everyday-value-corn-rice-gluten-free.jpg: 365 Everyday Value, Corn & Rice Gluten Free Penne Rigate, 12 oz
+- 08-gluten-free-pasta/02-good-365-everyday-value-corn-rice-gluten-free.jpg: 365 Everyday Value, Corn & Rice Gluten Free Spaghetti, 12 oz
+- 08-gluten-free-pasta/03-good-whole-foods-market-organic-red-lentil-gl.jpg: Whole Foods Market, Organic Red Lentil Gluten Free Spaghetti, 8 oz
+- 08-gluten-free-pasta/04-good-whole-foods-market-organic-mung-bean-glu.jpg: Whole Foods Market, Organic Mung Bean Gluten Free Fusilli, 8 oz
+- 08-gluten-free-pasta/05-good-whole-foods-market-organic-chickpea-glut.jpg: Whole Foods Market, Organic Chickpea Gluten Free Shells, 8 oz
+- 08-gluten-free-pasta/06-good-wickedly-prime-pasta-red-lentil-rotini-g.jpg: Wickedly Prime Pasta, Red Lentil Rotini, Gluten Free, 8.22-ounces
+- 08-gluten-free-pasta/07-good-whole-foods-market-pasta-gluten-free-cau.jpg: Whole Foods Market, Pasta, Gluten Free Cauliflower Gnocchi
+- 08-gluten-free-pasta/08-poor-solimo-pasta-penne-16-ounces.jpg: Amazon Brand - Solimo Pasta, Penne, 16 Ounces
+- 08-gluten-free-pasta/09-poor-365-everyday-value-penne-rigate-16-oz.jpg: 365 Everyday Value, Penne Rigate, 16 oz
+- 08-gluten-free-pasta/10-poor-365-everyday-value-organic-whole-wheat-f.jpg: 365 Everyday Value, Organic Whole Wheat Fusilli, 16 Ounce
+- 08-gluten-free-pasta/11-poor-solimo-macaroni-cheese-7-25-ounce-pack-o.jpg: Amazon Brand - Solimo Macaroni & Cheese, 7.25 Ounce (Pack of 6)
+- 08-gluten-free-pasta/12-poor-365-everyday-value-organic-marinara-past.jpg: 365 Everyday Value, Organic Marinara Pasta Sauce, Fat Free, 25 oz
+- 08-gluten-free-pasta/13-poor-365-everyday-value-sugar-free-semi-sweet.jpg: 365 EVERYDAY VALUE Sugar Free Semi Sweet Chocolate Chips, 10 OZ
+- 08-gluten-free-pasta/14-poor-happy-belly-cage-free-grade-aa-large-bro.jpg: Amazon Brand - Happy Belly Cage-Free, Grade AA, Large Brown Eggs, 1 Dozen
+- 08-gluten-free-pasta/15-poor-365-everyday-value-gluten-free-chocolate.jpg: 365 Everyday Value, Gluten Free Chocolate Fudge Brownie Mix, 15 oz
+- 09-science-gift/12-poor-solimo-orthodontic-baby-pacifier-stage-3.jpg: Amazon Brand - Solimo Orthodontic Baby Pacifier, Stage 3 (12-18M), BPA Free, Assorted Colors (Pack of 4)
+- 10-gaming-tv/07-poor-dual-arm-full-motion-tv-mount-32-inch-to.jpg: AmazonBasics Dual-Arm Full-Motion TV Mount - 32-Inch to 65-Inch
+- 10-gaming-tv/08-poor-tilting-tv-wall-mount-collection.jpg: AmazonBasics Tilting TV Wall Mount Collection
+- 10-gaming-tv/09-poor-tv-stand-for-32-to-60-tvs-with-rotating.jpg: AmazonBasics TV Stand for 32" to 60" TVs with Rotating Function
+- 10-gaming-tv/10-poor-high-speed-hdmi-cable-3-feet-1-pack.jpg: AmazonBasics High-Speed HDMI Cable, 3 Feet, 1-Pack
+- 10-gaming-tv/11-poor-high-speed-hdmi-to-micro-hdmi-cable-9-8.jpg: AmazonBasics High-Speed HDMI to Micro HDMI Cable - 9.8 Feet 3 Meters Supports Ethernet
+- 10-gaming-tv/13-poor-ultra-thin-indoor-tv-antenna-25-mile-ran.jpg: AmazonBasics Ultra Thin Indoor TV Antenna - 25 Mile Range
+
+## Not free to use
+
+These 106 photos belong to the sellers on Amazon. They have no open license. Get permission or replace them before a public launch.
+
+- 01-mattress/04-good-een-een-sleep-king-mattress-in-a-box-10.jpg: EEN EEN SLEEP King Mattress in a Box, 10 Inch Hybrid Mattress King Size, Medium Firm Mattress with Foam and Pocket Innerspring, Strong Edge Support, Fits All Bed Frames
+- 01-mattress/05-good-bizchair-12-inch-hybrid-mattress-queen-s.jpg: BizChair 12 Inch Hybrid Mattress, Queen Size High Density Foam and Pocket Spring Mattress in a Box, CertiPur-US Certified Foam
+- 01-mattress/06-good-molblly-twin-mattress-10-inch-hybrid-mat.jpg: Molblly Twin Mattress - 10-Inch Hybrid Mattress with Individual Pocket Springs and Foam, Queen Size Bed in a Box, Breathable and Pressure-Relieving, Medium, Mattresses Twin Size 39"*75"*10"
+- 01-mattress/07-good-ottomanson-9-twin-mattress-in-a-box-made.jpg: Ottomanson 9" Twin Mattress in a Box Made in USA, Firm Mattress, Hybrid Mattress Cool Improved Airflow with Edge to Edge Pocket Coil, Bed in A Box, Ottopedic
+- 01-mattress/08-poor-novilla-full-size-mattress-8-inch-gel-me.jpg: Novilla Full Size Mattress, 8 Inch Gel Memory Foam Mattress Full, Mattress in a Box for Back Pain Relief, Medium Firm Mattress with Edge Support & Motion Isolation, Ataraxia
+- 01-mattress/09-poor-full-size-mattress-12-inch-gel-memory-fo.jpg: Full Size Mattress,12 Inch Gel Memory Foam Mattress, Triple-Layer Breathable Mattress for Cool Sleep & Pressure Relief, Motion Isolation, Bed in A Box, Medium Firm, CertiPUR-US Certified (Full)
+- 01-mattress/10-poor-sweetnight-full-size-mattress-12-inch-ge.jpg: Sweetnight Full Size Mattress, 12 Inch Gel Memory Foam Mattress in a Box, Plush Comfort Full Mattress for Motion Isolation & Pressure Relief, Gray, Starry Night
+- 01-mattress/11-poor-wuyason-8-modern-gel-charcoal-infused-me.jpg: WUYASON 8" Modern Gel & Charcoal Infused Memory Foam Mattress, Tight Top Mattress for Bedroom, Medium Comfort, Full
+- 01-mattress/12-poor-sweetnight-full-mattress-12-inch-hybrid.jpg: Sweetnight Full Mattress, 12 Inch Hybrid Full Size Mattress in a Box, Gel Memory Foam and Individual Pocket Spring for Cooling Sleep & Motion Isolation, Starry Night Blue
+- 02-compression-socks/01-good-sujayu-3-pairs-compression-socks-for-wom.jpg: SUJAYU 3 Pairs Compression Socks for Women 20-30 mmhg Knee High, Womens Compression Socks Compression Stockings for Women
+- 02-compression-socks/02-good-tarpop-4-pairs-inside-zipper-compression.jpg: Tarpop 4 Pairs Inside Zipper Compression Socks 20-30 mmHg Inside Zipper Compression Stockings Closed Toe Knee Length Zipper Compression Socks for Women Men Swell Edema
+- 02-compression-socks/03-good-trucompress-circulation-socks-2-pair-20.jpg: TruCompress Circulation Socks (2 Pair) 20-30 mmHg Long Compression Support
+- 02-compression-socks/04-good-orthosleeve-compression-socks-20-30mmhg.jpg: OrthoSleeve Compression Socks 20-30mmHg with Plantar Fasciitis Support
+- 02-compression-socks/05-good-kigai-knee-high-socks-1-pair-casual-athl.jpg: Kigai Knee High Socks 1 Pair Casual Athletic Tube Socks for Women Men Medical Nurse Warm Stockings, 20-30mmHg
+- 02-compression-socks/06-good-tisancy-6-pairs-open-toe-sheer-compressi.jpg: Tisancy 6 Pairs Open Toe Sheer Compression Socks 20-30mmHg Sheer Compression Stockings Knee High Sheer Graduated Compression Socks for Women Ladies, Large Size
+- 02-compression-socks/07-poor-different-touch-dr-shams-women-6-pairs-p.jpg: Different Touch Dr. Shams Women 6 pairs pack Cotton Graduted compression knee high socks
+- 02-compression-socks/08-poor-dr-motion-womens-breathable-compression.jpg: Dr. Motion Womens Breathable Compression Combo Pack Ankle & Knee High Socks with Arch Support 4 Pairs
+- 02-compression-socks/09-poor-dr-motion-everyday-graduated-athletic-sp.jpg: Dr. Motion Everyday Graduated Athletic Sports Compression Womens Knee-Hi Socks 3 Pairs With Sorbtek Wicking Yarn
+- 02-compression-socks/10-poor-dr-motion-women-outdoor-hiking-walking-c.jpg: Dr. Motion Women Outdoor Hiking Walking Compression Knee High Socks With Enhanced Cushion Wicking Heat Retaining Yarn 3 Pairs
+- 02-compression-socks/11-poor-different-touch-dr-shams-4-pairs-pack-me.jpg: Different Touch Dr. Shams 4 Pairs Pack Men Travelers, Athletic Sports Compression Knee High Socks
+- 02-compression-socks/12-poor-evopleci-15-20mmhg-black-calf-compressio.jpg: EVOPLECI 15-20mmHg Black Calf Compression Sleeve Men and Women Wide Calf Sleeve Brace Compression Socks for Leg Support, Shin Splint,Pain Relief
+- 02-compression-socks/13-poor-sockwell-men-s-modern.jpg: Sockwell Men's Modern
+- 02-compression-socks/14-poor-legend-merino-wool-hiking-socks-all-weat.jpg: LEGEND Merino Wool Hiking Socks | All Weather Outdoor/Hiking Socks for Men and Women | Mid-Calf Compression Socks
+- 03-ring-light/01-good-led-ring-light-selfie-ring-light-with-tr.jpg: LED Ring Light, Selfie Ring Light with Tripod Stand & Phone Holder, Dimmable Desk Makeup Ring Light for Live Streaming, Photography with 3 Light Modes
+- 03-ring-light/02-good-ring-light-with-tripod-dimmable-selfie-r.jpg: Ring Light with Tripod, Dimmable Selfie Ring Light with Tripod, Phone Holder and Remote Control for Mobile Phone, Ring Light for TIK tok, Live Stream, Makeup, YouTube
+- 03-ring-light/03-good-ring-light-with-stand-and-phone-holder.jpg: Ring Light with Stand and Phone Holder
+- 03-ring-light/04-good-ring-light-for-computer-laptop-video-con.jpg: Ring Light for Computer Laptop,Video Conference Lighting kit for Zoom Meetings,5" Small Led Selfie Light Portable Ring Light with Stand,Cell Phone Holder Desktop Ring Light for Skype Call
+- 03-ring-light/05-good-selfie-ring-light-for-zoom-meeting-dimma.jpg: Selfie Ring Light for Zoom Meeting, Dimmable Desktop LED Circle Light with Tripod Stand, 8'' Lighting Kit Gifts for Live Streaming/Laptop Video Conference/Makeup/YouTube/Vlog/Video Recording
+- 03-ring-light/06-good-60-phone-tripod-selfie-stick-bundle-with.jpg: 60" Phone Tripod & Selfie Stick Bundle with 12'' Ring Light with 50in Tripod Stand for Photography/Recording/YouTube/TikTok, Compatible with All Cell Phones/Cameras
+- 03-ring-light/07-good-upgrade-ring-light-overhead-evershop-sel.jpg: Upgrade Ring Light Overhead,Evershop Selfie Ring Light with Stand and Phone Holder,10”Circle LED Portable Ring Light with Remote Control
+- 03-ring-light/08-poor-ring-video-doorbell-newest-generation-20.jpg: Ring Video Doorbell – newest generation, 2020 release – 1080p HD video, improved motion detection, easy installation – Satin Nickel
+- 03-ring-light/09-poor-ring-video-doorbell-3-enhanced-wifi-impr.jpg: Ring Video Doorbell 3 – enhanced wifi, improved motion detection, easy installation
+- 03-ring-light/10-poor-ring-indoor-cam-compact-plug-in-hd-secur.jpg: Ring Indoor Cam, Compact Plug-In HD security camera with two-way talk, Works with Alexa - White
+- 03-ring-light/11-poor-ring-spotlight-cam-battery-hd-security-c.jpg: Ring Spotlight Cam Battery HD Security Camera with Built Two-Way Talk and a Siren Alarm, White, Works with Alexa
+- 03-ring-light/12-poor-ring-floodlight-camera-motion-activated.jpg: Ring Floodlight Camera Motion-Activated HD Security Cam Two-Way Talk and Siren Alarm, White
+- 03-ring-light/13-poor-ring-smart-lighting-floodlight-wired-out.jpg: Ring Smart Lighting – Floodlight, Wired, Outdoor Motion-Sensor Security Light, White (Bridge required)
+- 03-ring-light/14-poor-ring-alarm-8-piece-kit-2nd-gen-home-secu.jpg: Ring Alarm 8-piece kit (2nd Gen) – home security system with optional 24/7 professional monitoring – Works with Alexa
+- 04-screen-protector/01-good-g-armor-2-pack-screen-protector-for-sams.jpg: G-Armor 2 Pack Screen Protector for Samsung Galaxy S23 (6.1-inch Version) - Tempered Glass Screen Saver, Phone Case Friendly, Lifetime Replacement, Protective Screen Cover for Samsung Smartphones
+- 04-screen-protector/02-good-tqlgy-2-pack-for-samsung-galaxy-s23-priv.jpg: TQLGY 2 Pack for Samsung Galaxy S23 Privacy Screen Protector Tempered Glass with 2 Pack Camera Lens Protector, Anti-Spy Tempered Glass Film, Fingerprint ID Compatible
+- 04-screen-protector/03-good-micger-galaxy-s23-ultra-screen-protector.jpg: Micger Galaxy S23 Ultra Screen Protector, 2 Pack Screen Protector【2+2 Pack】With 2 Pack Tempered Glass Camera Lens Protector, Compatible Fingerprint, 3D Glass 9H Hardness Tempered Glass Screen Protector for Samsung Galaxy S23 Ultra 5g
+- 04-screen-protector/04-good-2-2-pack-2-pack-for-samsung-galaxy-s23-u.jpg: [2+2 Pack] 2 Pack for Samsung Galaxy S23 Ultra Screen Protector +2 Pack Camera Lens Protector, 3D Edge HD Tempered Glass Film [9H Hardness][Bubble-Free] [Shatter Proof] [Anti-fingerprint] [Easy Installation] Screen Protector Glass Compatible with Samsung Galaxy S23 Ultra
+- 04-screen-protector/05-good-2-2-pack-galaxy-s23-ultra-screen-protect.jpg: [2+2 Pack] Galaxy S23 Ultra Screen Protector Include 2 Pack Tempered Glass Screen Protector +2 Pack Tempered Glass Camera Lens Protector,9H Hardness,3D Curved,Touch Sensitive for Galaxy S23 Ultra 5G
+- 04-screen-protector/06-good-salmerb-samsung-galaxy-s23-screen-protec.jpg: SALMERB Samsung Galaxy S23 Screen Protectors (3 Pack), 9H Tempered Glass Film for Samsung Galaxy S23 Anti-Scratch Anti-Fingerprint Glass Screen Protectors Zero Bubbles Ultra-clear 99.99%
+- 04-screen-protector/07-poor-samsung-galaxy-s23-cell-phone-factory-un.jpg: SAMSUNG Galaxy S23 Cell Phone, Factory Unlocked Android Smartphone, 256GB Storage, 50MP Camera, Night Mode, Long Battery Life, Adaptive Display, US Version, 2023, Phantom Black
+- 04-screen-protector/08-poor-samsung-galaxy-s23-plus-5g-factory-unloc.jpg: SAMSUNG Galaxy S23+ Plus 5G Factory Unlocked 512GB - Graphite (Renewed)
+- 04-screen-protector/09-poor-samsung-galaxy-s23-plus-5g-sm-s916b-ds-d.jpg: Samsung Galaxy S23 Plus 5G (SM-S916B/DS) Dual SIM 256GB ROM 8GB RAM GSM Unlocked Smartphone International Version Mobile Cell Phone - Cream
+- 04-screen-protector/10-poor-samsung-galaxy-s23-ultra-5g-sm-s918b-ds.jpg: SAMSUNG Galaxy S23 Ultra 5G (SM-S918B/DS) Dual SIM 256GB/ 12GB RAM, GSM Unlocked International Version - Cream (SM-S918BZEMARO)
+- 04-screen-protector/11-poor-samsung-galaxy-a54-5g-a-series-cell-phon.jpg: SAMSUNG Galaxy A54 5G A Series Cell Phone, Factory Unlocked Android Smartphone, 128GB w/ 6.4” Fluid Display Screen, Hi Res Camera, Long Battery Life, Refined Design, US Version, 2023, Awesome Black
+- 04-screen-protector/12-poor-samsung-galaxy-a14-5g-a-series-cell-phon.jpg: SAMSUNG Galaxy A14 5G A Series Cell Phone, Factory Unlocked Android Smartphone, 64GB Black
+- 04-screen-protector/13-poor-samsung-galaxy-a34-5g-4g-lte-128gb-6gb-u.jpg: SAMSUNG Galaxy A34 5G + 4G LTE (128GB + 6GB) Unlocked Worldwide (Only T-Mobile/Mint/Metro USA Market) 6.6" 120Hz 48MP Triple Camera + (25W Wall Charger) (Awesome Violet (SM-A346M))
+- 04-screen-protector/14-poor-samsung-galaxy-z-flip-3-128gb-black-fact.jpg: SAMSUNG Galaxy Z Flip 3,128GB, Black, Factory Unlocked, New
+- 05-earbuds/01-good-jlab-epic-air-sport-anc-gen-2-true-wirel.jpg: JLab Epic Air Sport ANC Gen 2 True Wireless Bluetooth Earbuds, Headphones for Working Out, IP66 Sweatproof, 15-Hour Battery Life +55-Hour Charging Case, Music Controls, 3 EQ Sound Settings, Tile
+- 05-earbuds/02-good-monadd-wireless-earbuds-headphones-with.jpg: MonAdd Wireless Earbuds Headphones with Bluetooth 5.3 Sport Earbuds in-Ear Headphones, 80 Hours Playtime with Case, Waterproof Earphone with Earhooks for Workout, Running, 2023 Upgraded Black
+- 05-earbuds/03-good-wireless-earbuds-bluetooth-5-3-sport-ear.jpg: Wireless Earbuds Bluetooth 5.3 Sport Ear Buds Bluetooth Headphones 120H Playtime Headset Touch Control IPX7 Waterproof LED Battery Display Charging Case HiFi Stereo ENC Noise Cancelling Earphone Black
+- 05-earbuds/04-good-wireless-earbuds-bluetooth-5-0-headphone.jpg: Wireless Earbuds, Bluetooth 5.0 Headphones 24H Cyclic Playtime in-Ear Wireless Earphones Hi-Fi Stereo IPX7 Sweatproof Sport Headsets Built-in Mic for Work/Running/Travel/Gym
+- 05-earbuds/05-good-wireless-headphones-bluetooth-5-3-headph.jpg: Wireless Headphones,Bluetooth 5.3 Headphones Noise Cancelling,IPX7 Waterproof,with Charging Case Included, Over 24H Playtime in-Ear Hi-Fi Stereo,Touch Control,Wireless Earbuds for Android/iOS
+- 05-earbuds/06-good-wireless-earbuds-bluetooth-5-0-wireless.jpg: Wireless Earbuds, Bluetooth 5.0 Wireless Headphones IPX6 Waterproof Touch Control in-Ear Stereo Bluetooth Headphones LED Display, Noise Cancelling Wireless Earphones with Mic for Android Phone USB-C
+- 05-earbuds/09-poor-eraipod-wireless-bluetooth-5-2-earbuds-w.jpg: ERAIPOD Wireless Bluetooth 5.2 Earbuds，Wireless in-Ear Earphones
+- 05-earbuds/10-poor-hyyeosd-wireless-earbuds-b0c463gcjm.jpg: Hyyeosd Wireless Earbuds B0C463GCJM
+- 05-earbuds/11-poor-futurebatt-inc-wireless-bluetooth-earbud.jpg: Futurebatt Inc Wireless Bluetooth Earbuds
+- 05-earbuds/12-poor-xygcaco-c10-bluetooth-headphones-true-wi.jpg: XYGCACO C10 Bluetooth Headphones True Wireless Earbuds Touch Control with Wireless Charging Case Stereo Earphones in-Ear Built-in Mic Headset Premium Deep Bass
+- 05-earbuds/13-poor-wireless-earbuds-bluetooth-5-3-headphone.jpg: Wireless Earbuds Bluetooth 5.3 Headphone for iPhone 15 Pro Max 14 Plus 13 Noise Canceling HiFi Stereo Headset in-Ear Earphone for Google Pixel 7a 6a 7 6 8 Samsung A53 A54 Z Flip S23 FE S22 S21 Android
+- 05-earbuds/14-poor-gusgu-bluetooth-earbuds-wide-compatibili.jpg: GUSGU Bluetooth Earbuds Wide Compatibility
+- 06-zapatos-de-vestir/09-poor-moyabo-black-dresses-for-women-womens-dr.jpg: Moyabo Black Dresses for Women Womens Dresses Square Neck 3/4 Lace Sleeve A-Line Casual Midi Swing Skater Dresses Black Small
+- 06-zapatos-de-vestir/10-poor-5665-beige-women-summer-cotton-linen-dre.jpg: 5665 Beige Women Summer Cotton Linen Dress Sleeveless Crew Neck Loose Baggy Kaftan Long Dress With Pockets
+- 06-zapatos-de-vestir/11-poor-new-women-s-elegant-asymmetrical-black-d.jpg: New Women's Elegant Asymmetrical Black Dresses Spring Summer Sleeveless Cocktail Mini
+- 06-zapatos-de-vestir/12-poor-zzwxwa-women-s-dress-summer-sleeveless-s.jpg: ZZWXWA Women's Dress Summer Sleeveless Solid Shirts Dress Spaghetti Strap Bag Hip Dress Crew-Neck Swing Dress with Pockets
+- 06-zapatos-de-vestir/13-poor-smidow-womens-cotton-linen-maxi-dresses.jpg: SMIDOW Womens Cotton Linen Maxi Dresses Summer Beach Flowy Long Tank Dress Sleeveless Striped Loose Sundress with Pockets
+- 06-zapatos-de-vestir/14-poor-s-l-fashions-women-s-petite-long-beaded.jpg: S.L. Fashions Women's Petite Long Beaded Capelet Dress
+- 07-brake-pads/01-good-acb-zone-ceramic-brake-pads-front-set-di.jpg: ACB ZONE Ceramic Brake Pads Front Set Disc w/Hardware for 2009 2010 2011 2012 2013 2014 2016 2017 2018 2019 2020 Nissan Maxima 2014-2017 Juke 2009-2012 Sentra 2008-2013 Rogue
+- 07-brake-pads/02-good-h-henzikon-high-performance-hz1397-ultra.jpg: H HENZIKON HIGH-PERFORMANCE HZ1397 Ultra Quiet Advanced Premium Ceramic Brake Pad FRONT Set Compatible With: 2009-2012 Hyundai Elantra Touring; 2014-2016 KIA Soul, 2010-2013 Forte, Forte Koup
+- 07-brake-pads/03-good-marsflux-brake-rotors-kits-replacement-4.jpg: MARSFLUX Brake Rotors Kits Replacement, 4pc Rear Ceramic Brake Pads For Accord 1991-2007 TSX 2004-2008 D537
+- 07-brake-pads/04-good-r1-concepts-track-street-brake-pads-2000.jpg: R1 Concepts Track/Street Brake Pads 2000-1371-00 Front
+- 07-brake-pads/05-good-autoshack-bcpkg0152-front-drilled-and-sl.jpg: AutoShack BCPKG0152 Front Drilled and Slotted Brake Rotors Silver Calipers and Performance Ceramic Pads Kit Set Driver and Passenger Side Replacement for Honda CR-V 2012-2015 Civic 2013-2015 Acura ILX
+- 07-brake-pads/06-poor-yxpcars-brake-pads-for-ford-f-150-2015-2.jpg: YXPCARS Brake Pads for FORD F-150 2015 2016 2017/FORD F-150 Brake Pads 2012 2013 2014(Front and Rear)
+- 07-brake-pads/07-poor-yxpcars-brake-pads-for-lexus-hs250h-2010.jpg: YXPCARS Brake Pads For Lexus HS250h 2010/2011/2012,RAV4 2006/2007/2008/2009/2010/2011/2012,2013/2014/2015/2016/2017/2018 Brake Kits (‎Front & Rear/D1210,D1212)
+- 07-brake-pads/08-poor-yxpcars-front-brake-pads-for-ford-escape.jpg: YXPCARS Front Brake Pads For FORD ESCAPE 2005/2006/2007/2008/2009/2010,MAZDA TRIBUTE 2005/2006/2008/2009/2010/2011,MERCURY MARINER 2005/2006/2007/2008/2009/2010 (D1047)
+- 07-brake-pads/09-poor-detroit-axle-rear-ceramic-brake-pads-set.jpg: Detroit Axle - Rear Ceramic Brake Pads Set Assembly Replacement for Benz S400 S450 S550 S550E S560 SL400 SL450 SL550
+- 07-brake-pads/10-poor-acb-zone-front-and-rear-disc-brake-pads.jpg: ACB ZONE Front and Rear Disc Brake Pads Set Ceramic w/Hardware Replacement for 2010-2019 Lincoln Mkt Ford Taurus 2009-2012 Lincoln Mks/Ford Flex Explorer
+- 07-brake-pads/11-poor-yxpcars-brake-pads-for-honda-pilot-2009.jpg: YXPCARS Brake Pads For Honda Pilot 2009/2010/2011/2012/2013/2014/2015,ACURA MDX 2007-2013,ACURA ZDX 2010/2011/2012/2013 Brake Kits (‎Front & Rear/D1280,D1281)
+- 07-brake-pads/12-poor-autoshack-brkpk406-pair-of-2-front-drill.jpg: AutoShack BRKPK406 Pair of 2 Front Drilled and Slotted Brake Rotors Black and Pads Set Driver and Passenger Side Replacement for 2012-2020 Dodge Grand Caravan Journey 2012-2016 Chrysler Town & Country
+- 07-brake-pads/13-poor-himiway-2-pairs-bike-disc-brake-pads-com.jpg: Himiway 2 Pairs Bike Disc Brake Pads Competible with TRP Tektro Shimano Deore Br-M575 M525 M515 T615 T675 M505 M495 M486 M485 M475 M465 M447 M446 M445 M416 M415 M395 M375 M315 M355 C601 C501
+- 07-brake-pads/14-poor-ridtiantek-metal-brake-pad-for-niu-kqi3.jpg: RidTianTek Metal Brake Pad for NIU KQi3/KQi3 Pro/KQi2 Pro Electric Scooter Accessories Disc Brake Replacement Parts
+- 09-science-gift/01-good-educational-insights-geosafari-rockin-re.jpg: Educational Insights GeoSafari Rockin' Reactions Chemistry Set
+- 09-science-gift/02-good-national-geographic-rocks-fossils-kit-20.jpg: NATIONAL GEOGRAPHIC Rocks & Fossils Kit – 200 Piece Set Includes Geodes, Real Fossils, Rose Quartz, Jasper, Aventurine, & Many More Rocks, Crystals & Gemstones
+- 09-science-gift/03-good-discovery-layers-of-the-earth-geology-sa.jpg: Discovery Layers of The Earth Geology Sand Dig Kit by Horizon Group USA, 3-in-1 Earth Exploration
+- 09-science-gift/04-good-4m-kidzrobotix-doodling-robot-diy-scienc.jpg: 4M Kidzrobotix Doodling Robot - DIY Science Engineering Robotics Kit - STEM Toys Gift for Kids & Teens, Boys & Girls (Packaging May Vary)
+- 09-science-gift/05-good-4m-soda-can-robug.jpg: 4M Soda Can Robug
+- 09-science-gift/06-good-4m-green-science-rover-robot-kids-scienc.jpg: 4M Green Science Rover Robot Kids Science Kit
+- 09-science-gift/07-good-nature-explorer-microscope-for-kids.jpg: Nature Explorer Microscope for Kids
+- 09-science-gift/08-good-4m-5557-crystal-growing-science-experime.jpg: 4M 5557 Crystal Growing Science Experimental Kit - 7 Crystal Science Experiments with Display Cases - Easy DIY STEM Toy Lab Experiment Specimens, Educational Gift for Kids, Teens, Boys & Girls
+- 09-science-gift/09-poor-magibx-baby-toys-0-6-months-boy-gifts-tu.jpg: MAGIBX Baby Toys 0-6 Months Boy Gifts, Tummy Time Mirror Toys for Babies 0-6-9-12 Months Girls, High Contrast Black and White Infant Toys 0-3 Months, Shower Gifts for Newborn Brain Development
+- 09-science-gift/10-poor-dayan-cube-none-cartoon-giraffe-tumbler.jpg: Dayan Cube None Cartoon Giraffe Tumbler Toy, Colorful
+- 09-science-gift/11-poor-dantoy-tiny-bio-eco-friendly-shape-sorte.jpg: Dantoy Tiny BIO Eco-Friendly Shape Sorter Toy (7 Pieces), Babies & Toddlers, Shape & Pattern Recognition, Hand-Eye Coordination, Non-Toxic, Dishwasher Safe, Made in Denmark, Ages 10 Mos+
+- 09-science-gift/13-poor-nboocup-2023-retirement-gifts-for-men-re.jpg: NBOOCUP 2023 Retirement Gifts for Men - Retired 2023 Not My Problem Any More Funny Whiskey Glass Gifts for Husbands, Dad, Father, Friends, Coworker, Retirement Gifts for Anyone Who Was Retiring, 11oz
+- 09-science-gift/14-poor-85th-birthday-gifts-for-men-turning-85-c.jpg: 85th Birthday Gifts for Men Turning 85. Celebrate 85 Years of Awesomeness with This LiliWair Glass. Perfect 85 Years Old Birthday Party Supply Decorations 1938 Vintage Aged to Perfection Whiskey Glass
+- 09-science-gift/15-poor-vintage-1953-etched-16oz-pint-beer-pub-d.jpg: Vintage 1953 Etched 16oz Pint Beer Pub Drinking Glass Cup – Happy 70th Birthday Gifts for Men Women, Cheers to Turning 70 Year Old Decorations Decor, 70th Bday Party Favors, Best Gift Ideas Woman 1.0
+- 09-science-gift/16-poor-whiskey-glasses-set-of-4-gencywe-11-oz-o.jpg: Whiskey Glasses Set of 4, Gencywe 11 OZ Old Fashioned Whiskey Glasses, Crystal Bourbon Glass Cocktail Glasses Rocks Glasses, Clear Bar Glasses for Drinking Scotch Vodka Tequila Rum Liquor Gift for Men
+- 10-gaming-tv/01-good-samsung-55-inch-class-oled-4k-s90c-serie.jpg: SAMSUNG 55-Inch Class OLED 4K S90C Series Quantum HDR, Dolby Atmos Object Tracking Sound Lite, Ultra Thin, Q-Symphony 3.0, Gaming Hub, Smart TV with Alexa Built-in (QN55S90C, 2023 Model)
+- 10-gaming-tv/02-good-samsung-55-inch-class-neo-qled-4k-qn85c.jpg: SAMSUNG 55-Inch Class Neo QLED 4K QN85C Series Neo Quantum HDR, Dolby Atmos, Object Tracking Sound, Motion Xcelerator Turbo+, Gaming Hub, Smart TV with Alexa Built-in (QN55QN85CAFXZA, 2023 Model)
+- 10-gaming-tv/03-good-samsung-55-inch-class-neo-qled-4k-qn90c.jpg: SAMSUNG 55-Inch Class Neo QLED 4K QN90C Series Neo Quantum HDR+, Dolby Atmos, Object Tracking Sound+, Anti-Glare, Gaming Hub, Q-Symphony, Smart TV with Alexa Built-in (QN55QN90C, 2023 Model)
+- 10-gaming-tv/04-good-samsung-55-inch-class-qled-4k-q80c-serie.jpg: SAMSUNG 55-Inch Class QLED 4K Q80C Series Quantum HDR+, Dolby Atmos Object Tracking Sound Lite, Direct Full Array, Q-Symphony 3.0, Gaming Hub, Smart TV with Alexa Built-in (QN55Q80C, 2023 Model)
+- 10-gaming-tv/05-good-samsung-55-inch-class-oled-4k-s95c-serie.jpg: SAMSUNG 55-Inch Class OLED 4K S95C Series Quantum HDR Smart TV w/Dolby Atmos, Object Tracking Sound+, Q Symphony, Motion Xcelerator Turbo Pro, Gaming Hub, Alexa Built-in (QN55S95C)
+- 10-gaming-tv/06-good-lg-e9-series-55-inch-tv-alexa-built-in-4.jpg: LG E9 Series 55-Inch TV, Alexa Built-In 4k UHD Smart OLED 2019 Model - OLED55E9PUA
+- 10-gaming-tv/12-poor-new-universal-remote-for-all-samsung-tv.jpg: New Universal Remote for All Samsung TV Remote, Replacement Compatible for All Samsung Smart TV LED LCD HDTV QLED SUHD UHD 4K 3D TVs (2 Packs)
+- 10-gaming-tv/14-poor-upgraded-version-tv-base-stand-for-tcl-2.jpg: [Upgraded Version] TV Base Stand for TCL 28" 32" 40" 43" 49" 50" 55" 65" 70" 75 inch Roku TV Legs, TV Legs for TCL Roku TV Stand Legs with Screws Set

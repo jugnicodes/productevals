@@ -1,0 +1,4109 @@
+{
+ "caseId": "reviews",
+ "source": {
+  "name": "Amazon Reviews 2023 (McAuley Lab, UC San Diego)",
+  "url": "https://amazon-reviews-2023.github.io/",
+  "license": "Research use (no explicit open license; dataset released by McAuley Lab for research purposes)",
+  "licenseUrl": "https://amazon-reviews-2023.github.io/",
+  "citation": "Hou, Li, He, Yan, Chen, McAuley. 2024. Bridging Language and Items for Retrieval and Recommendation. arXiv:2403.03952.",
+  "retrieved": "2026-12-21",
+  "notes": "Real Amazon customer reviews (May 1996 - Sep 2023). 12 products = 3 each from Beauty, Appliances, Health & Personal Care, Video Games, chosen from the first ~20 MB of each category file (HTTP range read) with >=30 reviews and >=12% at <=2 stars; up to 36 reviews per product over-sampling 1-3 star complaints (seed 13), so rating mix is NOT the natural distribution (see averageRating/ratingCount from metadata for that). Review text trimmed to 600 chars, HTML line breaks converted. User IDs dropped. LICENSE CAVEAT: the dataset has no explicit license and reviews are Amazon/user content - treat as research/educational use only; not cleared for commercial redistribution."
+ },
+ "records": [
+  {
+   "id": "B0BM4GX6TT",
+   "title": "Godefroy Tint Kit for Spot Coloring, Dark Brown",
+   "category": "Beauty",
+   "store": "Godefroy",
+   "price": 24.95,
+   "averageRating": 4.4,
+   "ratingCount": 8691,
+   "features": [
+    "20 application kit can be used on beards, mustaches, side burns, temples, anywhere you need a little color.",
+    "Root touch up to cover gray hair.",
+    "Complete kit. Everything you need included to get started.",
+    "20 Single application pre-measured capsules covers the most resistant gray hair.",
+    "Cream formula (no drip) for easy application. This Product is NOT intended for use on the eyelashes or eyebrows."
+   ],
+   "reviews": [
+    {
+     "id": "B0BM4GX6TT-r01",
+     "rating": 5,
+     "title": "It works",
+     "text": "Dyed my eyebrows in two minutes. I was *very careful to watch the timer which is very important. It did not dye or irritate my skin. It's a bit messy and measuring developer to capsule ratio is important.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-09-30"
+    },
+    {
+     "id": "B0BM4GX6TT-r02",
+     "rating": 5,
+     "title": "Looks so good!",
+     "text": "I I ow it says not for brows but I did it and guess what? I love it! I will always use this on my brows 😁",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-06-01"
+    },
+    {
+     "id": "B0BM4GX6TT-r03",
+     "rating": 4,
+     "title": "Great",
+     "text": "Great",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-04-30"
+    },
+    {
+     "id": "B0BM4GX6TT-r04",
+     "rating": 1,
+     "title": "What happened???",
+     "text": "How is this dark brown? Compare the 2 pics. One labeled Med. Brown, is both darker in the capsules, and after being mixed. I didn't dare try the lighter one, although I did apply it side by side on a paper towel. No way!! I have been using this for a couple years, never seen this before. I WILL BE ASKING FOR A REPLACEMENT.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-10-07"
+    },
+    {
+     "id": "B0BM4GX6TT-r05",
+     "rating": 5,
+     "title": "Awesome stuff!!",
+     "text": "This stuff is AMAZING! I have paid a ton of money to have my eyebrows and eye lashes tinted every month and now I don’t have too. Check out my before and after pics. They are too good! I will be continuing to buy this stuff!! They make my eye lashes look amazing too!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-06-25"
+    },
+    {
+     "id": "B0BM4GX6TT-r06",
+     "rating": 5,
+     "title": "Love it",
+     "text": "Love this. Easy to mix and apply, easy to remove in unwanted places while it’s still wet.. doesn’t stain skin.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-06-11"
+    },
+    {
+     "id": "B0BM4GX6TT-r07",
+     "rating": 1,
+     "title": "Dark brown is the new gray?! (Unless you lose your brows)",
+     "text": "This turned my eyebrows an odd grayish color, and then they started falling out by the next day!! Luckily, the color didn’t last more than a few days, which would have made me pretty mad if it hadn’t been such a letdown.\n I think I’ll just stick to the salon from now on- live and learn, I guess, but probably not on my face anymore! 😅",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-03-14"
+    },
+    {
+     "id": "B0BM4GX6TT-r08",
+     "rating": 4,
+     "title": "Works as promised",
+     "text": "Works good",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-02-23"
+    },
+    {
+     "id": "B0BM4GX6TT-r09",
+     "rating": 1,
+     "title": "Crap",
+     "text": "Don’t waste your money. Once it touches the skin. It’s hell to remove bu won’t stay on the brow.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-01-21"
+    },
+    {
+     "id": "B0BM4GX6TT-r10",
+     "rating": 2,
+     "title": "Product has changed and not “dark” brown",
+     "text": "Something is different - the dark brown is not as dark brown. I would describe it as light brown or brown, not dark at all. The new product does not result in the same depth of color or longevity. I’m very disappointed and contacting them to find out what has changed and why.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-01-19"
+    },
+    {
+     "id": "B0BM4GX6TT-r11",
+     "rating": 3,
+     "title": "Good for the price but it doesn’t last that long",
+     "text": "It’s a good product but I wish it last longer. I don’t know why are people that says that it lasts 1 month I guess they never wash their faces 😂 but if you have a skincare routine it won’t last more than 5 days",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-11-10"
+    },
+    {
+     "id": "B0BM4GX6TT-r12",
+     "rating": 5,
+     "title": "I'll never go to a pro again!",
+     "text": "I have been getting my brows waxed/tinted for a year and i pay so much money because my natural hairs are SO blonde. I had to go every like 2 weeks! but this? WHAT A LIFE SAVER. my eyebrows look amazing. I love my waxing girl but yeah I'm tinting mine myself forever now!!!!!",
+     "helpful": 1,
+     "verified": true,
+     "date": "2019-07-06"
+    },
+    {
+     "id": "B0BM4GX6TT-r13",
+     "rating": 2,
+     "title": "Caused red inflammation around brows.",
+     "text": "Have used before, but this batch is causing red irritation around brows. Did formula change? I'm throwing out and won't use again.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-04-11"
+    },
+    {
+     "id": "B0BM4GX6TT-r14",
+     "rating": 1,
+     "title": "Horrible",
+     "text": "Not as describe",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-01-03"
+    },
+    {
+     "id": "B0BM4GX6TT-r15",
+     "rating": 3,
+     "title": "Rough reaction",
+     "text": "It's kind of funny, I don't have that much gray in my beard but there's some and no one has ever said anything about it looking bad. The few that comment say it looks nice since my beard has blacks, several shades of dark brown but it annoys me! The Grizzly natural beard color works pretty good for me but I was wanting something to completely wipe out the gray hair. I tried this Godefroy Tint Kit and was very disappointed with it. After testing it and finding the right mixture (wife helped), I applied it to 4 areas that have graying. Both cheeks have a little strip of gray and at the top of...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-11-29"
+    },
+    {
+     "id": "B0BM4GX6TT-r16",
+     "rating": 3,
+     "title": "Meh. Save your money.",
+     "text": "It was ok. I needed a darker color and it only lasts 2 days",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-11-10"
+    },
+    {
+     "id": "B0BM4GX6TT-r17",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "This product is great. It is easy to use and lasts about 4 weeks. I highly recommend it.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-07-29"
+    },
+    {
+     "id": "B0BM4GX6TT-r18",
+     "rating": 5,
+     "title": "Easy to apply, long lasting, great value",
+     "text": "I have really light eyebrows and get sick of spending time getting them to look thick but natural. This product is AWESOME. It is super easy to apply and lasts a good 2 weeks before I have to reapply. It helps me look human on weekends when I don't want to put on makeup, and saves me time in the morning on workdays. It also helps me to save money on eyebrow pencil/powder because I don't need to use as much. Highly recommend.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-07-07"
+    },
+    {
+     "id": "B0BM4GX6TT-r19",
+     "rating": 5,
+     "title": "I tried this product and it really works. I ...",
+     "text": "I tried this product and it really works. I was skeptical at first but after applying it and letting it sit on 15 minutes I wiped it with clear water and a little bit of soap and this is the end product I will review again 2 let you know how long it lasts\nI USED THE DARK BROWN.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-05-15"
+    },
+    {
+     "id": "B0BM4GX6TT-r20",
+     "rating": 5,
+     "title": "Amazing kit",
+     "text": "Literally the best thing I’ve bought in a long time! Did as instructions told me to do. Used only for 2 minutes. I love how it came out",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-05-01"
+    },
+    {
+     "id": "B0BM4GX6TT-r21",
+     "rating": 2,
+     "title": "Its ok...",
+     "text": "Does not stain skin, which i need since i have very sparse brows. Color fades within a week.. but i have oily skin. I had better luck with 1000 hour. Only thing i can say was better bout this is you can use what you need and not have to waste it all at once like 1000 hr. I dont want to be dying em every week tho.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-11-11"
+    },
+    {
+     "id": "B0BM4GX6TT-r22",
+     "rating": 3,
+     "title": "Not for use near eyes! may cause blindness!",
+     "text": "i searched \"dark brown eyebrow tint\" and this came up and i was about to make the purchase until i fully read the description \"This product must not be used for dyeing the eyelashes and eyebrows. To do so may cause blindness\" so i dont know why people are condoning the use of this product on their eyebrows/ eye area. i guess they dont care there is a chance of losing eye sight. also amazon needs to remove this from results for eyebrow tint... glad i saw before i bought!",
+     "helpful": 0,
+     "verified": false,
+     "date": "2017-05-31"
+    },
+    {
+     "id": "B0BM4GX6TT-r23",
+     "rating": 4,
+     "title": "Good temporary tint",
+     "text": "This tint kit comes with all the essentials you need. I like that it has an angled brush for application, I'm able to be more precise. The mix, color and application are all great. The reason I docked one start is because it fades quickly. Part of eyebrow tinting is that it dyes your skin in the sparse areas to make it look more full, however, the skin dye comes off after a day (two max). You will have perfect eyebrows for one day and after that the hair stays dyed for about 5 days.\n\nFor the price I'm very happy and will buy this again. While it doesn't last a full week it dramatically cut...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-05-09"
+    },
+    {
+     "id": "B0BM4GX6TT-r24",
+     "rating": 1,
+     "title": "Irritation Caused",
+     "text": "My eyebrows became swollen, red and inflamed. My eyes swelled and it took Hydrocortisone cream as prescribed by my Doctor for it to heal and about two weeks :(.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-12-26"
+    },
+    {
+     "id": "B0BM4GX6TT-r25",
+     "rating": 5,
+     "title": "Great!",
+     "text": "I LOVE it. It's easy to use but the capsules are a bit hard to break apart.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-11-15"
+    },
+    {
+     "id": "B0BM4GX6TT-r26",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Excellent",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-07-23"
+    },
+    {
+     "id": "B0BM4GX6TT-r27",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Love this product",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-07-20"
+    },
+    {
+     "id": "B0BM4GX6TT-r28",
+     "rating": 4,
+     "title": "I love it!",
+     "text": "I love it. Makes my brows look fuller and stands out. Now I can just wake up and go without taking time to put on makeup. It's a lot cheaper than paying a professional to do it. Now I can just touch it up when it needs to be done.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-07-18"
+    },
+    {
+     "id": "B0BM4GX6TT-r29",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "Easy to use, and didn't run. Was easy to apply.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-04-28"
+    },
+    {
+     "id": "B0BM4GX6TT-r30",
+     "rating": 5,
+     "title": "LOVE IT",
+     "text": "I was very happy with this product. It is pretty dark though. Almost on the black side. But at least now I can see my eyebrows. It does stain the skin, but it didnt last longer then 2 days, and was easy to conceal with makeup. I also used a little on my lashes. That worked great as well.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-03-14"
+    },
+    {
+     "id": "B0BM4GX6TT-r31",
+     "rating": 2,
+     "title": "Works, but fades very quickly.",
+     "text": "The pro...it does work, I loved the color I got, made my brows more defined. The only problem I had with Godefroy was how after a few washes of my face, it faded so fast. I would say it lasted two days tops, three days at max. I've gotten my brows tinted professionally which was about two months ago and I was sad to hear that the dye the professional used on me wouldn't last 2 weeks because she said her dye wasn't built for it, after that professional tint lasted longer than Godefroy, keep in mind I washed my face the same as when I tried Godefroy.",
+     "helpful": 3,
+     "verified": true,
+     "date": "2015-10-02"
+    },
+    {
+     "id": "B0BM4GX6TT-r32",
+     "rating": 5,
+     "title": "Love it",
+     "text": "Just what I needed... Perfect",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-09-12"
+    },
+    {
+     "id": "B0BM4GX6TT-r33",
+     "rating": 5,
+     "title": "Would Recommend",
+     "text": "Lasts about a week but you only need to mix as much as you'll need to use. Don't use the entire capsule.. You can get 2-3 treatments from each capsule. Would recommend. I do use Vaseline around my eyebrows so it doesn't stain my skin and I only leave it on for about a minute. Go one shade darker than your hair color.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-09-02"
+    },
+    {
+     "id": "B0BM4GX6TT-r34",
+     "rating": 4,
+     "title": "good for people who don't have a lot of brows ...",
+     "text": "PROS:\ngood for people who don't have a lot of brows\nmixes well\n\nCONS:\nthe pills are a little hard to open\ncolor doesn't last long on my skin (I guess it varies for everyone)\n\n----\nMy only tip would be to be careful when opening the pills because if the powder gets on anything it will stain! Oh and if you let the mix sit for 15 minutes before applying, the color will develop faster on your skin.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2015-07-27"
+    },
+    {
+     "id": "B0BM4GX6TT-r35",
+     "rating": 3,
+     "title": "Easy application and looks great",
+     "text": "Easy application and looks great, however, it only last for a couple of days not the weeks as promised on the label.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-05-09"
+    },
+    {
+     "id": "B0BM4GX6TT-r36",
+     "rating": 5,
+     "title": "This product worked great. I have enough to do touch-ups for a ...",
+     "text": "This product worked great. I have enough to do touch-ups for a year. I am very satisfied with my purchase",
+     "helpful": 1,
+     "verified": true,
+     "date": "2015-02-25"
+    }
+   ]
+  },
+  {
+   "id": "B00YQ6X8EO",
+   "title": "Herbivore - Natural Sea Mist Texturizing Salt Spray (Coconut, 8 oz)",
+   "category": "Beauty",
+   "store": "HERBIVORE",
+   "price": null,
+   "averageRating": 4.3,
+   "ratingCount": 384,
+   "features": [],
+   "reviews": [
+    {
+     "id": "B00YQ6X8EO-r01",
+     "rating": 1,
+     "title": "Not worth it.",
+     "text": "This does not work as well as other sea mist hair products. Does not give the beach hair look at all.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-10-30"
+    },
+    {
+     "id": "B00YQ6X8EO-r02",
+     "rating": 1,
+     "title": "Doesn’t work.",
+     "text": "This product literally did nothing to my hair. It dried straight just like it does without any product.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-09-11"
+    },
+    {
+     "id": "B00YQ6X8EO-r03",
+     "rating": 5,
+     "title": "Love, love, love!!!",
+     "text": "This spray is absolutely luscious!! Generous sprays in my hair and a few on my bod totally transport me to the beach.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-08-17"
+    },
+    {
+     "id": "B00YQ6X8EO-r04",
+     "rating": 5,
+     "title": "Tried many, liked this one Best",
+     "text": "I tried 3-4 different brands of salt spray including Byrd and this one really stood out.\nOthers made my hair crunch/ too stiff or shiny or matte but Herbivores really got it to look exactly how I wanted it to without looking like I had a lot of product in my hair.\nMore expensive than the others. You get what you pay for",
+     "helpful": 1,
+     "verified": false,
+     "date": "2021-07-14"
+    },
+    {
+     "id": "B00YQ6X8EO-r05",
+     "rating": 5,
+     "title": "Great Smell",
+     "text": "This is one of my favorite salt sprays. I love the smell and it makes great mermaid looking hair.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-06-24"
+    },
+    {
+     "id": "B00YQ6X8EO-r06",
+     "rating": 3,
+     "title": "Smells great, doesn't last",
+     "text": "The smell of this is fantastic, and it makes pretty waves, but they don't last very long.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-06-21"
+    },
+    {
+     "id": "B00YQ6X8EO-r07",
+     "rating": 1,
+     "title": "Disappointed",
+     "text": "Expensive and doesn’t do anything to my hair. Very dissatisfied. Also it’s not returnable so make sure you really want it. I tried air drying and blow drying and it ads no volume or wave. It also makes my scalp a bit itchy. I got it because of the rave reviews, definitely disappointed.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-06-14"
+    },
+    {
+     "id": "B00YQ6X8EO-r08",
+     "rating": 5,
+     "title": "Spruce up your luscious locks & mood!",
+     "text": "Love the scent, it brightens my mood every time I use it. I plan to purchase more as gifts to the office gals. I use it in my hair but also spritz on my wrists as perfume. While I find it a tic pricey (I am thrifty / cheap) I will def purchase again as a self-love gift.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-06-07"
+    },
+    {
+     "id": "B00YQ6X8EO-r09",
+     "rating": 1,
+     "title": "Broken iten",
+     "text": "Item arrived broken even though is was double bagged very disappointed spend 20$",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-03-05"
+    },
+    {
+     "id": "B00YQ6X8EO-r10",
+     "rating": 5,
+     "title": "Helps with the after shower frizz",
+     "text": "Scent",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-02-07"
+    },
+    {
+     "id": "B00YQ6X8EO-r11",
+     "rating": 4,
+     "title": "Great product!",
+     "text": "Great product, specially thin hair, gives volume and scent is not overwhelming.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-12-01"
+    },
+    {
+     "id": "B00YQ6X8EO-r12",
+     "rating": 5,
+     "title": "Best coconut light scent",
+     "text": "The scent is amazing, a true beach coconut scent. Gives added texture to hair, but honestly the scent alone is reason to use!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-10-07"
+    },
+    {
+     "id": "B00YQ6X8EO-r13",
+     "rating": 4,
+     "title": "No waves for straight hair",
+     "text": "Smells great but doesn’t actually do anything for straight hair. Thought I would get some wave in it based on the description but I have to put it into buns when still wet in order to get some wave in my hair with this product",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-07-02"
+    },
+    {
+     "id": "B00YQ6X8EO-r14",
+     "rating": 5,
+     "title": "Sea Salt Magic in a Bottle!",
+     "text": "I have naturally wavy hair and with the right product, transforms into deep loose curls. This product does just that for my hair! It also smell very nice...a very good product and worth the price. Not to mention, the glass bottle is priceless and necessary to maintain the quality of the product.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-03-23"
+    },
+    {
+     "id": "B00YQ6X8EO-r15",
+     "rating": 5,
+     "title": "Great product",
+     "text": "This product is great but a little pricey for what you get. Adds volume and waves to my hair with little to no effort. Smells great too.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-02-06"
+    },
+    {
+     "id": "B00YQ6X8EO-r16",
+     "rating": 3,
+     "title": "It was a gift",
+     "text": "This was a gift so not sure about anything other than it shipped and arrived on time and not broken.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2019-12-26"
+    },
+    {
+     "id": "B00YQ6X8EO-r17",
+     "rating": 3,
+     "title": "Sigh",
+     "text": "I really wanted to like this texture spray. I seen a hairstylist using it after a hot iron and I thought that she made all of her curls look great. However when I use it it seems to just loosen the curls almost way to much like when you get a sprinkling of rain on your head when you go outside and there's no more curls left in your hair not sure if I am maybe not using it the right way but I will keep trying I love the fact that it's organic and clean. I'm going to try it when I go to coaster we got and just want a beachy loose wave look without using heat",
+     "helpful": 2,
+     "verified": true,
+     "date": "2019-12-04"
+    },
+    {
+     "id": "B00YQ6X8EO-r18",
+     "rating": 4,
+     "title": "Great smell.",
+     "text": "Great smell. Easy to use. Not any great amount of body added to my hair.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-11-16"
+    },
+    {
+     "id": "B00YQ6X8EO-r19",
+     "rating": 5,
+     "title": "amazing scent",
+     "text": "amazing scent, nourishes your hair and helps to style it as if it is a bit salty. do not make your hair shiny, then. but if you're looking for that beachy look, great product!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-09-13"
+    },
+    {
+     "id": "B00YQ6X8EO-r20",
+     "rating": 2,
+     "title": "Not strong enough ?",
+     "text": "To be honest it doesn’t do much to my hair...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-07-07"
+    },
+    {
+     "id": "B00YQ6X8EO-r21",
+     "rating": 3,
+     "title": "Caused breakouts unfortunately",
+     "text": "This product smells great and added body and waves to my hair - I loved the look and want to love the product, but every time I use it it makes my neck and baseline of my scalp break out. I think the salt clogs my pore causing bumps and breakouts because it has happened every time.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-06-12"
+    },
+    {
+     "id": "B00YQ6X8EO-r22",
+     "rating": 5,
+     "title": "Expensive but a GREAT product",
+     "text": "I love this product and the way it leaves my hair wavy! it works like magic! My only complaints- I am all for glass packaging BUT, not in my bathroom! I dropped my first bottle and it shattered all over my tile bathroom floor and I was so bummed- before I even got a chance to use it. Second- it seems really pricey for the ingredients listed, but it smells WONDERFUL and it works WONDERFULLY! I spray it in my hair after my shower right before bed and sleep with my hair wet and when I wake up I have amazing wavy beauty look without any effort- the spray does it all!",
+     "helpful": 14,
+     "verified": true,
+     "date": "2019-06-10"
+    },
+    {
+     "id": "B00YQ6X8EO-r23",
+     "rating": 5,
+     "title": "Smells Great - Adds Body to Your Hair",
+     "text": "I ordered this product because I adore the smell at the beach. When I want to just put some curl in my hair, I spray it on my wet hair and crunch it into curls, without combing the curls will stay - and I have found that it is the perfect setting lotion for my hair. I roll my hair and just spray a bit on the ends before I clip in place. It Smells Wonderful!! But the fragrance does not linger - once it dries it disappears.",
+     "helpful": 8,
+     "verified": true,
+     "date": "2018-11-08"
+    },
+    {
+     "id": "B00YQ6X8EO-r24",
+     "rating": 1,
+     "title": "Not worth money",
+     "text": "Not worth money",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-10-21"
+    },
+    {
+     "id": "B00YQ6X8EO-r25",
+     "rating": 5,
+     "title": "I completely love this product",
+     "text": "I completely love this product. I bought this without knowing much of the product. I wanted to keep my hair curly but without having frizz. Living in Florida with the humidity it was needed. This did a great job at showing off my natural curls.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2018-10-04"
+    },
+    {
+     "id": "B00YQ6X8EO-r26",
+     "rating": 5,
+     "title": "Healthy for hair tips",
+     "text": "Smells good!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-08-06"
+    },
+    {
+     "id": "B00YQ6X8EO-r27",
+     "rating": 1,
+     "title": "Just to keep that in mind I feel like this is way overpriced",
+     "text": "I have bought this exact product from tj Maxx for literally 8 dollars. Just to keep that in mind I feel like this is way overpriced. I have used it though and it is a great product smells nice and everything.",
+     "helpful": 2,
+     "verified": false,
+     "date": "2018-01-12"
+    },
+    {
+     "id": "B00YQ6X8EO-r28",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "It has a great smell and works well to keep my curls.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-11-03"
+    },
+    {
+     "id": "B00YQ6X8EO-r29",
+     "rating": 4,
+     "title": "Smells wonderful. I use it on dry",
+     "text": "Smells wonderful. I use it on dry, styled hair very slightly to relax curls. Otherwise it makes my hair frizzy.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-08-25"
+    },
+    {
+     "id": "B00YQ6X8EO-r30",
+     "rating": 1,
+     "title": "It doesn't work",
+     "text": "I bought it because of the great reviews, it did not add any texture, my hair felt no different once it dryed. The smell is nice but it was like spraying coconut scented water into my hair.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-07-08"
+    },
+    {
+     "id": "B00YQ6X8EO-r31",
+     "rating": 3,
+     "title": "Three Stars",
+     "text": "not enough hold for me. too soft",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-06-24"
+    },
+    {
+     "id": "B00YQ6X8EO-r32",
+     "rating": 4,
+     "title": "Works great as a root booster for fine hair",
+     "text": "I have a lot of thin hair and this product works best as a root booster before blow drying. If I put it on dry, it gives my thin hair a stringy look. However, if I use it before blow drying, it gives it some really nice volume and texture. Smells amazing, too.",
+     "helpful": 4,
+     "verified": true,
+     "date": "2017-04-19"
+    },
+    {
+     "id": "B00YQ6X8EO-r33",
+     "rating": 1,
+     "title": "Do not buy",
+     "text": "This is nothing other than coconut lime scented water. Did not add any texture or wave whatsoever. Complete ripoff.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-04-03"
+    },
+    {
+     "id": "B00YQ6X8EO-r34",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Smell good",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-09-10"
+    },
+    {
+     "id": "B00YQ6X8EO-r35",
+     "rating": 5,
+     "title": "Love it!",
+     "text": "Absolutely love it. Makes my hair more voluminous but not sticky like other products tend to do. Plus it smells lovely.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-06-29"
+    },
+    {
+     "id": "B00YQ6X8EO-r36",
+     "rating": 5,
+     "title": "love",
+     "text": "Makes my hair smell amazing and I love the texture it adds",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-02-09"
+    }
+   ]
+  },
+  {
+   "id": "B00R1TAN7I",
+   "title": "GranNaturals Boar Bristle Smoothing Hair Brush for Women and Men - Medium/Soft Bristles - Natural Wooden Large Flat Square Paddle Hairbrush for Fine, Thin, Straight, Long, or Short Hair",
+   "category": "Beauty",
+   "store": "GranNaturals",
+   "price": 12.99,
+   "averageRating": 3.9,
+   "ratingCount": 4199,
+   "features": [
+    "REDUCE FRIZZ: As you brush, oils from your hair are spread around to lubricate each hair strand",
+    "STIMULATES SCALP: Brushing your hair with boar bristles massages the scalp and stimulates blood flow",
+    "PREVENTS OIL BUILD-UP: Boar bristle brushes help to distribute oil from your roots to your ends.",
+    "NATURALLY CONDITIONS HAIR: The oil that is spread helps to repair dry hair and adds volume and shine.",
+    "LOVE IT OR YOUR MONEY BACK: Not 110% thrilled with your purchase? Let us know and we’ll make it right!"
+   ],
+   "reviews": [
+    {
+     "id": "B00R1TAN7I-r01",
+     "rating": 3,
+     "title": "The handle is just a large, flat piece of wood.",
+     "text": "It's hard to purchase a hairbrush on line. Picture made the handle look nice, in reality it's kind of crude. Actual bore brushes are okay.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2022-05-30"
+    },
+    {
+     "id": "B00R1TAN7I-r02",
+     "rating": 2,
+     "title": "Watch for evasive description",
+     "text": "Bristles too short even for very short hair. Looks like a child took a scissors to it.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-01-21"
+    },
+    {
+     "id": "B00R1TAN7I-r03",
+     "rating": 5,
+     "title": "My Pug LOVES this brush!",
+     "text": "It is a beautiful brush with bristles that are short, med and long. That covers all hair types....however...I bought it specifically for my sweet Pug, Molly. She gives a thumbs up and loves it! The wood handle is easy to hold and the brush itself is easy to clean. Love it!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-09-24"
+    },
+    {
+     "id": "B00R1TAN7I-r04",
+     "rating": 5,
+     "title": "Very nice brush",
+     "text": "This is a very nice brush. It is soft and the bristles are mounted on a flexible rubber pad which makes Grooming a gentle experience. My hair looks so soft after using the brush. Totally recommend.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-07-02"
+    },
+    {
+     "id": "B00R1TAN7I-r05",
+     "rating": 5,
+     "title": "Would recommend",
+     "text": "This brush actually works better than I expected. Would recommend",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-01-28"
+    },
+    {
+     "id": "B00R1TAN7I-r06",
+     "rating": 5,
+     "title": "Great brush",
+     "text": "Great brush",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-06-14"
+    },
+    {
+     "id": "B00R1TAN7I-r07",
+     "rating": 1,
+     "title": "Doesn’t work with thick hair",
+     "text": "Not for thick hair",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-02-02"
+    },
+    {
+     "id": "B00R1TAN7I-r08",
+     "rating": 1,
+     "title": "Not great",
+     "text": "This brush is low quality. The bristles are weak lay over the second you touch it with the slightest pressure. I was very excited to receive this brush in an effort to straighten curly hair. It is NOT good for that. If you have thin hair...it might work for you other wise don't waste your time or money.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-01-02"
+    },
+    {
+     "id": "B00R1TAN7I-r09",
+     "rating": 1,
+     "title": "One Star",
+     "text": "Not hard enough",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-08-20"
+    },
+    {
+     "id": "B00R1TAN7I-r10",
+     "rating": 1,
+     "title": "Does not brush just rubs the hair on the top",
+     "text": "Unless your hair is as thin as a rat tail this brush is not for you. I have medium thick curly hair and this brush did 0 to get through it. Could not even brush it in small sections. Huge waste of money since it does not even brush my hair. When trying to use it the brush just rubs the top layer of hair not removing any knots.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-07-19"
+    },
+    {
+     "id": "B00R1TAN7I-r11",
+     "rating": 5,
+     "title": "Handles my long fine straight hair the best.",
+     "text": "Love the softness of the bristles on my hair which is long, fine and straight and lots of it . My hair looks really silky after brushing. It doesn't get down to my scalp but if I brush it in sections I get the best stimulation for my scalp plus no hair gets pulled out like with other brushes. Very happy with this brush.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-04-22"
+    },
+    {
+     "id": "B00R1TAN7I-r12",
+     "rating": 2,
+     "title": "Does not run through hair.",
+     "text": "The brush does not go through all of your hair. It's as though you are only brushing the top layer of your hair with this. My hair is not especially thick and it's very fine, so it's unreasonable that this brush would behave this way. I need to give it away, or just throw it away.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-01-06"
+    },
+    {
+     "id": "B00R1TAN7I-r13",
+     "rating": 5,
+     "title": "excellent brush",
+     "text": "feels good on the scalp. a good sturdy well made brush. I had to return one from another company due to the bristle all falling out the first time you tried to use it. this one is worth the money.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-09-05"
+    },
+    {
+     "id": "B00R1TAN7I-r14",
+     "rating": 5,
+     "title": "GREAT BRUSH",
+     "text": "This is a very nice paddle brush. Use it every day.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-06-09"
+    },
+    {
+     "id": "B00R1TAN7I-r15",
+     "rating": 3,
+     "title": "but not so good for when you're getting ready for the day",
+     "text": "It's ok as a 'before bed' hair brush, but not so good for when you're getting ready for the day. Made my fine hair lose it's volume and pep... similar to how your hair 'stick's when there's static, but without the shocks.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2017-03-28"
+    },
+    {
+     "id": "B00R1TAN7I-r16",
+     "rating": 5,
+     "title": "Great for fine hair",
+     "text": "This brush has saved my daughter's hair. She has fine curly hair that can get messy and tangled. This brush is gentle for brushing and doesn't break her hair. Makes it easy to remove knots. Ive noticed an improvement in my daughters hair since we've started using this brush for the last few months.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-01-27"
+    },
+    {
+     "id": "B00R1TAN7I-r17",
+     "rating": 3,
+     "title": "the price was good though.",
+     "text": "It's alright not a brush expert but I was not impressed by it.\nIt's whatever, the price was good though.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-11-17"
+    },
+    {
+     "id": "B00R1TAN7I-r18",
+     "rating": 1,
+     "title": "Bristles were not as firm as expected.",
+     "text": "Ak",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-11-14"
+    },
+    {
+     "id": "B00R1TAN7I-r19",
+     "rating": 4,
+     "title": "I would buy this brush again!",
+     "text": "Very nice brush!!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-10-30"
+    },
+    {
+     "id": "B00R1TAN7I-r20",
+     "rating": 3,
+     "title": "HUUUGE",
+     "text": "I don't understand why this is so huge. I like the why it goes through my hair, but it's just too big.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-10-11"
+    },
+    {
+     "id": "B00R1TAN7I-r21",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "Nice brush. Good size. Works as expected.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-09-30"
+    },
+    {
+     "id": "B00R1TAN7I-r22",
+     "rating": 5,
+     "title": "This is a great, sturdy hairbrush",
+     "text": "This is a great, sturdy hairbrush. It takes a little getting used to if you normally use plastic brushes, but once you get the hang of it this is far superior. It is gentle on the hair yet detangles well.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-04-09"
+    },
+    {
+     "id": "B00R1TAN7I-r23",
+     "rating": 2,
+     "title": "Nice handle, but the boar bristles are sharp at the tips.",
+     "text": "This brush looks good, and the wooden handle is very nice, but I found the boar bristles to be too sharp for comfort.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-02-15"
+    },
+    {
+     "id": "B00R1TAN7I-r24",
+     "rating": 5,
+     "title": "Every woman should have one!",
+     "text": "What a wonderful brush! Goes through my thick long hair very well without the damage plastic bristle brushes can cause. Also makes your hair super shiny and so soft. 10☆'s",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-02-14"
+    },
+    {
+     "id": "B00R1TAN7I-r25",
+     "rating": 3,
+     "title": "Bristles too short :(",
+     "text": "I just wish the bristles were longer. They're just too short for my long hair.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-01-25"
+    },
+    {
+     "id": "B00R1TAN7I-r26",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "awesome brush, fast delivery. Very sturdy, a good quality brush. Thanks!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-01-23"
+    },
+    {
+     "id": "B00R1TAN7I-r27",
+     "rating": 5,
+     "title": "Well made",
+     "text": "- and sturdy. Scalp and hair feel wonderful after a good brushing.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-01-18"
+    },
+    {
+     "id": "B00R1TAN7I-r28",
+     "rating": 5,
+     "title": "Excellent BBB",
+     "text": "You get what you pay for when buying a boar bristle brush. This brush has a great feel to it, the handle and weight of the brush in my hand work well to guide the brush through my long hair. The purpose of a BBB is not to detangle; it is to stimulate the scalp, spread sebum throughout your length, and use as a finishing brush. One should use a detangle brush or comb before brushing with a BBB. I use the GranNatuarals Boar Bristle Brush in the morning and at night, and I never use it on wash days. It is not a brush to use on wet hair. So, if you know this about a BBB, this is an excellent...",
+     "helpful": 9,
+     "verified": true,
+     "date": "2016-01-04"
+    },
+    {
+     "id": "B00R1TAN7I-r29",
+     "rating": 4,
+     "title": "Very nice.",
+     "text": "Great brush. A little too stiff for me. It smells like tires. I washed it and it doesn't smell so bad now. It does a great jobjob on my hair.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-12-22"
+    },
+    {
+     "id": "B00R1TAN7I-r30",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "I like the stiff bristles for training my hair. I use this brush every day.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2015-12-18"
+    },
+    {
+     "id": "B00R1TAN7I-r31",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Christmas gift for a love one. Great packaging. Great size brush for a man. Soft looking. Thank you",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-12-17"
+    },
+    {
+     "id": "B00R1TAN7I-r32",
+     "rating": 1,
+     "title": "This is a terrible product. It doesn't get the tangles out of ...",
+     "text": "This is a terrible product. It doesn't get the tangles out of my hair, it just slips over them. Do not buy this product!",
+     "helpful": 1,
+     "verified": true,
+     "date": "2015-12-01"
+    },
+    {
+     "id": "B00R1TAN7I-r33",
+     "rating": 4,
+     "title": "Great product. Gentle on your hair",
+     "text": "Great product. Gentle on your hair.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-10-25"
+    },
+    {
+     "id": "B00R1TAN7I-r34",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "My Husband Loves it... firm bristles soothes his scalp",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-07-17"
+    },
+    {
+     "id": "B00R1TAN7I-r35",
+     "rating": 5,
+     "title": "nice brush for fine hair",
+     "text": "arrived on time. i have fine hair so this is a great brush for making a pony tail. it looks and feels durable, great product for this price.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2015-03-09"
+    },
+    {
+     "id": "B00R1TAN7I-r36",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "I love how smooth this makes my hair!",
+     "helpful": 0,
+     "verified": false,
+     "date": "2015-03-05"
+    }
+   ]
+  },
+  {
+   "id": "B07RNJY499",
+   "title": "iPartPlusMore Reusable Coffee Filters Compatible with 1.0 and 2.0 Keurig Single Cup Coffee Maker - BPA-Free Stainless Steel Refillable K Cup Coffee Filter with Fine Mesh Screen (Pack of 4)",
+   "category": "Appliances",
+   "store": "iPartsPlusMore",
+   "price": null,
+   "averageRating": 4.4,
+   "ratingCount": 41845,
+   "features": [
+    "ECO-ALTERNATIVE COFFEE FILTERS: Save up to 80% over pre-filled single-serve capsules and avoid the waste of disposing of non-recyclable K Cup pods. You can help reduce your carbon footprint while...",
+    "PREMIUM QUALITY: Made from BPA-free, high-grade stainless steel materials, our k cup filters offer a safe way to make your own tea or coffee blend. Each reusable coffee filter is engineered with a...",
+    "EASY TO USE: Filling your own coffee capsule has never been easier with single cup Keurig coffee filters. These do not require swapping out the filter holder to fit seamlessly into every Keurig or...",
+    "CUSTOMIZE YOUR BREW: The fine mesh screen of our Keurig coffee filter increases the extraction time which makes your coffee’s flavor profile richer, stronger and flavorful. Unlike capsule cups that...",
+    "WIDE COMPATIBILITY: Made especially for your Keurig, iPartPlusMore reusable coffee filters are compatible with a wide variety of Keurig single-cup brewers except for K-Mini, K-Supreme, K-Duo..."
+   ],
+   "reviews": [
+    {
+     "id": "B07RNJY499-r01",
+     "rating": 5,
+     "title": "Reuseable",
+     "text": "Poor quality lid didn’t fit well. Small amt coffee grounds seemed to get out during process",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-05-14"
+    },
+    {
+     "id": "B07RNJY499-r02",
+     "rating": 2,
+     "title": "Wanted to love",
+     "text": "They popped open. Made a big mess. Two worked properly. Also lots of sediment in cup which I wasn't fond of.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-02-10"
+    },
+    {
+     "id": "B07RNJY499-r03",
+     "rating": 5,
+     "title": "Great product",
+     "text": "Makes a perfect cup of coffee.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-06-06"
+    },
+    {
+     "id": "B07RNJY499-r04",
+     "rating": 5,
+     "title": "Great",
+     "text": "Great",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-03-15"
+    },
+    {
+     "id": "B07RNJY499-r05",
+     "rating": 5,
+     "title": "No more using disposable K Cups",
+     "text": "I like that I can use any coffee I choose, and I'm not throwing away all those disposable k-cups..\n\nCheaper than buying the disposables, better for the environment.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-01-18"
+    },
+    {
+     "id": "B07RNJY499-r06",
+     "rating": 5,
+     "title": "I am AMAZED to See Bad Reviews.",
+     "text": "I came here to post a review because these are the BEST refillable K-cups I have ever used, mainly because they are so easy to clean. The wire mesh that makes up most of the basket makes these a breeze to rinse out. The box of four gives me plenty to clean, dry & rotate throughout the day. Maybe some reviewers got defective items, but all four of mine are perfect...the best I've used.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-10-16"
+    },
+    {
+     "id": "B07RNJY499-r07",
+     "rating": 3,
+     "title": "Not bad",
+     "text": "Make my coffee maker hard to close. Just have to kind of slam shut.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-01-18"
+    },
+    {
+     "id": "B07RNJY499-r08",
+     "rating": 1,
+     "title": "cheap",
+     "text": "Hard to get lid up - separates",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-09-28"
+    },
+    {
+     "id": "B07RNJY499-r09",
+     "rating": 5,
+     "title": "Great alternative to disposable K-cups and I get to enjoy MY favorite coffee!",
+     "text": "I am a retired US Navy serviceman and I must have my coffee! I do enjoy the Kuerig coffee dispenser convenience. I have not enjoyed the price of the prepackaged coffee blends and found the \"other\" aftermarket K-cup alternative blends either expensive, unsatisfactory, or both. I found these reusable coffee filters ideal for my Kuerig 1.0 dispenser. I can use my own coffee and use the reusable filters achieving an economical and tasteful cup of coffee. They fit well inside my Kuerig 1.0 dispenser. I enjoy brewing my choice of coffee at the price point I want to pay by simply scooping the amount...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-09-05"
+    },
+    {
+     "id": "B07RNJY499-r10",
+     "rating": 1,
+     "title": "Dont work",
+     "text": "It doesn't work waste my money",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-05-26"
+    },
+    {
+     "id": "B07RNJY499-r11",
+     "rating": 5,
+     "title": "Perfect for home or office",
+     "text": "Prefer not to waste too much plastic. Thank you",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-05-05"
+    },
+    {
+     "id": "B07RNJY499-r12",
+     "rating": 5,
+     "title": "The cups cant be filled to the top or they wont snap shut",
+     "text": "Perfect for using any kind of your own coffee",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-03-27"
+    },
+    {
+     "id": "B07RNJY499-r13",
+     "rating": 1,
+     "title": "Doesn’t work",
+     "text": "I bought them for my Keurig single serve machine. The really don’t work well. The coffee turns watery. I ended up buying the k cup universal filter by keurig and that one does work perfectly.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-01-30"
+    },
+    {
+     "id": "B07RNJY499-r14",
+     "rating": 5,
+     "title": "Works great as advertised!",
+     "text": "We use these in our Keurig to make both coffee and tea and have no complaints. They are easy to clean, we dump them out after use and run them through the dishwasher. Our oldest pods are 6+ months old and show no signs of wear.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-11-20"
+    },
+    {
+     "id": "B07RNJY499-r15",
+     "rating": 5,
+     "title": "Good quality",
+     "text": "These are great- I can brew a strong cup. Prior to ordering these I had some other brand that didn’t close well. These do.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-04-29"
+    },
+    {
+     "id": "B07RNJY499-r16",
+     "rating": 3,
+     "title": "If you like a strong cup of coffee this is not for ...",
+     "text": "I wish you could be more coffee into these pods. If you like a strong cup of coffee this is not for you.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-03-22"
+    },
+    {
+     "id": "B07RNJY499-r17",
+     "rating": 5,
+     "title": "Good product and value",
+     "text": "I like to mix my own coffee blend and these work perfectly. I will order more.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-12-23"
+    },
+    {
+     "id": "B07RNJY499-r18",
+     "rating": 1,
+     "title": "Poor design",
+     "text": "Poor design. Raised bottom reduces capacity for grinds. Too much filter surface area allows fast water flow, hence weak coffee. Had to return.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2017-12-12"
+    },
+    {
+     "id": "B07RNJY499-r19",
+     "rating": 3,
+     "title": "they're not like the original Keurig pods",
+     "text": "These are ok,,,they're not like the original Keurig pods,,,,these will do just fine",
+     "helpful": 0,
+     "verified": false,
+     "date": "2017-11-08"
+    },
+    {
+     "id": "B07RNJY499-r20",
+     "rating": 4,
+     "title": "easy to use and",
+     "text": "Economical for Kurig coffee maker, easy to use and clean",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-10-30"
+    },
+    {
+     "id": "B07RNJY499-r21",
+     "rating": 2,
+     "title": "Doesn't work in the Keurig 2.0",
+     "text": "These do not work in the Keurig 2.0. I get error messages all the time so just stopped using them.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2017-08-17"
+    },
+    {
+     "id": "B07RNJY499-r22",
+     "rating": 1,
+     "title": "Had to return",
+     "text": "Had to return. Water went through much too fast.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-08-07"
+    },
+    {
+     "id": "B07RNJY499-r23",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "these work perfectly with a paper filter inserted.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-07-18"
+    },
+    {
+     "id": "B07RNJY499-r24",
+     "rating": 5,
+     "title": "I love these babies",
+     "text": "I love these babies! They drop down inside the original K cup holder. No need to remove it and replace it with the second holder for ground coffee. What could be better than that?",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-07-03"
+    },
+    {
+     "id": "B07RNJY499-r25",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "They're great, but like socks in the dryer 3 have gone missing",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-07-03"
+    },
+    {
+     "id": "B07RNJY499-r26",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Great price for great product.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-07-01"
+    },
+    {
+     "id": "B07RNJY499-r27",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "These are perfect. No leaks and brews a great cup.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-06-18"
+    },
+    {
+     "id": "B07RNJY499-r28",
+     "rating": 5,
+     "title": "FITS THE BUNN MY CAFE K-CUP DRAWER!!",
+     "text": "$ave a lot of $$$ with these. The main reason I purchased this particular brand of cup is because it fits the Bunn My Cafe coffee machine's K-cup drawer. NOT all reusable k-cups do. Most reusable k-cups have a completely flat, solid bottom and will not fit the Bunn drawer. But these have a bottom that is recessed up a good quarter of an inch (see the picture up close.) This allows them to fit perfectly into the Bunn My Cafe k-cup drawer. Now instead of buying pre-packaged k-cups, I can buy 'whatever' bag of coffee I choose, fill up these reusable cups, place them in an air tight canister and...",
+     "helpful": 2,
+     "verified": true,
+     "date": "2017-05-27"
+    },
+    {
+     "id": "B07RNJY499-r29",
+     "rating": 5,
+     "title": "Highly recommend",
+     "text": "Sh glad I have these! The K-cups I find are not great but my fav coffee can be put in these...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-04-13"
+    },
+    {
+     "id": "B07RNJY499-r30",
+     "rating": 5,
+     "title": "... them for my dad and he said they work great, better than the ones he",
+     "text": "Got them for my dad and he said they work great, better than the ones he had",
+     "helpful": 0,
+     "verified": false,
+     "date": "2017-04-03"
+    },
+    {
+     "id": "B07RNJY499-r31",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Excellent product, works perfectly.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-03-17"
+    },
+    {
+     "id": "B07RNJY499-r32",
+     "rating": 3,
+     "title": "Works but too many coffee grounds...",
+     "text": "Product arrived on time and in good shape. It works well but does allow more coffee grounds to get into the coffee than I like. This seems to be a problem with a number of Keurig-type replacement filters.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-03-10"
+    },
+    {
+     "id": "B07RNJY499-r33",
+     "rating": 2,
+     "title": "No very good at brewing",
+     "text": "So far, these do not really work well for me...okay, they don't work at all for me. The screens on these do not really hold the water so the brews are extremely weak and hardly colored at all. The sides do not contain the water long enough to actually brew the coffee. I am disappointed, but, I will keep them until I can figure out a way to keep the water in the cups long enough to brew the coffee. The cups themselves seem to be made well and are a good price, they just do not work for me. I admit that I may not be doing something right and the cups my not be at fault, but at this point I...",
+     "helpful": 3,
+     "verified": true,
+     "date": "2016-12-14"
+    },
+    {
+     "id": "B07RNJY499-r34",
+     "rating": 2,
+     "title": "These filter cups DO NOT work in a Keurig K400 2.0 series brewer,as advertised. all consumers read the description carefully",
+     "text": "These filter cups DO NOT work in a Keurig K400 2.0 series brewer.. as advertised. All consumers should read this description VERY CAREFULLY BEFORE PURCHASING...",
+     "helpful": 2,
+     "verified": true,
+     "date": "2016-12-08"
+    },
+    {
+     "id": "B07RNJY499-r35",
+     "rating": 3,
+     "title": "These look fine, unfortunately they don't fit my coffee maker ( ...",
+     "text": "These look fine, unfortunately they don't fit my coffee maker ( BLACK+DECKER CM6000BDM Cafe Select 2-in-1 Dual Brew ). Didn't return, will give them to a friend.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-08-26"
+    },
+    {
+     "id": "B07RNJY499-r36",
+     "rating": 5,
+     "title": "Great price for the package",
+     "text": "Great price for the package! They work very well with our older model Keurig, easy to fill, easy to clean, allows us to drink our choice of coffee. Great buy!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-07-01"
+    }
+   ]
+  },
+  {
+   "id": "B000DLB2FI",
+   "title": "Keurig My K-Cup Reusable Coffee Filter - Old Model",
+   "category": "Appliances",
+   "store": "Keurig",
+   "price": 19.25,
+   "averageRating": 4.4,
+   "ratingCount": 8625,
+   "features": [
+    "Rinse clean under running water after each use",
+    "Does not fit Keurig 2.0, B100, B100P, or B2000/3, B130 Keurig Office and commercial model brewers",
+    "Works in Keurig home brewers, such as K10, B40 Elite, B50 Ultra, and B60 Special Edition, K65, K45",
+    "Allows users to use their own gourmet ground coffee in a Keurig brewer",
+    "Reusable K-Cup coffee filter exclusive to the Keurig Home Brewing System"
+   ],
+   "reviews": [
+    {
+     "id": "B000DLB2FI-r01",
+     "rating": 5,
+     "title": "It’s a great product and useful",
+     "text": "I purchased one many years ago and still using it. I bought extra to make it convenient for others.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-03-14"
+    },
+    {
+     "id": "B000DLB2FI-r02",
+     "rating": 1,
+     "title": "Disappointed.",
+     "text": "This did not keep the grounds from filtering through to my coffee. It does not filter well at all. Don't buy.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-08-30"
+    },
+    {
+     "id": "B000DLB2FI-r03",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "saves a lot of money using my own coffee instead of buying a lot of prefilled KCups",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-05-17"
+    },
+    {
+     "id": "B000DLB2FI-r04",
+     "rating": 5,
+     "title": "Great qualtiy! Nice to have several",
+     "text": "Great qualtiy! Nice to have several. Easy to clean.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-10-15"
+    },
+    {
+     "id": "B000DLB2FI-r05",
+     "rating": 3,
+     "title": "A real cost saver...but can be messy",
+     "text": "These is a real cost saver over using prepackaged K-cups. However, I've found that it does overflow sometimes and causes a mess. You have to be very careful.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-09-20"
+    },
+    {
+     "id": "B000DLB2FI-r06",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Nice to have this with Keurig.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-06-27"
+    },
+    {
+     "id": "B000DLB2FI-r07",
+     "rating": 5,
+     "title": "works same as one purchased with Keurig",
+     "text": "good as new",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-06-19"
+    },
+    {
+     "id": "B000DLB2FI-r08",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "works good",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-05-29"
+    },
+    {
+     "id": "B000DLB2FI-r09",
+     "rating": 1,
+     "title": "False advertising",
+     "text": "Buyer beware.....while it states the number of units is 6 (\"size 6\"), this is only a single unit",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-01-26"
+    },
+    {
+     "id": "B000DLB2FI-r10",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "great product",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-01-05"
+    },
+    {
+     "id": "B000DLB2FI-r11",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Nice to have.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-01-02"
+    },
+    {
+     "id": "B000DLB2FI-r12",
+     "rating": 1,
+     "title": "One Star",
+     "text": "Did not work in my coffee Machine",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-08-24"
+    },
+    {
+     "id": "B000DLB2FI-r13",
+     "rating": 3,
+     "title": "... as it should but I've found similar products with better designs since purchasing this one",
+     "text": "Works as it should but I've found similar products with better designs since purchasing this one, i.e. one piece instead of three.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-07-17"
+    },
+    {
+     "id": "B000DLB2FI-r14",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Great product fast shipping",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-03-14"
+    },
+    {
+     "id": "B000DLB2FI-r15",
+     "rating": 4,
+     "title": "Not as easy as a K-Cup",
+     "text": "Not as easy as just putting in a K-Cup, but it allows you to use ground coffee or tea which is less expensive then the K-Cups.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-03-11"
+    },
+    {
+     "id": "B000DLB2FI-r16",
+     "rating": 5,
+     "title": "Great for tea",
+     "text": "Love this, I actually don't drink coffee but I do drink Mate and other loose leaf teas, organic non-coffee coffee and cacao beans. This is easy to clean and works well. I brew several cups a day and haven't had any problems. I would not put it in the dishwasher.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-02-21"
+    },
+    {
+     "id": "B000DLB2FI-r17",
+     "rating": 3,
+     "title": "Three Stars",
+     "text": "OK, but doesn't stop all coffee grounds from getting into your cup?",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-02-11"
+    },
+    {
+     "id": "B000DLB2FI-r18",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Good product. Pain to clean",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-01-05"
+    },
+    {
+     "id": "B000DLB2FI-r19",
+     "rating": 4,
+     "title": "Great product, but defeats the point of having a Keurig",
+     "text": "This little device works great for what it is, allowing you to use your own coffee in a Keurig machine. The downside is you have to clean it. The reason I bought a Keurig was the convenience of not cleaning and prepping the coffee maker. Just keep that in mind when you are purchasing it. It's made well and works perfectly.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2014-12-15"
+    },
+    {
+     "id": "B000DLB2FI-r20",
+     "rating": 3,
+     "title": "Careful that your Keurig Machine allows the use of this item.",
+     "text": "Unfortunately I have the Keurig 2.0 machine and it doesn't allow you to use this K-cup filter.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-11-24"
+    },
+    {
+     "id": "B000DLB2FI-r21",
+     "rating": 3,
+     "title": "Three Stars",
+     "text": "Works better than the brew and save, but the keurig still gets plugged easy",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-10-24"
+    },
+    {
+     "id": "B000DLB2FI-r22",
+     "rating": 4,
+     "title": "Great idea, messy to clean",
+     "text": "I have one of these along with several other types. This one is pretty godd, but you would have to have like 10 of these to brew several cups of coffee as the grinds are way to hot to clean out to make the next cup of coffee. I have had problems in the past with my brewer and the people at Keurig asked if I was using one of these. They made it sound as though if I was using one exclusively it could be causing a pressure issue with the unit. While I only use it occasionally for specialty flavors or brews that don't come in k-cups, I would say I am satisfied.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-05-26"
+    },
+    {
+     "id": "B000DLB2FI-r23",
+     "rating": 5,
+     "title": "A must have for your Keurig",
+     "text": "I am so glad I have this item. I so love the convenience of being able to use my own special blends when I want to. So far this has proved easy to use and clean. Highly recommend this product to keep on hand.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-02-21"
+    },
+    {
+     "id": "B000DLB2FI-r24",
+     "rating": 5,
+     "title": "Great with my Keurig",
+     "text": "This is a necessity to have with a Keurig K-cup drink maker. I have two of them... one to use for my coffee and one for my tea use. There are times that I like to use my loose white teas leaves to make a cup of tea... and I will use my coffee on with my Dunkin Donut Hazelnut coffee when I revert to my old favorite tasting coffee. So if you like to make your own flavors, I recommend having two of these items... one for coffee and one for your teas.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-02-06"
+    },
+    {
+     "id": "B000DLB2FI-r25",
+     "rating": 5,
+     "title": "Easy to use and saves you $$",
+     "text": "This product is easy to clean and can save you money by not buying Kcups. I highly recommend this especially when you like to ground your own coffee or drink specialty coffee",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-01-26"
+    },
+    {
+     "id": "B000DLB2FI-r26",
+     "rating": 5,
+     "title": "Gives you a second option",
+     "text": "With this you can use your own coffee. Makes your coffee into it's own K-cup. A little pricey but for what you save down the road its a smart buy. Did leave a slight bit of sediment in the bottom of my coffee cup.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2013-12-28"
+    },
+    {
+     "id": "B000DLB2FI-r27",
+     "rating": 1,
+     "title": "Cheaper reusable filters work MUCH better",
+     "text": "Don't waste your money on this filter. I thought that since it was made by Keurig, it would be the best one to use. It isn't. The cheaper plastic pods are much better. First, they do not require that you replace the pod holder; the holder that works with the standard K-cups works fine. Second, as others have noted, this filter is messy. It tends to overflow, which not only makes a mess but also puts grounds in the coffee. The smaller, cheaper filters do not have that problem. I'm throwing my Keuring reusable filter away.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2013-11-30"
+    },
+    {
+     "id": "B000DLB2FI-r28",
+     "rating": 4,
+     "title": "Interests the scientist in me: adventures in trial and error",
+     "text": "Firstly, the punchline: this is a supremely economical purchase. I have already saved A TON because I use my mini Keurig on the daily. However, it takes some maneuvering in order to obtain a sufficiently dark cup of coffee without any gritty bits.\n\nThe specifics: I have a mini-Keurig that I ADORE, potentially more than life itself. Potentially more than that, I like to save money, so I purchased this coffee filter after a friend of mine (equally addicted to coffee) recommended it. I thoroughly enjoyed the trial and error it required to get a solid cup of coffee, but perhaps there are less...",
+     "helpful": 6,
+     "verified": true,
+     "date": "2013-08-13"
+    },
+    {
+     "id": "B000DLB2FI-r29",
+     "rating": 5,
+     "title": "Love it! Also, a Tip for stronger brews!",
+     "text": "As the K-Cups I like stop being sold I have moved towards bagged coffee more. This has been perfect for that.\n\nI read a tip a few months ago for how to get stronger brews out of it and it definitely works. Take a used K-Cup and cut the top ring off, then put it inside the My K-Cup, and then the filter inside that. It definitely increases the brew strength!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2013-07-09"
+    },
+    {
+     "id": "B000DLB2FI-r30",
+     "rating": 4,
+     "title": "Good Filter",
+     "text": "Would have given this a 5 Star rating, but the item was not in the original manufacturers packaging, but in sealed plastic wrap...strange. I saw no imperfections in the product. Arrived ahead of schedule, and was reasonably priced.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2013-02-13"
+    },
+    {
+     "id": "B000DLB2FI-r31",
+     "rating": 1,
+     "title": "Worthless piece of junk - makes worthless dirty water",
+     "text": "How anyone can rate this piece of junk favorably is beyond me. Follow instructions, fill it up, pop it in and you'll get a dirty cup of water. The result is NOTHING like the pod produces (and there is a logical reason for this.) If you want to research various ways to spend oodle of your own time \"remodeling\" this worthless contraption, be my guest. The problem with this junk is that no thought went in to it. In order to compensate the process to produce equivalent-grade coffee as the purchased air-sealed pods, a better top seal design is required and likely a double or triple filtration wall...",
+     "helpful": 1,
+     "verified": false,
+     "date": "2012-11-04"
+    },
+    {
+     "id": "B000DLB2FI-r32",
+     "rating": 5,
+     "title": "fine mesh does the job!",
+     "text": "This filter does a great job for my loose leaf green tea. I've only had it for a week and love it! Hopefully it stands the test of time and is truly stainless (unlike grocery store filters).",
+     "helpful": 10,
+     "verified": false,
+     "date": "2011-10-03"
+    },
+    {
+     "id": "B000DLB2FI-r33",
+     "rating": 1,
+     "title": "mega crap",
+     "text": "It's ridiculous they even sell this product. The first time I used it, water went everywhere. The second time, same deal. I called the product hotline and they knew right away how to deal with it ... an annoying repositioning of a rubber component over the needle every time you switch between the k-cup and the \"my\" k-cup. So finally I manage to brew without getting water all over, but the coffee is insanely weak. Pretty undrinkable after all that effort and much wasted coffee.\n\nI read up on how to \"fix\" this by butchering a used K-cup, and will try that to get it to work. Honestly, it...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2011-01-18"
+    },
+    {
+     "id": "B000DLB2FI-r34",
+     "rating": 1,
+     "title": "Drinkable but doesn't compare.",
+     "text": "My wife wanted to try this using her regular Dunkin Donuts grounds.\n\nEasy to use, but very weak coffee. To get a drinkable cup, used two separate brewings in the smallest of the 3 sized cups. That means 2 scoops of coffee for one weak cup. Including the cleanings between the 2 brews and after. It would have been a lot easier to use a regular brewer.\n\nIf it wasn't included as a bonus in our purchase, we would have returned it.\n\nMy wife likes Caribou Daybreak from the Keuring. It's a weak but very drinkable cup of coffee.\n\nThumbs up for Keurig K Cups. Thumbs down for this contraption.",
+     "helpful": 1,
+     "verified": false,
+     "date": "2010-12-08"
+    },
+    {
+     "id": "B000DLB2FI-r35",
+     "rating": 2,
+     "title": "Disappointing at best.",
+     "text": "Part of the reason for our Keurig purchase was this item. We could get the reusable filter and not have to go through the waste of the k-cups. Sadly, this makes a sub-par cup of coffee. Not only is it tedious, you have to go through all kinds of extra steps that aren't part of the manufacturer's intended instructions to get it to make a decent cup of coffee. Most coffee comes out weak unless you put a used k-cup at the bottom of the thing before putting in the filter to slow the flow of the water. Plus, you gave to pack in a LOT of coffee to get a reasonable cup of coffee. Then, so it doesn't...",
+     "helpful": 1,
+     "verified": false,
+     "date": "2010-04-11"
+    },
+    {
+     "id": "B000DLB2FI-r36",
+     "rating": 2,
+     "title": "Don't waste your money",
+     "text": "So you spend good money to have a great cup of coffee? I did. . . well, don't waste money buying the My K-Cup Reusable Coffee Filter because you'll end up with a very watered down version of the fabulous coffee you COULD be having. I spent $15 on this and used it about 3 times. I kept thinking I was doing something wrong until I started reading more reviews and I'm not the only one who hates this thing.\n\nI haven't found a perfect solution yet (I DID, however, reuse one of my kcups this morning by rinsing it out, filling with my own coffee and covering w/a small piece of foil. . . and it was...",
+     "helpful": 2,
+     "verified": false,
+     "date": "2010-03-31"
+    }
+   ]
+  },
+  {
+   "id": "B00UXG4WR8",
+   "title": "everydrop by Whirlpool Ice and Water Refrigerator Filter 1, EDR1RXD1, Single-Pack , Purple",
+   "category": "Appliances",
+   "store": "EveryDrop by Whirlpool",
+   "price": 53.99,
+   "averageRating": 4.7,
+   "ratingCount": 90203,
+   "features": [
+    "Make sure this fits by entering your refrigerator model number.",
+    "Certified to fit these leading refrigerator brands: whirlpool, MAYTAG, KitchenAid, JENN-AIR and Amana.",
+    "Used in side-by-side, top freezer and bottom freezer refrigerators; Reduces Taste: Yes."
+   ],
+   "reviews": [
+    {
+     "id": "B00UXG4WR8-r01",
+     "rating": 4,
+     "title": "Works well (I think) but super expensive",
+     "text": "Works well enough (I think - hard to prove). Easy to install. Can't figure out 1/ why it's so expensive and 2/ why the price varies so much from month to month ($50-$100 each).",
+     "helpful": 1,
+     "verified": true,
+     "date": "2023-02-24"
+    },
+    {
+     "id": "B00UXG4WR8-r02",
+     "rating": 1,
+     "title": "why is the filter rated by time and not usage?",
+     "text": "I have 2 issues: rating based on a timeline, and the new cheaper plastic design securing cartridge into port. Although easy to install, I suspect that in 2-3 years the plastic closure door securing the water cartridge will break - and I will have an issue and unable to hold a cartridge in place.\n(2): since the refrigerator manufactured date shows March and I bought it in Oct., the water cartridge is now past its expiration date. Apparently KitchenAid is selling an outdated product!\nDoes this 'new' filter now require a change - as advised by the manufacturer?\nSOMETHING IS WRONG WITH THIS...",
+     "helpful": 0,
+     "verified": false,
+     "date": "2022-10-09"
+    },
+    {
+     "id": "B00UXG4WR8-r03",
+     "rating": 5,
+     "title": "Good product.",
+     "text": "Good product.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-09-26"
+    },
+    {
+     "id": "B00UXG4WR8-r04",
+     "rating": 5,
+     "title": "The only filter that significantly improves taste and reduces TDS",
+     "text": "On a quest for the best tasting water possible from a refrigerator, I decided to try out a few different filters with a TDS meter. I started with a 1/3 price filter and even after flushing gallons through, the water had visible specks and the TDS actually increased when going through the filter instead of decreasing.\n\nThis EveryDrop filter decreased my TDS by 50-100 ppm (depending on when I measure, not sure if it’s a meter inaccuracy or if my tap is just changing through the days) and the taste difference is astonishing compared to the other knockoff filters. I didn’t want to pay $50+ for...",
+     "helpful": 7,
+     "verified": true,
+     "date": "2022-08-17"
+    },
+    {
+     "id": "B00UXG4WR8-r05",
+     "rating": 3,
+     "title": "have to use it",
+     "text": "no real choice have to use it every six months. its like a subscription to keep your fridge working and cheapest place to get it its here.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-07-06"
+    },
+    {
+     "id": "B00UXG4WR8-r06",
+     "rating": 5,
+     "title": "Works like its supposed to",
+     "text": "All filters too expensive. Sad when you have to shop everywhere to save a dollar",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-04-26"
+    },
+    {
+     "id": "B00UXG4WR8-r07",
+     "rating": 3,
+     "title": "Easy to Install",
+     "text": "This is a good replacement filter that is really easy to replace. Doesn't change the taste of water at all.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-04-06"
+    },
+    {
+     "id": "B00UXG4WR8-r08",
+     "rating": 2,
+     "title": "It's great when it works, but the last two of these we've had have gone bad in under a month.",
+     "text": "We've purchased four of these from Amazon. The first had great flavor and flow the full 200 gallons/6 months.\n\nThe second started tasting horrid in under a month.\n\nThe third tasted fine but slowed to a trickle within a couple of weeks. It would say it took 70+oz to fill a 16oz glass.\n\nI'm returning the third one and have a fourth filter in — the third in less than two months. If it doesn't last, I'm switching to Kenwood coz this is ridiculous.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-03-12"
+    },
+    {
+     "id": "B00UXG4WR8-r09",
+     "rating": 1,
+     "title": "Garbage filters",
+     "text": "I have been through 2 of these in 4 months because of flow problems, it flows fine, then a month and a half down the road it trickles out of the dispenser, thr first time it happened, I figured it was a defect, then it happened again with another one. The original one I had in there when I first got the fridge lasted six months, it was the Whirlpool brand filter, not everydrop. What a waste of money with these.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-03-09"
+    },
+    {
+     "id": "B00UXG4WR8-r10",
+     "rating": 5,
+     "title": "This product always works for my constipation!",
+     "text": "This medication always works.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-02-24"
+    },
+    {
+     "id": "B00UXG4WR8-r11",
+     "rating": 5,
+     "title": "Works perfectly",
+     "text": "Just what I needed for my Kitchen Aid refrigerator.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-01-02"
+    },
+    {
+     "id": "B00UXG4WR8-r12",
+     "rating": 5,
+     "title": "Fresh tasting water!",
+     "text": "Easy to replace even though I’m not very mechanical. Did it by myself. Great value: water tastes very fresh, filter lasts a long time. We use it everyday.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-12-23"
+    },
+    {
+     "id": "B00UXG4WR8-r13",
+     "rating": 5,
+     "title": "Easy setup and works!",
+     "text": "I love how easy this filter replacement is! It takes only a few moments with almost no clean up!! Very happy with the purchase!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-08-16"
+    },
+    {
+     "id": "B00UXG4WR8-r14",
+     "rating": 2,
+     "title": "Defective filter",
+     "text": "I threw it away! The lady who I talked to told me it was not necessary to return it. What do I do now? It was supposed to last for a few months and only lasted a month and a half and had to bring a repair man to fix my refrigerator as the water dispenser got plugged.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-07-10"
+    },
+    {
+     "id": "B00UXG4WR8-r15",
+     "rating": 5,
+     "title": "Excellent Quality!",
+     "text": "We replace this regularly and we never waste our money on single use plastic bottles",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-01-27"
+    },
+    {
+     "id": "B00UXG4WR8-r16",
+     "rating": 1,
+     "title": "Should have ordered through Whirlpool!!",
+     "text": "The filter is supposed to be replaced every 6 months, but the one I purchased only lasted 3 months before my water dispenser stopped working. It would only spit water out and every 30-60 minutes made a loud repetitive noise. When I googled refrigerator troubleshooting, one possibility was a plugged filter. I decided to remove the filter and test the water dispenser. The dispenser works again and the fridge hasn't made any obnoxious noise since. Unfortunately, I can't return it to Amazon, returns closed for this item 1 month after purchase :(",
+     "helpful": 2,
+     "verified": true,
+     "date": "2020-08-11"
+    },
+    {
+     "id": "B00UXG4WR8-r17",
+     "rating": 5,
+     "title": "Would buy again",
+     "text": "Perfect replacement filter",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-07-16"
+    },
+    {
+     "id": "B00UXG4WR8-r18",
+     "rating": 5,
+     "title": "Brand name does do better but at a cost",
+     "text": "These brand name filters cost more, but you will see fewer carbon particles in the first (discarded) gallons, and the bubbles and grit clear up faster. So probably worth the cost, but it adds up to a lot every six months.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-06-05"
+    },
+    {
+     "id": "B00UXG4WR8-r19",
+     "rating": 3,
+     "title": "Expensive!!!",
+     "text": "The filter works fine. But there some things you need to know. As the filter ages, the water taste quality drops off and the water starts to smell like it did before filtering (in Florida with hard water). My problem with the product is its to darn expensive for what you get!!! Lets face it, common materials used: plastic, carbon crystals, and fine sand does not justify the cost. The filter probably cost them no more than $3.50 to make. I have to find an alternative from one of their competitors.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2020-04-18"
+    },
+    {
+     "id": "B00UXG4WR8-r20",
+     "rating": 1,
+     "title": "Causing my water line to stop working",
+     "text": "This is the same filter we have always used, but the one we just got a few weeks ago is causing out water dispenser to not work. We have to remove the filter and shake it in order for the line to work again. (No, it isn’t freezing up.). Bummer because these things are pricey!!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-03-03"
+    },
+    {
+     "id": "B00UXG4WR8-r21",
+     "rating": 4,
+     "title": "Fit well, however",
+     "text": "Could most likely get it cheaper at Home Depot; if go w/off brand",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-01-07"
+    },
+    {
+     "id": "B00UXG4WR8-r22",
+     "rating": 5,
+     "title": "It works great for our refrigerator .",
+     "text": "It works great for our refrigerator { a bit pricey } but it costs more at the store.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-12-31"
+    },
+    {
+     "id": "B00UXG4WR8-r23",
+     "rating": 5,
+     "title": "WONDERFUL-TASTING WATER!",
+     "text": "We purchased this and loved it! Then, we tried to save a few bucks by buying a generic filter. The water treated awful. We only used it for a couple days until we could order another one of these. Sounds crazy, but I miss the taste of my water when I'm traveling. I buy bottled spring water because it's the only thing that comes close as far as taste.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-12-06"
+    },
+    {
+     "id": "B00UXG4WR8-r24",
+     "rating": 5,
+     "title": "Worked well",
+     "text": "Was hard to find what I needed, but found the right filter and was delivered quick.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-10-06"
+    },
+    {
+     "id": "B00UXG4WR8-r25",
+     "rating": 5,
+     "title": "Easy to use!",
+     "text": "Easy to install and cheaper than buying from Whirlpool.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-05-21"
+    },
+    {
+     "id": "B00UXG4WR8-r26",
+     "rating": 5,
+     "title": "Grest deal",
+     "text": "I love how great tasting the water is after i changed the filter",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-04-27"
+    },
+    {
+     "id": "B00UXG4WR8-r27",
+     "rating": 3,
+     "title": "So So",
+     "text": "Didn't like it.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-03-24"
+    },
+    {
+     "id": "B00UXG4WR8-r28",
+     "rating": 4,
+     "title": "Expensive but necessary",
+     "text": "Expensive and needs to be replaced every 6 months. There needs to be a cheaper version.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-12-30"
+    },
+    {
+     "id": "B00UXG4WR8-r29",
+     "rating": 4,
+     "title": "As advertised!",
+     "text": "Filters water as advertised.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-08-26"
+    },
+    {
+     "id": "B00UXG4WR8-r30",
+     "rating": 1,
+     "title": "Black junk comes out of filter",
+     "text": "Evidently, this is an activated carbon filter and improperly constructed. After just a couple of months use, I get black globs coming out and stopping up the refrigerator dispenser nozzle. Will never buy again.",
+     "helpful": 8,
+     "verified": true,
+     "date": "2018-08-14"
+    },
+    {
+     "id": "B00UXG4WR8-r31",
+     "rating": 5,
+     "title": "So far so good! Have been using \"off brand\" filters and all ...",
+     "text": "So far so good! Have been using \"off brand\" filters and all were giving me errors when installed. So far EveryDrop has flawlessly worked, no drips, no errors. Will stick to this from now on...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-03-14"
+    },
+    {
+     "id": "B00UXG4WR8-r32",
+     "rating": 3,
+     "title": "Great product, but the cost is up there",
+     "text": "Great product,but the cost is up there. In six years of buying filter would have payed over half of the cost of the refrigerator.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-11-03"
+    },
+    {
+     "id": "B00UXG4WR8-r33",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "None",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-10-28"
+    },
+    {
+     "id": "B00UXG4WR8-r34",
+     "rating": 1,
+     "title": "Not happy.",
+     "text": "They said it would fit all whirlpool refrigerators. It didn't fit mine. When I emailed them about the problem, no response.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2017-08-23"
+    },
+    {
+     "id": "B00UXG4WR8-r35",
+     "rating": 1,
+     "title": "Good filter but ridiculous price",
+     "text": "The filter is fine. The price is ridiculous. This is the first replacement I have bought for this refrigerator. I'll be buying a generic the next time for a third of the cost.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2017-07-17"
+    },
+    {
+     "id": "B00UXG4WR8-r36",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Just the filter I needed for my refrigerator.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-07-12"
+    }
+   ]
+  },
+  {
+   "id": "B08X9LB1WC",
+   "title": "GermGuardian Guardian Technologies GG10002PK GG1000 Pluggable UV-C Sanitizer and Deodorizer,Kills Germs,Freshens Air and Reduces Odors from Pets,Smoke,Mold,Cooking and Laundry,2-Pack",
+   "category": "Health & Personal Care",
+   "store": "GermGuardian",
+   "price": 59.88,
+   "averageRating": 4.4,
+   "ratingCount": 12277,
+   "features": [
+    "Provides cleaner air: Provides cleaner air using the power of UV C light technology, it provides cleaner and fresher air in your home",
+    "Helps Reduce odors: Helps reduce household odors caused by bacteria, pets, even from the diaper pail in your nursery",
+    "Fights Germs: UV C light technology works with Titanium Dioxide to reduce airborne bacteria, viruses, germs and mold spores Carb Compliant",
+    "Compact: sanitizer can be plugged into any wall socket and rotates to fit easily into tight spaces",
+    "Filter Free: There are no filters and only a single UV C light bulb (model LB1000) needs to be replaced every six to eight months depending on use IMPORTANT: Use GENUINE Guardian Technologies..."
+   ],
+   "reviews": [
+    {
+     "id": "B08X9LB1WC-r01",
+     "rating": 1,
+     "title": "Not Effective",
+     "text": "I have not noticed any difference in any room I have used this in. What odor that was already present remains the same.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2021-01-26"
+    },
+    {
+     "id": "B08X9LB1WC-r02",
+     "rating": 3,
+     "title": "Disappointed",
+     "text": "A little disappointed. I have another air purifier by the manufacturer and it works great so I thought this would be perfect for the laundry/litter box room. It was great for size and didn’t scare the kittens. But it didn’t do much for the odor.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2020-11-23"
+    },
+    {
+     "id": "B08X9LB1WC-r03",
+     "rating": 5,
+     "title": "Works great.",
+     "text": "Bought this for the bathroom that houses the cat litter box. Works awesome and we don’t even notice the smell of the litter box.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-11-05"
+    },
+    {
+     "id": "B08X9LB1WC-r04",
+     "rating": 5,
+     "title": "Easy to use and travel with",
+     "text": "Took this on a trip I was taking. Had it running the whole time I was in my hotel room. It worked great.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-10-06"
+    },
+    {
+     "id": "B08X9LB1WC-r05",
+     "rating": 1,
+     "title": "As loud as a jet engine",
+     "text": "This is ridiculously lout. Do much do that it is unussble",
+     "helpful": 1,
+     "verified": true,
+     "date": "2019-11-25"
+    },
+    {
+     "id": "B08X9LB1WC-r06",
+     "rating": 3,
+     "title": "seems legit",
+     "text": "it is pretty loud and the light is bright. i have this in my bathroom which is connected to my room. my roommate ended up getting sick and i have yet to catch her cold.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2019-11-20"
+    },
+    {
+     "id": "B08X9LB1WC-r07",
+     "rating": 5,
+     "title": "Reusable cost effective air purifier",
+     "text": "I have a dog and live in an area with high pollen - I've had these for 3 years and replaced the bulbs periodically. In my house my allergies are not an issue. I have 3 of these in the areas of the house that are most occupied - living room and bedrooms - The noise doesn't stop me from sleeping - it's white noise - I knew there was an issue when one of them started making louder noises. I replaced the bulb and the noise was gone. These IMO are effective - I also have one at work. I brought these from my town home that had smaller rooms - I'm now in a house with bigger rooms - still seems to...",
+     "helpful": 6,
+     "verified": true,
+     "date": "2019-11-04"
+    },
+    {
+     "id": "B08X9LB1WC-r08",
+     "rating": 5,
+     "title": "Great",
+     "text": "Works great",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-10-10"
+    },
+    {
+     "id": "B08X9LB1WC-r09",
+     "rating": 4,
+     "title": "Good purifier",
+     "text": "I bought two of these, one for a bathroom that doubles as a guest bathroom and the other for the laundry room where we keep the cat box. Both have done a good job at freshening the air. The cat box odor has been significantly reduced. My cat did want to remind everyone that it is not an excuse for not cleaning the litter. The downside is the noise of the fan. It is noticeable, even when passing by the bathroom. I would not recommend it for a small office or the bedroom of a light sleeper.",
+     "helpful": 30,
+     "verified": true,
+     "date": "2019-09-09"
+    },
+    {
+     "id": "B08X9LB1WC-r10",
+     "rating": 3,
+     "title": "Doesn't help much",
+     "text": "For a California closet",
+     "helpful": 2,
+     "verified": true,
+     "date": "2019-08-03"
+    },
+    {
+     "id": "B08X9LB1WC-r11",
+     "rating": 5,
+     "title": "I'm only guessing this stuff because I never bought the thing, but I'm sure it's good quality",
+     "text": "I was amazed at it's performance, but I decided not to buy it instead something else, no biggy",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-05-16"
+    },
+    {
+     "id": "B08X9LB1WC-r12",
+     "rating": 3,
+     "title": "Noisy fan",
+     "text": "Bought this for our mud room to help eliminate the smoke odor left by the previous owner of our home who smoked in the garage (we coated the inside of the garage walls with two coats of Killz to mitigate the odor in there and it worked). While it did help to reduce the faint smell when you fist walked into the house from the garage, it did not eliminate it completely. And the noise the fan made while it was running could be heard in the adjoining kitchen and dining area, which we we found annoying. We returned this item for those reasons.",
+     "helpful": 3,
+     "verified": true,
+     "date": "2019-05-06"
+    },
+    {
+     "id": "B08X9LB1WC-r13",
+     "rating": 5,
+     "title": "Works",
+     "text": "Works well",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-01-07"
+    },
+    {
+     "id": "B08X9LB1WC-r14",
+     "rating": 1,
+     "title": "Did not work. Don't waste your money.",
+     "text": "So disappointed. Plugged it in, light was orange and it ran for maybe 5 min. Then nothing.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2018-11-14"
+    },
+    {
+     "id": "B08X9LB1WC-r15",
+     "rating": 5,
+     "title": "Soothing and air feels cleaner",
+     "text": "I am a cat owner and i have had this a few days in my bedroom, I feel the air seems cleaner, the light is like a dim night light not disruptive to sleep but the fan ( for lack of better term) is so faint and so soothing I think I sleep better due to this...a very faint white noise I love it!!",
+     "helpful": 1,
+     "verified": true,
+     "date": "2018-01-27"
+    },
+    {
+     "id": "B08X9LB1WC-r16",
+     "rating": 5,
+     "title": "Efficient!",
+     "text": "Very efficient item! I literally plugged it in and by the next day I had no odors coming from the cat box and have not since!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-12-29"
+    },
+    {
+     "id": "B08X9LB1WC-r17",
+     "rating": 5,
+     "title": "Keeps On Ticking....",
+     "text": "This is one long-lasting unit! It has taken on some small room issues - VOCs, other odors - and puts out a very, very insignificant green light. I've used it in powder rooms and, most recently, a college student's bedroom that has accumulated dirty laundry. Very pleased with this purchase and am about to buy another one.\n\nI've tried several negative-ion generators, some with / without fans, some ozone generators, etc., for several years and have found that those with filters/fans tend to die after a few years of constant use, even with filter maintenance. The fans of these units (not the...",
+     "helpful": 3,
+     "verified": true,
+     "date": "2017-12-12"
+    },
+    {
+     "id": "B08X9LB1WC-r18",
+     "rating": 1,
+     "title": "NOOOOOOO",
+     "text": "SO LOUD. Can't even use it. It makes a horrible high-pitched frequency sound 24/7.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-11-27"
+    },
+    {
+     "id": "B08X9LB1WC-r19",
+     "rating": 2,
+     "title": "First thing first, don't believe the \"whisper quiet\" claim ...",
+     "text": "First thing first, don't believe the \"whisper quiet\" claim, I can hear the whirling noise from its fan 20 feet away.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2017-04-10"
+    },
+    {
+     "id": "B08X9LB1WC-r20",
+     "rating": 5,
+     "title": "We love it because it eliminates the order in the bathroom",
+     "text": "It's been 3 months. We love it because it eliminates the order in the bathroom. We run it everyday non stop without problems.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-03-27"
+    },
+    {
+     "id": "B08X9LB1WC-r21",
+     "rating": 4,
+     "title": "A little loud but does a great job in the bathroom where the litter box is",
+     "text": "A little loud but does a great job in the bathroom where the litter box is. Would deff buy another one.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-03-13"
+    },
+    {
+     "id": "B08X9LB1WC-r22",
+     "rating": 1,
+     "title": "Extremely loud",
+     "text": "These are very loud. I can't even use them in the rooms. Wish I had never purchased.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2016-12-30"
+    },
+    {
+     "id": "B08X9LB1WC-r23",
+     "rating": 4,
+     "title": "Works for cat litter odor control",
+     "text": "Definite cat litter odor control with one unit in a 150 sq ft room in a multi (and I mean multi) cat household. Several different air filters have been tried in the past and eventually abandoned due to messy maintenance, costly replacement filters, and dubious final air quality. But something had to be tried with new additions to an already multi-cat home. It's not instantaneous, but removed odors within a few hours and continues to knock out litter odors. It is a bit noisy considering its size - I wouldn't want it in the bedroom - or it would get 5 stars.",
+     "helpful": 99,
+     "verified": true,
+     "date": "2016-12-27"
+    },
+    {
+     "id": "B08X9LB1WC-r24",
+     "rating": 5,
+     "title": "Great UV light.",
+     "text": "Love this little thing. I had a moldy smell in my bathroom. Getting ready to renovate but until then bought this to help with smell and toxins. After about 3 days the smell was completely gone. Amazing. Quiet little fan which is not annoying.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-11-16"
+    },
+    {
+     "id": "B08X9LB1WC-r25",
+     "rating": 4,
+     "title": "Not so quiet, but does the job well!",
+     "text": "We have a puppy and I unfortunately am sensitive to smells. So after getting him, I shortly went online to research anything that will help with the smell. The glad and air wick plugins made the house smell nice but it ddidn't purify the air. This little gadget does. At first like other reviewers said, you don't really notice a difference until you leave it unplugged for a day. I gave it four stars only because the fan sounds so loud and can't leave it in the bedroom, but GermGuardian has become my new favorite brand amd will be buying their other versions for my other rooms.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-11-05"
+    },
+    {
+     "id": "B08X9LB1WC-r26",
+     "rating": 1,
+     "title": "One Star",
+     "text": "I didn't notice any difference with this",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-02-04"
+    },
+    {
+     "id": "B08X9LB1WC-r27",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Amazing. Plugged in right by the cat litter, amazing.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-12-17"
+    },
+    {
+     "id": "B08X9LB1WC-r28",
+     "rating": 5,
+     "title": "aaa",
+     "text": "use them all the time",
+     "helpful": 1,
+     "verified": true,
+     "date": "2015-08-03"
+    },
+    {
+     "id": "B08X9LB1WC-r29",
+     "rating": 5,
+     "title": "I love it. The air smells fresh and clean",
+     "text": "I bought one of these for each of the bathrooms and the hallway leading to my boys bedroom. I love it. The air smells fresh and clean, allergies are decreased for my daughter and it is just one more line of defense that I have against stink and allergies and germs.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2015-07-02"
+    },
+    {
+     "id": "B08X9LB1WC-r30",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "Good",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-02-21"
+    },
+    {
+     "id": "B08X9LB1WC-r31",
+     "rating": 5,
+     "title": "Hell yes to this product!!!",
+     "text": "This does wonders for its size! My bf and I both have extremely bad allergies, especially during season changes. This helped us to get amazing sleep without stuffed noses ever since I got it! It takes about a day to sanitize the air (I have it in an 15x10 room), ALSO my guinea pigs were have allergy problems but after about a week of having this in my room (the guinea pigs cage is in myroom) their allergies cleared up and saved me from a huge pricey vet bill! I'll be buying another soon for my cat room!",
+     "helpful": 1,
+     "verified": true,
+     "date": "2014-11-23"
+    },
+    {
+     "id": "B08X9LB1WC-r32",
+     "rating": 3,
+     "title": "Odor reducing didn't last",
+     "text": "*Review after one week of use: had some doubts that this would work as well as stated for the incredible task at hand - a laundry room that is the nighttime spot for 3 dogs. Every morning we open the door and gasp at the horror of the stench. A good thorough mopping might clean the floor but the air is rank with stinky dog that no aerosol air freshener can conquer. Plugged this in as soon as it arrived and within an hour, it was pleasant. Even when the pack comes in wet, it has made a big difference. Now to see how long it lasts.\n\n***UPDATE\n After a month, the dogs are winning. It no longer...",
+     "helpful": 6,
+     "verified": true,
+     "date": "2014-10-14"
+    },
+    {
+     "id": "B08X9LB1WC-r33",
+     "rating": 1,
+     "title": "Wouldn't buy another....",
+     "text": "Worked the first day but now it does not work very good. Kind of just there....wouldn't buy another.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-09-03"
+    },
+    {
+     "id": "B08X9LB1WC-r34",
+     "rating": 4,
+     "title": "Perfect for my laundry room!",
+     "text": "My laundry room has developed a weird smell. Don't know why since I can neither find a leak or see evidence of mold but I placed this in the outlet and the smell has been greatly reduced over time. My laundry room is small and it has a slight hum almost like the sound of my \"silent\" dishwasher. No where near as noisy as my dehumidifier so the noise issue I've seen mentioned is all relative I guess. The product arrived in perfect condition so I guess it's only 4 out of 5 stars because it wasn't the miracle fresh air smell I deluded myself into expecting. Which is kind of silly to expect but...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2013-12-16"
+    },
+    {
+     "id": "B08X9LB1WC-r35",
+     "rating": 4,
+     "title": "I have these in my kids room.",
+     "text": "I have a 6mo old and a 3yr old, and have one of these germguardian sanitizers in each of their rooms. We hardly every get sick, I would like to think these sanitizers play a part in that. They make just enough noise to act as a noisemaker, as well as put off just enough light to act as a night light (very dim one). They seem to do a decent deal for removing odor (baby diapers) from their rooms.\n\nI have had one of these sanitizers in my older kids room for about a year and half and it is still working great. Had to replace the bulb once. I got a really good deal on the ones I bought, on...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2013-04-16"
+    },
+    {
+     "id": "B08X9LB1WC-r36",
+     "rating": 2,
+     "title": "ehhh",
+     "text": "I really can't tell any difference and it is noisy. I bought it for litter box smell. I really cannot tell any difference.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2013-01-13"
+    }
+   ]
+  },
+  {
+   "id": "B01CKMP406",
+   "title": "Purple Back Cushion | Pressure Reducing Grid Designed for Ultimate Comfort | Designed for Chairs, Gaming, and Travel | Made in The USA",
+   "category": "Health & Personal Care",
+   "store": "Purple",
+   "price": 59.0,
+   "averageRating": 4.3,
+   "ratingCount": 1334,
+   "features": [
+    "92% Polyester Fiber, 8% Spandex Fiber",
+    "PERFECT LUMBAR SUPPORT: Made from 100% Grid that's been molded to perfectly fit the contour of the lower back.",
+    "KEEP IT IN PLACE: Includes a cushion cover with securing strap.",
+    "NO PRESSURE SUPPORT: The Grid conforms to your spine while providing plenty of posture support.",
+    "COOL COMFORT: Hundreds of air channels paired with a temperature-neutral material mean you're not stuck with a sweaty back."
+   ],
+   "reviews": [
+    {
+     "id": "B01CKMP406-r01",
+     "rating": 5,
+     "title": "Great Support",
+     "text": "The support this cushion has is stellar.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2023-01-26"
+    },
+    {
+     "id": "B01CKMP406-r02",
+     "rating": 5,
+     "title": "Comfortable so far",
+     "text": "The cushion has allowed me more comfort driving longer distances. Still not perfect but it definitely helps for drives lasting longer than an hour.\nIt’s a bit of a problem that I can’t leave it in the car when the temperature in the car is over 105 degrees.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2022-12-31"
+    },
+    {
+     "id": "B01CKMP406-r03",
+     "rating": 5,
+     "title": "its a winner c best ever",
+     "text": "cant feel pain on bum",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-12-04"
+    },
+    {
+     "id": "B01CKMP406-r04",
+     "rating": 3,
+     "title": "If you weigh more then 350 lbs this is not for you.",
+     "text": "If you weigh more then 350 lbs this purple does not support you.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-09-17"
+    },
+    {
+     "id": "B01CKMP406-r05",
+     "rating": 4,
+     "title": "Wish it was thicker",
+     "text": "My husband thought it would be softer. It can’t be thicker or your head will touch the headliner. I like it and think it does what we wanted.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-11-03"
+    },
+    {
+     "id": "B01CKMP406-r06",
+     "rating": 5,
+     "title": "No ass",
+     "text": "This purple pad is awesome. I have multiple sclerosis so I can't walk and I have to set for extended periods of time and this pad keeps keeps me from getting scabs on my tailbone which could be a bad thing wears out I'll definitely buy another one. It is so comfortable to set on.",
+     "helpful": 3,
+     "verified": true,
+     "date": "2021-10-20"
+    },
+    {
+     "id": "B01CKMP406-r07",
+     "rating": 1,
+     "title": "Disappointing",
+     "text": "Too bulky, too heavy, too awkward for a normal usage, and too expensive.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2021-09-09"
+    },
+    {
+     "id": "B01CKMP406-r08",
+     "rating": 5,
+     "title": "Sat too high",
+     "text": "This thing was amazing. It's kinda like sitting on a block of super firm jello. Driving a bus I only ever touched my seat when going over a big bump. Unfortunately I was sitting up high to be comfortable with my knees. Even after letting all the air out of my seats shock absorber I was still to high up. So i had to return it.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2021-09-03"
+    },
+    {
+     "id": "B01CKMP406-r09",
+     "rating": 1,
+     "title": "Waste of money",
+     "text": "This pillow doesn't even sit right on the back of your chair it flops over like jelly no support whatsoever",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-08-03"
+    },
+    {
+     "id": "B01CKMP406-r10",
+     "rating": 3,
+     "title": "How big is your coxyx?",
+     "text": "I use this in my wheelchair. The relief for your costs is way too big. My whole rear fits in it. It goes halfway across the cushion. This material is already sympathetic to the coxyx. The relief cut loses comfort because it is too thin in that area. I would buy another one if they sell it without the relief or indentation.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2021-06-30"
+    },
+    {
+     "id": "B01CKMP406-r11",
+     "rating": 4,
+     "title": "Works well",
+     "text": "I am a big guy with arthritis in my hip. Read a few reviews that said this cushion helped and it did. My hip pain from standing up is minimal.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-05-13"
+    },
+    {
+     "id": "B01CKMP406-r12",
+     "rating": 3,
+     "title": "IMPOSSIBLE to mount",
+     "text": "I purchased directly from purple. Fantastic lumbar support ruined by a it’s mounting solution. The single strap makes it IMPOSSIBLE to mount to any chair in the proper position. It needs a top and bottom strap, or better yet, a tightly woven wide elastic band to slip over a chair back. As it is, the single strap is too long, does not stay tight whatsoever, and basically just dangles the back support in an unusable spot. You can place it where you need it, but the second you make a micro adjustment, it falls out of place. Frustrating, and now I have to continue my search.",
+     "helpful": 1,
+     "verified": false,
+     "date": "2021-03-16"
+    },
+    {
+     "id": "B01CKMP406-r13",
+     "rating": 2,
+     "title": "Poor",
+     "text": "Not comfortable, hard to sit on and cost more then it's worth. Poor choice",
+     "helpful": 2,
+     "verified": true,
+     "date": "2021-01-02"
+    },
+    {
+     "id": "B01CKMP406-r14",
+     "rating": 3,
+     "title": "Thickness",
+     "text": "I would have given a higher score if the cushion has more thickness...I am in a wheelchair most of my day, so thickness would up your star rating for comfort and pain relief too. Perhaps this will help others in similar circumstances.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2020-11-09"
+    },
+    {
+     "id": "B01CKMP406-r15",
+     "rating": 3,
+     "title": "Meh....it's OK.",
+     "text": "I think I had set my expectations a bit too high. Considering the cost and the thickness, I imagined I would be in comfort dreamland. It's comfortable, but not more so than others that were much less expensive. I would opt for the least expensive purple cushion, I think you will obtain similar results to this one.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2020-07-15"
+    },
+    {
+     "id": "B01CKMP406-r16",
+     "rating": 1,
+     "title": "Small and not useful for larger folks",
+     "text": "This 18\" x 16\" x 2\" cushion is smaller than my standard office chair's seat.\nI am a larger man. At 280 pounds, this cushion flattens under my weight, making it useless.\nThe price is horrendous considering the small size, materials, and not being as supportive as promised.\nMy considerably smaller spouse tested the cushion for a few days and found that it moves around too much and caused her more back pain. It is being returned.",
+     "helpful": 12,
+     "verified": true,
+     "date": "2020-06-23"
+    },
+    {
+     "id": "B01CKMP406-r17",
+     "rating": 2,
+     "title": "Too large and too hard",
+     "text": "I bought this because I have arthritis and my tailbone hurts after a short time in any chair. I was hoping for pressure relief, but this is so hard my backside hurts just the same. Also, it's very large. I was hoping that a pillow large enough to cover any chair would be a plus, but it has hard square sides that dig into my legs. And, it's too high. I find I can't sit all the way back in the chair and don't get any back support because of the size of this pillow.\n\nI'm glad I tried out the pillow so now I can stop thinking about buying the bed. Now, I have to figure out how to return this...",
+     "helpful": 7,
+     "verified": true,
+     "date": "2019-08-07"
+    },
+    {
+     "id": "B01CKMP406-r18",
+     "rating": 4,
+     "title": "Works but not perfect",
+     "text": "Use it in my office chair and is very comfortable except for the front edge which is under my upper legs. This edge tends to be a little hard and puts pressure on the back of my legs.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-07-27"
+    },
+    {
+     "id": "B01CKMP406-r19",
+     "rating": 2,
+     "title": "Didn't work for us!",
+     "text": "A member of family has severe spinal stenosis and I thought this would be perfect for taking pressure off her bottom and lower back. However, she says it's hard and she can feel the honeycomb ridges; it's not comfortable at all for her.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2019-06-26"
+    },
+    {
+     "id": "B01CKMP406-r20",
+     "rating": 2,
+     "title": "Not Worth It",
+     "text": "Unless you strap it to a chair, the back pillow will not stay up on its own, too flaccid. Do not recommend this product for lumbar support; it only cushions",
+     "helpful": 1,
+     "verified": true,
+     "date": "2019-04-04"
+    },
+    {
+     "id": "B01CKMP406-r21",
+     "rating": 5,
+     "title": "Makes long distance car travel much more bearable for me",
+     "text": "Super comfortable. Makes traveling long distances in the vehicle much less painful for my hips and sacroiliac joints. I love it. My husband tried the cushion and enjoyed it so much that he wanted one. Now he loves his, too.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-11-12"
+    },
+    {
+     "id": "B01CKMP406-r22",
+     "rating": 4,
+     "title": "Comfortable, but could be improved.",
+     "text": "I like this seat cushion. It feels better than the old one I was using since I sit all day at work.\nHowever, like others have said, the edge is not tapered and you can feel it under your thighs. So you either have to sit really far up or have this weird cutting feeling behind your legs all day. I have kept moving it every day and I think I have finally found the best position for it.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-10-23"
+    },
+    {
+     "id": "B01CKMP406-r23",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Very comfortable.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-04-28"
+    },
+    {
+     "id": "B01CKMP406-r24",
+     "rating": 5,
+     "title": "Cushion eases sciatica pain.",
+     "text": "The cushion has made a big difference in my comfort while traveling in the car. I also use it at my desk with great results.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-11-28"
+    },
+    {
+     "id": "B01CKMP406-r25",
+     "rating": 5,
+     "title": "BEST BACK PILLOW",
+     "text": "OH MY GOSH.... THIS IS SO COMFORTABLE!!! My back is so happy...thank you!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-11-28"
+    },
+    {
+     "id": "B01CKMP406-r26",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "It is amazingly comfortable!!! Like that it has its own cover.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-11-13"
+    },
+    {
+     "id": "B01CKMP406-r27",
+     "rating": 4,
+     "title": "So far so good :-)",
+     "text": "I have not taken it on a road trip yet but I did sit on it for a while. So far I like it. Testing it out next week on the road cause that is why I got it in the first place.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-08-17"
+    },
+    {
+     "id": "B01CKMP406-r28",
+     "rating": 5,
+     "title": "A little hard to get used to, but it ...",
+     "text": "A little hard to get used to, but it doesn't move on my wooden seat. I am still shifting to alleviate pressure, but not as much as on a regular cushion.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-08-09"
+    },
+    {
+     "id": "B01CKMP406-r29",
+     "rating": 1,
+     "title": "This is the most uncomfortable seat cushion ever!!!",
+     "text": "I had a fracture on my tailbone 1.5 years ago and was fine if I use extra seat cushion, I bought this due to good reviews and I'm thinking for its price of $79.99, maybe it's worth it; Boy I was wrong, it was very uncomfortable and sitting on this cushion really hurts my derrière, when it's not hurting to start with! I do not recommend this, it is very heavy, excruciating to use on your bum, and expensive. Thumbs down.",
+     "helpful": 1,
+     "verified": false,
+     "date": "2016-12-06"
+    },
+    {
+     "id": "B01CKMP406-r30",
+     "rating": 5,
+     "title": "Excellent cushion that came with my purple queen sized bed.",
+     "text": "This cushion is great and is made out of the same great material developed by Purple for their Purple Bed. I recommend their cushion as much as I recommend their bed.\n\nThis cushion measures 18\"x16\". It is perfect for smaller chairs in the kitchen or smaller computer chairs. I personally am using mine in my car (Dodge Durango) for comfort. I find that is is quite comfortable but I wish it was a little bit bigger. I would recommend if you are using this for a bigger computer chair or vehicle seat, get the cushion that is the next size up which would be The Ultimate Purple Cushion.\n\nDimensions...",
+     "helpful": 6,
+     "verified": false,
+     "date": "2016-10-14"
+    },
+    {
+     "id": "B01CKMP406-r31",
+     "rating": 2,
+     "title": "Not Comfortable",
+     "text": "Well the raw egg may survive but you won't be comfortable.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2016-09-13"
+    },
+    {
+     "id": "B01CKMP406-r32",
+     "rating": 5,
+     "title": "Easily portable, helps with muscle and nerve pain immediately.",
+     "text": "Paired this with the Double Cushion - marvelous to help with muscle and nerve pain. Noticed a difference in my office chair immediately. Easily portable in nice cover with handles.",
+     "helpful": 3,
+     "verified": true,
+     "date": "2016-07-10"
+    },
+    {
+     "id": "B01CKMP406-r33",
+     "rating": 5,
+     "title": "Happy With This Comfortable Cushion!!",
+     "text": "I sit all day long in my work as a radiology transcriptionist. I have padded my chair with blankets and all kinds of things to try to make it more comfortable, with some improvement, but not perfect. I bought this and am very happy with it. It does two things, one of which I did not expect, but appreciate. First, it is comfortable, and that is what I was aiming for. Unexpectedly, it raises up the level of my seat just a little bit, which makes it higher than its highest setting, and for me this is good. Might not work for everyone, but my legs are long and to be able to bend my knees fully...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-06-22"
+    },
+    {
+     "id": "B01CKMP406-r34",
+     "rating": 4,
+     "title": "The cushion material does the job well, but the ...",
+     "text": "The cushion material does the job well, but the edges need some work...as the cushion compresses the edges dig into your legs a bit over time. If they were tapered, this might be a non-issue...perhaps you could trim them yourself.",
+     "helpful": 3,
+     "verified": true,
+     "date": "2016-06-04"
+    },
+    {
+     "id": "B01CKMP406-r35",
+     "rating": 5,
+     "title": ") I would love to buy the bed but it's expensive",
+     "text": "It's all true! I use it also when I sleep and I sleep through the night :) I would love to buy the bed but it's expensive. :(",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-05-20"
+    },
+    {
+     "id": "B01CKMP406-r36",
+     "rating": 5,
+     "title": "Love Our Purple Cushion!",
+     "text": "Our Purple cushion is great! It's firm where you need it and soft where you don't. Ours sits on our couch -- I almost wish we had one for each spot so I didn't have to share. Ha.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2016-04-19"
+    }
+   ]
+  },
+  {
+   "id": "B00O0CK2UM",
+   "title": "Nerdwax Stop Slipping Glasses as Seen on Shark Tank",
+   "category": "Health & Personal Care",
+   "store": "Nerdwax",
+   "price": null,
+   "averageRating": 3.8,
+   "ratingCount": 4036,
+   "features": [
+    "Easy to apply & clean - simply wipe any surface oils off your glasses and apply directly to glasses",
+    "Apply when needed - lasts 1 hour to all day depending on how much you apply",
+    "Nerdwax is an eyewear retainer that can easily turn any type of glasses into non slip glasses.",
+    "Nerdwax is a great alternative to ear hooks and stick on silicone nose pads.",
+    "Lasts 6-8 months - a single tube of Nerdwax is estimated to last 6 to 8 months"
+   ],
+   "reviews": [
+    {
+     "id": "B00O0CK2UM-r01",
+     "rating": 1,
+     "title": "Meh",
+     "text": "This definitely did not work. I forget where I saw this, maybe shark tank . It is a good idea but wasn’t executed",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-03-20"
+    },
+    {
+     "id": "B00O0CK2UM-r02",
+     "rating": 5,
+     "title": "Works great",
+     "text": "Works very well and much cheaper than alternative",
+     "helpful": 1,
+     "verified": true,
+     "date": "2020-01-30"
+    },
+    {
+     "id": "B00O0CK2UM-r03",
+     "rating": 4,
+     "title": "Amazing, if you don’t have skin allergies.",
+     "text": "So it works great! Sadly, I seem to be allergic to it. But it did such a good job at keeping my glasses in the right place, I have kept it around and used it twice, even knowing I would get hives (it was worth it to keep my glasses in place at Disneyland!).",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-01-30"
+    },
+    {
+     "id": "B00O0CK2UM-r04",
+     "rating": 3,
+     "title": "Works",
+     "text": "Okay product",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-12-23"
+    },
+    {
+     "id": "B00O0CK2UM-r05",
+     "rating": 4,
+     "title": "Bought for my 96-year-old Mom",
+     "text": "$10 for Chapstick in a tube, basically.......seemed a bit expensive but if it kept her glasses on her nose it would be worth it. And is it worth it? Yes and no. Mom can't do much for herself anymore and adjusting the nosepads on her glasses made her nose SORE and red. I got this, used it last week, and by the end of our visit her glasses were at the end of her nose again. It is very soft and even though I put a lot of product on the nosepads, they still started to slide when the stuff got warm. I gave it 4 stars though because it's a great idea and easy to remove. It needs to be stickier if...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2019-06-11"
+    },
+    {
+     "id": "B00O0CK2UM-r06",
+     "rating": 5,
+     "title": "GREAT PRODUCT",
+     "text": "Does just what it says it does. Love it. Gonna order another one right now.",
+     "helpful": 2,
+     "verified": true,
+     "date": "2019-06-08"
+    },
+    {
+     "id": "B00O0CK2UM-r07",
+     "rating": 4,
+     "title": "Works, but don't get it on your lenses!",
+     "text": "Love this product! It works as intended and works really well. But one problem I had was the residue it left on your nose and if you get it on your lenses it takes forever to clean off. You could say \"well don't get it on your lenses, duh!\" But when you're going about day to day tasks as well as the daily touching and readjusting you do, it will eventually get on your lenses. Be sure you have wet wipes but you'll be cleaning them for a good while trying to rub that stuff off.\nStill, it is a good product and I'll keep it on hand should I need it.",
+     "helpful": 3,
+     "verified": true,
+     "date": "2019-06-07"
+    },
+    {
+     "id": "B00O0CK2UM-r08",
+     "rating": 3,
+     "title": "Didn’t work for me",
+     "text": "It didn’t really help keep my glasses up and wore off after a short while. It may work for people with different shaped noses, I think glasses have a harder time staying on mine.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-03-05"
+    },
+    {
+     "id": "B00O0CK2UM-r09",
+     "rating": 2,
+     "title": "Kind of a waste of money",
+     "text": "Doesn’t work once one’s face becomes oily. If you had a non-oily complexion it would probably work better but I don’t know that it would be as needed. I find it easier to just remove my glasses periodically to wipe my nose and the part of the frame that touches my nose. I don’t use it anymore.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-01-18"
+    },
+    {
+     "id": "B00O0CK2UM-r10",
+     "rating": 4,
+     "title": "Works great, but you need a lot",
+     "text": "I have plastic frame glasses without nosepads. I like Nerdwax- but you need A LOT for it to work correctly. I find that if I very liberally apply in the morning it lasts most the day. Essentially you need a layer of wax on your nose as well as the glasses- the wax sticks best to itself. It would be nice to know how much is left in the stick, like a clear vue tube or the color changes as you get closer to the bottom or something.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2019-01-14"
+    },
+    {
+     "id": "B00O0CK2UM-r11",
+     "rating": 5,
+     "title": "Got nose grease but want to work out with your glasses? Try this!",
+     "text": "My nose is an Italian, greasy nose. It is prone to profuse sweating and acne. I'm fine with a little glasses sliding during the day but was tired of constantly removing my glasses while running/lifting to wipe my nose so my glasses wouldn't slide. This stuff is AMAZING. Just wipe your nose pieces, apply wax, and set those suckers down on your nose. Boom. Jumping jacks...burpees...running... no sliding. Absolutely amazing! AND AND A N D I didn't grow giant zits where the wax went. Washed right off in the shower with some face wash. To remove from the glasses, just a quick wipe with a towel....",
+     "helpful": 10,
+     "verified": true,
+     "date": "2018-12-31"
+    },
+    {
+     "id": "B00O0CK2UM-r12",
+     "rating": 1,
+     "title": "Would love to review, if only they would have sent it.",
+     "text": "Bought some nice designer frames that look great, but don't always stay on my small nose. I thought this would be the solution given all the hype over it. But after I ordered this, I started the waiting game. I received delays notices, then was given the option to cancel because it was going to take so long to receive.\nI decided to cancel, but the product has stayed in my queue as if I am still waiting for it. I'll be checking my account to see if I was actually charged for this. Grrrr.\nI would love the chance to try it, so if you're listening Nerdwax, please, send this. Finally.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2018-12-11"
+    },
+    {
+     "id": "B00O0CK2UM-r13",
+     "rating": 4,
+     "title": "Love it , but beware of residue",
+     "text": "I work at waffle house as a cook so you can imaginge that it's hot and my glasses are always falling and I am unable to fix them because I'm wearing sanitary gloves. This wax does the job, I would just say that it does leave a thick residue on my lenses if they happen to touch.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-10-05"
+    },
+    {
+     "id": "B00O0CK2UM-r14",
+     "rating": 2,
+     "title": "Eh. Not something I would buy again",
+     "text": "There wasn’t much that I liked about the product. Yes, once the wax is on your glasses it keeps them from sliding down your nose. I put a lot thinner layer of wax on then recommended because I don’t want extra wax on my nose! Even with the ethinner layer you can see the wax on the outside of the frames when looking in the mirror. I’ll give it two stars because it does work but the product is not very practical.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-09-22"
+    },
+    {
+     "id": "B00O0CK2UM-r15",
+     "rating": 1,
+     "title": "Does not work/Keeps slipping + Stains your lenses.",
+     "text": "Does no work at all! very disappointed. Received it over the weekend and added some as directed but it was still slipping. And to add, the wax got into one of my lens and now the lens is blurry and stained. So technically my glasses got messed up because of this product.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2018-09-21"
+    },
+    {
+     "id": "B00O0CK2UM-r16",
+     "rating": 2,
+     "title": "Two Stars",
+     "text": "Works for five minutes. If you sweat at all don't purchase this product.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-07-28"
+    },
+    {
+     "id": "B00O0CK2UM-r17",
+     "rating": 5,
+     "title": "Absolutely Awes!!",
+     "text": "Totally works so great, I immediately watched Batman (as advised on sticker!). ;•)",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-07-01"
+    },
+    {
+     "id": "B00O0CK2UM-r18",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "It works.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-06-12"
+    },
+    {
+     "id": "B00O0CK2UM-r19",
+     "rating": 3,
+     "title": "Doesn’t work well",
+     "text": "I don’t understand because I read a lot of reviews before I bought this, but this doesn’t help my kids’ glasses stay up. My son and daughter just felt annoyed because their nose was sticky rather than their glasses staying in place.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-05-05"
+    },
+    {
+     "id": "B00O0CK2UM-r20",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "worked as described",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-03-10"
+    },
+    {
+     "id": "B00O0CK2UM-r21",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "This seems to work okay, but wears off so quickly.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-03-06"
+    },
+    {
+     "id": "B00O0CK2UM-r22",
+     "rating": 3,
+     "title": "Three Stars",
+     "text": "You must constantly reapply",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-01-20"
+    },
+    {
+     "id": "B00O0CK2UM-r23",
+     "rating": 2,
+     "title": "I really wanted to like and endorse it since I am a fan of ...",
+     "text": "sorry to say I don't think this was worth the money spent. I really wanted to like and endorse it since I am a fan of shark tank, but just another thing to keep track of in the drawer or purse. didn't really solve my issue.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-09-18"
+    },
+    {
+     "id": "B00O0CK2UM-r24",
+     "rating": 5,
+     "title": "' Great solution for those with glasses",
+     "text": "One of those things that make you say 'why didn't I invent this?' Great solution for those with glasses, especially ones with frames that can't really be adjusted.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-09-04"
+    },
+    {
+     "id": "B00O0CK2UM-r25",
+     "rating": 3,
+     "title": "Three Stars",
+     "text": "Helped a lot when I wasn't wearing sunscreen or sweating",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-08-25"
+    },
+    {
+     "id": "B00O0CK2UM-r26",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "does the job",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-06-07"
+    },
+    {
+     "id": "B00O0CK2UM-r27",
+     "rating": 4,
+     "title": "I'm sure if you are a person who is always cold this product would be great for you",
+     "text": "Works while it's on. For me it seems to hold when it's freshly on.. but after some time of use, the wax seems to melt right off. But it does work, I'm sure if you are a person who is always cold this product would be great for you",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-04-20"
+    },
+    {
+     "id": "B00O0CK2UM-r28",
+     "rating": 4,
+     "title": "Surprisingly worked well. My boyfriend has used on sun ...",
+     "text": "Surprisingly worked well. My boyfriend has used on sun glasses when we've gone running and he's a big fan. His glasses never shifted or fell down his nose. Curious to see how it holds up in the summer heat though.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-03-12"
+    },
+    {
+     "id": "B00O0CK2UM-r29",
+     "rating": 5,
+     "title": "Wife thinks this is one of life's greatest invention for eyeglasses",
+     "text": "My wife placed this in the wish list and asked me to add on to our next order. On more than one occasion she has told me this is the greatest thing ever invented and keeps her glasses from sliding down her nose.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-02-21"
+    },
+    {
+     "id": "B00O0CK2UM-r30",
+     "rating": 2,
+     "title": "Two Stars",
+     "text": "It's helped my glasses stay on for a good hour but wears off immediately thereafter.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-12-06"
+    },
+    {
+     "id": "B00O0CK2UM-r31",
+     "rating": 5,
+     "title": "Love it!",
+     "text": "daughter's glasses keep sliding down ! not now! Love it! :D",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-09-19"
+    },
+    {
+     "id": "B00O0CK2UM-r32",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "Works fairly well for my plastic frames.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-06-28"
+    },
+    {
+     "id": "B00O0CK2UM-r33",
+     "rating": 1,
+     "title": "*Save Your Nerdwax for Arts and Crafts*",
+     "text": "Total waste of money. I have purchased products before after watching Shark Tank (love you, Mark Cuban!), and they were as advertised. But Nerdwax is a bust. Does NOT hold up your gasses at all, unless you consider a mere few seconds doing a good job (NOT.) I have tried Nerdwax on three pair of prescription glasses already, and all it succeeded doing was leave a sticky, dried mess on my expensive frames. You are then left scratching and peeling residue off. I will be shocked if Nerdwax founders continue to have repeat buyers. For now I have an expensive \"glue stick\" on my hands (literally...",
+     "helpful": 11,
+     "verified": true,
+     "date": "2016-02-12"
+    },
+    {
+     "id": "B00O0CK2UM-r34",
+     "rating": 5,
+     "title": "This stuff is Aaaamazing!",
+     "text": "Definitely blew past my highest expectations! I work in a restaurant where I'm constantly having to look down to write down orders, use the computers and clean stuff up. This stuff is a life saver! My glasses were always slipping down my nose and I was forever having to do the nerdy one finger push up. They now stay right where I want them. I reapply the nerdwax every other day or so and it takes a very small amount each time. I think this tube will last me 4-6 months easily. It doesn't leave a residue on my nose ( with the exception of my first time where I used WAY too much!) and it can be...",
+     "helpful": 10,
+     "verified": true,
+     "date": "2016-01-11"
+    },
+    {
+     "id": "B00O0CK2UM-r35",
+     "rating": 5,
+     "title": "Great product.",
+     "text": "Great product, works great and I really good buy. I expected to get one tube and got three. This will last a long time.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-10-28"
+    },
+    {
+     "id": "B00O0CK2UM-r36",
+     "rating": 5,
+     "title": "Holds reading glasses in place.",
+     "text": "I have used this since it arrived in the box at my home! It holds my glasses in place and so far so good--no sticky sensations detected so far. I have only had it a short time, but so far it works as described.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-10-22"
+    }
+   ]
+  },
+  {
+   "id": "B0BN942894",
+   "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+   "category": "Video Games",
+   "store": "BENGOO",
+   "price": 33.99,
+   "averageRating": 4.3,
+   "ratingCount": 2766,
+   "features": [
+    "【Multi-Platform Compatible】Support PlayStation 4, New Xbox One, PC, Nintendo 3DS, Laptop, PSP, Tablet, iPad, Computer, Mobile Phone. Please note you need an extra Microsoft Adapter (Not Included)...",
+    "【Surrounding Stereo Subwoofer】Clear sound operating strong brass, splendid ambient noise isolation and high precision 40mm magnetic neodymium driver, acoustic positioning precision enhance the...",
+    "【Noise Isolating Microphone】Headset integrated onmi-directional microphone can transmits high quality communication with its premium noise-concellng feature, can pick up sounds with great sensitivity...",
+    "【Great Humanized Design】Superior comfortable and good air permeability protein over-ear pads, muti-points headbeam, acord with human body engineering specification can reduce hearing impairment and...",
+    "【Effortlessly Volume Control】High tensile strength, anti-winding braided USB cable with rotary volume controller and key microphone mute effectively prevents the 49-inches long cable from twining and..."
+   ],
+   "reviews": [
+    {
+     "id": "B0BN942894-r01",
+     "rating": 5,
+     "title": "Very good product ☺️💞",
+     "text": "Bought these for my son he loves them 😁",
+     "helpful": 0,
+     "verified": true,
+     "date": "2023-01-05"
+    },
+    {
+     "id": "B0BN942894-r02",
+     "rating": 1,
+     "title": "Good if you don’t want to be heard",
+     "text": "Everyone says I sound far away or in a tunnel",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-09-10"
+    },
+    {
+     "id": "B0BN942894-r03",
+     "rating": 5,
+     "title": "Great sound and quality",
+     "text": "Works great the cord is longer than I would have liked. Also not a fan that the lights need a USB port",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-03-09"
+    },
+    {
+     "id": "B0BN942894-r04",
+     "rating": 2,
+     "title": "Cheap",
+     "text": "First you can either have the headset glowing or you can actually use the mic. Pick one you cant have both. Secondly maybe its just mine but my headset is completly lopsoded. Crocked however you want me to say it. Third due to it being uneven sound quality isnt great. No noise cancelation and its not as loud as i would like it. Last its uncomfortable period",
+     "helpful": 1,
+     "verified": true,
+     "date": "2021-12-21"
+    },
+    {
+     "id": "B0BN942894-r05",
+     "rating": 1,
+     "title": "Crap!",
+     "text": "This headset stopped working after a month! Do NOT waste your money!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-05-19"
+    },
+    {
+     "id": "B0BN942894-r06",
+     "rating": 3,
+     "title": "Decent",
+     "text": "Ok",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-04-27"
+    },
+    {
+     "id": "B0BN942894-r07",
+     "rating": 3,
+     "title": "Great for a child",
+     "text": "it's very small.\nI really enjoyed the sleek design of it.\nBut I think I'll have to give this to my kid.\nYeah the padding is soft but very firm. Maybe my ears are too big? Cause it hurts to wear after a long period of time (max 3 hours)\nThe microphone isn't great for what I wanted. I'm just too soft spoken of a person for this to work for me. Probably cause the mic is stiff and I can't get it any closer to my face. This purchase was a learning experience for me.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2021-03-07"
+    },
+    {
+     "id": "B0BN942894-r08",
+     "rating": 5,
+     "title": "Great product for the price!",
+     "text": "Works exactly how my son needs it to. :)",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-02-17"
+    },
+    {
+     "id": "B0BN942894-r09",
+     "rating": 5,
+     "title": "Very comfortable",
+     "text": "Easy for gaming and school with 1 side corded. Good sound, very clear",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-02-01"
+    },
+    {
+     "id": "B0BN942894-r10",
+     "rating": 4,
+     "title": "Good Affordable Headset",
+     "text": "These were a gift for my son, he loves them. I did test them out, the sound was a little tinny but not that noticeable. I use a Razer set but these worked really well.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-01-24"
+    },
+    {
+     "id": "B0BN942894-r11",
+     "rating": 5,
+     "title": "They work great!",
+     "text": "The cord to light the headphones up should b longer.otherwise it is great!they use it for TV aming.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-01-02"
+    },
+    {
+     "id": "B0BN942894-r12",
+     "rating": 5,
+     "title": "Gift for adult gamer",
+     "text": "He said ALL stars. Color is nice too",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-01-01"
+    },
+    {
+     "id": "B0BN942894-r13",
+     "rating": 5,
+     "title": "Would recommend",
+     "text": "It was very comfortable and soft.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-12-31"
+    },
+    {
+     "id": "B0BN942894-r14",
+     "rating": 5,
+     "title": "Good for gaming.",
+     "text": "Feels great on the head and the sound quality is nice",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-12-29"
+    },
+    {
+     "id": "B0BN942894-r15",
+     "rating": 5,
+     "title": "Great product for the price",
+     "text": "great deal for the price",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-12-28"
+    },
+    {
+     "id": "B0BN942894-r16",
+     "rating": 5,
+     "title": "Great",
+     "text": "These headphones works great. The quality and sound are really good. Highly recommend.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-10-21"
+    },
+    {
+     "id": "B0BN942894-r17",
+     "rating": 5,
+     "title": "Great headphones for the money !!",
+     "text": "My grandson loves his headphones . They were perfect for a 10 year old.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-09-19"
+    },
+    {
+     "id": "B0BN942894-r18",
+     "rating": 5,
+     "title": "It works great",
+     "text": "It works great",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-07-24"
+    },
+    {
+     "id": "B0BN942894-r19",
+     "rating": 5,
+     "title": "good quality",
+     "text": "i didnt expect sound quality is good. really good quality and satified...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-07-16"
+    },
+    {
+     "id": "B0BN942894-r20",
+     "rating": 1,
+     "title": "good for 4 months",
+     "text": "Worked ok for about 4 months. Then the mic just went out.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-06-13"
+    },
+    {
+     "id": "B0BN942894-r21",
+     "rating": 5,
+     "title": "As described",
+     "text": "As described",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-03-10"
+    },
+    {
+     "id": "B0BN942894-r22",
+     "rating": 5,
+     "title": "Good deal!",
+     "text": "If you're really into gaming I should have this! For the money ur getting a decent set here!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2020-02-06"
+    },
+    {
+     "id": "B0BN942894-r23",
+     "rating": 5,
+     "title": "Gaming",
+     "text": "Great headset",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-12-22"
+    },
+    {
+     "id": "B0BN942894-r24",
+     "rating": 1,
+     "title": "Cheaply made poor quality",
+     "text": "Item received broken poor quality. Adjusting headband cheaply made. Seller asked me to change my review, in exchange for a Possible refund of 40.00. Feedback extortion? Wow. Amazon lets anyone sell here. Marketplace is getting really low class. If you don’t like honest reviews go sell somewhere else.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-12-13"
+    },
+    {
+     "id": "B0BN942894-r25",
+     "rating": 3,
+     "title": "Great Headset but...",
+     "text": "That cord is ridiculously long. It plugs into the controller so there is no reason the cord that connects the two should be that long. The connecting cord for this headset is almost 3 feet in length. Everything else about the product is great though.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-07-19"
+    },
+    {
+     "id": "B0BN942894-r26",
+     "rating": 1,
+     "title": "Broken!",
+     "text": "Broke on second use!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-04-20"
+    },
+    {
+     "id": "B0BN942894-r27",
+     "rating": 4,
+     "title": "Headphones",
+     "text": "Great headphone",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-03-23"
+    },
+    {
+     "id": "B0BN942894-r28",
+     "rating": 3,
+     "title": "Fast delivery quality product",
+     "text": "Ok for $",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-03-01"
+    },
+    {
+     "id": "B0BN942894-r29",
+     "rating": 2,
+     "title": "NON RETURNABLE - Like at all",
+     "text": "Everything worked great, except the mic didn't work properly. When we went to return or exchange it. It just wasn't returnable. I called amazon and they refunded us.... but product itself got a two start for not working correctly, and no option to exchange",
+     "helpful": 0,
+     "verified": true,
+     "date": "2019-01-09"
+    },
+    {
+     "id": "B0BN942894-r30",
+     "rating": 3,
+     "title": "My experience wasn't the best, but the Seller tried",
+     "text": "Headphones seemed to be of good quality and had excellent speakers and microphone. Unfortunately the product ceased to work within 2 months of use. The seller stands behind their product however, and offered a replacement, but I already bought a different headset.\n\nI have upgraded from 2 to 3 stars to reflect the sellers confidence in their product, while still giving an honest review of the product.",
+     "helpful": 6,
+     "verified": true,
+     "date": "2018-08-17"
+    },
+    {
+     "id": "B0BN942894-r31",
+     "rating": 5,
+     "title": "Great price great headsets!",
+     "text": "Great headsets for PS 4. Durable for kids!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-07-26"
+    },
+    {
+     "id": "B0BN942894-r32",
+     "rating": 1,
+     "title": "Very bulky and uncomfortable.",
+     "text": "Very cheap looking and low quality.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-06-07"
+    },
+    {
+     "id": "B0BN942894-r33",
+     "rating": 1,
+     "title": "One Star",
+     "text": "Broken 4 months later with good care.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-04-22"
+    },
+    {
+     "id": "B0BN942894-r34",
+     "rating": 4,
+     "title": "Great value",
+     "text": "Quality product. I would request bigger ear holes, otherwise no complaints. I'm using it for my PS4, plugs straight into the controller and works well.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-03-26"
+    },
+    {
+     "id": "B0BN942894-r35",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "My grandson loves them.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-02-16"
+    },
+    {
+     "id": "B0BN942894-r36",
+     "rating": 5,
+     "title": "The mic in these head phones broke after just three ...",
+     "text": "My first set broke, but the company answered my review and sent me a new pair with a new headphone splitter. I really appreciate that.\n\nThe headphones are very comfortable with great sound quality. So far they've been the most comfortable that I've owned.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-12-05"
+    }
+   ]
+  },
+  {
+   "id": "B07K3KHFSY",
+   "title": "Nyko Charge Base - 2 Port Controller Charger with 2 USB Charge Adapters for PlayStation 3",
+   "category": "Video Games",
+   "store": "Nyko",
+   "price": null,
+   "averageRating": 4.2,
+   "ratingCount": 315,
+   "features": [
+    "Drop and charge design allows for charging without cables",
+    "Includes two USB Charge Adapters for quick and convenient use",
+    "Dual port recharging dock charges both controllers simultaneously",
+    "LED lights clearly indicate when charging is complete",
+    "Plugs into any wall outlet for rapid recharging"
+   ],
+   "reviews": [
+    {
+     "id": "B07K3KHFSY-r01",
+     "rating": 2,
+     "title": "Kind of works but could be better",
+     "text": "The controllers don't easily fit into the slots. When they are connected, sometimes the controllers stop charging for no reason. Other times the charging light is green even though the controller needs more charge. Eventually, the battery does charge so at least it kind of works.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-06-22"
+    },
+    {
+     "id": "B07K3KHFSY-r02",
+     "rating": 4,
+     "title": "Worked well for many years; time to buy another one",
+     "text": "I bought one of these chargers in 2011 for my Xbox 360 and it has charged the controllers well up until this week. I'd say that it is a good investment if you still have an older Xbox system.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2018-03-04"
+    },
+    {
+     "id": "B07K3KHFSY-r03",
+     "rating": 5,
+     "title": "Great product!",
+     "text": "Works great and charges the controllers like it’s suppose to.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-03-01"
+    },
+    {
+     "id": "B07K3KHFSY-r04",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "I love having a charger that works! Thank you for a good product.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2018-02-09"
+    },
+    {
+     "id": "B07K3KHFSY-r05",
+     "rating": 1,
+     "title": "Sucks!",
+     "text": "Sucks. Half the time, it doesn't charge. Can't charge in the controller as pictured. Have to charge the packs alone & have to rubberband them down on to the charger.\nSuch a waste.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-11-14"
+    },
+    {
+     "id": "B07K3KHFSY-r06",
+     "rating": 2,
+     "title": "Two Stars",
+     "text": "doesn't connect and charge them very easily",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-08-29"
+    },
+    {
+     "id": "B07K3KHFSY-r07",
+     "rating": 5,
+     "title": "Worth the purchase.",
+     "text": "No complaints! Charges fast and holds a charge for at least 5 days with constant usage of 2 people back to back on just 1 controller.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-06-04"
+    },
+    {
+     "id": "B07K3KHFSY-r08",
+     "rating": 1,
+     "title": "Not worth it",
+     "text": "Very touchy. Doesn't charge with ease. Have to mess with it and hold it in place until it charges each control. God forbid you accidentally bump the thing. Disappointed",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-04-24"
+    },
+    {
+     "id": "B07K3KHFSY-r09",
+     "rating": 5,
+     "title": "Works well",
+     "text": "Works well and doesn't damage batteries",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-09-26"
+    },
+    {
+     "id": "B07K3KHFSY-r10",
+     "rating": 5,
+     "title": "High Quality and Easy to Use",
+     "text": "This was purchased to replace a [[ASIN:B000EYF88G Xbox 360 Quick Charge Kit]] that we purchased with our [[ASIN:B000W91YTA Xbox 360 Pro Value Bundle [Old Version]]] in 2008. Compared to the older model, this is definitely an upgrade.\n\nThe manufacturer sent two NiMH rechargeable batteries that were partially charged. I like that they were partially charged because they arrived the same day our new [[ASIN:B00IFHTMQI Xbox 360 Limited Edition Chrome Series Wireless Controller - Black]] controllers and I wanted to test those out! Putting the battery onto the controller is really easy, simply slip...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-08-08"
+    },
+    {
+     "id": "B07K3KHFSY-r11",
+     "rating": 5,
+     "title": "Best PS4 charger",
+     "text": "Awesome charger. Easy to throw the controllers on to the charger. They just lay in the cradle and make contact and start charging.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-07-28"
+    },
+    {
+     "id": "B07K3KHFSY-r12",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "love it",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-06-12"
+    },
+    {
+     "id": "B07K3KHFSY-r13",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Grandson love it",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-04-23"
+    },
+    {
+     "id": "B07K3KHFSY-r14",
+     "rating": 2,
+     "title": "Batteries die very quickly",
+     "text": "They work okay, but the batteries die after just a few hours use! I don't know if they're just crappie batteries, or if the base isn't charging them fully. Might try to get an exchange, but we threw away the box since we had two of the the same charging stations for the 360.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-01-30"
+    },
+    {
+     "id": "B07K3KHFSY-r15",
+     "rating": 5,
+     "title": "Xbox 360 AND my Xbox one and within a few months they were all blinking and not charging the remotes like they should have been",
+     "text": "I have bought Energizer chargers before for my Wii, Xbox 360 AND my Xbox one and within a few months they were all blinking and not charging the remotes like they should have been. I bought a Nyko charger for my Xbox 360 and it worked like a charm so when the Xbox one charger from energizer started the blinking I automatically came online and ordered a Nyko charger. I will only ever buy Nyko chargers for now on. They seem to be the best ones for the price.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-01-20"
+    },
+    {
+     "id": "B07K3KHFSY-r16",
+     "rating": 5,
+     "title": "Great Invent!",
+     "text": "This was an awesome 3rd party invent for the Xbox! Used it for several years with my 360, and never needed to change the batteries, due to charge failure because it stops charging, when the battery is full, instead of over charging it. Also keeps the controllers in one place, sturdy, and looks nice. Also has a nice long power cord on it so you have wiggle room to place it where you like. The front USB port came in real handy for me, for phone charging too. I just bought another one for my Xbox One. Would have been nice if Xbox kept the same controller design between systems so people didn't...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-12-07"
+    },
+    {
+     "id": "B07K3KHFSY-r17",
+     "rating": 5,
+     "title": "No more AA batteries!",
+     "text": "I've had this almost a year now and no problems with it. They charge quickly and hold a charge for a long time. Love having a set place for the controllers to go.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-09-22"
+    },
+    {
+     "id": "B07K3KHFSY-r18",
+     "rating": 2,
+     "title": "Not worth retail.",
+     "text": "I've used Nyko for just about every platform but this product for the XBOX One was not very consistent or reliable in the charging function and the subsequent level of charge it would deliver. I returned this for the Energizer 2X Charging System for XBOX One and what a world of different in operation and overall quality. Maybe I got a bum unit, but it all worked out in the end.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-07-19"
+    },
+    {
+     "id": "B07K3KHFSY-r19",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "works great",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-07-03"
+    },
+    {
+     "id": "B07K3KHFSY-r20",
+     "rating": 5,
+     "title": "These are easy to install and make charging the controllers simple",
+     "text": "These are easy to install and make charging the controllers simple. I would definitely recommend if you use your 360 a lot and want to stop buying batteries. I love the fact that controller plugs right into the charging unit. I have seen others where you have to take the battery pack off to charge it and it's less convenient. This one solves that. You plug the controller into the base unit and walk away. Very simple, very easy to use, the batteries last quite a while. This is a definite upgrade!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-05-12"
+    },
+    {
+     "id": "B07K3KHFSY-r21",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "A must have!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-02-18"
+    },
+    {
+     "id": "B07K3KHFSY-r22",
+     "rating": 4,
+     "title": "Four Stars",
+     "text": "works as described",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-01-14"
+    },
+    {
+     "id": "B07K3KHFSY-r23",
+     "rating": 5,
+     "title": "Works great",
+     "text": "I was iffy buying a knockoff charger however this has proven to be worthwhile. I normally only buy energizer remote chargers however they are no longer in production for 360. This is the second best choice. As for how long they last I can't tell you. My 4yo only plays for about an hour on Lego batman or star wars then is off to something else.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-12-29"
+    },
+    {
+     "id": "B07K3KHFSY-r24",
+     "rating": 1,
+     "title": "quit working correctly in less than a week.",
+     "text": "This looked like it was going to be a good solution to keep my ps4 controllers topped off between sessions of Destiny. I bought it and it worked as expected for like 4-5 days, then one of the dongles quit working unless you held it just so, but then a day or so later quit entirely. I returned it and bought a different one that uses a click down mechanism and the EXT port that works much better",
+     "helpful": 4,
+     "verified": true,
+     "date": "2014-12-14"
+    },
+    {
+     "id": "B07K3KHFSY-r25",
+     "rating": 5,
+     "title": "Excellent charging station",
+     "text": "GREAT PRODUCT. My controllers are always charged and ready to go whenever im ready to play. and when the battery gets low, this charging station gets it charged up quickly.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-12-09"
+    },
+    {
+     "id": "B07K3KHFSY-r26",
+     "rating": 3,
+     "title": "Original vs 1 month later review.",
+     "text": "Great product. The actual charger itself is cheaper feeling than the 360 version used to be, but it works. I'm not sure why so many have issues putting the batteries in, the battery pack itself clearly states which direction to have the batteries in when you insert it. Only part that I could see confusing would be that the left side of the battery (when viewing it right side up to insert), the tab side needs to be inserted first or you would have to fight it. The battery won't fit upside down at all, which is probably where people are having problems. The cover snaps right on and both...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-12-07"
+    },
+    {
+     "id": "B07K3KHFSY-r27",
+     "rating": 4,
+     "title": "A great solution for a system that still has life left in it",
+     "text": "While I don't game as much as most, I use my controllers enough to make alkaline batteries wasteful and expensive and swapping AA NiMH batteries out of the controller and into the charger and back a hassle. I've used the MS Charge and Play kit with mixed results and wanted more.\n\nThis largely delivers. The Nyko batteries have enough juice left in them (not sure if there are old new stock or fresh cells) to last plenty of time, and the base makes keeping them charged a breeze.\n\nThe only complaint (and cause for losing a star) is the spotty indicator lights. Depending on how well charged the...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-10-15"
+    },
+    {
+     "id": "B07K3KHFSY-r28",
+     "rating": 5,
+     "title": "Exactly what I was looking for",
+     "text": "Works great keeping my controllers constantly charged and ready to go. Super easy to just drop them in the charging station when done.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-08-02"
+    },
+    {
+     "id": "B07K3KHFSY-r29",
+     "rating": 1,
+     "title": "Poorly Designed",
+     "text": "The dongles do not fit into the controllers. The angle is wrong and will not properly fit.\nHad to take a pair of pliers to correct the angle. They work fine for now for charging, but it was a pain to figure out to correct the issue with the manufacturing of this product.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2014-03-24"
+    },
+    {
+     "id": "B07K3KHFSY-r30",
+     "rating": 2,
+     "title": "crap",
+     "text": "This charger only works with their batteries and only part of the time does it even do that! NOT worth the money, look for a better option.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-02-19"
+    },
+    {
+     "id": "B07K3KHFSY-r31",
+     "rating": 5,
+     "title": "Works great",
+     "text": "Works great, provides long charge of controller, and light indicator on charging base is helpful. Convenient and even provides a stand to store the controllers overnight while charging. Zero complaints. Highly recommend.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-02-08"
+    },
+    {
+     "id": "B07K3KHFSY-r32",
+     "rating": 5,
+     "title": "Xbox 360 controllers dual rapid charger.",
+     "text": "This thing works great it not only charges one unit but two units at the same time. It goes from a dead battery after three days of playing on and off two fully charged in under an hour. It is fast and convenient.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-01-14"
+    },
+    {
+     "id": "B07K3KHFSY-r33",
+     "rating": 5,
+     "title": "I never see them in the charger, must be like the bunny",
+     "text": "My kids play the Xbox all the time and I hardly see the controllers in the charger and they have never complained of the controllers being dead. They must be holding a great charge as far as I can tell",
+     "helpful": 0,
+     "verified": true,
+     "date": "2013-12-12"
+    },
+    {
+     "id": "B07K3KHFSY-r34",
+     "rating": 3,
+     "title": "Review based on other reviews",
+     "text": "I have not yet purchased this item but I intend to do so. That said, after reading many of the reviews, there seems to be a fundemental flaw with this device that needs serious attention. Almost every single negative review talks about the battery placement and the cover. If a product has been designed correctly, there should never be so many complaints about a specific part of the device. I reallize there are instructions that explain how to incert the batteries but if Nyko has gone so far as to post a YouTube video in order to explain in greater detail, I have to surmise that although the...",
+     "helpful": 1,
+     "verified": false,
+     "date": "2013-12-10"
+    },
+    {
+     "id": "B07K3KHFSY-r35",
+     "rating": 4,
+     "title": "Very good charger!! Fast and efficient.",
+     "text": "My husband loves this charge base! The controllers charge quickly and he's had no issues with it so far. It's easy to use as the controllers just sit right inside the base.\n\nThe only thing he doesn't like is that you have to have the entire controller in the base in order for it to charge. He used to have another one where you could just sit the batter pack on the charger, and it would charge. Then he could still use the controller with another battery pack. Unfortunately, this one does not work like that.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2013-11-14"
+    },
+    {
+     "id": "B07K3KHFSY-r36",
+     "rating": 5,
+     "title": "Great charging station",
+     "text": "It works very well and has a good design. The price was reasonable also. I would highly recommend this charger.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2013-01-26"
+    }
+   ]
+  },
+  {
+   "id": "B00DB2BI8M",
+   "title": "Rocksmith 2014 Edition - PC/Mac (Cable Included)",
+   "category": "Video Games",
+   "store": "Ubisoft",
+   "price": 84.95,
+   "averageRating": 4.2,
+   "ratingCount": 1952,
+   "features": [
+    "A PROVEN METHOD TO LEARN GUITAR FAST National research studies have found that Rocksmith is the fastest way to learn guitar*. Over 95% of players have improved their skills. Whether you're a beginner...",
+    "LEARN YOUR FAVORITE SONGS Select from over 50 hit tracks, ranging from alternative rock, to heavy metal, and more. You will learn to play your favorite songs, step-by-step and note-for-note, with...",
+    "DESIGNED FOR EASE AND SPEED A new fully-customizable Riff Repeater lets you select your section, difficulty, and speed on-the-fly. Master Mode has been revamped to make learning by memory more...",
+    "GET PLUGGED IN Rocksmith 2014 Edition is compatible with the original Rocksmith Real Tone Cable that plugs any real guitar** directly into Xbox 360, PS3, PC, or Mac. **Guitar requires standard 1/4\"..."
+   ],
+   "reviews": [
+    {
+     "id": "B00DB2BI8M-r01",
+     "rating": 1,
+     "title": "Won't work.",
+     "text": "We've tried to get it to work on Mac and PC but it won't. We've tried to get it to work so long it's too late to return for refund. Dissapointed..",
+     "helpful": 0,
+     "verified": true,
+     "date": "2022-01-26"
+    },
+    {
+     "id": "B00DB2BI8M-r02",
+     "rating": 1,
+     "title": "Bad actors have access to platform",
+     "text": "To many ransomware screens after install. Also, strange email. This discontinued after I uninstalled.\nThe training portion of program has potential.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-09-26"
+    },
+    {
+     "id": "B00DB2BI8M-r03",
+     "rating": 5,
+     "title": "DO NOT BUY THE DISC!!!",
+     "text": "I’m having a lot of fun with this game and it’s helping me a lot. DO NOT BUY THE DISC!! I had purchased songs that I wanted to learn such as “Every Rose Has A Thorn” and it wouldn’t show up on the disc. I ended spending another $20 to buy the game online and then my purchased songs added to it, amongst so many other songs such as Michael Jackson.\n\nYou don’t need the disc, purchase the game on the online store and just buy the wire adapter.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-05-08"
+    },
+    {
+     "id": "B00DB2BI8M-r04",
+     "rating": 5,
+     "title": "Yummy",
+     "text": "Thank you :) im happy. You can activate the code in Steam btw. For those of you that dont have a DVD reader.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-04-10"
+    },
+    {
+     "id": "B00DB2BI8M-r05",
+     "rating": 5,
+     "title": "For anyone with or without skills",
+     "text": "I got this for my daughter who decided to learn guitar because it's cool. After hearing the same 3 chords over and over and over to the point I wanted to take the guitar and smash it against the floor to resolve the misery I was being put through...my child is not a natural born talent like my family thought she'd be...but with this game she's learning more chords and the songs are coming along with success... I recommend this to anyone who wants to learn.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2021-04-04"
+    },
+    {
+     "id": "B00DB2BI8M-r06",
+     "rating": 3,
+     "title": "Pretty awesome, but with some issues",
+     "text": "Amazing product, but I’ve had many frustrations. However, I can’t say with certainty if some of these issues are the game or the Xbox One.\n\n1) trouble with manual adjustments to difficulty (moving it down, then having it switch from the low difficulty to the most difficult on the riff repeater!)\n\n2) purchases/downloads go missing. I have a 1 TB Xbox One. I should only need to download something once!\n\n3) Game freezes and will return to frozen screen even after resetting the console.",
+     "helpful": 17,
+     "verified": true,
+     "date": "2017-12-28"
+    },
+    {
+     "id": "B00DB2BI8M-r07",
+     "rating": 4,
+     "title": "Appears to be well-designed, and for those who are ...",
+     "text": "Appears to be well-designed, and for those who are willing to dedicate the time, it will pay off. The included cabling connects the PS4 to your guitar and you can rock all day and night. Need to use it more though.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2017-09-20"
+    },
+    {
+     "id": "B00DB2BI8M-r08",
+     "rating": 4,
+     "title": "Great game, does what it's supposed to!",
+     "text": "Great game; I'm brand new to playing any instrument. This game helps with learning the basics pretty well however I don't think I can avoid going to a real instructor , as there are just some things that the game doesn't teach; especially for someone who's never heard of what a chord is nor a riff. YouTube is helpful in some regard as an additional resource however I'm still lacking a real instructor whom I can ask specific questions on finger placement, things to avoid in order to prevent bad habits, which initial aspects of playing to focus on more based on my individual progress, etc. That...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2017-03-16"
+    },
+    {
+     "id": "B00DB2BI8M-r09",
+     "rating": 5,
+     "title": "Chord included",
+     "text": "Great program and chord is included. Not set up for 5 string bass. Only 4. If you use an acoustic guitar make sure you have a mic. Its not included.",
+     "helpful": 0,
+     "verified": false,
+     "date": "2017-01-17"
+    },
+    {
+     "id": "B00DB2BI8M-r10",
+     "rating": 5,
+     "title": "FYI",
+     "text": "Sometimes its just cheaper to buy the game to obtain a second cord.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-12-03"
+    },
+    {
+     "id": "B00DB2BI8M-r11",
+     "rating": 5,
+     "title": "Pure Bliss For An Intimidated Noob",
+     "text": "My 10 year old son and 39 year old self are having a blast with this game. Neither of us has ever played a \"real\" guitar before. We have played guitar hero, but there is just one strum bar and five buttons for frets on those guitars. For Rocksmith we have a 6 string guitar with 22 frets. That was (and still is) extremely intimidating to us.\n\nFirst thing I had to do was tune my guitar. Rocksmith walked me through it and checked the tones for me (good thing for a tone deaf guy). The cool thing (for me at least) was that the software knew the problem before I did. If I hit the wrong string, it...",
+     "helpful": 1,
+     "verified": false,
+     "date": "2016-11-06"
+    },
+    {
+     "id": "B00DB2BI8M-r12",
+     "rating": 3,
+     "title": "It is a fun program but I do not recommend it for learning ...",
+     "text": "It is a fun program but I do not recommend it for learning the guitar. It seem like more of a game than an educational tool. The song selection is extremely limited so you may be disappointed if you are simply wanting to learn popular songs.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-08-15"
+    },
+    {
+     "id": "B00DB2BI8M-r13",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "Bought it for my husband and he loved it! amazing product! user friendly....",
+     "helpful": 0,
+     "verified": true,
+     "date": "2016-04-19"
+    },
+    {
+     "id": "B00DB2BI8M-r14",
+     "rating": 1,
+     "title": "Xbox One, try at your own risk!!!!!!!!",
+     "text": "Horrible sound lag makes this game unplayable on my Xbox one. I'm pretty good with electronics and audio equipment and I followed the setup recommendations and could not get rid of the awful sound lag. Optical audio cables (Xbox to amp connection) did not work. Digital to analog converter (Xbox to converter to amp) did not work. I even tried routing the audio to three different amplifiers and two different TV's (various combinations) and still had lag. I can not recommend the Xbox One version to anyone. Perhaps both of my TV's are not compatible so try at your own risk. I returned this...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2016-03-08"
+    },
+    {
+     "id": "B00DB2BI8M-r15",
+     "rating": 5,
+     "title": "a+",
+     "text": "Very easy to catch on",
+     "helpful": 0,
+     "verified": false,
+     "date": "2016-01-13"
+    },
+    {
+     "id": "B00DB2BI8M-r16",
+     "rating": 3,
+     "title": "Windows 8 troubles",
+     "text": "Works much better on Windows Vista. On Windows 8 it really does not load correctly. It is only full screen without the ability to reduce the screen size.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-12-28"
+    },
+    {
+     "id": "B00DB2BI8M-r17",
+     "rating": 2,
+     "title": "Didn't work for me",
+     "text": "Didn't work with my guitar. Never was able to get past the tuner screen. Tried several times. Seems like a good idea, but poorly executed.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-06-30"
+    },
+    {
+     "id": "B00DB2BI8M-r18",
+     "rating": 5,
+     "title": "Best way for a gamer to learn a talent LOL",
+     "text": "Best way to learn to play guitar, bought this and electric guitar for hubby on x mas, he has an acoustic but he is more of a gamer, we have rockband and he loves that game too but he really wanted to learn a real instrument this does the trick it takes the fun of a video game and lessons of a real guitar and makes learning fun not boring or tedious. I can really hear the progress especially when he has his turtle beaches on and all you hear is the instrument no back ground music.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2015-01-07"
+    },
+    {
+     "id": "B00DB2BI8M-r19",
+     "rating": 5,
+     "title": "Great",
+     "text": "Grandson loves this.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-12-30"
+    },
+    {
+     "id": "B00DB2BI8M-r20",
+     "rating": 5,
+     "title": "Five Stars",
+     "text": "a ok",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-12-22"
+    },
+    {
+     "id": "B00DB2BI8M-r21",
+     "rating": 5,
+     "title": "This game is a great way for beginners to learn to play guitar",
+     "text": "This game is a great way for beginners to learn to play guitar. The songs that come standard are great and there is more to download, The mini-games are awesome and help a lot with technique. Even my boyfriend who has been playing most of his life still finds the program fun to play.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-12-21"
+    },
+    {
+     "id": "B00DB2BI8M-r22",
+     "rating": 5,
+     "title": "I AM getting better with this for sure!",
+     "text": "I've had guitar lessons, but felt bored playing crappy sheet music provided for lessons and didn't really feel like I was progressing fast enough. This is a much more engaging way to learn to play. This approach makes you feel like you're making music even when you're at the beginner level playing along with the much more simplified version of a song until you get gain enough skills to automatically level up along the way. Can't recommend it highly enough.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-12-05"
+    },
+    {
+     "id": "B00DB2BI8M-r23",
+     "rating": 3,
+     "title": "... experienced lag in the game and I had a terrible time getting the game to accept my fully stock ...",
+     "text": "I wont even discuss technical difficulties except to say that I experienced lag in the game and I had a terrible time getting the game to accept my fully stock fender strat as being in tune, it was nearly perfect because I tuned on my amp before using the game. Had to do a lot of tweaking to settings...very annoying.\n\nHeres the issue that I have with this game and ones like it: No consistency. It was very confusing to me as a beginner guitar player. Instead of teaching me how to play a song, it instead throws random notes and or chords at you that make up bits and pieces of the song being...",
+     "helpful": 0,
+     "verified": false,
+     "date": "2014-11-15"
+    },
+    {
+     "id": "B00DB2BI8M-r24",
+     "rating": 5,
+     "title": "Awesome!",
+     "text": "A few years back we had a blast playing all the Guitar Hero games, but this takes it to a whole new level and I it's so much more than a game. I got this for my son, along with an Epiphone Guitar starter pack. He is taking to it really well and making nice progress. We've been having so much fun that I got a bass setup for myself. Now, not only are we having fun playing the game together, but we are actually learning how to play these instruments! I do have one minor complaint, however. I have an older (7 or 8 years) Samsung HD DLP projection television and the fret numbers are getting cut...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2014-05-12"
+    },
+    {
+     "id": "B00DB2BI8M-r25",
+     "rating": 5,
+     "title": "Awesome!",
+     "text": "A few years back we had a blast playing all the Guitar Hero games, but this takes it to a whole new level and I it's so much more than a game. I got this for my son, along with an Epiphone Guitar starter pack. He is taking to it really well and making nice progress. We've been having so much fun that I got a bass setup for myself. Now, not only are we having fun playing the game together, but we are actually learning how to play these instruments! I do have one minor complaint, however. I have an older (7 or 8 years) Samsung HD DLP projection television and the fret numbers are getting cut...",
+     "helpful": 1,
+     "verified": true,
+     "date": "2014-05-12"
+    },
+    {
+     "id": "B00DB2BI8M-r26",
+     "rating": 5,
+     "title": "JUST WHAT I WANTED",
+     "text": "This item was out of stock and more expensive on other websites. This is just what I wanted and this was the cheapest price and in stock. Just a good buy!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-05-05"
+    },
+    {
+     "id": "B00DB2BI8M-r27",
+     "rating": 1,
+     "title": "Rocksmith 2014 Edition - PC/Mac (Cable Included)",
+     "text": "It overheats a brand new computer every time I try to use it! I got far enough to tune my guitar before it \"CRASHES MY COMPUTER AND TURNS OFF! \" So do you think I like it?",
+     "helpful": 2,
+     "verified": true,
+     "date": "2014-04-13"
+    },
+    {
+     "id": "B00DB2BI8M-r28",
+     "rating": 5,
+     "title": "Rocksmith 2014",
+     "text": "My husband, myself, and my two kids have been playing this game. We actually bought it at the recommendation of one of my husband's friends. While this isn't a good game for HIM (because he has been playing guitar for over 15 years and is more advanced than the game), it is a GREAT game for us. The three of us haven't played guitar ever and this goes thru the basics and helps you learn while having fun. My son has been doing wonderfully with it. He has been learning without realizing he's learning. We've only had it since January and he has already played all the songs and is going back thru...",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-04-10"
+    },
+    {
+     "id": "B00DB2BI8M-r29",
+     "rating": 2,
+     "title": "Doesn't work with all guitars",
+     "text": "Bassists be warned, this doesn't seem to have very good compatibility with basses. The mini games are all but worthless since the game doesn't know what to listen for. Games requiring you to shoot a duck by playing the correct fret are made impossible due to the fact that the game doesn't know what fret you're playing. This game is worthless unless you win the lottery in picking your bass guitar. Buyer beware.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-04-02"
+    },
+    {
+     "id": "B00DB2BI8M-r30",
+     "rating": 5,
+     "title": "Great Game",
+     "text": "I now have blisters and or calloused fingertips. Great learning tool, this games make playing fun and easy. Very instructive.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-01-14"
+    },
+    {
+     "id": "B00DB2BI8M-r31",
+     "rating": 5,
+     "title": "Love it",
+     "text": "Got this for my ADD son. Don't have any problem getting him to practice. We are using acoustic guitars. He seems to be picking it up very quickly.",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-01-13"
+    },
+    {
+     "id": "B00DB2BI8M-r32",
+     "rating": 5,
+     "title": "Great value for fun learning.",
+     "text": "My son loves it! Glad we got it for him for Christmas. Would buy it for him again. Seems eaxy to use.",
+     "helpful": 1,
+     "verified": true,
+     "date": "2014-01-07"
+    },
+    {
+     "id": "B00DB2BI8M-r33",
+     "rating": 5,
+     "title": "Love it!",
+     "text": "I got this for my hubby for a Christmas gift he wanted this since he saw it advertised on tv. It got her on time 2 weeks before the holidays and as much as I hate my hubby playing games all the time this is so much fun I joined in the perfect gift love love love it! So many different things to do and learning is so much Easter even or 7 year old is into it and learning!",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-01-05"
+    },
+    {
+     "id": "B00DB2BI8M-r34",
+     "rating": 4,
+     "title": "love it",
+     "text": "only gave it 4 stars because the tuner can sometimes be annoying other than that it's amazing since I can port all the previous games to this one too",
+     "helpful": 0,
+     "verified": true,
+     "date": "2014-01-04"
+    },
+    {
+     "id": "B00DB2BI8M-r35",
+     "rating": 1,
+     "title": "Couldn't get past the tuning portion",
+     "text": "I was really excited to sit down and play this game to learn the guitar. I bought a guitar a few years back and was teaching myself to play. I got to the point where I could play some chords and strum along to a few songs, but it wasn't what I wanted. I got stuck trying to learn strumming patterns and got really stuck trying to learn playing melodies of songs. So I packed up my guitar. Three years later I finally got this game and was really excited to pick up my guitar again and try to learn a little more.\n\nI didn't even get to play the game. I was in the beginning of the game answering all...",
+     "helpful": 5,
+     "verified": false,
+     "date": "2013-12-02"
+    },
+    {
+     "id": "B00DB2BI8M-r36",
+     "rating": 5,
+     "title": "Pure bliss for an intimidated noob",
+     "text": "My 10 year old son and 39 year old self are having a blast with this game. Neither of us has ever played a \"real\" guitar before. We have played guitar hero, but there is just one strum bar and five buttons for frets on those guitars. For Rocksmith we have a 6 string guitar with 22 frets. That was (and still is) extremely intimidating to us.\n\nFirst thing I had to do was tune my guitar. Rocksmith walked me through it and checked the tones for me (good thing for a tone deaf guy). The cool thing (for me at least) was that the software knew the problem before I did. If I hit the wrong string, it...",
+     "helpful": 17,
+     "verified": false,
+     "date": "2013-11-14"
+    }
+   ]
+  }
+ ]
+}

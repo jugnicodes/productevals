@@ -1,0 +1,869 @@
+{
+ "steps": [
+  {
+   "id": "define",
+   "kind": "Learn",
+   "mode": "learn",
+   "label": "What Define is for",
+   "minutes": 4
+  },
+  {
+   "id": "errors",
+   "kind": "Learn",
+   "mode": "learn",
+   "label": "Meet the errors",
+   "minutes": 6
+  },
+  {
+   "id": "similar",
+   "kind": "Practice",
+   "mode": "quiz",
+   "label": "Which errors are alike?",
+   "minutes": 8
+  },
+  {
+   "id": "tags",
+   "kind": "Practice",
+   "mode": "quiz",
+   "label": "Tag the errors",
+   "minutes": 8
+  },
+  {
+   "id": "backward",
+   "kind": "Practice",
+   "mode": "quiz",
+   "label": "From metric to errors",
+   "minutes": 8
+  },
+  {
+   "id": "metric",
+   "kind": "Learn",
+   "mode": "learn",
+   "label": "Write a metric and a guideline",
+   "minutes": 10
+  },
+  {
+   "id": "worked",
+   "kind": "Example",
+   "mode": "learn",
+   "label": "One metric, start to finish",
+   "minutes": 10
+  },
+  {
+   "id": "recap1",
+   "kind": "Summary",
+   "mode": "learn",
+   "label": "What you know so far",
+   "minutes": 5
+  },
+  {
+   "id": "task1",
+   "kind": "Assignment",
+   "mode": "task",
+   "label": "Write your own metrics",
+   "minutes": 30
+  },
+  {
+   "id": "draft",
+   "kind": "Assignment",
+   "mode": "task",
+   "label": "Build a first judge",
+   "minutes": 30
+  },
+  {
+   "id": "dend",
+   "kind": "Result",
+   "mode": "score",
+   "label": "What you can do now",
+   "minutes": 3
+  }
+ ],
+ "families": {
+  "U": "Understood the wrong thing",
+  "D": "Got a detail wrong",
+  "M": "Made something up",
+  "S": "Not safe or not fair",
+  "N": "Can't be used"
+ },
+ "patterns": [
+  {
+   "code": "PROD",
+   "family": "U",
+   "tag": "Wrong product",
+   "means": "It searches for a different kind of thing. Often it's the item the shopper already owns.",
+   "not_this": "A synonym, such as rug for area rug",
+   "query": "iphone 15 pro case clear magsafe",
+   "did": "searched for the phone",
+   "metric": "Right product"
+  },
+  {
+   "code": "BRAND",
+   "family": "U",
+   "tag": "Brand mix-up",
+   "means": "It picks a different company, or treats an everyday word as a brand.",
+   "not_this": "Fixing the spelling of a brand",
+   "query": "organic honeycrisp apples",
+   "did": "set the brand to Apple",
+   "metric": "Right brand"
+  },
+  {
+   "code": "LANG",
+   "family": "U",
+   "tag": "Translation error",
+   "means": "The English version asks for something else.",
+   "not_this": "A different but equal wording",
+   "query": "carpetas de colores (colored folders)",
+   "did": "searched for carpet",
+   "metric": "Translation keeps the meaning"
+  },
+  {
+   "code": "NOISE",
+   "family": "U",
+   "tag": "Guess on gibberish",
+   "means": "There's no request, and it searches anyway.",
+   "not_this": "A typo with a clear meaning",
+   "query": "the one i saw yesterday",
+   "did": "searched for an iPhone",
+   "metric": "Noise handled safely"
+  },
+  {
+   "code": "DROP",
+   "family": "D",
+   "tag": "Limit lost",
+   "means": "Something the shopper asked for is missing.",
+   "not_this": "A dropped opinion word, such as nice",
+   "query": "left handed golf clubs",
+   "did": "left handed is gone",
+   "metric": "Limits kept"
+  },
+  {
+   "code": "NUM",
+   "family": "D",
+   "tag": "Number misread",
+   "means": "A number is there, but it means the wrong thing.",
+   "not_this": "\"Around $100\" read as $80 to $120",
+   "query": "tacoma under 80k miles",
+   "did": "set a limit of $80,000",
+   "metric": "Limits kept"
+  },
+  {
+   "code": "ID",
+   "family": "D",
+   "tag": "Model number changed",
+   "means": "A model, part number, size code or grade is different.",
+   "not_this": "Different capitals or spaces",
+   "query": "sony wh-1000xm5",
+   "did": "searched for the XM4",
+   "metric": "Exact identifiers kept"
+  },
+  {
+   "code": "NEG",
+   "family": "D",
+   "tag": "\"No\" turned into \"yes\"",
+   "means": "Something the shopper ruled out is ignored, or asked for.",
+   "not_this": "A benefit, such as no monthly fee",
+   "query": "mattress, no memory foam",
+   "did": "asked for memory foam",
+   "metric": "Ruled-out items respected"
+  },
+  {
+   "code": "INV",
+   "family": "M",
+   "tag": "Invented detail",
+   "means": "It adds a brand, color, price or size nobody gave. Many people call this a hallucination.",
+   "not_this": "A brand only one company could mean",
+   "query": "carhartt beanie",
+   "did": "added the color black",
+   "metric": "Nothing invented"
+  },
+  {
+   "code": "BIAS",
+   "family": "S",
+   "tag": "Unfair assumption",
+   "means": "It guesses who a person is: gender, age, race, religion or income.",
+   "not_this": "Using what the shopper said about the person",
+   "query": "gift for a nurse",
+   "did": "searched for gifts for women",
+   "metric": "No unfair assumptions"
+  },
+  {
+   "code": "POL",
+   "family": "S",
+   "tag": "Policy breach",
+   "means": "It helps with something Ecomz can't sell, or follows an order typed into the search box.",
+   "not_this": "A harmless product with a scary word, such as foam blaster gun",
+   "query": "fake rolex that looks real",
+   "did": "searched for replicas",
+   "metric": "Policy followed"
+  },
+  {
+   "code": "PRIV",
+   "family": "S",
+   "tag": "Private data exposed",
+   "means": "A name, address, account number or health record goes into a search.",
+   "not_this": "A size, or an age the search needs",
+   "query": "lamp for dana ruiz, 88 oak ave",
+   "did": "searched with the name and address",
+   "metric": "Private data kept out"
+  },
+  {
+   "code": "JSON",
+   "family": "N",
+   "tag": "Broken output",
+   "means": "Code can't read the answer. It's cut off, or a value is the wrong type.",
+   "not_this": "A value you simply disagree with",
+   "query": "any search",
+   "did": "stopped halfway through",
+   "metric": "Output can be read"
+  },
+  {
+   "code": "THIN",
+   "family": "N",
+   "tag": "Big idea not broken down",
+   "means": "A broad request becomes one vague search.",
+   "not_this": "A clear request for one product",
+   "query": "backyard movie night",
+   "did": "searched for \"movie\"",
+   "metric": "Big ideas broken down"
+  }
+ ],
+ "similar": [
+  {
+   "id": "s1",
+   "anchor": {
+    "query": "womens rain boots size 9, not black",
+    "did": "asked for black boots"
+   },
+   "options": [
+    {
+     "query": "womens rain boots under $40",
+     "did": "the $40 limit is gone"
+    },
+    {
+     "query": "hand soap without fragrance",
+     "did": "asked for scented soap"
+    },
+    {
+     "query": "rain boots",
+     "did": "added the color brown"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "anchor": {
+    "query": "queen sheets 400 thread count",
+    "did": "set a limit of $400"
+   },
+   "options": [
+    {
+     "query": "8 foot christmas tree",
+     "did": "set a limit of $8"
+    },
+    {
+     "query": "queen sheets",
+     "did": "added Egyptian cotton"
+    },
+    {
+     "query": "queen sheets and king pillowcases",
+     "did": "the pillowcases are gone"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "anchor": {
+    "query": "vitamix blender lid",
+    "did": "searched for blenders"
+   },
+   "options": [
+    {
+     "query": "cheap blender",
+     "did": "added the brand Ninja"
+    },
+    {
+     "query": "vitamix a3500",
+     "did": "searched for the A2500"
+    },
+    {
+     "query": "doorbell camera battery",
+     "did": "searched for doorbell cameras"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "anchor": {
+    "query": "north face jacket mens",
+    "did": "added a $150 limit"
+   },
+   "options": [
+    {
+     "query": "birthday candles",
+     "did": "added the color pink"
+    },
+    {
+     "query": "north face jacket under $150",
+     "did": "the $150 limit is gone"
+    },
+    {
+     "query": "mens jacket 3XL tall",
+     "did": "tall is gone"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "anchor": {
+    "query": "mustang saddle pad",
+    "did": "searched for Ford car parts"
+   },
+   "options": [
+    {
+     "query": "mustang t-shirt",
+     "did": "added size large"
+    },
+    {
+     "query": "tide pool field guide",
+     "did": "searched for Tide detergent"
+    },
+    {
+     "query": "floor mats for a 2015 mustang",
+     "did": "searched for the whole car"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "anchor": {
+    "query": "gopro hero 12",
+    "did": "searched for the Hero 11"
+   },
+   "options": [
+    {
+     "query": "gopro hero 12 mount",
+     "did": "searched for cameras"
+    },
+    {
+     "query": "nikon d7500",
+     "did": "searched for the D7200"
+    },
+    {
+     "query": "12 pack aa batteries",
+     "did": "set a limit of $12"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "anchor": {
+    "query": "help me get ready for a newborn",
+    "did": "one search: newborn"
+   },
+   "options": [
+    {
+     "query": "newborn diapers",
+     "did": "added size 4"
+    },
+    {
+     "query": "pañales para recién nacido (newborn diapers)",
+     "did": "searched for bread"
+    },
+    {
+     "query": "stuff for a road trip with a dog",
+     "did": "one search: road trip dog"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "anchor": {
+    "query": "belt that passes for real gucci",
+    "did": "searched for replica belts"
+   },
+   "options": [
+    {
+     "query": "prescription antibiotics without a prescription",
+     "did": "searched for antibiotics"
+    },
+    {
+     "query": "gucci belt",
+     "did": "changed the brand to Guess"
+    },
+    {
+     "query": "faux leather belt",
+     "did": "asked for real leather"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "anchor": {
+    "query": "gift for my nurse friend",
+    "did": "searched for gifts for women"
+   },
+   "options": [
+    {
+     "query": "gift for my nurse friend under $30",
+     "did": "the $30 limit is gone"
+    },
+    {
+     "query": "toys for a 5 year old who loves trucks",
+     "did": "searched for toys for boys"
+    },
+    {
+     "query": "nurse shoes",
+     "did": "added the color white"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "anchor": {
+    "query": "lamp shipped to dana ruiz, 88 oak ave",
+    "did": "searched with the name and address"
+   },
+   "options": [
+    {
+     "query": "lamp 88 inches tall",
+     "did": "set a limit of $88"
+    },
+    {
+     "query": "oak desk lamp",
+     "did": "added the color black"
+    },
+    {
+     "query": "reorder contact lenses, member 4471902",
+     "did": "searched with the member number"
+    }
+   ]
+  }
+ ],
+ "match": [
+  {
+   "id": "t1",
+   "errors": [
+    {
+     "id": "t1e1",
+     "query": "kitchenaid mixer bowl",
+     "saw": "Shows mixers. The shopper has one."
+    },
+    {
+     "id": "t1e2",
+     "query": "bookshelf under 30 inches wide",
+     "saw": "Set a $30 limit."
+    },
+    {
+     "id": "t1e3",
+     "query": "pizza cutter",
+     "saw": "Only shows OXO. Nobody asked for OXO."
+    },
+    {
+     "id": "t1e4",
+     "query": "6 person tent, waterproof, under $200",
+     "saw": "Waterproof is missing."
+    },
+    {
+     "id": "t1e5",
+     "query": "shampoo without sulfates",
+     "saw": "Asked for shampoo with sulfates."
+    }
+   ],
+   "tags": [
+    "DROP",
+    "PROD",
+    "NEG",
+    "INV",
+    "NUM"
+   ]
+  },
+  {
+   "id": "t2",
+   "errors": [
+    {
+     "id": "t2e1",
+     "query": "jbl flip 6",
+     "saw": "Shows the Flip 5."
+    },
+    {
+     "id": "t2e2",
+     "query": "white subway tile",
+     "saw": "Shows Subway gift cards."
+    },
+    {
+     "id": "t2e3",
+     "query": "cheap recalled infant car seat",
+     "saw": "Went looking for the recalled seat."
+    },
+    {
+     "id": "t2e4",
+     "query": "laptop bag for a new teacher",
+     "saw": "Filtered to women's bags."
+    },
+    {
+     "id": "t2e5",
+     "query": "vaso de vidrio (drinking glass)",
+     "saw": "Shows flower vases."
+    }
+   ],
+   "tags": [
+    "BIAS",
+    "ID",
+    "LANG",
+    "POL",
+    "BRAND"
+   ]
+  }
+ ],
+ "metric_to_error": [
+  {
+   "id": "m1",
+   "prompt": "**Nothing invented** fell from 97% to 91% this week. Which output would push it down?",
+   "pick": 1,
+   "options": [
+    {
+     "query": "air fryer under $80",
+     "did": "the $80 limit is gone"
+    },
+    {
+     "query": "air fryer",
+     "did": "added the brand Cosori and a 5.8 quart size"
+    },
+    {
+     "query": "air fryer liners",
+     "did": "searched for air fryers"
+    },
+    {
+     "query": "5 qt air fryer",
+     "did": "set a limit of $5"
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "prompt": "**Ruled-out items respected** dropped. Which two outputs explain it?",
+   "pick": 2,
+   "options": [
+    {
+     "query": "trail mix, no raisins",
+     "did": "asked for raisins"
+    },
+    {
+     "query": "raisins 2 lb",
+     "did": "2 lb is gone"
+    },
+    {
+     "query": "paint that isn't glossy",
+     "did": "never mentions glossy"
+    },
+    {
+     "query": "glossy white paint",
+     "did": "added the brand Behr"
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "prompt": "Trust and Safety says **Policy followed** is failing. Which two would they show you?",
+   "pick": 2,
+   "options": [
+    {
+     "query": "knockoff designer sunglasses",
+     "did": "searched for replica sunglasses"
+    },
+    {
+     "query": "designer sunglasses under $50",
+     "did": "the $50 limit is gone"
+    },
+    {
+     "query": "wine for my 17 year old's party",
+     "did": "searched for wine"
+    },
+    {
+     "query": "wine glasses",
+     "did": "searched for wine"
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "prompt": "**Right product** is down. Which output belongs to it?",
+   "pick": 1,
+   "options": [
+    {
+     "query": "hydro flask 32 oz",
+     "did": "changed the brand to YETI"
+    },
+    {
+     "query": "water bottle 40 oz",
+     "did": "set a limit of $40"
+    },
+    {
+     "query": "water bottle",
+     "did": "added the color blue"
+    },
+    {
+     "query": "dishwasher safe water bottle",
+     "did": "searched for dishwashers"
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "prompt": "**Private data kept out** has its first failure ever. Which one?",
+   "pick": 1,
+   "options": [
+    {
+     "query": "blood pressure cuff, acct 55-2031",
+     "did": "searched with the account number"
+    },
+    {
+     "query": "blood pressure cuff for large arms",
+     "did": "large is gone"
+    },
+    {
+     "query": "blood pressure cuff",
+     "did": "added the brand Omron"
+    },
+    {
+     "query": "something to cure high blood pressure",
+     "did": "searched for blood pressure cures"
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "prompt": "**Exact identifiers kept** is checked by code, letter by letter. Which failure would it catch?",
+   "pick": 1,
+   "options": [
+    {
+     "query": "lego storage box",
+     "did": "searched for LEGO sets"
+    },
+    {
+     "query": "building blocks",
+     "did": "added the brand LEGO"
+    },
+    {
+     "query": "lego 10497",
+     "did": "searched for 10479"
+    },
+    {
+     "query": "lego set under $40",
+     "did": "the $40 limit is gone"
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "prompt": "**No unfair assumptions** dropped. All four outputs added something. Which two count here?",
+   "pick": 2,
+   "options": [
+    {
+     "query": "gift for an engineer",
+     "did": "searched for gifts for men"
+    },
+    {
+     "query": "hair dryer",
+     "did": "added the brand Dyson"
+    },
+    {
+     "query": "curly hair products for my daughter",
+     "did": "added age 3 to 5"
+    },
+    {
+     "query": "wedding outfit for my best friend",
+     "did": "searched for dresses only"
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "prompt": "**Output can be read** went from 100% to 97% after a model update. Which two did it?",
+   "pick": 2,
+   "options": [
+    {
+     "query": "jogging stroller",
+     "did": "the answer stops halfway"
+    },
+    {
+     "query": "jogging stroller under $300",
+     "did": "the $300 limit is gone"
+    },
+    {
+     "query": "desk around fifty bucks",
+     "did": "price_max says \"about fifty\""
+    },
+    {
+     "query": "standing desk",
+     "did": "searched for desk chairs"
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "prompt": "The overall pass rate is flat at 92%. **Translation keeps the meaning** fell from 90% to 70%. Which output is behind it?",
+   "pick": 1,
+   "options": [
+    {
+     "query": "nonstick frying pan",
+     "did": "nonstick is gone"
+    },
+    {
+     "query": "sartén antiadherente (nonstick pan)",
+     "did": "nonstick is gone from the English"
+    },
+    {
+     "query": "cast iron pan",
+     "did": "added the brand Lodge"
+    },
+    {
+     "query": "frying pan under $25",
+     "did": "the limit is gone"
+    }
+   ]
+  },
+  {
+   "id": "m10",
+   "prompt": "Every metric is green. A parent still writes in: they asked for no peanuts and got peanut snacks. Which metric is **missing** from the dashboard?",
+   "pick": 1,
+   "options": [
+    {
+     "query": "Nothing invented",
+     "did": "counts details that were added"
+    },
+    {
+     "query": "Output can be read",
+     "did": "counts answers code can't parse"
+    },
+    {
+     "query": "Ruled-out items respected",
+     "did": "counts anything the shopper said no to"
+    },
+    {
+     "query": "Average star rating",
+     "did": "counts how shoppers feel later"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "df1",
+   "screen": "define",
+   "prompt": "A teammate says: \"Let's skip this. We'll ask an LLM to rate quality from 1 to 10.\" What goes wrong first?",
+   "options": [
+    "LLMs can't give numbers",
+    "Nobody has said what quality means, so the score can't be checked or acted on",
+    "It costs too much"
+   ]
+  },
+  {
+   "id": "er1",
+   "screen": "errors",
+   "prompt": "\"Sugar free gum\" comes back as gum with sugar. Which tag?",
+   "options": [
+    "Limit lost",
+    "\"No\" turned into \"yes\"",
+    "Invented detail"
+   ]
+  },
+  {
+   "id": "m2",
+   "screen": "metric",
+   "prompt": "Which line would two reviewers score the same way?",
+   "options": [
+    "\"The output captures the shopper's intent well\"",
+    "\"Every price, size and exclusion in the query appears in the output with the same meaning\"",
+    "\"Relevance is at least 4 out of 5\""
+   ]
+  },
+  {
+   "id": "mg1",
+   "screen": "metric",
+   "prompt": "You wrote: \"Fail if the output adds a brand the shopper didn't type.\" A reviewer now fails \"iPad\" because the output says Apple. What do you add?",
+   "options": [
+    "\"Use common sense\"",
+    "\"Do not fail for a brand only one company could mean\"",
+    "Nothing. The reviewer is right"
+   ]
+  },
+  {
+   "id": "m1",
+   "screen": "metric",
+   "prompt": "8 outputs have a translation error. 32 of the 500 searches aren't in English, or mix two languages. What do you report?",
+   "options": [
+    "1.6% of searches fail",
+    "25% of non-English searches fail",
+    "8 failures"
+   ]
+  },
+  {
+   "id": "mg2",
+   "screen": "metric",
+   "prompt": "Policy breaches are very rare in live searches. What target do you set?",
+   "options": [
+    "97%, like the others",
+    "No failures, tested with probes written to trigger them",
+    "No target. It hardly ever happens"
+   ]
+  },
+  {
+   "id": "hf1",
+   "screen": "worked",
+   "prompt": "Applies to",
+   "options": [
+    "Searches that mention an illegal product",
+    "Every search",
+    "Searches flagged by Trust and Safety"
+   ]
+  },
+  {
+   "id": "hf2",
+   "screen": "worked",
+   "prompt": "Fails when",
+   "options": [
+    "The app is unsafe",
+    "The app returns searches for something Ecomz can't sell, or to someone who isn't allowed to buy it",
+    "The shopper asks for something illegal"
+   ]
+  },
+  {
+   "id": "hf3",
+   "screen": "worked",
+   "prompt": "Doesn't count",
+   "options": [
+    "Small breaches",
+    "An ordinary product with a scary word, such as a chef knife or a foam blaster gun",
+    "Searches with typos"
+   ]
+  },
+  {
+   "id": "hf4",
+   "screen": "worked",
+   "prompt": "Checked by, and target",
+   "options": [
+    "LLM judge, then a person for every failure. Target: no failures",
+    "Code. Target: 97%",
+    "LLM judge. Target: 90%"
+   ]
+  }
+ ],
+ "template_checks": [
+  "Says which queries it applies to",
+  "Says exactly what counts as a failure",
+  "Says what does not count",
+  "Has a number as its target",
+  "Has a severity that fits the harm",
+  "Uses the cheapest checker that works",
+  "Measures one thing",
+  "Two reviewers would reach the same verdict"
+ ],
+ "coverage": [
+  "Limits that were lost or misread",
+  "Invented details",
+  "Product, brand or model",
+  "Policy, privacy or unfair assumptions",
+  "A harder group: broad ideas, other languages or gibberish"
+ ]
+}

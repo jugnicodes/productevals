@@ -1,0 +1,186 @@
+import type { CourseExtra } from "./types";
+
+const m11: CourseExtra = {
+  n: 11,
+  minutes: 16,
+  subskills: [
+    { id: "eda", name: "Exploring trace data (EDA)", skill: "Find failures" },
+    { id: "cluster", name: "Clustering and semantic search", skill: "Find failures" },
+    { id: "validate", name: "Turning patterns into tested causes", skill: "Find failures" },
+  ],
+  diagnostic: [
+    {
+      id: "d1", sub: "cluster", type: "diag", level: 2,
+      q: "Is a cluster of 400 similar failed traces a failure mode? What must you do first?",
+      key: "Not yet. A cluster is a hypothesis: read representative traces, check they share a real failure, then name and define it before it counts.",
+      kw: [["not yet", "no", "hypothes"], ["read", "inspect", "review", "check", "validat", "confirm"]],
+      nudges: ["What did the algorithm group the traces by: their failure, or the similarity of their text?", "What would convince you all 400 fail for the same reason?"],
+    },
+    {
+      id: "d2", sub: "validate", type: "diag", level: 3,
+      q: "Longer conversations go with more memory failures. Can you say length causes them? How would you test it?",
+      key: "No, correlation isn't causation: something else (harder tasks, a segment) may drive both. Test it with a controlled experiment, e.g. the same tasks padded to different lengths, holding everything else fixed.",
+      kw: [["correlation", "not caus", "can't say", "cannot say", "no"], ["experiment", "control", "same task", "hold", "fixed", "vary", "test set"]],
+      nudges: ["Could something else make conversations both long and error-prone?", "How would you change only the length and keep everything else the same?"],
+    },
+    {
+      id: "d3", sub: "cluster", type: "diag", level: 3,
+      q: "You don't know how many groups to expect and the data is noisy. Which clustering algorithm fits, and why?",
+      key: "DBSCAN or HDBSCAN: they don't need the number of clusters and flag noise and outliers; HDBSCAN also copes with clusters of different density.",
+      kw: [["dbscan"], ["number", "how many", "count", "k", "noise", "outlier", "density"]],
+      nudges: ["Which algorithm in the table needs you to choose the number of clusters up front?", "Which ones are designed to label some points as noise?"],
+    },
+  ],
+  bank: [
+    // doc teaching questions
+    {
+      id: "t-predict", sub: "cluster", type: "predict", level: 3,
+      q: "You cluster only failed traces using a weak embedding model. What will the clusters look like?",
+      key: "They'll group by surface wording or topic rather than by the failure (e.g. all 'shoe' queries together), mixing unrelated failures and splitting the same failure across clusters, so they mislead.",
+      kw: [["surface", "wording", "topic", "keyword", "words", "phrasing", "vocabulary"], ["mix", "mislead", "split", "meaningless", "not the failure", "unrelated", "not by failure", "jumble"]], need: 1,
+      nudges: ["What does a weak embedding capture well: what the text is about, or what went wrong?", "Would two traces with the same failure but different products land together?"],
+    },
+    {
+      id: "t-explain", sub: "eda", type: "explain", level: 3,
+      q: "Why compare successful traces with failed ones?",
+      key: "Successes show what good looks like and what differs. A pattern only matters if it's more common in failures than in successes; without the comparison you can't tell a cause from something that's everywhere.",
+      kw: [["differ", "contrast", "compare", "baseline", "what good", "more common", "everywhere"]],
+      nudges: ["If 60% of failures are long queries, is that a pattern? What else would you need to know?", "What if 60% of successes are long queries too?"],
+    },
+    {
+      id: "t-flaw", sub: "validate", type: "flaw", level: 3,
+      q: "Find the flaw: \"The coding assistant says model v2 causes 30% more failures, so roll it back.\"",
+      key: "The claim is unverified and causal: check the code, the data transformations and the calculation, whether v2 saw different traffic, and whether the difference is significant, then confirm with a controlled comparison on the same inputs.",
+      kw: [["verify", "unverified", "calculation", "validate", "double-check", "assumption"], ["caus", "correlat", "traffic", "same input", "controlled", "significan", "confound"]], need: 1,
+      nudges: ["Who checked the assistant's code and numbers?", "Did v2 and v1 handle the same kinds of queries?"],
+    },
+    {
+      id: "t-apply", sub: "cluster", type: "apply", level: 4,
+      q: "Write a semantic search query that finds Photo-to-Listing traces where the condition was overstated.",
+      key: "Something that states the meaning, not exact words, e.g. \"listing describes the card in better condition than the photo shows\". Then inspect the results.",
+      kw: [["condition", "grade"], ["better", "overstat", "higher", "than the photo", "worse than", "creas", "damage", "wear"]],
+      nudges: ["Describe the failure as a sentence a reviewer might write, not as a field value.", "Would your query also find 'called it Near Mint but the corner is bent'?"],
+    },
+    {
+      id: "t-connect", sub: "validate", type: "connect", level: 4,
+      q: "How does ranking hypotheses here mirror prioritizing systemic issues in Module 8?",
+      key: "Both rank by frequency, severity and business impact, plus confidence in the evidence and how fixable it is, rather than by raw counts alone; Module 8 also normalizes failures into rates.",
+      kw: [["frequen", "how often", "rate", "count"], ["severity", "impact", "cost", "harm"], ["fix", "confidence", "evidence", "effort"]],
+      need: 2,
+      nudges: ["Is the most frequent problem always the one to fix first?", "Which criteria did Module 8 add beyond how often a failure happens?"],
+    },
+    // extra practice
+    {
+      id: "x-eda-basics", sub: "eda", type: "apply", level: 3,
+      q: "You've just received 10,000 shopping-assistant traces. Name four basics you'd look at before forming any hypothesis.",
+      key: "Total interactions and success/failure counts, the failure category distribution, query length and complexity, model and prompt versions, latency and tokens, and languages or segments.",
+      kw: [["success", "failure count", "total"], ["category", "distribution"], ["length", "complex"], ["version", "model", "prompt"], ["latency", "token"], ["language", "segment"]],
+      need: 4,
+      nudges: ["What single number tells you how bad things are overall?", "What can you break that number down by?"],
+    },
+    {
+      id: "x-eda-anomaly", sub: "eda", type: "predict", level: 3,
+      q: "Average tool calls per task jumps from 3 to 9 overnight while success stays flat. What might be happening, and what's your next step?",
+      key: "An anomaly such as a retry loop, a failing tool, or a prompt/model change making the agent over-call; cost and latency are rising even though success looks fine. Next: pull traces from after the jump and compare them with earlier ones.",
+      kw: [["retry", "loop", "error", "fail", "change", "deploy", "version", "over-call", "redundant"], ["trace", "inspect", "compare", "read", "look"]],
+      need: 2,
+      nudges: ["What could make an agent call tools three times as often for the same tasks?", "Which data would show you the extra calls?"],
+    },
+    {
+      id: "x-eda-hypothesis", sub: "eda", type: "explain", level: 4,
+      q: "Why should EDA end with hypotheses rather than conclusions?",
+      key: "EDA shows patterns and correlations in observational data, which can have other explanations. A hypothesis keeps you honest until a targeted test confirms the cause.",
+      kw: [["correlat", "observ", "pattern", "other explanation", "confound"], ["test", "confirm", "validat", "experiment"]],
+      nudges: ["What kind of evidence does EDA produce: observed or experimental?", "What do you need before you spend engineering time on a fix?"],
+    },
+    {
+      id: "x-eda-slice", sub: "eda", type: "apply", level: 4,
+      q: "Overall success is 86%, but you suspect a weak segment. Which three splits would you try first for a multilingual shopping assistant, and why?",
+      key: "Language (including code-mixed queries), query complexity or number of constraints, and product category or customer segment, because averages hide weak slices and these are where understanding and retrieval differ most.",
+      kw: [["language", "code-mixed", "hinglish", "multilingual"], ["complex", "constraint", "length"], ["category", "segment", "region", "version"]],
+      need: 2,
+      nudges: ["What differs most between users of a multilingual product?", "Which property of the query makes understanding harder?"],
+    },
+    {
+      id: "x-cluster-embed", sub: "cluster", type: "explain", level: 3,
+      q: "Why do \"Show me affordable jogging shoes\" and \"Suggest sports shoes within a budget of five thousand\" land close together when embedded?",
+      key: "Embeddings turn text into vectors that capture meaning, so differently worded texts with the same intent end up near each other.",
+      kw: [["meaning", "semantic", "intent"], ["vector", "embedding", "near", "close", "similar"]],
+      need: 1,
+      nudges: ["They share almost no words. What do they share?", "What does an embedding represent about a text?"],
+    },
+    {
+      id: "x-cluster-kmeans", sub: "cluster", type: "flaw", level: 4,
+      q: "Find the flaw: \"We ran K-Means with k=5 and got five failure modes, so our product has five failure modes.\"",
+      key: "You chose five, so K-Means returns five whatever the data holds, and every point is forced into a cluster (no noise). The number and the clusters must be inspected and validated, or try methods that don't fix k.",
+      kw: [["chose", "set", "fixed", "pick", "forced", "you told", "always returns"], ["validat", "inspect", "read", "check", "dbscan", "hierarch", "noise"]],
+      need: 2,
+      nudges: ["Where did the number five come from?", "What would K-Means do with an outlier that fits no group?"],
+    },
+    {
+      id: "x-validate-test", sub: "validate", type: "apply", level: 4,
+      q: "Hypothesis: the extraction step misreads color and material words. Design the targeted test.",
+      key: "Build a small dataset that isolates the extraction step: varied color descriptions, synonyms, regional expressions, several attributes at once and ambiguous phrasings, with expected attributes; run it and compare against a baseline.",
+      kw: [["synonym", "variation", "regional", "different", "varied", "ambiguous"], ["isolat", "extraction step", "component", "only the", "expected", "label"], ["run", "measure", "compare", "baseline", "rate"]],
+      need: 2,
+      nudges: ["Which inputs would make that component fail if the hypothesis is true?", "How do you make sure retrieval or ranking can't explain the result?"],
+    },
+    {
+      id: "x-validate-rare", sub: "validate", type: "predict", level: 4,
+      q: "You rank problems by frequency only. What happens to an expensive card published without review that occurs twice in 10,000 traces?",
+      key: "It sinks to the bottom and goes unfixed despite being costly and irreversible. Pair frequency with severity-based sampling and rank by impact, not count alone.",
+      kw: [["ignored", "bottom", "missed", "low", "unfixed", "buried"], ["severity", "cost", "impact", "harm", "irreversib"]],
+      need: 2,
+      nudges: ["Where does a 0.02% failure land in a frequency ranking?", "What does one such failure cost compared with a typo?"],
+    },
+  ],
+  edge: {
+    id: "l5-edge", sub: "validate", type: "edge", level: 5,
+    q: "Edge case: a rare but costly failure, such as an expensive card published with no review, is buried under frequent minor ones. How do you make sure your analysis surfaces it?",
+    key: "Don't rely on frequency or clustering alone: add severity-weighted ranking, targeted sampling and searches for high-cost slices (e.g. price over $100), anomaly checks and code checks on irreversible actions, and track it as its own metric.",
+    kw: [["severity", "cost", "impact", "weight"], ["slice", "over $100", "high-value", "high value", "targeted", "search", "filter"], ["metric", "check", "gate", "monitor", "alert", "anomal"]],
+    need: 2,
+    nudges: ["Which signal other than frequency marks this failure as important?", "How could you look only at traces where the stakes are high?"],
+  },
+  teachBack: {
+    id: "l5-teach", sub: "cluster", type: "teach", level: 5,
+    q: "Teach-back: explain to a new PM why a cluster is not yet a finding.",
+    key: "Clustering groups traces by similarity of their embeddings, which may reflect topic or wording rather than the failure. Until you inspect representative traces, name a shared cause and confirm it with a targeted test, the cluster is only a hypothesis.",
+    kw: [["similar", "embedding", "wording", "topic"], ["inspect", "read", "review"], ["hypothes", "test", "confirm", "validat"]],
+    need: 3,
+    nudges: ["What exactly makes two traces land in the same cluster?", "What steps turn a cluster into something you'd put in the Quality Brief?"],
+  },
+  quiz: [
+    {
+      q: "In the illustrative 10,000-interaction breakdown, which two failure categories account for most failures?",
+      options: ["Memory failures and Other", "Incorrect product retrieval (35%) and budget constraint failure (25%)", "Attribute extraction and memory", "They're all roughly equal"],
+      answer: 1, why: "Retrieval (35%) plus constraint adherence (25%) is 60% of failures.", section: "11.2",
+    },
+    {
+      q: "Which clustering algorithm requires you to choose the number of clusters in advance?",
+      options: ["DBSCAN", "HDBSCAN", "K-Means", "None of them"],
+      answer: 2, why: "K-Means splits data into a set number of clusters you choose.", section: "11.3",
+    },
+    {
+      q: "Longer conversations correlate with more memory failures. What's the right next step?",
+      options: ["Cap conversation length", "Treat length as the cause and fix memory", "Run a controlled experiment that varies length with everything else fixed", "Ignore it; correlations are noise"],
+      answer: 2, why: "Correlation doesn't prove causation; confirm causes with experiments.", section: "11.4",
+    },
+    {
+      q: "Why does a semantic search for \"customer's maximum price requirement was ignored\" find more than a keyword search for \"budget exceeded\"?",
+      options: ["It searches more traces", "It matches meaning via embeddings, not exact words", "It uses a larger model to label traces", "It only returns failures"],
+      answer: 1, why: "Semantic search compares embedding vectors, so it finds the same idea in different words.", section: "11.6",
+    },
+    {
+      q: "An AI coding assistant produces a chart showing model v2 fails more. What should you do before acting?",
+      options: ["Share it: the assistant is reliable", "Check the code, transformations and calculations, and test the causal claim", "Re-run it with a bigger assistant", "Roll back v2 just in case"],
+      answer: 1, why: "The evaluator stays responsible for conclusions; AI output can contain wrong assumptions and unsupported causal claims.", section: "11.7",
+    },
+  ],
+  cards: [
+    { title: "A cluster is a hypothesis", body: "Clustering groups similar text, not proven failures. Read representative traces and confirm a shared cause before a cluster enters your taxonomy." },
+    { title: "Correlation isn't the cause", body: "Two things moving together in trace data can share a hidden driver. A targeted, controlled test is what turns a pattern into a cause." },
+  ],
+};
+
+export default m11;

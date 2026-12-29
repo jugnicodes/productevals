@@ -1,0 +1,866 @@
+{
+ "r0a-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Novilla Full Size Mattress, 8 Inch Gel Memory Foam Mattress Full, Mattress in a Box for Back Pain Relief, Medium Firm Ma",
+  "url": "https://m.media-amazon.com/images/I/719SiUxY5ML._AC_SL1500_.jpg",
+  "asin": "B0CD5BN7GF"
+ },
+ "r0a-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "WUYASON 8\" Modern Gel & Charcoal Infused Memory Foam Mattress, Tight Top Mattress for Bedroom, Medium Comfort, Full",
+  "url": "https://m.media-amazon.com/images/I/71oN+EWZa3L._AC_SL1500_.jpg",
+  "asin": "B0BW5LQDBH"
+ },
+ "r0a-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Sweetnight Full Size Mattress, 12 Inch Gel Memory Foam Mattress in a Box, Plush Comfort Full Mattress for Motion Isolati",
+  "url": "https://m.media-amazon.com/images/I/71657gEr36L._AC_SL1500_.jpg",
+  "asin": "B0BWQXQ7FM"
+ },
+ "r0a-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Avenco Queen Mattress, Hybrid Mattress Queen Size, 12 Inch Queen Mattress in a Box, Medium Firm, Pocket Innerspring for ",
+  "url": "https://m.media-amazon.com/images/I/71fkmQm1dAL._AC_SL1500_.jpg",
+  "asin": "B0CF4LSS87"
+ },
+ "r0a-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Sweetnight Queen Mattress, 12 Inch Gel Memory Foam Mattress in a Box for Cooling Sleep, Flippable Mattress with Two Firm",
+  "url": "https://m.media-amazon.com/images/I/71chFl6ziAL._AC_SL1500_.jpg",
+  "asin": "B0BWQZRKHX"
+ },
+ "r0a-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Base Foam Mattress 8 inch Mattress, CertiPUR-US Certified,Breathable Bed Mattress for Cooler Sleep Supportive & Pressure",
+  "url": "https://m.media-amazon.com/images/I/61hXFXMPtSL._AC_SL1500_.jpg",
+  "asin": "B0C9XQDJQR"
+ },
+ "r0a-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Twin Mattress, 6 inch Twin Size Memory Foam Mattresses in a Box Cooling Gel Mattress for Kids Bunk Trundle Bed Daybed, M",
+  "url": "https://m.media-amazon.com/images/I/81KiXSKu-RL._AC_SL1500_.jpg",
+  "asin": "B0C5JY7NR1"
+ },
+ "r0a-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Avenco Mattress King, 12 Inch King Mattress Hybrid, Medium Firm King Mattress in a Box for Pressure Relief and Sound Sle",
+  "url": "https://m.media-amazon.com/images/I/716dK8fDJoL._AC_SL1500_.jpg",
+  "asin": "B0CF6G84VQ"
+ },
+ "r0a-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "TooTcps Queen 8 inch Mattress, Gel & Charcoal Infused Memory Foam Mattress for a Cool Sleep & Balance Support, Euro Tigh",
+  "url": "https://m.media-amazon.com/images/I/71a8VJ2K5mL._AC_SL1500_.jpg",
+  "asin": "B0BWJCLVFS"
+ },
+ "r0a-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Avenco Queen Mattress, 12 Inch Hybrid Queen Size Mattress in a Box with Gel Memory Foam, Individual Pocket Coils for Pre",
+  "url": "https://m.media-amazon.com/images/I/71SXONLvtWL._AC_SL1500_.jpg",
+  "asin": "B0BXCYS29P"
+ },
+ "r0a-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Avenco King Mattress 12 Inch, King Hybrid Mattress Medium Firm, King Mattress in a Box with Pocketed Springs CertiPUR-US",
+  "url": "https://m.media-amazon.com/images/I/811I2pBUx6L._AC_SL1500_.jpg",
+  "asin": "B0CDX2PFXM"
+ },
+ "r0b-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "15-20 mmHg Thigh High Compression Stockings, Moderate Level Compression Socks (XL)",
+  "url": "https://m.media-amazon.com/images/I/51NXP4jHagL._AC_SL1500_.jpg",
+  "asin": "B0BWLKRZ8D"
+ },
+ "r0b-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Lefowru 3 Pair Medical Plus Size Compression Socks Extra Wide Calf for Women para Varices 20-30 mmHg Knee High Circulati",
+  "url": "https://m.media-amazon.com/images/I/81pKgyw4i0L._AC_UL1500_.jpg",
+  "asin": "B0BXWMF9YG"
+ },
+ "r0b-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Cherokee YTSSOCK1 4-Pair Women's Knee-High 8-12 mmHg Support Socks, Pink Tonic, One Size",
+  "url": "https://m.media-amazon.com/images/I/61T1RloJyPS._AC_UL1500_.jpg",
+  "asin": "B00AZNYRD8"
+ },
+ "r0b-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SUJAYU 3 Pairs Compression Socks for Women 20-30 mmhg Knee High, Womens Compression Socks Compression Stockings for Wome",
+  "url": "https://m.media-amazon.com/images/I/71kY0FEA3cL._AC_UL1500_.jpg",
+  "asin": "B0BZ468DVN"
+ },
+ "r0b-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Tarpop 4 Pairs Inside Zipper Compression Socks 20-30 mmHg Inside Zipper Compression Stockings Closed Toe Knee Length Zip",
+  "url": "https://m.media-amazon.com/images/I/613k-tsKj3L._AC_UL1500_.jpg",
+  "asin": "B0CFZYTZK8"
+ },
+ "r0b-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "EVOPLECI 15-20mmHg Black Calf Compression Sleeve Men and Women Wide Calf Sleeve Brace Compression Socks for Leg Support,",
+  "url": "https://m.media-amazon.com/images/I/71beH5ALy9L._SL1500_.jpg",
+  "asin": "B0C1ZY5T73"
+ },
+ "r0b-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Dr. Motion Therapeutic Graduated Copper Infused Compression Women's Socks Non Binding Band Smooth Toe Seam 4 Pairs",
+  "url": "https://m.media-amazon.com/images/I/91fznzuTS0L._AC_UL1500_.jpg",
+  "asin": "B0BSMLY8Z9"
+ },
+ "r0b-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "North30 Graduated Support, Plus Size Compression Socks, Women/Men, 20-30mmHg, in Black/Blue; Comfortable for sizes (XL-4",
+  "url": "https://m.media-amazon.com/images/I/41zqHlyqjLL._AC_.jpg",
+  "asin": "B0BV8B4RHN"
+ },
+ "r0b-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Balega Silver No-Show Compression-fit Running Socks for Men and Women (1 Pair)",
+  "url": "https://m.media-amazon.com/images/I/A1CunAsxKLS._AC_UL1500_.jpg",
+  "asin": "B09WWJ77SX"
+ },
+ "r0b-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Unisex Bamboo Diabetic Socks - 4 Pairs, Ankle Diabetic Socks, Soft, Wide, Stretchy, Seamless Toe, Ideal for Swollen Legs",
+  "url": "https://m.media-amazon.com/images/I/91GMeowdHNL._AC_UL1500_.jpg",
+  "asin": "B0BX492FLL"
+ },
+ "r0b-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Tisancy 6 Pairs Open Toe Sheer Compression Socks 20-30mmHg Sheer Compression Stockings Knee High Sheer Graduated Compres",
+  "url": "https://m.media-amazon.com/images/I/61UpltwQ8UL._AC_UL1500_.jpg",
+  "asin": "B0C65VC5JQ"
+ },
+ "r0c-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Mology Security Camera Wireless Outdoor, Full-Color Night Vision, Pan/Tilt Solar Powered, 2-Way Audio, 2.4GHz, Compatibl",
+  "url": "https://m.media-amazon.com/images/I/41eNYNQnyEL._AC_.jpg",
+  "asin": "B0C9HZ1CFF"
+ },
+ "r0c-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "4MP 2K Security Camera Outdoor Wired, 2.4G WiFi Surveillance Exterieur with Spotlight for Home Security, Built-in Siren,",
+  "url": "https://m.media-amazon.com/images/I/61jvnBWOUmL._AC_SL1500_.jpg",
+  "asin": "B0CCTV3RQN"
+ },
+ "r0c-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "LED Ring Light, Selfie Ring Light with Tripod Stand & Phone Holder, Dimmable Desk Makeup Ring Light for Live Streaming, ",
+  "url": "https://m.media-amazon.com/images/I/61EbJhnIg4L._AC_SL1500_.jpg",
+  "asin": "B0C2HD9QB4"
+ },
+ "r0c-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "KELME Solar Pathway Lights Outdoor, 6 Pack Upgraded Solar Garden Lights, Super Bright Solar Outdoor Lights with 2 Lighti",
+  "url": "https://m.media-amazon.com/images/I/81e8KMii3FL._AC_SL1500_.jpg",
+  "asin": "B0C1B6DVGH"
+ },
+ "r0c-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Clip on Led Ring Light for Phone\uff0cLaptop Light for Video conferencing\uff0cClip on Ring Light, Built-in Battery\uff0cLED Selfie Rin",
+  "url": "https://m.media-amazon.com/images/I/61UlJzrOmBL._AC_SL1500_.jpg",
+  "asin": "B0BY46QD4B"
+ },
+ "r0c-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Smart Wireless Video Doorbell Camera WiFi Rechargeable Security Doorbell Cameras,2.4GHz WiFi,Free Cloud Storage,Night Vi",
+  "url": "https://m.media-amazon.com/images/I/51E-2qtAPEL._AC_SL1167_.jpg",
+  "asin": "B06XXVWD6K"
+ },
+ "r0c-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Ring Light for Computer Laptop,Video Conference Lighting kit for Zoom Meetings,5\" Small Led Selfie Light Portable Ring L",
+  "url": "https://m.media-amazon.com/images/I/71s2BZCezlL._AC_SL1500_.jpg",
+  "asin": "B09ZY5Z3P3"
+ },
+ "r0c-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Ring Light with Stand and Phone Holder",
+  "url": "https://m.media-amazon.com/images/I/71lJgOhteSL._AC_SL1500_.jpg",
+  "asin": "B0BZRG95FT"
+ },
+ "r0c-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "USTELLAR 50W Smart LED Security Light Motion Sensor, App Controlled Outdoor LED Flood Light 5000LM, 2700-6500K, Work wit",
+  "url": "https://m.media-amazon.com/images/I/51M3V7V8EOL._AC_SL1500_.jpg",
+  "asin": "B0BXSF5MDL"
+ },
+ "r0c-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Selfie Ring Light for Zoom Meeting, Dimmable Desktop LED Circle Light with Tripod Stand, 8'' Lighting Kit Gifts for Live",
+  "url": "https://m.media-amazon.com/images/I/71e0Yp6PaKL._AC_SL1500_.jpg",
+  "asin": "B0BRXKTFBJ"
+ },
+ "r0d-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SAMSUNG Galaxy S23 Cell Phone, Factory Unlocked Android Smartphone, 256GB Storage, 50MP Camera, Night Mode, Long Battery",
+  "url": "https://m.media-amazon.com/images/I/71ZXHg7Oh6L._AC_SL1500_.jpg",
+  "asin": "B0BXKWGCSW"
+ },
+ "r0d-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Galaxy S22 Ultra Screen Protector [2+2 Pack] Camera Lens Protector,Fingerprint Unlock Support,Anti Scratch,9H Hardness T",
+  "url": "https://m.media-amazon.com/images/I/71cKfwRHg1L._AC_SL1500_.jpg",
+  "asin": "B0C398YLJX"
+ },
+ "r0d-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SAMSUNG Galaxy S23 Ultra 5G (SM-S918B/DS) Dual SIM 256GB/ 12GB RAM, GSM Unlocked International Version - Cream (SM-S918B",
+  "url": "https://m.media-amazon.com/images/I/51QtSYV7yKL._AC_SL1011_.jpg",
+  "asin": "B0C3K89MDZ"
+ },
+ "r0d-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Compatible with Samsung S23 Plus Case Clear Glitter Silicone, Phone Case Samsung Galaxy S23 Plus Case Glitter Sparkle Pi",
+  "url": "https://m.media-amazon.com/images/I/7139bRH1-UL._AC_SL1500_.jpg",
+  "asin": "B0BTDGP2GJ"
+ },
+ "r0d-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "[3+3 Pack] Galaxy A03s Screen Protector + Camera Lens Protector, HD Tempered Glass Film, 9H Hardness, Scratch Resistant,",
+  "url": "https://m.media-amazon.com/images/I/71JfgcG3evL._AC_SL1500_.jpg",
+  "asin": "B0C6B4LXFM"
+ },
+ "r0d-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "\u30102 PACK\u3011S23 Ultra Privacy Screen Protector Tempered Glass, Anti-Spy 9H Hardness Screen Protector,3D Full Coverage Film S",
+  "url": "https://m.media-amazon.com/images/I/41LpuPRNEnL._AC_SL1000_.jpg",
+  "asin": "B0C1NQVL6M"
+ },
+ "r0d-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "[2+2Pack] Galaxy S21 Plus Privacy Screen Protector+Camera Lens Protective Film, Anti-Spy,9H Hardness, Full Coverage Temp",
+  "url": "https://m.media-amazon.com/images/I/51Eafz+6NxL._AC_.jpg",
+  "asin": "B0C6FWVFZG"
+ },
+ "r0d-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "[5+2] 5 Anti-glare(matte) TPU film Screen protector + 2 Lens Protector compatible with Samsung Galaxy S23 Ultra 5G 2023 ",
+  "url": "https://m.media-amazon.com/images/I/51WRfsJGxiL._AC_SL1000_.jpg",
+  "asin": "B0BTX1MY49"
+ },
+ "r0d-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SAMSUNG Galaxy S23+ Plus 5G Factory Unlocked 512GB - Graphite (Renewed)",
+  "url": "https://m.media-amazon.com/images/I/41ggVosidxL._AC_.jpg",
+  "asin": "B0C7D4JS8B"
+ },
+ "r0d-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SALMERB Samsung Galaxy S23 Screen Protectors (3 Pack), 9H Tempered Glass Film for Samsung Galaxy S23 Anti-Scratch Anti-F",
+  "url": "https://m.media-amazon.com/images/I/611m8p0FyZL._AC_SL1500_.jpg",
+  "asin": "B0BRMSYJKK"
+ },
+ "r0e-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "bonabest S9 Wireless Earbuds, Wireless Bluetooth 5.3 Earbuds with LED Charging Case, IPX7 Waterproof Deep Bass Stereo in",
+  "url": "https://m.media-amazon.com/images/I/61UykrWXDuL._AC_SL1500_.jpg",
+  "asin": "B0BVB31JR5"
+ },
+ "r0e-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Earbuds Ear Clip 80 Hours Playtime Charging Case,IPX7 Waterproof Earphones Sport Cycling Running",
+  "url": "https://m.media-amazon.com/images/I/61IxlZwk-3L._AC_SL1500_.jpg",
+  "asin": "B0BZQ7886T"
+ },
+ "r0e-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Technics HiFi True Wireless Multipoint Bluetooth Earbuds with Noise Cancelling, 3 Device Multipoint Connectivity, Wirele",
+  "url": "https://m.media-amazon.com/images/I/71n56jalAFL._AC_SL1500_.jpg",
+  "asin": "B0C94XPL7Z"
+ },
+ "r0e-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Moiunbead Premium Bone Conduction Open-Ear Open-Ear Bluetooth Bone Conduction Headphones - Sweat Resistant Earphones for",
+  "url": "https://m.media-amazon.com/images/I/51J-WuAEl+L._AC_SL1500_.jpg",
+  "asin": "B0C9S59G23"
+ },
+ "r0e-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SoundPEATS Mini HS Wireless Earbuds AI Noise Cancelling Mic Bluetooth Headphones, Hi-Res Audio with LDAC,IPX4",
+  "url": "https://m.media-amazon.com/images/I/51xXGh5idKL._AC_SL1500_.jpg",
+  "asin": "B0C77VJTYR"
+ },
+ "r0e-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "AHOKEGE Open Ear Clip-on Earbuds Wireless Bluetooth Headphones for Android iPhone, Earbud & in-Ear Headphones, Bluetooth",
+  "url": "https://m.media-amazon.com/images/I/617+3zwdr0L._AC_SL1500_.jpg",
+  "asin": "B0BZVPVXWT"
+ },
+ "r0e-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Waterproof Bluetooth 5.3 True Wireless Earbuds, Touch Control,30H Cyclic Playtime TWS Headphones with Charging Case and ",
+  "url": "https://m.media-amazon.com/images/I/41tLM0bRIfL._AC_.jpg",
+  "asin": "B0C1BNPTSG"
+ },
+ "r0e-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Wireless Earbuds\uff0cBluetooth 5.3 Noise Cancelling Earbuds\uff0cBluetooth Headphones 3D HiFi Stereo Bass\uff0c IPX7 Waterproof Sports",
+  "url": "https://m.media-amazon.com/images/I/51oj2nOs+HL._AC_SL1500_.jpg",
+  "asin": "B0C6MK6XRF"
+ },
+ "r0e-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Wireless Earbuds, Bluetooth 5.3 Ear Buds LED Power Display Headphones Bass Stereo, Bluetooth Earbuds in-Ear Noise Cancel",
+  "url": "https://m.media-amazon.com/images/I/6145I5M01dL._AC_SL1188_.jpg",
+  "asin": "B0CHV72ZYS"
+ },
+ "r0e-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "STADOR Wireless Earbuds Bluetooth V5.3 in-Ear Headphones 56H Playtime Stereo Earphones with LED Power Display Charging C",
+  "url": "https://m.media-amazon.com/images/I/61JF4oBH3kL._AC_SL1500_.jpg",
+  "asin": "B0BZRCY2H9"
+ },
+ "r0e-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "IKT Wireless Earbuds, Bluetooth Headphones with Microphone, 40H Playtime with LED Power Display, IPX7 Waterproof, Touch ",
+  "url": "https://m.media-amazon.com/images/I/51uQFmLi+cL._AC_SL1500_.jpg",
+  "asin": "B0BNPHRKC7"
+ },
+ "r0f-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Bandage Dress for Women Women Summer Casual Sleeveless Print V Neck Maxi Loose Dress Boho Beach Long Sundress with",
+  "url": "https://m.media-amazon.com/images/I/51t6Dua1JVL._AC_UL1500_.jpg",
+  "asin": "B0C52PG4HV"
+ },
+ "r0f-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Men's Dress Shoes Leather Mens Formal Shoes Black Oxford Shoes Men Lace Up Classic Shoes",
+  "url": "https://m.media-amazon.com/images/I/61HMv3sBjmL._AC_UL1500_.jpg",
+  "asin": "B0BZD6JSZJ"
+ },
+ "r0f-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Casual Boho Long Dress for Women V Neck Ruffle Half Sleeve Chiffon Dresses Lightweight Flowy Print Tunic Maxi Dress",
+  "url": "https://m.media-amazon.com/images/I/61XF9AHlCwL._AC_UL1500_.jpg",
+  "asin": "B0BS93J29Z"
+ },
+ "r0f-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Mens Cotton Linen Shirt Button Down Short Sleeve Shirt Cuban Summer Hawaiian Beach Shirt Solid Color Bowling Shirt",
+  "url": "https://m.media-amazon.com/images/I/61Rmn2q3WAL._AC_UL1500_.jpg",
+  "asin": "B0BSH2TR41"
+ },
+ "r0f-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "TEMOFON Women Boho Dress Summer Bohemian Wrap Dresses Floral V-Neck Short Sleeve Beach Mini Dress S-XL",
+  "url": "https://m.media-amazon.com/images/I/81fmNuqZJ6L._AC_UL1500_.jpg",
+  "asin": "B0BVG47DWG"
+ },
+ "r0f-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Apparel Mens Cotton Socks Solid Running Casual Crew Athletic Dress Socks for Men (Black)",
+  "url": "https://m.media-amazon.com/images/I/81iK5+6TPiL._AC_UL1500_.jpg",
+  "asin": "B0C8JDBGZY"
+ },
+ "r0f-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "PARTY Penny Loafers for Men with Genuine Leather - Genuine Leather Classic Formal Leather Shoes Slip-On Loafer Shoes for",
+  "url": "https://m.media-amazon.com/images/I/71gyr48X2rL._AC_UL1500_.jpg",
+  "asin": "B0C6V1GFZ2"
+ },
+ "r0f-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Plus Size Summer Dresses for Women 2023 Summer Vintage Beach Sundress Casual Cold Shoulder Short Sleeve Mini Dress",
+  "url": "https://m.media-amazon.com/images/I/71auKUSgpsL._AC_UL1500_.jpg",
+  "asin": "B0CG9QKWQ9"
+ },
+ "r0f-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Florsheim Men's Tux Cap Toe Oxford",
+  "url": "https://m.media-amazon.com/images/I/61RNPlYINrL._AC_UL1500_.jpg",
+  "asin": "B0C62JNLKL"
+ },
+ "r0f-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "ZHOUYF Mens Dress Shoes Classic Business Wedding Formal Shoes Fashion Zipper Pointed Toe Breathable Leather Suit Shoes C",
+  "url": "https://m.media-amazon.com/images/I/51gB4gQogTL._AC_UL1000_.jpg",
+  "asin": "B0BW97XY7Z"
+ },
+ "r0g-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "YXPCARS Brake Pads For Honda Pilot 2009/2010/2011/2012/2013/2014/2015,ACURA MDX 2007-2013,ACURA ZDX 2010/2011/2012/2013 ",
+  "url": "https://m.media-amazon.com/images/I/61iGGEkHSxL._AC_SL1000_.jpg",
+  "asin": "B0BWH7TS5Q"
+ },
+ "r0g-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "YXPCARS Brake Pads For Lexus HS250h 2010/2011/2012,RAV4 2006/2007/2008/2009/2010/2011/2012,2013/2014/2015/2016/2017/2018",
+  "url": "https://m.media-amazon.com/images/I/61EgGMDYVJL._AC_SL1000_.jpg",
+  "asin": "B0BWDY5VC9"
+ },
+ "r0g-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "ACB ZONE Ceramic Brake Pads Front Set Disc w/Hardware for 2009 2010 2011 2012 2013 2014 2016 2017 2018 2019 2020 Nissan ",
+  "url": "https://m.media-amazon.com/images/I/71zB6Jyb3uL._AC_SL1500_.jpg",
+  "asin": "B0C58PXMGV"
+ },
+ "r0g-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Front (12.64\u201d, 321mm) and Rear Drilled and Slotted Rotors Ceramic Brake Pads Replacement for 2010-2017 GMC Terrain 2010-",
+  "url": "https://m.media-amazon.com/images/I/61C4B4jFwwL._AC_SL1005_.jpg",
+  "asin": "B0BV6KK61Y"
+ },
+ "r0g-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "YXPCARS Front Brake Pads For FORD ESCAPE 2005/2006/2007/2008/2009/2010,MAZDA TRIBUTE 2005/2006/2008/2009/2010/2011,MERCU",
+  "url": "https://m.media-amazon.com/images/I/61TFnJ2zT9L._AC_SL1000_.jpg",
+  "asin": "B08G85PCM3"
+ },
+ "r0g-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "ACB ZONE Front and Rear Disc Brake Pads Set Ceramic w/Hardware Replacement for 2010-2019 Lincoln Mkt Ford Taurus 2009-20",
+  "url": "https://m.media-amazon.com/images/I/81R6PfzsN0L._AC_SL1500_.jpg",
+  "asin": "B0C1C3D9TQ"
+ },
+ "r0g-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "YXPCARS Brake Pads for FORD F-150 2015 2016 2017/FORD F-150 Brake Pads 2012 2013 2014(Front and Rear)",
+  "url": "https://m.media-amazon.com/images/I/61-2ufNfA1L._AC_SL1000_.jpg",
+  "asin": "B08DFFZPD8"
+ },
+ "r0g-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "WEIZE Brake Pads and Rotors Kit Replacement for 2010-2011 Ford F-150, Front and Rear Drilled Slotted Brake Rotors Cerami",
+  "url": "https://m.media-amazon.com/images/I/71v4XNZ--9L._AC_SL1500_.jpg",
+  "asin": "B0BRXJMV9Z"
+ },
+ "r0g-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "H HENZIKON HIGH-PERFORMANCE HZ1397 Ultra Quiet Advanced Premium Ceramic Brake Pad FRONT Set Compatible With: 2009-2012 H",
+  "url": "https://m.media-amazon.com/images/I/71b5PlQzhnL._AC_SL1500_.jpg",
+  "asin": "B0BTSZB8M7"
+ },
+ "r0g-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Front Premium Posi Ceramic Brake Pad & Rotor Kit Set for Nissan Versa",
+  "url": "https://m.media-amazon.com/images/I/71yMZWxsI+L._AC_SL1500_.jpg",
+  "asin": "B07KQK4BP4"
+ },
+ "r0g-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Detroit Axle - Rear Ceramic Brake Pads Set Assembly Replacement for Benz S400 S450 S550 S550E S560 SL400 SL450 SL550",
+  "url": "https://m.media-amazon.com/images/I/61tUe6x78AL._AC_SL1500_.jpg",
+  "asin": "B0BWX9LC5G"
+ },
+ "r0h-0": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Gluten Free Brown Rice Penne (Wegmans)",
+  "url": "https://images.openfoodfacts.org/images/products/007/789/046/2652/front_en.9.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/0077890462652"
+ },
+ "r0h-1": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Spaghetti P\u00e2tes de bl\u00e9 dur 100 % Bl\u00e9 dur (Alnatura)",
+  "url": "https://images.openfoodfacts.org/images/products/410/442/006/3181/front_de.14.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/4104420063181"
+ },
+ "r0h-2": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Chickpea Rotini (Barilla)",
+  "url": "https://images.openfoodfacts.org/images/products/007/680/800/8487/front_en.94.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/0076808008487"
+ },
+ "r0h-3": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Rigatoni (Napolina)",
+  "url": "https://images.openfoodfacts.org/images/products/500/023/281/5989/front_en.12.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/5000232815989"
+ },
+ "r0h-4": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Protein Pasta (Wegmans)",
+  "url": "https://images.openfoodfacts.org/images/products/007/789/060/8371/front_en.3.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/0077890608371"
+ },
+ "r0h-5": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Fusilli Gluten Free Corn Rice (DAG)",
+  "url": "https://images.openfoodfacts.org/images/products/729/001/789/4119/front_en.3.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/7290017894119"
+ },
+ "r0h-6": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Wide egg noodles ()",
+  "url": "https://images.openfoodfacts.org/images/products/002/470/002/2421/front_en.3.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/0024700022421"
+ },
+ "r0h-7": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Red Lentil Pasta (simple-truth)",
+  "url": "https://images.openfoodfacts.org/images/products/006/210/007/4671/front_en.3.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/0062100074671"
+ },
+ "r0h-8": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Whole wheat Penne (wegmans)",
+  "url": "https://images.openfoodfacts.org/images/products/007/789/053/0559/front_en.11.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/0077890530559"
+ },
+ "r0h-9": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Organic Quinoa Spaghetti (Living Now\u00ae Gluten-Free)",
+  "url": "https://images.openfoodfacts.org/images/products/073/373/906/3250/front_en.3.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/0733739063250"
+ },
+ "r0h-10": {
+  "src": "Open Food Facts \u00b7 CC BY-SA",
+  "title": "Lasagne (Migro (aha))",
+  "url": "https://images.openfoodfacts.org/images/products/761/331/217/6603/front_fr.15.full.jpg",
+  "page": "https://world.openfoodfacts.org/product/7613312176603"
+ },
+ "r0i-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Luvable Friends baby-girls Plush Bathrobe and Toy Set",
+  "url": "https://m.media-amazon.com/images/I/71s7nqut31L._AC_UL1500_.jpg",
+  "asin": "B0C1XJYCL5"
+ },
+ "r0i-1": {
+  "src": "Amazon product photo via Hugging Face Marqo/amazon-products-eval",
+  "title": "Crystal Growing -Smithsonian",
+  "url": "https://datasets-server.huggingface.co/cached-assets/Marqo/amazon-products-eval/--/2689d37f8a3634629e1c4fbb002f0d0285495883/--/default/data/370210/image/image.jpg?Expires=1798400140&Signature=IDyuiPDHTLU-AxYkKCT1P~aAKvnUXfQm5JnVeVRzEKs4G16BmIEdnalJe01svPqCeg5B1RVhMsWoPKLqUeSCSAg27wXkBST~KuWmVCkVSlNNHPUfyYFAw3KT~uLOCt~4HLAynqK6hJ8-EAzuHiP13~z1HUYVtCmNCXIfjY1ZudjIgIJTMGWJZy84OUWJVGxZsABi1blj6n-qqep8nKzDz6RgNL8WKFk1rBXCJOhROkGdom~4I5dlA61BlcVbZV1bj5fmPvgv4tTV3uXXloGWIha1A-8kpLf~qWuGBT24vHLom1yHVj1vBn2EfBTzXTPvTTJvqE3Aj4H-rC1hVa21XQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+  "asin": "id-B000NJGHVE"
+ },
+ "r0i-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "TheUnifury Personalized Papa Bear Mug - Dad Mugs From Daughter, Son, Kids - Fathers Day Mugs For Dad - Dad Birthday Gift",
+  "url": "https://m.media-amazon.com/images/I/514Pj9fSW1L._AC_SL1000_.jpg",
+  "asin": "B0C33WS5ZG"
+ },
+ "r0i-3": {
+  "src": "Amazon product photo via Hugging Face Marqo/amazon-products-eval",
+  "title": "New Microscope Science Kit Science Fair Educational",
+  "url": "https://datasets-server.huggingface.co/cached-assets/Marqo/amazon-products-eval/--/2689d37f8a3634629e1c4fbb002f0d0285495883/--/default/data/357399/image/image.jpg?Expires=1798400315&Signature=HAmSlYbie1gZavx3xBj6N0NW9EZ18nL4JxLJk9ZNw8Cdv3e8qe5VkYnXvcbxF8v4RvfYwEMaq6kZfcf42dgQ6sVuu6PgtydvlysBLf1nTQ7GeHnHdBtcTDChX41asRgmXasJpM1y0xxTjneborxty3umDipDk8uIULx4VZnqV8Bj1icCG6iLPD1UqTeK9NXglDhRTeM2FOSnxrDpoF5D-SG3yz1gCzT6221PMZWe3o0FyMfJ8wpB0OTiaRt-hVm3nLeXX2LKmSiJfJGAJpkCNv1Dsd6Ko~RlG3udQ~PaNaYoiQaCK1G8H~IFqatVZk2tFKsi9zt2nhy4~XUPx5ZexQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+  "asin": "id-B000IZTCZG"
+ },
+ "r0i-4": {
+  "src": "Amazon product photo via Hugging Face Marqo/amazon-products-eval",
+  "title": "Snap Circuits Classic SC-300S Electronics Exploration Kit with Computer Interface",
+  "url": "https://datasets-server.huggingface.co/cached-assets/Marqo/amazon-products-eval/--/2689d37f8a3634629e1c4fbb002f0d0285495883/--/default/data/344240/image/image.jpg?Expires=1798400145&Signature=rvnxYbaMcvc8tSSlldxfUmEliA0Xo9VY63589epB1lm1NNFQA5hot8MX2dDdVYjt8i83f3FJX4ERimsSVwkgz~9jDhn~IU81okMzrq3QtQvlr7JwKttSIR1pmRHQb~TfPJ0RZRTWxW6dMIkUtzWvTOH1~BjmcWfr0Zlleav81tnPiQrgDjsIrGbdu972-d-dW60LTZ1j~8-IhwFoX043FrfkQkbIAy4C~iUDwy6gJuq-tLeRBfsdSyRJdzxusj6Ge5YT1XH-LrHkzLJGuJub~oIf0hBrXMpy8FiwSj1qEb4LiuvgjCaYnVxs-vYFYcHm4D8Do14aN2QhOYNqQM9NAg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+  "asin": "id-B000FGM5F2"
+ },
+ "r0i-5": {
+  "src": "Amazon product photo via Hugging Face Marqo/amazon-products-eval",
+  "title": "Anagram International Spongebob Squarepants Birthday Packaged Party Balloons, 18\", Multicolor",
+  "url": "https://datasets-server.huggingface.co/cached-assets/Marqo/amazon-products-eval/--/2689d37f8a3634629e1c4fbb002f0d0285495883/--/default/data/312114/image/image.jpg?Expires=1798400149&Signature=F~m8mGRWfMPf~50Kr7C5p-AAAAbXGdbjS4bcF3BAb1wr5PuyCsa2gk--wtdISwFI7nVYV40zAplCOgjK9i-ke4-VN0QvajC-jlG3B1CGUz2vM-YwrGS0zIx~Zs~8sYOG2c01RVOB-C~OvGuzFcvTzMg8gV9co3sUVKyXEhhBBLfnRBnapYQpXepZA0pbW9CI1hZy9C6rBgJKxudGMVH3Mvvh3Lb9gJ-oEjFT04ygi4fqvcZ-NHaTOFWG08qzzG2XvQ0EfDM1E6Is9CLvygBf0Vf2MCkEBnxwXH-gI5gyHuHjCYRjEmk4N6BCxUZgfKBgkeE1TD~pQy-Sbl9FsCmFoA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+  "asin": "id-B0006ZXFNS"
+ },
+ "r0i-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "200 Pcs Microscope Slides with Specimens for Kids, Prepared Microscope Slide Set, Microscope for Kids Slides with Insect",
+  "url": "https://m.media-amazon.com/images/I/81y1KUcI1WL._SL1500_.jpg",
+  "asin": "B0BSLLP1K6"
+ },
+ "r0i-7": {
+  "src": "Amazon product photo via Hugging Face Marqo/amazon-products-eval",
+  "title": "TAB Electronics Build Your Own Robot Kit",
+  "url": "https://datasets-server.huggingface.co/cached-assets/Marqo/amazon-products-eval/--/2689d37f8a3634629e1c4fbb002f0d0285495883/--/default/data/6142/image/image.jpg?Expires=1798400152&Signature=gMeEE1xlo6rDyxtG7fNhAV-lUudw7tMxL~dR8Ix8lCt8ijsb83uvRh~l-RQQCtfZRGpk6W7ew0tWTbMg~-mEuvaa8NkuziXfb7ytmCFFD3-fYGflzGpRNprnzt~Oeu~mSzaC-LrpMY7BHVu4y~BjF3DvXkKLIPm2bL~1P0~44DILjd7xgaGR7Fd9P8fYcGj8tLtlpI1HTS4jktxJilMGsOXmHYhwO0H55wQKwKdgLxlrWuQzKSiN2jvF30wBRfUDueckjTEwhSe-lAJ8r7H0iVJ8BV9QX8NEunL1bFD8hw9Tr9LCgWsqT3Ida88oiVC1sZ7FIcnJZy0jB2Ks12bFsQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+  "asin": "id-0071387870"
+ },
+ "r0i-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "RQ Brothers Sippy Cups - Silicone Toddler Cups with Straw and Handle Kids Cups Training Cups with Lids 6-18 months Toddl",
+  "url": "https://m.media-amazon.com/images/I/71D-9kzRwbL._AC_SL1500_.jpg",
+  "asin": "B0BV9PR52D"
+ },
+ "r0i-9": {
+  "src": "Amazon product photo via Hugging Face Marqo/amazon-products-eval",
+  "title": "Science Kit - Lab in A Bag - Shaker Slime Set - Create and do more than 12 Slime Activities",
+  "url": "https://datasets-server.huggingface.co/cached-assets/Marqo/amazon-products-eval/--/2689d37f8a3634629e1c4fbb002f0d0285495883/--/default/data/352622/image/image.jpg?Expires=1798400154&Signature=sS4h3jWq4AM89QbRM7D4muzFseMgnx0ocIeBjyTmfkuPKWM2NULhQNGsOvBZi2GVrK~xw7zgLV2iIU8JoFyzr0sDMc44jjExex6ECIgcXS8WUHC5MhTgbta2n1Kd~mbewRmGsJwIUCR3R77mqHpjLXynWdcoK2XJ6gDFhG37W32pYGb~BZ7bi8eNe1Ei3xsuSWLRcDO9zO8WSa2uzoOTIsaz1zsm-QsRkbLMoEn4ysonoFg-lrt1XespbfpCnumdFdBi70lLYHEC01NHPVqYK84YozYYZjrkoHLv5GPhOxoxBAI2OJ4B4nYcFtsvjfXmWpyvUOPQRYpLXP-1V2s0ow__&Key-Pair-Id=K3C0L9WB6U5DUC",
+  "asin": "id-B000HDQ02C"
+ },
+ "r0i-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "VEVOR 3LB Rock Tumbler Kit, Direct Drive Professional Rock Tumbler, 4-Speed/9-Day Timer, Rock Polisher with Rough Gemsto",
+  "url": "https://m.media-amazon.com/images/I/71pk0QdofmL._AC_SL1500_.jpg",
+  "asin": "B0CF2V6VBV"
+ },
+ "r0j-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Pipishell PIMFK1 -TV Wall Mount for 26-65 inch LED LCD OLED 4K TVs and PILF8 Full-Motion TV Wall Mount for Most 37\u201375 In",
+  "url": "https://m.media-amazon.com/images/I/61MMptgLnVL._AC_SL1500_.jpg",
+  "asin": "B0BXF2KJ6S"
+ },
+ "r0j-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "KELink Mini HDMI to HDMI Cable 3.3FT, [Aluminum Shell, Braided] High Speed 4K 60Hz HDMI 2.0 Cord, Compatible with Camera",
+  "url": "https://m.media-amazon.com/images/I/61Q1kWJ+5qL._AC_SL1500_.jpg",
+  "asin": "B0C595QFS9"
+ },
+ "r0j-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Hisense 40H5500F 40 Inch H55 Series FHD Full HD Smart Android TV with DTS Studio Sound Bundle with Premium 2 YR CPS Enha",
+  "url": "https://m.media-amazon.com/images/I/61h3j4-XjLL._AC_SL1000_.jpg",
+  "asin": "B091HBL1H5"
+ },
+ "r0j-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "BAMACAR LED TV Stand for 80 Inch TV, Black TV Stand for 75+ Inch TV, Black Entertainment Center, Living Room TV Stand wi",
+  "url": "https://m.media-amazon.com/images/I/71spzJEprgL._AC_SL1500_.jpg",
+  "asin": "B0CDX6PCGB"
+ },
+ "r0j-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "TCL 50S446 50 inch Class 4-Series 4K UHD HDR Smart Google TV Bundle with 2 YR CPS Enhanced Protection Pack",
+  "url": "https://m.media-amazon.com/images/I/61ioG4sjtIL._AC_SL1000_.jpg",
+  "asin": "B0BWNXGZ4F"
+ },
+ "r0j-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "TV Screen Cleaner Spray (17 OZ) for TV LED LCD Screen, Computer Monitor, Laptop, Glasses, Desktop. Electronic Screen Cle",
+  "url": "https://m.media-amazon.com/images/I/71tzrgHWBRL._AC_SL1500_.jpg",
+  "asin": "B0C7ZYLF36"
+ },
+ "r0j-6": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "LG OLED77C1PUB 77 Inch 4K Smart OLED TV with AI ThinQ Bundle SN5Y 2.1 Channel High Res Audio Sound Bar with DTS Virtual:",
+  "url": "https://m.media-amazon.com/images/I/51+QgsKtK0L._AC_SL1000_.jpg",
+  "asin": "B09GMP88TK"
+ },
+ "r0j-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "LG 65-Inch Class UR9000 Series Alexa Built-in 4K Smart TV (3840 x 2160),Bluetooth, Wi-Fi, USB, Ethernet, HDMI 60Hz Refre",
+  "url": "https://m.media-amazon.com/images/I/91jnaGEoJ2L._AC_SL1500_.jpg",
+  "asin": "B0CB556NHK"
+ },
+ "r0j-10": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Sony XR55A95K 55 inch BRAVIA XR A95K 4K HDR OLED TV with Smart Google TV 2022 Model Bundle with Premium 2 YR CPS Enhance",
+  "url": "https://m.media-amazon.com/images/I/71+V4fL3zIL._AC_SL1000_.jpg",
+  "asin": "B09Y3PNP11"
+ },
+ "r0c-9": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Selfie Ring Light for iPhone, Android Cell Phone, Tablet, Computer - Rechargeable Led Circle Clip Lighting, Video Calls,",
+  "url": "https://m.media-amazon.com/images/I/51vNX5e5wML._AC_SL1035_.jpg",
+  "asin": "B0BSRRN33B"
+ },
+ "r0f-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Men's Dress Shoes for Men Oxfords Shoe Laces for Mens Business Casual Comfortable Dress Shoes",
+  "url": "https://m.media-amazon.com/images/I/61qy0SXdZBL._AC_UL1024_.jpg",
+  "asin": "B0BZNK1MM6"
+ },
+ "r0d-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SAMSUNG Galaxy A14 5G A Series Cell Phone, Factory Unlocked Android Smartphone, 64GB Black",
+  "url": "https://m.media-amazon.com/images/I/61G9RdA0EQL._AC_SL1000_.jpg",
+  "asin": "B0C1Q3SLTT"
+ },
+ "r0j-7": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Hisense 50\" Class U6H Series Quantum ULED 4K Smart Google TV 50U6H",
+  "url": "https://m.media-amazon.com/images/I/51bJE6bg0ML._AC_SL1001_.jpg",
+  "asin": "B0BXVHZ2M7"
+ },
+ "r0j-8": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "SAMSUNG QN75Q70AA 75 Inch QLED 4K UHD Smart TV (Renewed) Bundle with Premium 2 YR CPS Enhanced Protection Pack",
+  "url": "https://m.media-amazon.com/images/I/61AmM+zEt5L._AC_SL1000_.jpg",
+  "asin": "B09CLKNKL9"
+ },
+ "w1-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "vidaXL Corner Sofa Modern Comfortable Home Living Room Sofa Loveseat Chaise Longue Couch Faux Leather Black",
+  "url": "https://m.media-amazon.com/images/I/416++pZBP2L._AC_SL1024_.jpg",
+  "asin": "B08DXTL82M"
+ },
+ "w1-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Container Furniture Direct Modern Style Faux Leather Loveseat with Elegant Round Tapered Legs and Button Tufted Backrest",
+  "url": "https://m.media-amazon.com/images/I/61HUrZ80uuL._AC_SL1500_.jpg",
+  "asin": "B0BS334879"
+ },
+ "w1-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "INFINI FURNISHINGS Vegan Leather Power Motion Reclining Sofa Sectional, Taupe",
+  "url": "https://m.media-amazon.com/images/I/61a2NKZyBYL._AC_SL1200_.jpg",
+  "asin": "B0BY3LXJTQ"
+ },
+ "w1-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Recliner Chair for Living Room Recliner Sofa Reading Chair with Comfortable Material 30\u00b0 Back & Forward Rock and Infinit",
+  "url": "https://m.media-amazon.com/images/I/711A5OwfK8L._AC_SL1500_.jpg",
+  "asin": "B0BVKC8XN8"
+ },
+ "w1-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "ALIECOM 2-Piece 100% Waterproof L Shaped Couch Covers for Sectional Sofa Set Stretch L Shape Sofa Cover Slipcovers with ",
+  "url": "https://m.media-amazon.com/images/I/512BOGvFOCL._AC_SL1500_.jpg",
+  "asin": "B0C4T7G2HS"
+ },
+ "w1-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Chesterfield Loveseat Sofa, 80.7\" Accent Futon 3 Seater Sof\u00e1 Couches, Moderen Upholstered Velvet Couch with Tufted Back,",
+  "url": "https://m.media-amazon.com/images/I/81HKYuPNfTL._AC_SL1500_.jpg",
+  "asin": "B0BZLBX415"
+ },
+ "w2-0": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Basketball Stickers 50PCS Basketball Accessories Gifts for Girls/Boys, Waterproof Vinyl Softball Stickers for Water Bott",
+  "url": "https://m.media-amazon.com/images/I/81ZZ0UtqR3L._AC_SL1500_.jpg",
+  "asin": "B0BXL5RLK4"
+ },
+ "w2-1": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "ZIQON 12 Pcs Multicolor Motivational Quote Silicone Wristbands Inspirational Rubber Bracelet Colored Inspirational Wrist",
+  "url": "https://m.media-amazon.com/images/I/71zgAGlj5nL._AC_SL1500_.jpg",
+  "asin": "B0BXD58CVZ"
+ },
+ "w2-2": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "1000 Counts Card Sleeves Toploaders for Trading Card, Penny Card Sleeves Fit for Collectible Cards, Football Card, Sport",
+  "url": "https://m.media-amazon.com/images/I/5141kUy3EFL._AC_SL1000_.jpg",
+  "asin": "B0CFB6Q9DR"
+ },
+ "w2-3": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "Lebron James Poster Lebron James canvas Wall Art Basketball Star Poster Boys Bedroom Decor Gift (White, 16\u00d724\u201d)",
+  "url": "https://m.media-amazon.com/images/I/61G1D6WHNmL._AC_SL1334_.jpg",
+  "asin": "B0BVHWR3Q9"
+ },
+ "w2-4": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "IMPORTUNK Basketball Keychain For Fans key chain ball keyring key ring",
+  "url": "https://m.media-amazon.com/images/I/51M3WAcSRLL._AC_UL1125_.jpg",
+  "asin": "B0BZXV54Q4"
+ },
+ "w2-5": {
+  "src": "Amazon product photo via Hugging Face milistu/AMAZON-Products-2023",
+  "title": "100 Sets Certificate Paper Kit Single Sided Award Certificate Holder with Gold Foil Border for 8.5 x11 Certificate Cover",
+  "url": "https://m.media-amazon.com/images/I/816s0sY1l7L._AC_SL1500_.jpg",
+  "asin": "B0BX3KYZQ6"
+ },
+ "x1-0": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Basile Morin",
+  "title": "Restaurant room of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/960px-Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
+ },
+ "x1-1": {
+  "src": "Wikimedia Commons \u00b7 CC BY 2.0 \u00b7 Richie Diesterheft from Santa Barbara, CA, USA",
+  "title": "Jump Restaurant Private Dining Room (9160005659).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Jump_Restaurant_Private_Dining_Room_%289160005659%29.jpg/960px-Jump_Restaurant_Private_Dining_Room_%289160005659%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Jump_Restaurant_Private_Dining_Room_(9160005659).jpg"
+ },
+ "x1-2": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 3.0 \u00b7 Indian Taj",
+  "title": "Eksteri\u00f8r Indian Taj restaurant.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Eksteri%C3%B8r_Indian_Taj_restaurant.jpg/960px-Eksteri%C3%B8r_Indian_Taj_restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Eksteri%C3%B8r_Indian_Taj_restaurant.jpg"
+ },
+ "x1-3": {
+  "src": "Wikimedia Commons \u00b7 CC0 \u00b7 \u7384\u53f2\u751f",
+  "title": "Sushi Counter of Ton Sushi 20100808a.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Sushi_Counter_of_Ton_Sushi_20100808a.JPG/960px-Sushi_Counter_of_Ton_Sushi_20100808a.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Sushi_Counter_of_Ton_Sushi_20100808a.JPG"
+ },
+ "x1-4": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Infrogmation of New Orleans",
+  "title": "Casa Borrega Mexican Restaurant interior, New Orleans May 2016.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Casa_Borrega_Mexican_Restaurant_interior%2C_New_Orleans_May_2016.jpg/960px-Casa_Borrega_Mexican_Restaurant_interior%2C_New_Orleans_May_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Casa_Borrega_Mexican_Restaurant_interior,_New_Orleans_May_2016.jpg"
+ },
+ "x1-5": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Ulflarsen",
+  "title": "Oslo S, old station area, pub.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Oslo_S%2C_old_station_area%2C_pub.JPG/960px-Oslo_S%2C_old_station_area%2C_pub.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Oslo_S,_old_station_area,_pub.JPG"
+ },
+ "x2-0": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 3.0 \u00b7 Takeaway",
+  "title": "Pizza con funghi e olive chiang mai.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Pizza_con_funghi_e_olive_chiang_mai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_con_funghi_e_olive_chiang_mai.jpg"
+ },
+ "x2-1": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 3.0 \u00b7 Mario56",
+  "title": "Margherita Originale.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/960px-Margherita_Originale.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG"
+ },
+ "x2-2": {
+  "src": "Wikimedia Commons \u00b7 CC0 \u00b7 Daderot",
+  "title": "Pepperoni and mushroom pizza - Massachusetts.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pepperoni_and_mushroom_pizza_-_Massachusetts.jpg/960px-Pepperoni_and_mushroom_pizza_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Pepperoni_and_mushroom_pizza_-_Massachusetts.jpg"
+ },
+ "x2-3": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 \u63ac\u8336",
+  "title": "Pizza Diavola (Verde Ischia).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Pizza_Diavola_%28Verde_Ischia%29.jpg/960px-Pizza_Diavola_%28Verde_Ischia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_Diavola_(Verde_Ischia).jpg"
+ },
+ "x2-4": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 YosemiteYamper",
+  "title": "Salami pizza from an European and Asian Restaurant.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Salami_pizza_from_an_European_and_Asian_Restaurant.jpg/960px-Salami_pizza_from_an_European_and_Asian_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Salami_pizza_from_an_European_and_Asian_Restaurant.jpg"
+ },
+ "x2-5": {
+  "src": "Wikimedia Commons \u00b7 CC0 \u00b7 MartinThoma",
+  "title": "Spinach-pizza-close.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Spinach-pizza-close.jpg/960px-Spinach-pizza-close.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Spinach-pizza-close.jpg"
+ },
+ "x2-6": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Cbhavani02",
+  "title": "Chicken BBQ Pizza.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Chicken_BBQ_Pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_BBQ_Pizza.jpg"
+ },
+ "x2-7": {
+  "src": "Wikimedia Commons \u00b7 CC BY 2.0 \u00b7 jeffreyw",
+  "title": "Meatball pizza with Italian sausage and pepperoni.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Meatball_pizza_with_Italian_sausage_and_pepperoni.jpg/960px-Meatball_pizza_with_Italian_sausage_and_pepperoni.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Meatball_pizza_with_Italian_sausage_and_pepperoni.jpg"
+ },
+ "x3-0": {
+  "src": "Wikimedia Commons \u00b7 CC BY 2.0 \u00b7 Marina Kuperman Villatoro",
+  "title": "Premier-hotel-bedroom Huehuetenango Guatemala.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Premier-hotel-bedroom_Huehuetenango_Guatemala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page": "https://commons.wikimedia.org/wiki/File:Premier-hotel-bedroom_Huehuetenango_Guatemala.jpg"
+ },
+ "x3-1": {
+  "src": "Wikimedia Commons \u00b7 CC BY 2.0 \u00b7 Jon Rawlinson",
+  "title": "Montage Hotel Laguna Beach.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Montage_Hotel_Laguna_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page": "https://commons.wikimedia.org/wiki/File:Montage_Hotel_Laguna_Beach.jpg"
+ },
+ "x3-2": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Basile Morin",
+  "title": "Lobby lounge of Amantaka Suite Amantaka luxury Resort & Hotel Luang Prabang Laos.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/960px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg"
+ },
+ "x3-3": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Basile Morin",
+  "title": "Reception lounge at Amantaka luxury Resort & Hotel at blue hour in Luang Prabang Laos.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg/960px-Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg"
+ },
+ "x3-4": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Mi\u0142o\u015bnik Podr\u00f3\u017cy",
+  "title": "Olsztyn Best Western Plus Hotel Exterior November 2026.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Olsztyn_Best_Western_Plus_Hotel_Exterior_November_2026.jpg/960px-Olsztyn_Best_Western_Plus_Hotel_Exterior_November_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Olsztyn_Best_Western_Plus_Hotel_Exterior_November_2026.jpg"
+ },
+ "x3-5": {
+  "src": "Wikimedia Commons \u00b7 CC0 \u00b7 Naha Mama Pavilionz",
+  "title": "P \u65e5\u672c Japan \u6c96\u7e69 OKINAWA Mihama the Beach Tower Hotel room balcony view Vessel Hotel n \u7f8e\u570b\u6751 American Village night January 2025 R12S 08.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/P_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_Mihama_the_Beach_Tower_Hotel_room_balcony_view_Vessel_Hotel_n_%E7%BE%8E%E5%9C%8B%E6%9D%91_American_Village_night_January_2025_R12S_08.jpg/960px-P_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_Mihama_the_Beach_Tower_Hotel_room_balcony_view_Vessel_Hotel_n_%E7%BE%8E%E5%9C%8B%E6%9D%91_American_Village_night_January_2025_R12S_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:P_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_Mihama_the_Beach_Tower_Hotel_room_balcony_view_Vessel_Hotel_n_%E7%BE%8E%E5%9C%8B%E6%9D%91_American_Village_night_January_2025_R12S_08.jpg"
+ },
+ "x3-7": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Basile Morin",
+  "title": "Canopy bed of Amantaka Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/960px-Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
+ },
+ "x3-6": {
+  "src": "Wikimedia Commons \u00b7 CC BY-SA 4.0 \u00b7 Martin Falbisoner",
+  "title": "Infinity Edge Pool, Mauritius.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Infinity_Edge_Pool%2C_Mauritius.JPG/960px-Infinity_Edge_Pool%2C_Mauritius.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Infinity_Edge_Pool,_Mauritius.JPG"
+ }
+}

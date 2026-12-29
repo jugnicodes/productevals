@@ -1,0 +1,8 @@
+/* Build board: six steps as numbered dots in one card. */
+.bsteps { display: flex; gap: 8px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 14px 18px; }
+.bsteps a { flex: 1 0 128px; display: flex; align-items: center; gap: 10px; min-height: 36px; text-decoration: none; color: var(--ink-3); font-size: 14px; font-weight: 500; border-radius: 4px; padding: 2px 6px; transition: background .2s; }
+.bsteps a:hover { background: var(--line-3); }
+.bsteps .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 12px var(--mono); border: 1px solid #CFCCC2; background: #fff; color: var(--ink-3); }
+.bsteps a.done .n { background: var(--acc); border-color: var(--acc); color: #fff; }
+.bsteps a.on .n { background: var(--ink); border-color: var(--ink); color: #fff; }
+.bsteps a.on { color: var(--ink); font-weight: 600; }

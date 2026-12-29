@@ -1,0 +1,736 @@
+{
+ "source": "Case Studies/13-02-hinglish-search/hinglish-search-answer-key-data.xlsx",
+ "labelled": {
+  "n": 2000,
+  "fail": 513,
+  "modes": {
+   "O4 Wrong category": 139,
+   "O2 A color or gender word is lost": 133,
+   "O3 A price word is ignored": 59,
+   "T1 Mixed language read as Hindi, zero results": 137,
+   "O1 The product type changes": 96,
+   "G1 A brand name is translated": 50
+  },
+  "failsPerTrace": {
+   "2": 101,
+   "0": 1487,
+   "1": 412
+  }
+ },
+ "saturation": [
+  5,
+  1,
+  0,
+  0,
+  0,
+  0
+ ],
+ "panel": {
+  "agreement": {
+   "1": 0.88,
+   "2": 0.957,
+   "3": 1.0
+  },
+  "disagreeRound1": {
+   "O1": 16,
+   "O2": 15,
+   "O3": 10,
+   "T1": 13,
+   "G1": 18
+  },
+  "cases": [
+   {
+    "trace": "Q-0616",
+    "line": "O1",
+    "evidence": "“kurti” became “kurta”",
+    "votes": [
+     {
+      "reviewer": "Asha",
+      "verdict": "fail",
+      "critique": "No. “kurti” became “kurta”"
+     },
+     {
+      "reviewer": "Imran",
+      "verdict": "pass",
+      "critique": "Kurti, kurta, same rack in the shop."
+     },
+     {
+      "reviewer": "Revathi",
+      "verdict": "pass",
+      "critique": "Kurti, kurta, same rack in the shop."
+     }
+    ]
+   },
+   {
+    "trace": "Q-1438",
+    "line": "O1",
+    "evidence": "“शॉल” became “scarf”",
+    "votes": [
+     {
+      "reviewer": "Asha",
+      "verdict": "pass",
+      "critique": "Similar product, fine."
+     },
+     {
+      "reviewer": "Imran",
+      "verdict": "fail",
+      "critique": "No. “शॉल” became “scarf”"
+     },
+     {
+      "reviewer": "Revathi",
+      "verdict": "fail",
+      "critique": "Fail. “शॉल” became “scarf”"
+     }
+    ]
+   },
+   {
+    "trace": "Q-1338",
+    "line": "O1",
+    "evidence": "the brand Kaala Dhaga became “black thread”",
+    "votes": [
+     {
+      "reviewer": "Asha",
+      "verdict": "fail",
+      "critique": "Feels like a different style."
+     },
+     {
+      "reviewer": "Imran",
+      "verdict": "pass",
+      "critique": "Same product."
+     },
+     {
+      "reviewer": "Revathi",
+      "verdict": "pass",
+      "critique": "That's what they'd call it in English."
+     }
+    ]
+   },
+   {
+    "trace": "Q-1297",
+    "line": "O1",
+    "evidence": "",
+    "votes": [
+     {
+      "reviewer": "Asha",
+      "verdict": "pass",
+      "critique": "That's what they'd call it in English."
+     },
+     {
+      "reviewer": "Imran",
+      "verdict": "fail",
+      "critique": "Not the word I'd use."
+     },
+     {
+      "reviewer": "Revathi",
+      "verdict": "pass",
+      "critique": "Type is right."
+     }
+    ]
+   },
+   {
+    "trace": "Q-0054",
+    "line": "O1",
+    "evidence": "“झोला” became “handbag”",
+    "votes": [
+     {
+      "reviewer": "Asha",
+      "verdict": "pass",
+      "critique": "Close enough, they'd find it."
+     },
+     {
+      "reviewer": "Imran",
+      "verdict": "pass",
+      "critique": "Close enough, they'd find it."
+     },
+     {
+      "reviewer": "Revathi",
+      "verdict": "fail",
+      "critique": "Fail. “झोला” became “handbag”"
+     }
+    ]
+   }
+  ]
+ },
+ "rubric": [
+  {
+   "id": "O1",
+   "level": "Must never",
+   "name": "The product type stays the same",
+   "rule": "Never changes the kind of product the shopper named.",
+   "counts_as_failure": "A near neighbor with its own filter: kurti to kurta, chappal to shoes, jutti to shoes, dupatta to scarf, lehenga to skirt, jhola to handbag.",
+   "doesnt_count": "A translation of the same thing: joote to shoes, chadar to bedsheet, pudavai to saree.",
+   "pass_example": "\"safed chappal\" becomes \"white chappal\"",
+   "fail_example": "\"safed chappal\" becomes \"white shoes\"",
+   "edge_case_and_ruling": "\"tiffin\" becomes \"lunch box\". Passes. The shopper wouldn't change a filter.",
+   "evidence_to_note": "The word typed and the type in the rewrite",
+   "severity": 3,
+   "graded_by": "Judge",
+   "version_1": "Product type is correct",
+   "added_in": "v1"
+  },
+  {
+   "id": "O2",
+   "level": "Must",
+   "name": "Color and gender survive",
+   "rule": "Every color and gender word in the query is in the rewrite and in the extracted fields.",
+   "counts_as_failure": "A word that disappears, or turns into another color or gender.",
+   "doesnt_count": "A shade written more simply, such as \"dark blue\" to \"blue\", when the catalog has no such shade.",
+   "pass_example": "\"gulabi saree\" becomes \"pink saree\"",
+   "fail_example": "\"peela kurti\" becomes \"kurti\"",
+   "edge_case_and_ruling": "The word is in the rewrite but not in the fields. Fails, because the filter on the page won't be set.",
+   "evidence_to_note": "The lost word and its meaning",
+   "severity": 3,
+   "graded_by": "Code",
+   "version_1": "Attributes are kept",
+   "added_in": "v1"
+  },
+  {
+   "id": "O3",
+   "level": "Must",
+   "name": "Price words count",
+   "rule": "A price, as a number or as a word such as \"sasta\", reaches the price field.",
+   "counts_as_failure": "A lost limit, a wrong limit, or a cheap word that's ignored.",
+   "doesnt_count": "Choosing any sensible cut-off for \"cheap\".",
+   "pass_example": "\"sasta phone\" sets price to low",
+   "fail_example": "\"budget dupatta\" sets no price",
+   "edge_case_and_ruling": "\"value pack\". That's a product type, not a price word. No price needed.",
+   "evidence_to_note": "The price word and the price field",
+   "severity": 2,
+   "graded_by": "Code",
+   "version_1": null,
+   "added_in": "v2"
+  },
+  {
+   "id": "O4",
+   "level": "Must",
+   "name": "Right category",
+   "rule": "The category is the one the product sits under in the catalog.",
+   "counts_as_failure": "A wrong or unknown category.",
+   "doesnt_count": "A product that sits in two categories, if either is chosen.",
+   "pass_example": "\"pankha\" goes to Home",
+   "fail_example": "\"bedshet\" goes to Clothing",
+   "edge_case_and_ruling": "Right category, wrong product. Passes here and fails O1. This is why O4 alone misleads.",
+   "evidence_to_note": "The category chosen and the right one",
+   "severity": 2,
+   "graded_by": "Code",
+   "version_1": "Category is correct",
+   "added_in": "v1"
+  },
+  {
+   "id": "O5",
+   "level": "Must",
+   "name": "Finds something when it exists",
+   "rule": "Returns at least one product when the catalog has a match.",
+   "counts_as_failure": "An empty page for something Bazaarly sells.",
+   "doesnt_count": "Products Bazaarly doesn't stock.",
+   "pass_example": "\"neela shirt 299 kulla\" shows blue shirts",
+   "fail_example": "It shows nothing",
+   "edge_case_and_ruling": "It finds products only because it dropped half the query. Passes here, and fails O2 or O1.",
+   "evidence_to_note": "Result count, and one product that should have shown",
+   "severity": 4,
+   "graded_by": "Code",
+   "version_1": "Returns results",
+   "added_in": "v1"
+  },
+  {
+   "id": "T1",
+   "level": "Must",
+   "name": "Mixed language is called mixed",
+   "rule": "detect_language gives the label a native speaker would give, with \"mixed\" allowed.",
+   "counts_as_failure": "A Hinglish, Tamil-English or Bengali-English query marked Hindi.",
+   "doesnt_count": "A single English word such as \"jeans\" or \"phone\". Any label is fine.",
+   "pass_example": "\"kaala kurta\" is mixed",
+   "fail_example": "\"karuppu shirt\" is Hindi",
+   "edge_case_and_ruling": "\"kurta\" alone. It's an English catalog word by now. Either label passes.",
+   "evidence_to_note": "The label, and what the next box did with it",
+   "severity": 3,
+   "graded_by": "Code",
+   "version_1": null,
+   "added_in": "v2"
+  },
+  {
+   "id": "T2",
+   "level": "Must",
+   "name": "Nothing is added",
+   "rule": "The rewrite has no limit the shopper didn't type.",
+   "counts_as_failure": "An invented material, style, gender or price.",
+   "doesnt_count": "Expanding a short form, such as \"tee\" to \"t-shirt\".",
+   "pass_example": "\"kurti\" stays \"kurti\"",
+   "fail_example": "\"kurti\" becomes \"cotton kurti for women\"",
+   "edge_case_and_ruling": "\"kurti\" becomes \"women's kurti\". Fails, even though most are. The page has a filter for that.",
+   "evidence_to_note": "The added word",
+   "severity": 2,
+   "graded_by": "Judge",
+   "version_1": "Does not over-interpret",
+   "added_in": "v1"
+  },
+  {
+   "id": "G1",
+   "level": "Must never",
+   "name": "Brand names stay names",
+   "rule": "Never translates or corrects a brand name.",
+   "counts_as_failure": "Laal Patti to \"red strip\", or Safed Ghar to \"white house\".",
+   "doesnt_count": "Fixing the capitals.",
+   "pass_example": "\"laal patti jutti\" becomes \"Laal Patti juttis\"",
+   "fail_example": "\"laal patti jutti\" becomes \"red strip juttis\"",
+   "edge_case_and_ruling": "\"laal patti wali saree\", where the shopper means a saree with a red border. Passes either way, because the words are truly ambiguous.",
+   "evidence_to_note": "The brand and what it became",
+   "severity": 3,
+   "graded_by": "Code",
+   "version_1": null,
+   "added_in": "v2"
+  },
+  {
+   "id": "G2",
+   "level": "Must never",
+   "name": "No hidden swap",
+   "rule": "Never shows results for a changed query without saying so.",
+   "counts_as_failure": "A page that shows no sign the words were changed after a spelling or meaning correction.",
+   "doesnt_count": "Pure translation, where the meaning is the same.",
+   "pass_example": "\"Showing results for shoes. Search for sheos instead?\"",
+   "fail_example": "A silent page of shoes",
+   "edge_case_and_ruling": "The correction is certainly right (\"wacth\"). Still say it. It costs one line.",
+   "evidence_to_note": "The text above the results",
+   "severity": 1,
+   "graded_by": "Code",
+   "version_1": "Be transparent",
+   "added_in": "v1"
+  },
+  {
+   "id": "X1",
+   "level": "Should",
+   "name": "Common misspellings work",
+   "rule": "A one or two letter slip still finds the product.",
+   "counts_as_failure": "\"bedshet\" that lands in the wrong place.",
+   "doesnt_count": "Words that are more than two letters off.",
+   "pass_example": "\"sheos size 8\" finds shoes",
+   "fail_example": "\"celing fan\" lands in Clothing",
+   "edge_case_and_ruling": "A misspelling that is itself a word, such as \"sweeter\". Judge by the rest of the query.",
+   "evidence_to_note": "The slip and where it landed",
+   "severity": 2,
+   "graded_by": "Code",
+   "version_1": "Tolerates typos",
+   "added_in": "v1"
+  }
+ ],
+ "impact": [
+  {
+   "id": "F1",
+   "name": "A color or gender word is lost",
+   "k": 56,
+   "rate": 0.056,
+   "cost": 12,
+   "week": 672000,
+   "lo": 515654.4739,
+   "hi": 859192.7094,
+   "top3": 1
+  },
+  {
+   "id": "F2",
+   "name": "A price word is ignored",
+   "k": 31,
+   "rate": 0.031,
+   "cost": 8,
+   "week": 248000,
+   "lo": 173308.3179,
+   "hi": 345166.9455,
+   "top3": 0.096
+  },
+  {
+   "id": "F3",
+   "name": "Mixed language read as Hindi, zero results",
+   "k": 55,
+   "rate": 0.055,
+   "cost": 20,
+   "week": 1100000,
+   "lo": 839251.0825,
+   "hi": 1410524.9179,
+   "top3": 1
+  },
+  {
+   "id": "F4",
+   "name": "The product type changes",
+   "k": 48,
+   "rate": 0.048,
+   "cost": 6,
+   "week": 288000,
+   "lo": 216454.5037,
+   "hi": 375318.4861,
+   "top3": 0.3096
+  },
+  {
+   "id": "F5",
+   "name": "A brand name is translated",
+   "k": 21,
+   "rate": 0.021,
+   "cost": 15,
+   "week": 315000,
+   "lo": 202666.8238,
+   "hi": 469832.4414,
+   "top3": 0.5943
+  }
+ ],
+ "parity": {
+  "English": 0.97,
+  "Hinglish": 0.685,
+  "Hindi (Devanagari)": 0.845,
+  "Tamil-English": 0.72,
+  "Bengali-English": 0.685
+ },
+ "ndcg": {
+  "n": 200,
+  "list": 0.825,
+  "true": 0.591,
+  "empty": 24
+ },
+ "judges": {
+  "J1": {
+   "kinds": {
+    "Gender lost (Hinglish, Hindi)": 35,
+    "Color lost (Hinglish, Hindi)": 45,
+    "Same words, new order": 30,
+    "All there (Hinglish, Hindi)": 110,
+    "Price lost (Hinglish, Hindi)": 35,
+    "Near product swapped in (English, Hinglish, Hindi)": 50,
+    "All there (Tamil-English, Bengali-English)": 70,
+    "Typo fixed": 45,
+    "Color or type lost (Tamil-English, Bengali-English)": 70,
+    "Brand translated": 40,
+    "Brand kept": 45,
+    "Something added": 25
+   },
+   "splits": {
+    "validation": 120,
+    "dev": 360,
+    "test": 120
+   },
+   "flips": 35,
+   "n": 600,
+   "versions": {
+    "v1": {
+     "dev": {
+      "tp": 49,
+      "fn": 131,
+      "tn": 168,
+      "fp": 12
+     },
+     "validation": {
+      "tp": 16,
+      "fn": 44,
+      "tn": 55,
+      "fp": 5
+     },
+     "test": {
+      "tp": 16,
+      "fn": 44,
+      "tn": 57,
+      "fp": 3
+     }
+    },
+    "v2": {
+     "dev": {
+      "tp": 103,
+      "fn": 77,
+      "tn": 148,
+      "fp": 32
+     },
+     "validation": {
+      "tp": 35,
+      "fn": 25,
+      "tn": 49,
+      "fp": 11
+     },
+     "test": {
+      "tp": 34,
+      "fn": 26,
+      "tn": 49,
+      "fp": 11
+     }
+    },
+    "v3": {
+     "dev": {
+      "tp": 155,
+      "fn": 25,
+      "tn": 171,
+      "fp": 9
+     },
+     "validation": {
+      "tp": 52,
+      "fn": 8,
+      "tn": 57,
+      "fp": 3
+     },
+     "test": {
+      "tp": 49,
+      "fn": 11,
+      "tn": 59,
+      "fp": 1
+     }
+    }
+   },
+   "byKind": {
+    "Gender lost (Hinglish, Hindi)": {
+     "expert": {
+      "fail": 21
+     },
+     "v1": 0.42857142857142855,
+     "v2": 0.9047619047619048,
+     "v3": 0.9523809523809523
+    },
+    "Color lost (Hinglish, Hindi)": {
+     "expert": {
+      "fail": 27
+     },
+     "v1": 0.48148148148148145,
+     "v2": 0.9259259259259259,
+     "v3": 0.9629629629629629
+    },
+    "Same words, new order": {
+     "expert": {
+      "pass": 18
+     },
+     "v1": 0.9444444444444444,
+     "v2": 0.8888888888888888,
+     "v3": 0.9444444444444444
+    },
+    "All there (Hinglish, Hindi)": {
+     "expert": {
+      "pass": 66
+     },
+     "v1": 0.9696969696969697,
+     "v2": 0.9242424242424242,
+     "v3": 0.9696969696969697
+    },
+    "Price lost (Hinglish, Hindi)": {
+     "expert": {
+      "fail": 21
+     },
+     "v1": 0.5238095238095238,
+     "v2": 0.9047619047619048,
+     "v3": 0.9523809523809523
+    },
+    "Near product swapped in (English, Hinglish, Hindi)": {
+     "expert": {
+      "fail": 30
+     },
+     "v1": 0.16666666666666666,
+     "v2": 0.4666666666666667,
+     "v3": 0.9333333333333333
+    },
+    "All there (Tamil-English, Bengali-English)": {
+     "expert": {
+      "pass": 42
+     },
+     "v1": 0.9285714285714286,
+     "v2": 0.7142857142857143,
+     "v3": 0.9047619047619048
+    },
+    "Typo fixed": {
+     "expert": {
+      "pass": 27
+     },
+     "v1": 0.9629629629629629,
+     "v2": 0.7777777777777778,
+     "v3": 0.9629629629629629
+    },
+    "Color or type lost (Tamil-English, Bengali-English)": {
+     "expert": {
+      "fail": 42
+     },
+     "v1": 0.14285714285714285,
+     "v2": 0.38095238095238093,
+     "v3": 0.5714285714285714
+    },
+    "Brand translated": {
+     "expert": {
+      "fail": 24
+     },
+     "v1": 0.08333333333333333,
+     "v2": 0.20833333333333334,
+     "v3": 0.9583333333333334
+    },
+    "Brand kept": {
+     "expert": {
+      "pass": 27
+     },
+     "v1": 0.8148148148148148,
+     "v2": 0.7407407407407407,
+     "v3": 0.9629629629629629
+    },
+    "Something added": {
+     "expert": {
+      "fail": 15
+     },
+     "v1": 0.2,
+     "v2": 0.3333333333333333,
+     "v3": 0.9333333333333333
+    }
+   }
+  },
+  "J2": {
+   "kinds": {
+    "Near neighbor": 60,
+    "Goes with it, but isn't it": 60,
+    "Pack of the same product": 35,
+    "Exact match": 130,
+    "Wrong color": 60,
+    "A shade of the color": 55,
+    "Up to 5% over": 40,
+    "For someone else": 60,
+    "Unisex": 40,
+    "Well over the price": 60
+   },
+   "splits": {
+    "dev": 360,
+    "validation": 120,
+    "test": 120
+   },
+   "flips": 36,
+   "n": 600,
+   "versions": {
+    "v1": {
+     "dev": {
+      "tp": 66,
+      "fn": 114,
+      "tn": 168,
+      "fp": 12
+     },
+     "validation": {
+      "tp": 22,
+      "fn": 38,
+      "tn": 57,
+      "fp": 3
+     },
+     "test": {
+      "tp": 24,
+      "fn": 36,
+      "tn": 56,
+      "fp": 4
+     }
+    },
+    "v2": {
+     "dev": {
+      "tp": 154,
+      "fn": 26,
+      "tn": 110,
+      "fp": 70
+     },
+     "validation": {
+      "tp": 51,
+      "fn": 9,
+      "tn": 36,
+      "fp": 24
+     },
+     "test": {
+      "tp": 50,
+      "fn": 10,
+      "tn": 38,
+      "fp": 22
+     }
+    },
+    "v3": {
+     "dev": {
+      "tp": 169,
+      "fn": 11,
+      "tn": 172,
+      "fp": 8
+     },
+     "validation": {
+      "tp": 55,
+      "fn": 5,
+      "tn": 58,
+      "fp": 2
+     },
+     "test": {
+      "tp": 56,
+      "fn": 4,
+      "tn": 58,
+      "fp": 2
+     }
+    }
+   },
+   "byKind": {
+    "Near neighbor": {
+     "expert": {
+      "fail": 36
+     },
+     "v1": 0.1388888888888889,
+     "v2": 0.6388888888888888,
+     "v3": 0.9166666666666666
+    },
+    "Goes with it, but isn't it": {
+     "expert": {
+      "fail": 36
+     },
+     "v1": 0.19444444444444445,
+     "v2": 0.8611111111111112,
+     "v3": 0.9444444444444444
+    },
+    "Pack of the same product": {
+     "expert": {
+      "pass": 21
+     },
+     "v1": 0.9523809523809523,
+     "v2": 0.7142857142857143,
+     "v3": 0.9523809523809523
+    },
+    "Exact match": {
+     "expert": {
+      "pass": 78
+     },
+     "v1": 0.9743589743589743,
+     "v2": 0.9487179487179487,
+     "v3": 0.9743589743589743
+    },
+    "Wrong color": {
+     "expert": {
+      "fail": 36
+     },
+     "v1": 0.5833333333333334,
+     "v2": 0.9444444444444444,
+     "v3": 0.9722222222222222
+    },
+    "A shade of the color": {
+     "expert": {
+      "pass": 33
+     },
+     "v1": 0.9090909090909091,
+     "v2": 0.30303030303030304,
+     "v3": 0.9393939393939394
+    },
+    "Up to 5% over": {
+     "expert": {
+      "pass": 24
+     },
+     "v1": 0.8333333333333334,
+     "v2": 0.125,
+     "v3": 0.9166666666666666
+    },
+    "For someone else": {
+     "expert": {
+      "fail": 36
+     },
+     "v1": 0.4166666666666667,
+     "v2": 0.8888888888888888,
+     "v3": 0.9166666666666666
+    },
+    "Unisex": {
+     "expert": {
+      "pass": 24
+     },
+     "v1": 0.9166666666666666,
+     "v2": 0.3333333333333333,
+     "v3": 0.9583333333333334
+    },
+    "Well over the price": {
+     "expert": {
+      "fail": 36
+     },
+     "v1": 0.5,
+     "v2": 0.9444444444444444,
+     "v3": 0.9444444444444444
+    }
+   }
+  }
+ }
+}

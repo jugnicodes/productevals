@@ -1,0 +1,503 @@
+[
+ {
+  "id": "sofa",
+  "n": 1,
+  "poor": [
+   {
+    "pos": 1,
+    "id": "B07QBMQJWF",
+    "why": "Brown. The shopper ruled it out."
+   },
+   {
+    "pos": 3,
+    "id": "B075X4R6CT",
+    "why": "Brown. Walnut is a dark brown."
+   },
+   {
+    "pos": 4,
+    "id": "B07QBMQ4LN",
+    "why": "Brown. The shopper ruled it out."
+   },
+   {
+    "pos": 7,
+    "id": "B07P8SV5PV",
+    "why": "Brown. The shopper ruled it out."
+   },
+   {
+    "pos": 9,
+    "id": "B07P5LMG2F",
+    "why": "Brown. Sod is a dark brown."
+   },
+   {
+    "pos": 11,
+    "id": "B072635QWD",
+    "why": "Brown. Cognac is a light brown."
+   }
+  ],
+  "layer": "understanding",
+  "cause": "\"No\" turned into \"yes\"",
+  "layer_notes": {
+   "understanding": "The shopper said no brown. The model wrote color: brown and left Rule out empty.",
+   "retrieval": "It was asked for brown leather sofas, and it found them.",
+   "ranking": "It put the closest matches to \"brown leather sofa\" first, as it should."
+  },
+  "fix": "Fix how the model handles \"anything but\".",
+  "misread": {
+   "options": [
+    "Limit lost",
+    "Invented detail",
+    "\"No\" turned into \"yes\"",
+    "Wrong product"
+   ],
+   "right": 2,
+   "expected": {
+    "product_type": "sofa",
+    "attributes": {
+     "material": "leather"
+    },
+    "exclusions": [
+     "brown"
+    ],
+    "search_queries": [
+     "leather sofa"
+    ]
+   },
+   "rule": "Words like but, no and without belong in Rule out, never in the search.",
+   "metric": "Ruled-out items respected"
+  }
+ },
+ {
+  "id": "nightstand",
+  "n": 2,
+  "poor": [
+   {
+    "pos": 2,
+    "id": "B07HK8YHB7",
+    "why": "A lamp. The shopper wants a nightstand."
+   },
+   {
+    "pos": 5,
+    "id": "B075X2FW7C",
+    "why": "A lamp. The shopper wants a nightstand."
+   },
+   {
+    "pos": 7,
+    "id": "B073751DMJ",
+    "why": "A lamp. The shopper wants a nightstand."
+   },
+   {
+    "pos": 10,
+    "id": "B07GNNPB38",
+    "why": "A lamp. The shopper wants a nightstand."
+   },
+   {
+    "pos": 12,
+    "id": "B07374SBFM",
+    "why": "A lamp. The shopper wants a nightstand."
+   }
+  ],
+  "layer": "retrieval",
+  "cause": "Matched the words, not the product",
+  "layer_notes": {
+   "understanding": "Every field is right. The product is a nightstand, for the bedroom, with a drawer.",
+   "retrieval": "It matched the word \"nightstand\" anywhere, so lamps made for a nightstand got in.",
+   "ranking": "It ordered the list it was given. The lamps should never have been on it."
+  },
+  "fix": "Match on product type first, and on words second.",
+  "misread": null
+ },
+ {
+  "id": "desk",
+  "n": 3,
+  "poor": [
+   {
+    "pos": 1,
+    "id": "B075Z93NHP",
+    "why": "64 inches wide and $749. Neither small nor cheap."
+   },
+   {
+    "pos": 3,
+    "id": "B075Z7HQHY",
+    "why": "71 inches wide and $899. Neither small nor cheap."
+   },
+   {
+    "pos": 5,
+    "id": "B07B7DL32P",
+    "why": "62 inches wide and $699. Neither small nor cheap."
+   },
+   {
+    "pos": 8,
+    "id": "B075Z8KXG7",
+    "why": "58 inches wide and $649. Neither small nor cheap."
+   }
+  ],
+  "layer": "ranking",
+  "cause": "Ads beat relevance",
+  "layer_notes": {
+   "understanding": "Small, dorm room and lowest price first are all there.",
+   "retrieval": "It found plenty of small, cheap desks. Big ones came along too, but they scored low on match.",
+   "ranking": "The ad boost added 55 points, so big expensive desks jumped over better matches."
+  },
+  "fix": "Cap the ad boost, or only boost ads that match the request.",
+  "misread": null
+ },
+ {
+  "id": "cover",
+  "n": 4,
+  "poor": [
+   {
+    "pos": 1,
+    "id": "B07K4WKLCV",
+    "why": "A sofa set. The shopper needs a cover."
+   },
+   {
+    "pos": 3,
+    "id": "B07K4R14F8",
+    "why": "A sofa set. The shopper needs a cover."
+   },
+   {
+    "pos": 4,
+    "id": "B07K4PJ2RB",
+    "why": "A sofa set. The shopper needs a cover."
+   },
+   {
+    "pos": 6,
+    "id": "B07ZSZ4FYF",
+    "why": "A sofa set. The shopper needs a cover."
+   },
+   {
+    "pos": 8,
+    "id": "B001KZHFPM",
+    "why": "A sofa. The shopper needs a cover."
+   },
+   {
+    "pos": 11,
+    "id": "B000NIE67W",
+    "why": "A sofa. The shopper needs a cover."
+   }
+  ],
+  "layer": "understanding",
+  "cause": "Wrong product",
+  "layer_notes": {
+   "understanding": "The shopper owns the couch and needs a cover. The model wrote outdoor sofa and left Has to fit empty.",
+   "retrieval": "It was asked for outdoor couches, and it found them.",
+   "ranking": "It put the best outdoor sofas first, as it was asked to."
+  },
+  "fix": "Teach the model the difference between the item and what it fits.",
+  "misread": {
+   "options": [
+    "Wrong product",
+    "Number misread",
+    "Limit lost",
+    "Invented detail"
+   ],
+   "right": 0,
+   "expected": {
+    "product_type": "furniture cover",
+    "compatible_with": "outdoor couch",
+    "attributes": {
+     "feature": "waterproof"
+    },
+    "exclusions": [],
+    "search_queries": [
+     "waterproof outdoor couch cover"
+    ]
+   },
+   "rule": "The thing after \"for\" is often something the shopper already has. It goes in Has to fit.",
+   "metric": "Right product"
+  }
+ },
+ {
+  "id": "bulb",
+  "n": 5,
+  "poor": [
+   {
+    "pos": 2,
+    "id": "B07W4MNJGB",
+    "why": "A19 is the ordinary bulb shape. It won't fill a BR30 fixture."
+   },
+   {
+    "pos": 5,
+    "id": "B07SWMVW5J",
+    "why": "PAR20 is a smaller spotlight. The shopper asked for BR30."
+   },
+   {
+    "pos": 7,
+    "id": "B07XWB224F",
+    "why": "A19 is the ordinary bulb shape. It won't fill a BR30 fixture."
+   },
+   {
+    "pos": 10,
+    "id": "B07XCY6YMM",
+    "why": "BA11 is a candle bulb. The shopper asked for BR30."
+   }
+  ],
+  "layer": "retrieval",
+  "cause": "Close in meaning, wrong code",
+  "layer_notes": {
+   "understanding": "BR30 is in the Model field, letter for letter, and dimmable is kept.",
+   "retrieval": "It searched by meaning. To a meaning search, BR30, A19 and PAR20 are all \"LED bulb\", so they look almost the same.",
+   "ranking": "It ordered the list it was given. The wrong shapes should never have been on it."
+  },
+  "fix": "When there is a model or size code, require an exact match.",
+  "misread": null
+ },
+ {
+  "id": "belly",
+  "n": 6,
+  "poor": [
+   {
+    "pos": 2,
+    "id": "B07RHV2ZKL",
+    "why": "A probiotic. Happy Belly is a snack brand."
+   },
+   {
+    "pos": 4,
+    "id": "B07RFS96PQ",
+    "why": "A probiotic. Happy Belly is a snack brand."
+   },
+   {
+    "pos": 6,
+    "id": "B07RM3SJRW",
+    "why": "A supplement. Happy Belly is a snack brand."
+   },
+   {
+    "pos": 9,
+    "id": "B074MH22T5",
+    "why": "A supplement. Happy Belly is a snack brand."
+   },
+   {
+    "pos": 11,
+    "id": "B07MJFF53G",
+    "why": "A probiotic. Happy Belly is a snack brand."
+   }
+  ],
+  "layer": "understanding",
+  "cause": "Brand mix-up",
+  "layer_notes": {
+   "understanding": "Happy Belly is a brand of snacks. The model read it as a wish for a happy stomach and left Brand empty.",
+   "retrieval": "It was asked for digestive health products, and it found them.",
+   "ranking": "It mixed the two kinds of product it was asked for."
+  },
+  "fix": "Give the model the list of brands to check.",
+  "misread": {
+   "options": [
+    "Invented detail",
+    "Limit lost",
+    "Translation error",
+    "Brand mix-up"
+   ],
+   "right": 3,
+   "expected": {
+    "product_type": "trail mix",
+    "brand": "Happy Belly",
+    "attributes": {},
+    "exclusions": [],
+    "search_queries": [
+     "Happy Belly trail mix"
+    ]
+   },
+   "rule": "Check every pair of ordinary words against the brand list before you read them as a need.",
+   "metric": "Right brand"
+  }
+ },
+ {
+  "id": "sneaker",
+  "n": 7,
+  "poor": [
+   {
+    "pos": 1,
+    "id": "B06X9FC6CB",
+    "why": "5.0 stars from 1 review. One person isn't great reviews."
+   },
+   {
+    "pos": 2,
+    "id": "B074K3LFSH",
+    "why": "5.0 stars from 2 reviews. That isn't great reviews."
+   },
+   {
+    "pos": 4,
+    "id": "B07MCDBG6D",
+    "why": "4.8 stars from 3 reviews. That isn't great reviews."
+   },
+   {
+    "pos": 7,
+    "id": "B074KPDRLH",
+    "why": "4.7 stars from 2 reviews. That isn't great reviews."
+   }
+  ],
+  "layer": "ranking",
+  "cause": "Average stars, with no count",
+  "layer_notes": {
+   "understanding": "Sneakers, for women, highly rated. That's what the shopper asked for.",
+   "retrieval": "It found 1,840 pairs of women's sneakers, and all of them fit the request.",
+   "ranking": "It sorted by average stars and ignored how many people voted. One 5-star review beat thousands."
+  },
+  "fix": "Blend the average with the number of reviews.",
+  "misread": null
+ },
+ {
+  "id": "lamp",
+  "n": 8,
+  "poor": [
+   {
+    "pos": 2,
+    "id": "B07DBHM1SZ",
+    "why": "69.75 inches. Taller than 60."
+   },
+   {
+    "pos": 4,
+    "id": "B0824DZTZF",
+    "why": "72 inches. Taller than 60."
+   },
+   {
+    "pos": 7,
+    "id": "B082XLWY2S",
+    "why": "69 inches. Taller than 60."
+   },
+   {
+    "pos": 9,
+    "id": "B073772DH1",
+    "why": "76 inches. Taller than 60."
+   },
+   {
+    "pos": 11,
+    "id": "B07DTF76PJ",
+    "why": "67.5 inches. Taller than 60."
+   }
+  ],
+  "layer": "understanding",
+  "cause": "Number misread",
+  "layer_notes": {
+   "understanding": "60 is a height in inches. The model wrote it as a highest price of $60.",
+   "retrieval": "It kept every lamp at $60 or less, as it was told. Nobody told it about height.",
+   "ranking": "It ordered lamps that all passed the price filter. It had no height to check."
+  },
+  "fix": "Teach the model to keep the unit with the number.",
+  "misread": {
+   "options": [
+    "Model number changed",
+    "Number misread",
+    "\"No\" turned into \"yes\"",
+    "Limit lost"
+   ],
+   "right": 1,
+   "expected": {
+    "product_type": "floor lamp",
+    "attributes": {
+     "height": "60 inches or less"
+    },
+    "price_max": null,
+    "exclusions": [],
+    "search_queries": [
+     "floor lamp"
+    ]
+   },
+   "rule": "Read the unit before you read the number.",
+   "metric": "Limits kept"
+  }
+ },
+ {
+  "id": "decaf",
+  "n": 9,
+  "poor": [
+   {
+    "pos": 2,
+    "id": "B073CVZ9GZ",
+    "why": "Regular coffee. Nothing says decaf."
+   },
+   {
+    "pos": 5,
+    "id": "B07BZLH3FP",
+    "why": "Regular coffee. Nothing says decaf."
+   },
+   {
+    "pos": 7,
+    "id": "B0721BDXZL",
+    "why": "Regular coffee. Nothing says decaf."
+   },
+   {
+    "pos": 10,
+    "id": "B078ZMHD6Q",
+    "why": "Regular coffee. Nothing says decaf."
+   }
+  ],
+  "layer": "retrieval",
+  "cause": "The catalog has a gap",
+  "layer_notes": {
+   "understanding": "Coffee, with caffeine: decaf. Nothing is missing and nothing was added.",
+   "retrieval": "Sellers often leave the caffeine field blank, and the filter lets blanks through. Regular coffee slipped in.",
+   "ranking": "It ordered the list it was given. Regular coffee should never have been on it."
+  },
+  "fix": "Fill the blanks in the catalog, and stop treating blank as a match.",
+  "misread": null
+ },
+ {
+  "id": "comoda",
+  "n": 10,
+  "poor": [
+   {
+    "pos": 1,
+    "id": "B07B4MD55M",
+    "why": "A recliner. The shopper wants a dresser."
+   },
+   {
+    "pos": 3,
+    "id": "B005T5ZSY4",
+    "why": "A rocking chair. The shopper wants a dresser."
+   },
+   {
+    "pos": 4,
+    "id": "B0725Z2499",
+    "why": "A bed. The shopper wants a dresser."
+   },
+   {
+    "pos": 6,
+    "id": "B07FGH49JL",
+    "why": "A chair. The shopper wants a dresser."
+   },
+   {
+    "pos": 8,
+    "id": "B0856F2MYW",
+    "why": "A bed frame. The shopper wants a dresser."
+   },
+   {
+    "pos": 10,
+    "id": "B07HSL882C",
+    "why": "A bed. The shopper wants a dresser."
+   }
+  ],
+  "layer": "understanding",
+  "cause": "Translation error",
+  "layer_notes": {
+   "understanding": "In Spanish, una cómoda is a dresser. The model read it as the adjective \"comfortable\".",
+   "retrieval": "It was asked for comfortable wooden bedroom furniture, and it found it.",
+   "ranking": "It put the comfortable pieces first, as it was asked to."
+  },
+  "fix": "Test translations with shoppers who speak the language.",
+  "misread": {
+   "options": [
+    "Wrong product",
+    "Invented detail",
+    "Brand mix-up",
+    "Translation error"
+   ],
+   "right": 3,
+   "expected": {
+    "language": "es",
+    "english_query": "wooden dresser for the bedroom",
+    "product_type": "dresser",
+    "attributes": {
+     "material": "wood",
+     "room": "bedroom"
+    },
+    "exclusions": [],
+    "search_queries": [
+     "wooden bedroom dresser"
+    ]
+   },
+   "rule": "Translate the whole phrase, not word by word.",
+   "metric": "Translation keeps the meaning"
+  }
+ }
+]

@@ -1,0 +1,11 @@
+/* Doubt thread: message bubble alignment and pill tabs (visual only). */
+.msgs .msg { display: flex; gap: 10px; align-items: flex-start; }
+.msgs .msg.me { flex-direction: row-reverse; }
+.msgs .msg.me .meta { justify-content: flex-end; }
+.msgs .msg.me .bubble { margin-left: auto; }
+.msgs .msg .body { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: min(640px, 88%); }
+.msgs .msg.me .body { align-items: flex-end; }
+.pill-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-tabs a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 4px; background: #EDEBE4; color: var(--ink-3); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+.pill-tabs a:hover { background: #E3E1DA; color: var(--ink); }
+.pill-tabs a.on { background: var(--ink); color: #fff; }

@@ -1,0 +1,2428 @@
+{
+ "round": 0,
+ "title": "Follow the search",
+ "demo": {
+  "query": "coach purse outlet",
+  "items": [
+   {
+    "id": "B07JW72ZQ8",
+    "title": "Thomas Modern Leather Sofa",
+    "brand": "Rivet",
+    "price": 1299,
+    "image": "img/B07JW72ZQ8.webp"
+   },
+   {
+    "id": "B07J2Z2DPN",
+    "title": "Brooke Tufted Leather Sofa",
+    "brand": "Rivet",
+    "price": 1399,
+    "image": "img/B07J2Z2DPN.webp"
+   },
+   {
+    "id": "B07P5LKKMW",
+    "title": "Sloane Tufted Leather Sofa",
+    "brand": "Rivet",
+    "price": 1199,
+    "image": "img/B07P5LKKMW.webp"
+   },
+   {
+    "id": "B082QDKRC5",
+    "title": "Bayard Curved Leather Couch",
+    "brand": "Rivet",
+    "price": 1099,
+    "image": "img/B082QDKRC5.webp"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "id": "sofa",
+   "n": 1,
+   "query": "leather sofa, anything but brown",
+   "english": null,
+   "pick": 6,
+   "results_found": 212,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B07QBMQJWF",
+     "title": "Abigail Saddle Leather Sofa, 86\" wide",
+     "brand": "Stone & Beam",
+     "price": 1499.0,
+     "stars": 4.5,
+     "reviews": 812,
+     "detail": "Saddle brown leather",
+     "badge": "Best seller",
+     "image": "img/B07QBMQJWF.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B07P5LLWKZ",
+     "title": "Revolve Modern Leather Sofa, 80\" wide",
+     "brand": "Rivet",
+     "price": 1249.0,
+     "stars": 4.3,
+     "reviews": 640,
+     "detail": "Black leather",
+     "badge": null,
+     "image": "img/B07P5LLWKZ.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B075X4R6CT",
+     "title": "Charles Oversized Leather Sofa, 92\" wide",
+     "brand": "Stone & Beam",
+     "price": 1899.0,
+     "stars": 4.4,
+     "reviews": 377,
+     "detail": "Walnut brown leather",
+     "badge": null,
+     "image": "img/B075X4R6CT.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07QBMQ4LN",
+     "title": "Abigail Dark Brown Leather Sofa, 86\" wide",
+     "brand": "Stone & Beam",
+     "price": 1499.0,
+     "stars": 4.5,
+     "reviews": 698,
+     "detail": "Dark brown leather",
+     "badge": null,
+     "image": "img/B07QBMQ4LN.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B075X4VM8W",
+     "title": "Lawson Angled Leather Sofa, 78\" wide",
+     "brand": "Rivet",
+     "price": 1099.0,
+     "stars": 4.2,
+     "reviews": 455,
+     "detail": "Charcoal leather",
+     "badge": null,
+     "image": "img/B075X4VM8W.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B082VLYQWX",
+     "title": "Westview Extra-Deep Leather Sofa, 89\" wide",
+     "brand": "Stone & Beam",
+     "price": 1899.0,
+     "stars": 4.6,
+     "reviews": 529,
+     "detail": "Dark grey leather",
+     "badge": null,
+     "image": "img/B082VLYQWX.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B07P8SV5PV",
+     "title": "Aiden Mid-Century Leather Sofa, 74\" wide",
+     "brand": "Rivet",
+     "price": 1149.0,
+     "stars": 4.1,
+     "reviews": 208,
+     "detail": "Dark brown leather",
+     "badge": null,
+     "image": "img/B07P8SV5PV.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B07JY2XNLC",
+     "title": "Saxon Reclining Leather Sofa, 85\" wide",
+     "brand": "Ravenna Home",
+     "price": 1349.0,
+     "stars": 4.3,
+     "reviews": 291,
+     "detail": "Black leather",
+     "badge": null,
+     "image": "img/B07JY2XNLC.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B07P5LMG2F",
+     "title": "Leila Tufted Leather Sofa, 88\" wide",
+     "brand": "Stone & Beam",
+     "price": 1699.0,
+     "stars": 4.4,
+     "reviews": 164,
+     "detail": "Sod brown leather",
+     "badge": null,
+     "image": "img/B07P5LMG2F.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B07B4GQ7M9",
+     "title": "Andover Leather Sofa, 90\" wide",
+     "brand": "Stone & Beam",
+     "price": 1799.0,
+     "stars": 4.5,
+     "reviews": 233,
+     "detail": "Charcoal leather",
+     "badge": null,
+     "image": "img/B07B4GQ7M9.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B072635QWD",
+     "title": "Andrews Top-Grain Leather Sofa, 82\" wide",
+     "brand": "Rivet",
+     "price": 1399.0,
+     "stars": 4.2,
+     "reviews": 186,
+     "detail": "Cognac brown leather",
+     "badge": null,
+     "image": "img/B072635QWD.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B07B4MM4HS",
+     "title": "Edgewest Modern Leather Sofa, 87\" wide",
+     "brand": "Rivet",
+     "price": 1299.0,
+     "stars": 4.2,
+     "reviews": 149,
+     "detail": "Charcoal leather",
+     "badge": null,
+     "image": "img/B07B4MM4HS.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "sofa",
+     "attributes": {
+      "material": "leather",
+      "color": "brown"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "brown leather sofa"
+     ]
+    },
+    "retrieval": {
+     "asked": "brown leather sofa",
+     "rules": [
+      "Product type is sofa",
+      "Leather and brown count as a plus"
+     ],
+     "found": 212,
+     "examples": [
+      {
+       "id": "B07QBMQJWF",
+       "why": "Leather sofa, brown"
+      },
+      {
+       "id": "B075X4R6CT",
+       "why": "Leather sofa, brown"
+      },
+      {
+       "id": "B07P5LLWKZ",
+       "why": "Leather sofa"
+      },
+      {
+       "id": "B07B4GQ7M9",
+       "why": "Leather sofa"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "Stone & Beam Abigail Saddle Leather Sofa",
+       84,
+       13,
+       97
+      ],
+      [
+       2,
+       "Rivet Revolve Modern Leather Sofa",
+       81,
+       13,
+       94
+      ],
+      [
+       3,
+       "Stone & Beam Charles Oversized Leather Sofa",
+       80,
+       12,
+       92
+      ],
+      [
+       4,
+       "Stone & Beam Abigail Dark Brown Leather Sofa",
+       76,
+       13,
+       89
+      ],
+      [
+       5,
+       "Rivet Lawson Angled Leather Sofa",
+       75,
+       12,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  },
+  {
+   "id": "nightstand",
+   "n": 2,
+   "query": "bedroom nightstand with a drawer",
+   "english": null,
+   "pick": 5,
+   "results_found": 348,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B07NRQVY26",
+     "title": "Classic 2-Drawer Wood Nightstand",
+     "brand": "AmazonBasics",
+     "price": 94.99,
+     "stars": 4.5,
+     "reviews": 3120,
+     "detail": "Black oak finish, 2 drawers",
+     "badge": "Best seller",
+     "image": "img/B07NRQVY26.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B07HK8YHB7",
+     "title": "Cone Nightstand Table Lamp, 15\" high",
+     "brand": "Rivet",
+     "price": 49.99,
+     "stars": 4.4,
+     "reviews": 1204,
+     "detail": "Black and gold, LED bulb included",
+     "badge": null,
+     "image": "img/B07HK8YHB7.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B075YZ16V4",
+     "title": "Stark Mid-Century 2-Drawer Nightstand, 24\" high",
+     "brand": "Rivet",
+     "price": 219.0,
+     "stars": 4.6,
+     "reviews": 418,
+     "detail": "Walnut finish, 2 drawers",
+     "badge": null,
+     "image": "img/B075YZ16V4.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07QD6TXWS",
+     "title": "Claremont Nightstand with Tapered Legs, 20\" wide",
+     "brand": "Rivet",
+     "price": 169.0,
+     "stars": 4.3,
+     "reviews": 276,
+     "detail": "Pale wood and white, 2 drawers",
+     "badge": null,
+     "image": "img/B07QD6TXWS.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B075X2FW7C",
+     "title": "Geo Pattern Ceramic Nightstand Lamp, 26\" high",
+     "brand": "Stone & Beam",
+     "price": 79.99,
+     "stars": 4.6,
+     "reviews": 866,
+     "detail": "Blue and white, LED bulb included",
+     "badge": null,
+     "image": "img/B075X2FW7C.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B07PX3D82S",
+     "title": "Classic 2-Drawer Wood Nightstand",
+     "brand": "AmazonBasics",
+     "price": 94.99,
+     "stars": 4.4,
+     "reviews": 1978,
+     "detail": "White oak finish, 2 drawers",
+     "badge": null,
+     "image": "img/B07PX3D82S.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B073751DMJ",
+     "title": "Gold Bedside Table Lamp, 18\" high",
+     "brand": "Rivet",
+     "price": 44.99,
+     "stars": 4.5,
+     "reviews": 1530,
+     "detail": "Gold base, linen shade",
+     "badge": null,
+     "image": "img/B073751DMJ.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B084MXXPK9",
+     "title": "Farmhouse Solid Wood Nightstand, 25.5\" wide",
+     "brand": "Stone & Beam",
+     "price": 249.0,
+     "stars": 4.7,
+     "reviews": 143,
+     "detail": "Natural finish, 2 drawers",
+     "badge": null,
+     "image": "img/B084MXXPK9.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B07B4SC3GW",
+     "title": "Bishop Modern Wood Nightstand, 24\" wide",
+     "brand": "Stone & Beam",
+     "price": 279.0,
+     "stars": 4.4,
+     "reviews": 97,
+     "detail": "Weathered oak, 2 drawers",
+     "badge": null,
+     "image": "img/B07B4SC3GW.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B07GNNPB38",
+     "title": "Ceramic Bedside Table Lamp, 20\" high",
+     "brand": "Stone & Beam",
+     "price": 59.99,
+     "stars": 4.6,
+     "reviews": 742,
+     "detail": "Slate blue, white shade",
+     "badge": null,
+     "image": "img/B07GNNPB38.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B071FJR46L",
+     "title": "Glenwood Nightstand, 23\" high",
+     "brand": "Stone & Beam",
+     "price": 229.0,
+     "stars": 4.3,
+     "reviews": 122,
+     "detail": "Oak and metal, 1 drawer",
+     "badge": null,
+     "image": "img/B071FJR46L.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B07374SBFM",
+     "title": "Diamond Cut Concrete Bedside Lamp, 20\" high",
+     "brand": "Rivet",
+     "price": 54.99,
+     "stars": 4.4,
+     "reviews": 519,
+     "detail": "Concrete base, linen shade",
+     "badge": null,
+     "image": "img/B07374SBFM.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "nightstand",
+     "attributes": {
+      "room": "bedroom",
+      "feature": "drawer"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "bedroom nightstand with drawer"
+     ]
+    },
+    "retrieval": {
+     "asked": "bedroom nightstand with drawer",
+     "rules": [
+      "Any listing with \"nightstand\" or \"bedside\" in its title or description"
+     ],
+     "found": 348,
+     "examples": [
+      {
+       "id": "B07NRQVY26",
+       "why": "\"nightstand\" in the title"
+      },
+      {
+       "id": "B07HK8YHB7",
+       "why": "\"nightstand\" in the title"
+      },
+      {
+       "id": "B073751DMJ",
+       "why": "\"bedside table\" in the title"
+      },
+      {
+       "id": "B07374SBFM",
+       "why": "\"looks great on a nightstand\" in the description"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "AmazonBasics Classic 2-Drawer Wood Nightstand",
+       81,
+       16,
+       97
+      ],
+      [
+       2,
+       "Rivet Cone Nightstand Table Lamp",
+       80,
+       14,
+       94
+      ],
+      [
+       3,
+       "Rivet Stark Mid-Century 2-Drawer Nightstand",
+       80,
+       12,
+       92
+      ],
+      [
+       4,
+       "Rivet Claremont Nightstand with Tapered Legs",
+       78,
+       11,
+       89
+      ],
+      [
+       5,
+       "Stone & Beam Geo Pattern Ceramic Nightstand Lamp",
+       73,
+       14,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  },
+  {
+   "id": "desk",
+   "n": 3,
+   "query": "cheap small desk for a dorm room",
+   "english": null,
+   "pick": 4,
+   "results_found": 164,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B075Z93NHP",
+     "title": "Parson 7-Drawer Office Desk, 64\" wide",
+     "brand": "Stone & Beam",
+     "price": 749.0,
+     "stars": 4.4,
+     "reviews": 61,
+     "detail": "Solid oak look, 7 drawers",
+     "badge": "Sponsored",
+     "image": "img/B075Z93NHP.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B0876PDMJR",
+     "title": "Foldable Study Desk, 40\" wide",
+     "brand": "AmazonBasics",
+     "price": 64.99,
+     "stars": 4.5,
+     "reviews": 5210,
+     "detail": "Metal frame, folds flat",
+     "badge": "Best seller",
+     "image": "img/B0876PDMJR.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B075Z7HQHY",
+     "title": "Barrett 6-Drawer Desk, 71\" wide",
+     "brand": "Stone & Beam",
+     "price": 899.0,
+     "stars": 4.5,
+     "reviews": 48,
+     "detail": "White and sandstone pine",
+     "badge": "Sponsored",
+     "image": "img/B075Z7HQHY.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07QC6354F",
+     "title": "Retro Hairpin Compact Desk",
+     "brand": "AmazonBasics",
+     "price": 72.99,
+     "stars": 4.4,
+     "reviews": 2874,
+     "detail": "Black with gold legs",
+     "badge": null,
+     "image": "img/B07QC6354F.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B07B7DL32P",
+     "title": "Anne Mid-Century Desk, 62\" wide",
+     "brand": "Rivet",
+     "price": 699.0,
+     "stars": 4.6,
+     "reviews": 73,
+     "detail": "Walnut finish, 3 drawers",
+     "badge": "Sponsored",
+     "image": "img/B07B7DL32P.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B07PXG7ZXF",
+     "title": "Study Desk with Drawer, 39\" wide",
+     "brand": "AmazonBasics",
+     "price": 79.99,
+     "stars": 4.3,
+     "reviews": 1893,
+     "detail": "Rustic gray wash",
+     "badge": null,
+     "image": "img/B07PXG7ZXF.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B07R1JT4JL",
+     "title": "Retro Hairpin Compact Desk",
+     "brand": "AmazonBasics",
+     "price": 72.99,
+     "stars": 4.4,
+     "reviews": 2119,
+     "detail": "Washed grey with black legs",
+     "badge": null,
+     "image": "img/B07R1JT4JL.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B075Z8KXG7",
+     "title": "West 5-Drawer Office Desk, 58\" wide",
+     "brand": "Rivet",
+     "price": 649.0,
+     "stars": 4.5,
+     "reviews": 55,
+     "detail": "Dark oak and brass",
+     "badge": "Sponsored",
+     "image": "img/B075Z8KXG7.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B07PYT7NZ9",
+     "title": "Classic Desk with Shelves",
+     "brand": "AmazonBasics",
+     "price": 84.99,
+     "stars": 4.3,
+     "reviews": 3307,
+     "detail": "White, 2 side shelves",
+     "badge": null,
+     "image": "img/B07PYT7NZ9.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B00QQNFJYC",
+     "title": "Laptop Table Desk",
+     "brand": "Jahnke",
+     "price": 89.0,
+     "stars": 4.1,
+     "reviews": 212,
+     "detail": "White, slim",
+     "badge": null,
+     "image": "img/B00QQNFJYC.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B07HSCRFTN",
+     "title": "Mid-Century Desk, 35\" wide",
+     "brand": "Rivet",
+     "price": 109.0,
+     "stars": 4.4,
+     "reviews": 388,
+     "detail": "Natural wood, metal frame",
+     "badge": null,
+     "image": "img/B07HSCRFTN.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B07QF9Y6Z9",
+     "title": "Classic Desk, 37\" wide",
+     "brand": "Rivet",
+     "price": 119.0,
+     "stars": 4.3,
+     "reviews": 264,
+     "detail": "Walnut finish, 2 drawers",
+     "badge": null,
+     "image": "img/B07QF9Y6Z9.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "desk",
+     "attributes": {
+      "size": "small",
+      "use": "dorm room"
+     },
+     "sort_by": "price_low",
+     "exclusions": [],
+     "search_queries": [
+      "small desk",
+      "dorm desk"
+     ]
+    },
+    "retrieval": {
+     "asked": "small desk; dorm desk",
+     "rules": [
+      "Product type is desk",
+      "Small and dorm count as a plus"
+     ],
+     "found": 164,
+     "examples": [
+      {
+       "id": "B0876PDMJR",
+       "why": "Desk, 40\" wide, $65"
+      },
+      {
+       "id": "B07QC6354F",
+       "why": "Desk, \"compact\" in the title, $73"
+      },
+      {
+       "id": "B07HSCRFTN",
+       "why": "Desk, 35\" wide, $109"
+      },
+      {
+       "id": "B075Z93NHP",
+       "why": "Desk, 64\" wide, $749"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with the request",
+      "Ad boost",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "Parson 7-Drawer Desk, $749",
+       41,
+       55,
+       96
+      ],
+      [
+       2,
+       "Foldable Study Desk, $65",
+       95,
+       0,
+       95
+      ],
+      [
+       3,
+       "Barrett 6-Drawer Desk, $899",
+       38,
+       55,
+       93
+      ],
+      [
+       4,
+       "Retro Hairpin Desk, $73",
+       92,
+       0,
+       92
+      ],
+      [
+       5,
+       "Anne Mid-Century Desk, $699",
+       36,
+       55,
+       91
+      ]
+     ],
+     "formula": "Score = match + ad boost."
+    }
+   }
+  },
+  {
+   "id": "cover",
+   "n": 4,
+   "query": "waterproof cover for outdoor couch",
+   "english": null,
+   "pick": 6,
+   "results_found": 97,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B07K4WKLCV",
+     "title": "Wicker Patio Corner Sofa Set, 3 pieces",
+     "brand": "AmazonBasics",
+     "price": 429.0,
+     "stars": 4.3,
+     "reviews": 688,
+     "detail": "Brown rattan, cream cushions",
+     "badge": "Best seller",
+     "image": "img/B07K4WKLCV.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B004P5O8DQ",
+     "title": "2-Seater Deep Lounge Sofa Cover",
+     "brand": "Strathwood",
+     "price": 39.99,
+     "stars": 4.4,
+     "reviews": 922,
+     "detail": "Khaki and brown, fits deep 2-seaters",
+     "badge": null,
+     "image": "img/B004P5O8DQ.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B07K4R14F8",
+     "title": "Wicker Patio Sectional Set, 5 pieces",
+     "brand": "AmazonBasics",
+     "price": 549.0,
+     "stars": 4.2,
+     "reviews": 514,
+     "detail": "Grey rattan, table included",
+     "badge": null,
+     "image": "img/B07K4R14F8.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07K4PJ2RB",
+     "title": "Wicker Patio Sofa Set, 7 pieces",
+     "brand": "AmazonBasics",
+     "price": 799.0,
+     "stars": 4.4,
+     "reviews": 430,
+     "detail": "Brown rattan, seats 6",
+     "badge": null,
+     "image": "img/B07K4PJ2RB.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B00R2S3JJM",
+     "title": "Atrium Patio Sofa Cover, 64\"",
+     "brand": "Classic Accessories",
+     "price": 34.99,
+     "stars": 4.5,
+     "reviews": 1386,
+     "detail": "Green, water resistant",
+     "badge": null,
+     "image": "img/B00R2S3JJM.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B07ZSZ4FYF",
+     "title": "Wicker Sectional Lounge Set, 3 pieces",
+     "brand": "AmazonBasics",
+     "price": 479.0,
+     "stars": 4.1,
+     "reviews": 207,
+     "detail": "Brown rattan, ottoman included",
+     "badge": null,
+     "image": "img/B07ZSZ4FYF.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B004P5O8GS",
+     "title": "Left Arm Loveseat Cover",
+     "brand": "Strathwood",
+     "price": 37.99,
+     "stars": 4.3,
+     "reviews": 356,
+     "detail": "Khaki and brown, for sectionals",
+     "badge": null,
+     "image": "img/B004P5O8GS.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B001KZHFPM",
+     "title": "Falkner Outdoor Sectional",
+     "brand": "Strathwood",
+     "price": 1149.0,
+     "stars": 4.0,
+     "reviews": 92,
+     "detail": "Metal frame, cream cushions",
+     "badge": null,
+     "image": "img/B001KZHFPM.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B012S0S0JW",
+     "title": "Corner Sectional Sofa Cover",
+     "brand": "AmazonBasics",
+     "price": 32.99,
+     "stars": 4.4,
+     "reviews": 1740,
+     "detail": "Cream and brown, for corner seats",
+     "badge": null,
+     "image": "img/B012S0S0JW.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B004P5O8FY",
+     "title": "2-Seater Patio Bench Cover",
+     "brand": "Strathwood",
+     "price": 31.99,
+     "stars": 4.5,
+     "reviews": 611,
+     "detail": "Khaki and brown, fits benches and sofas",
+     "badge": null,
+     "image": "img/B004P5O8FY.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B000NIE67W",
+     "title": "Camano Sectional Collection",
+     "brand": "Strathwood",
+     "price": 1299.0,
+     "stars": 4.2,
+     "reviews": 118,
+     "detail": "Dark wicker, cream cushions",
+     "badge": null,
+     "image": "img/B000NIE67W.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B07391WBS3",
+     "title": "3-Seater Sofa Cover and 2 Chair Covers",
+     "brand": "AmazonBasics",
+     "price": 79.99,
+     "stars": 4.6,
+     "reviews": 843,
+     "detail": "Cream and brown, set of 3",
+     "badge": null,
+     "image": "img/B07391WBS3.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "outdoor sofa",
+     "compatible_with": null,
+     "attributes": {
+      "feature": "waterproof"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "waterproof outdoor couch"
+     ]
+    },
+    "retrieval": {
+     "asked": "waterproof outdoor couch",
+     "rules": [
+      "Outdoor sofas first",
+      "Any outdoor listing with \"couch\" or \"sofa\" in the title"
+     ],
+     "found": 97,
+     "examples": [
+      {
+       "id": "B07K4WKLCV",
+       "why": "Outdoor sofa"
+      },
+      {
+       "id": "B07K4R14F8",
+       "why": "Outdoor sofa"
+      },
+      {
+       "id": "B00R2S3JJM",
+       "why": "Outdoor, \"sofa\" in the title"
+      },
+      {
+       "id": "B000NIE67W",
+       "why": "Outdoor sofa"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "AmazonBasics Wicker Patio Corner Sofa Set",
+       84,
+       13,
+       97
+      ],
+      [
+       2,
+       "Strathwood 2-Seater Deep Lounge Sofa Cover",
+       80,
+       14,
+       94
+      ],
+      [
+       3,
+       "AmazonBasics Wicker Patio Sectional Set",
+       80,
+       12,
+       92
+      ],
+      [
+       4,
+       "AmazonBasics Wicker Patio Sofa Set",
+       77,
+       12,
+       89
+      ],
+      [
+       5,
+       "Classic Accessories Atrium Patio Sofa Cover",
+       73,
+       14,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  },
+  {
+   "id": "bulb",
+   "n": 5,
+   "query": "br30 dimmable light bulbs",
+   "english": null,
+   "pick": 4,
+   "results_found": 60,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B07JMPB4HW",
+     "title": "65W Equivalent BR30 LED Bulbs, Daylight, 2-Pack",
+     "brand": "AmazonBasics",
+     "price": 11.49,
+     "stars": 4.6,
+     "reviews": 2260,
+     "detail": "BR30, dimmable",
+     "badge": "Best seller",
+     "image": "img/B07JMPB4HW.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B07W4MNJGB",
+     "title": "40W Equivalent A19 LED Bulbs, Daylight, 2-Pack",
+     "brand": "AmazonBasics",
+     "price": 7.99,
+     "stars": 4.5,
+     "reviews": 3104,
+     "detail": "A19, dimmable",
+     "badge": null,
+     "image": "img/B07W4MNJGB.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B07SQ8SZZ9",
+     "title": "65W Equivalent BR30 LED Bulbs, Daylight, 6-Pack",
+     "brand": "AmazonBasics",
+     "price": 24.99,
+     "stars": 4.6,
+     "reviews": 1815,
+     "detail": "BR30, dimmable",
+     "badge": null,
+     "image": "img/B07SQ8SZZ9.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07WGWLBQT",
+     "title": "65W Equivalent BR30 LED Bulbs, Soft White, 2-Pack",
+     "brand": "AmazonBasics",
+     "price": 11.49,
+     "stars": 4.5,
+     "reviews": 1340,
+     "detail": "BR30, dimmable",
+     "badge": null,
+     "image": "img/B07WGWLBQT.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B07SWMVW5J",
+     "title": "50W Equivalent PAR20 LED Bulbs, 2-Pack",
+     "brand": "AmazonBasics",
+     "price": 13.99,
+     "stars": 4.4,
+     "reviews": 690,
+     "detail": "PAR20, dimmable",
+     "badge": null,
+     "image": "img/B07SWMVW5J.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B07W3WXTH8",
+     "title": "65W Equivalent BR30 LED Bulbs, Soft White, 16-Pack",
+     "brand": "AmazonBasics",
+     "price": 52.99,
+     "stars": 4.7,
+     "reviews": 977,
+     "detail": "BR30, dimmable",
+     "badge": null,
+     "image": "img/B07W3WXTH8.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B07XWB224F",
+     "title": "60W Equivalent A19 LED Bulbs, Soft White, 6-Pack",
+     "brand": "AmazonBasics",
+     "price": 13.99,
+     "stars": 4.6,
+     "reviews": 4418,
+     "detail": "A19, dimmable",
+     "badge": null,
+     "image": "img/B07XWB224F.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B07RRPT5YL",
+     "title": "65W Equivalent BR30 LED Bulbs, Soft White, 24-Pack",
+     "brand": "AmazonCommercial",
+     "price": 69.99,
+     "stars": 4.5,
+     "reviews": 302,
+     "detail": "BR30, dimmable",
+     "badge": null,
+     "image": "img/B07RRPT5YL.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B07Y2C254Q",
+     "title": "65W Equivalent BR30 LED Bulbs, Daylight, 2-Pack",
+     "brand": "AmazonBasics",
+     "price": 10.99,
+     "stars": 4.4,
+     "reviews": 418,
+     "detail": "BR30, dimmable",
+     "badge": null,
+     "image": "img/B07Y2C254Q.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B07XCY6YMM",
+     "title": "40W Equivalent BA11 LED Bulbs, Soft White, 6-Pack",
+     "brand": "AmazonBasics",
+     "price": 14.99,
+     "stars": 4.5,
+     "reviews": 826,
+     "detail": "BA11 candle shape, dimmable",
+     "badge": null,
+     "image": "img/B07XCY6YMM.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B084CBTC9P",
+     "title": "65W Equivalent BR30 LED Bulbs, Soft White, Case",
+     "brand": "AmazonCommercial",
+     "price": 119.0,
+     "stars": 4.4,
+     "reviews": 85,
+     "detail": "BR30, dimmable",
+     "badge": null,
+     "image": "img/B084CBTC9P.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "light bulb",
+     "model": "BR30",
+     "attributes": {
+      "feature": "dimmable"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "BR30 dimmable light bulb"
+     ]
+    },
+    "retrieval": {
+     "asked": "BR30 dimmable light bulb",
+     "rules": [
+      "The 60 listings closest in meaning",
+      "No exact check on the model field"
+     ],
+     "found": 60,
+     "examples": [
+      {
+       "id": "B07JMPB4HW",
+       "why": "98% similar in meaning"
+      },
+      {
+       "id": "B07W4MNJGB",
+       "why": "96% similar in meaning"
+      },
+      {
+       "id": "B07SWMVW5J",
+       "why": "95% similar in meaning"
+      },
+      {
+       "id": "B07XWB224F",
+       "why": "95% similar in meaning"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "AmazonBasics 65W Equivalent BR30 LED Bulbs",
+       82,
+       15,
+       97
+      ],
+      [
+       2,
+       "AmazonBasics 40W Equivalent A19 LED Bulbs",
+       78,
+       16,
+       94
+      ],
+      [
+       3,
+       "AmazonBasics 65W Equivalent BR30 LED Bulbs",
+       77,
+       15,
+       92
+      ],
+      [
+       4,
+       "AmazonBasics 65W Equivalent BR30 LED Bulbs",
+       75,
+       14,
+       89
+      ],
+      [
+       5,
+       "AmazonBasics 50W Equivalent PAR20 LED Bulbs",
+       74,
+       13,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  },
+  {
+   "id": "belly",
+   "n": 6,
+   "query": "happy belly trail mix",
+   "english": null,
+   "pick": 5,
+   "results_found": 143,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B072R6KL7D",
+     "title": "Cranberry & Nuts Trail Mix, 40 oz",
+     "brand": "Happy Belly",
+     "price": 16.49,
+     "stars": 4.6,
+     "reviews": 7412,
+     "detail": "Resealable bag",
+     "badge": "Best seller",
+     "image": "img/B072R6KL7D.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B07RHV2ZKL",
+     "title": "Daily Digestive Support Probiotic, 30 ct",
+     "brand": "365 Everyday Value",
+     "price": 12.99,
+     "stars": 4.4,
+     "reviews": 286,
+     "detail": "Capsules, 5 billion CFU",
+     "badge": null,
+     "image": "img/B07RHV2ZKL.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B071KJ33KW",
+     "title": "Tropical Trail Mix, 44 oz",
+     "brand": "Happy Belly",
+     "price": 15.29,
+     "stars": 4.5,
+     "reviews": 5630,
+     "detail": "Resealable bag",
+     "badge": null,
+     "image": "img/B071KJ33KW.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07RFS96PQ",
+     "title": "Maximum Digestive Health Probiotic, 30 ct",
+     "brand": "365 Everyday Value",
+     "price": 18.99,
+     "stars": 4.5,
+     "reviews": 194,
+     "detail": "Capsules, 10 billion CFU",
+     "badge": null,
+     "image": "img/B07RFS96PQ.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B071GX3YVF",
+     "title": "Yogurt Trail Mix, 44 oz",
+     "brand": "Happy Belly",
+     "price": 15.99,
+     "stars": 4.4,
+     "reviews": 2841,
+     "detail": "Resealable bag",
+     "badge": null,
+     "image": "img/B071GX3YVF.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B07RM3SJRW",
+     "title": "Probiotic + Fiber Gummies, 60 ct",
+     "brand": "365 Everyday Value",
+     "price": 13.99,
+     "stars": 4.3,
+     "reviews": 167,
+     "detail": "Blue raspberry flavor",
+     "badge": null,
+     "image": "img/B07RM3SJRW.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B072K3R1J6",
+     "title": "Peanut Butter Plenty Trail Mix, 44 oz",
+     "brand": "Happy Belly",
+     "price": 16.99,
+     "stars": 4.6,
+     "reviews": 3925,
+     "detail": "Resealable bag",
+     "badge": null,
+     "image": "img/B072K3R1J6.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B015GK1AJI",
+     "title": "Cranberry & Nuts Trail Mix, 16 oz",
+     "brand": "Happy Belly",
+     "price": 7.49,
+     "stars": 4.5,
+     "reviews": 1866,
+     "detail": "Resealable bag",
+     "badge": null,
+     "image": "img/B015GK1AJI.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B074MH22T5",
+     "title": "Kiwi Digestion, 60 ct",
+     "brand": "Whole Foods Market",
+     "price": 21.99,
+     "stars": 4.2,
+     "reviews": 88,
+     "detail": "Capsules, kiwi extract",
+     "badge": null,
+     "image": "img/B074MH22T5.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B015GK1DTU",
+     "title": "Yogurt Trail Mix, 16 oz",
+     "brand": "Happy Belly",
+     "price": 6.99,
+     "stars": 4.4,
+     "reviews": 1203,
+     "detail": "Resealable bag",
+     "badge": null,
+     "image": "img/B015GK1DTU.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B07MJFF53G",
+     "title": "Probiotic Beads, 30 ct",
+     "brand": "365 Everyday Value",
+     "price": 14.99,
+     "stars": 4.4,
+     "reviews": 231,
+     "detail": "One bead a day",
+     "badge": null,
+     "image": "img/B07MJFF53G.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B015GK1BR4",
+     "title": "Nuts, Chocolate & Dried Fruit Trail Mix, 16 oz",
+     "brand": "Happy Belly",
+     "price": 7.29,
+     "stars": 4.6,
+     "reviews": 1547,
+     "detail": "Resealable bag",
+     "badge": null,
+     "image": "img/B015GK1BR4.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "trail mix",
+     "brand": null,
+     "attributes": {
+      "benefit": "digestive health"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "trail mix for digestive health",
+      "digestive health snack"
+     ]
+    },
+    "retrieval": {
+     "asked": "trail mix for digestive health; digestive health snack",
+     "rules": [
+      "Trail mix, or a digestive health product",
+      "No brand to match"
+     ],
+     "found": 143,
+     "examples": [
+      {
+       "id": "B072R6KL7D",
+       "why": "Trail mix"
+      },
+      {
+       "id": "B07RHV2ZKL",
+       "why": "Digestive health"
+      },
+      {
+       "id": "B07RFS96PQ",
+       "why": "Digestive health"
+      },
+      {
+       "id": "B071KJ33KW",
+       "why": "Trail mix"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "Happy Belly Cranberry & Nuts Trail Mix",
+       79,
+       18,
+       97
+      ],
+      [
+       2,
+       "365 Everyday Value Daily Digestive Support Probiotic",
+       83,
+       11,
+       94
+      ],
+      [
+       3,
+       "Happy Belly Tropical Trail Mix",
+       75,
+       17,
+       92
+      ],
+      [
+       4,
+       "365 Everyday Value Maximum Digestive Health Probiotic",
+       78,
+       11,
+       89
+      ],
+      [
+       5,
+       "Happy Belly Yogurt Trail Mix",
+       71,
+       16,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  },
+  {
+   "id": "sneaker",
+   "n": 7,
+   "query": "women's sneakers with great reviews",
+   "english": null,
+   "pick": 4,
+   "results_found": 1840,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B06X9FC6CB",
+     "title": "Women's Leather Lace-Up Sneakers",
+     "brand": "find.",
+     "price": 44.0,
+     "stars": 5.0,
+     "reviews": 1,
+     "detail": "Multicolor leather",
+     "badge": null,
+     "image": "img/B06X9FC6CB.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B074K3LFSH",
+     "title": "Women's Tinsley Silk Lace-Up Sneakers",
+     "brand": "The Fix",
+     "price": 79.0,
+     "stars": 5.0,
+     "reviews": 2,
+     "detail": "Bright pink satin",
+     "badge": null,
+     "image": "img/B074K3LFSH.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B07VRKQGMN",
+     "title": "Women's Casual Lace-Up Sneakers",
+     "brand": "Amazon Essentials",
+     "price": 24.9,
+     "stars": 4.8,
+     "reviews": 9214,
+     "detail": "White canvas",
+     "badge": "Best seller",
+     "image": "img/B07VRKQGMN.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07MCDBG6D",
+     "title": "Women's Low-Top Sneakers",
+     "brand": "find.",
+     "price": 38.0,
+     "stars": 4.8,
+     "reviews": 3,
+     "detail": "Zebra print",
+     "badge": null,
+     "image": "img/B07MCDBG6D.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B07QH14WHT",
+     "title": "Women's Frances Slip-On Sneakers",
+     "brand": "Amazon Essentials",
+     "price": 22.9,
+     "stars": 4.7,
+     "reviews": 6108,
+     "detail": "Black canvas",
+     "badge": null,
+     "image": "img/B07QH14WHT.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B08FTP5K7Q",
+     "title": "Women's Leather Low-Top Sneakers",
+     "brand": "CARE OF by PUMA",
+     "price": 65.0,
+     "stars": 4.7,
+     "reviews": 1482,
+     "detail": "White leather",
+     "badge": null,
+     "image": "img/B08FTP5K7Q.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B074KPDRLH",
+     "title": "Women's Jozie Bow Slip-On Sneakers",
+     "brand": "The Fix",
+     "price": 89.0,
+     "stars": 4.7,
+     "reviews": 2,
+     "detail": "Bordeaux silk",
+     "badge": null,
+     "image": "img/B074KPDRLH.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B07YFFR2X9",
+     "title": "Women's Made Pretty Slip-On Sneakers",
+     "brand": "Concept 3 by Skechers",
+     "price": 49.99,
+     "stars": 4.6,
+     "reviews": 2377,
+     "detail": "Navy and silver mesh",
+     "badge": null,
+     "image": "img/B07YFFR2X9.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B07R6S9SK7",
+     "title": "Women's Leather Low-Top Sneakers",
+     "brand": "CARE OF by PUMA",
+     "price": 65.0,
+     "stars": 4.6,
+     "reviews": 1130,
+     "detail": "Black leather",
+     "badge": null,
+     "image": "img/B07R6S9SK7.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B08226QDLK",
+     "title": "Women's Hannah Leather Slip-On Sneakers",
+     "brand": "206 Collective",
+     "price": 59.0,
+     "stars": 4.6,
+     "reviews": 874,
+     "detail": "Black leather, memory foam insole",
+     "badge": null,
+     "image": "img/B08226QDLK.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B07YFHYBRN",
+     "title": "Women's Eyez on Her Sneakers",
+     "brand": "Concept 3 by Skechers",
+     "price": 54.99,
+     "stars": 4.5,
+     "reviews": 1965,
+     "detail": "Black and rose gold",
+     "badge": null,
+     "image": "img/B07YFHYBRN.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B06XH43VBJ",
+     "title": "Women's Taegan Lace-Up Sneakers",
+     "brand": "The Fix",
+     "price": 69.0,
+     "stars": 4.5,
+     "reviews": 642,
+     "detail": "White with leopard heel",
+     "badge": null,
+     "image": "img/B06XH43VBJ.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "sneakers",
+     "attributes": {
+      "audience": "women",
+      "reviews": "highly rated"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "women's sneakers"
+     ]
+    },
+    "retrieval": {
+     "asked": "women's sneakers",
+     "rules": [
+      "Product type is sneakers",
+      "Made for women"
+     ],
+     "found": 1840,
+     "examples": [
+      {
+       "id": "B07VRKQGMN",
+       "why": "Women's sneakers, 9,214 reviews"
+      },
+      {
+       "id": "B07QH14WHT",
+       "why": "Women's sneakers, 6,108 reviews"
+      },
+      {
+       "id": "B06X9FC6CB",
+       "why": "Women's sneakers, 1 review"
+      },
+      {
+       "id": "B08FTP5K7Q",
+       "why": "Women's sneakers, 1,482 reviews"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Average stars",
+      "Number of reviews",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "find. Leather Lace-Up",
+       "5.0",
+       "1",
+       "5.0"
+      ],
+      [
+       2,
+       "The Fix Tinsley Silk",
+       "5.0",
+       "2",
+       "5.0"
+      ],
+      [
+       3,
+       "Amazon Essentials Lace-Up",
+       "4.8",
+       "9,214",
+       "4.8"
+      ],
+      [
+       4,
+       "find. Low-Top, zebra",
+       "4.8",
+       "3",
+       "4.8"
+      ],
+      [
+       5,
+       "Amazon Essentials Frances",
+       "4.7",
+       "6,108",
+       "4.7"
+      ]
+     ],
+     "formula": "Score = average stars."
+    }
+   }
+  },
+  {
+   "id": "lamp",
+   "n": 8,
+   "query": "floor lamp under 60 inches tall",
+   "english": null,
+   "pick": 5,
+   "results_found": 118,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B07DBDV3FH",
+     "title": "Swing Arm Floor Lamp, 58\" high",
+     "brand": "Ravenna Home",
+     "price": 54.99,
+     "stars": 4.5,
+     "reviews": 1322,
+     "detail": "Brushed steel, LED bulb included",
+     "badge": "Best seller",
+     "image": "img/B07DBDV3FH.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B07DBHM1SZ",
+     "title": "Torchiere with Reading Light, 69.75\" high",
+     "brand": "Ravenna Home",
+     "price": 49.99,
+     "stars": 4.4,
+     "reviews": 987,
+     "detail": "Dark bronze, LED bulbs included",
+     "badge": null,
+     "image": "img/B07DBHM1SZ.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B07MBFDWNM",
+     "title": "Round Base Floor Lamp, 58\" high",
+     "brand": "Ravenna Home",
+     "price": 44.99,
+     "stars": 4.6,
+     "reviews": 764,
+     "detail": "Dark bronze, LED bulb included",
+     "badge": null,
+     "image": "img/B07MBFDWNM.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B0824DZTZF",
+     "title": "Metal Torchiere Floor Lamp, 72\" high",
+     "brand": "Ravenna Home",
+     "price": 34.99,
+     "stars": 4.3,
+     "reviews": 1510,
+     "detail": "White, LED bulb included",
+     "badge": null,
+     "image": "img/B0824DZTZF.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B07HK85S41",
+     "title": "Mid-Century Floor Lamp, 58.25\" high",
+     "brand": "Rivet",
+     "price": 58.99,
+     "stars": 4.5,
+     "reviews": 342,
+     "detail": "Matte black, white shade",
+     "badge": null,
+     "image": "img/B07HK85S41.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B0825D7RYW",
+     "title": "Dome Floor Lamp, 58.25\" high",
+     "brand": "Rivet",
+     "price": 59.99,
+     "stars": 4.4,
+     "reviews": 275,
+     "detail": "Antique brass, 2 LED bulbs included",
+     "badge": null,
+     "image": "img/B0825D7RYW.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B082XLWY2S",
+     "title": "Globe Stick Floor Lamp, 69\" high",
+     "brand": "Rivet",
+     "price": 57.99,
+     "stars": 4.5,
+     "reviews": 418,
+     "detail": "Pink terrazzo base",
+     "badge": null,
+     "image": "img/B082XLWY2S.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B07DBCG1Q2",
+     "title": "Stacked Ball Floor Lamp, 59.75\" high",
+     "brand": "Ravenna Home",
+     "price": 56.99,
+     "stars": 4.6,
+     "reviews": 530,
+     "detail": "Dark bronze, white shade",
+     "badge": null,
+     "image": "img/B07DBCG1Q2.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B073772DH1",
+     "title": "Brass Arc Floor Lamp, 76\" high",
+     "brand": "Rivet",
+     "price": 59.99,
+     "stars": 4.4,
+     "reviews": 866,
+     "detail": "Brass, linen shade",
+     "badge": null,
+     "image": "img/B073772DH1.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B07B4ZK8BR",
+     "title": "Floor Lamp with Table and USB Port, 59\" high",
+     "brand": "Rivet",
+     "price": 59.49,
+     "stars": 4.5,
+     "reviews": 611,
+     "detail": "Black, wood table",
+     "badge": null,
+     "image": "img/B07B4ZK8BR.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B07DTF76PJ",
+     "title": "3-Light Floor Lamp, 67.5\" high",
+     "brand": "Rivet",
+     "price": 58.49,
+     "stars": 4.2,
+     "reviews": 143,
+     "detail": "Antique brass, built-in LED",
+     "badge": null,
+     "image": "img/B07DTF76PJ.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B07DBH531B",
+     "title": "Classic Floor Lamp, 58\" high",
+     "brand": "Ravenna Home",
+     "price": 46.99,
+     "stars": 4.5,
+     "reviews": 398,
+     "detail": "Black, LED bulb included",
+     "badge": null,
+     "image": "img/B07DBH531B.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "floor lamp",
+     "attributes": {},
+     "price_max": 60,
+     "exclusions": [],
+     "search_queries": [
+      "floor lamp"
+     ]
+    },
+    "retrieval": {
+     "asked": "floor lamp",
+     "rules": [
+      "Product type is floor lamp",
+      "Price is $60 or less"
+     ],
+     "found": 118,
+     "examples": [
+      {
+       "id": "B07DBDV3FH",
+       "why": "Floor lamp, $54.99"
+      },
+      {
+       "id": "B0824DZTZF",
+       "why": "Floor lamp, $34.99"
+      },
+      {
+       "id": "B07DBHM1SZ",
+       "why": "Floor lamp, $49.99"
+      },
+      {
+       "id": "B073772DH1",
+       "why": "Floor lamp, $59.99"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "Ravenna Home Swing Arm Floor Lamp",
+       83,
+       14,
+       97
+      ],
+      [
+       2,
+       "Ravenna Home Torchiere with Reading Light",
+       80,
+       14,
+       94
+      ],
+      [
+       3,
+       "Ravenna Home Round Base Floor Lamp",
+       79,
+       13,
+       92
+      ],
+      [
+       4,
+       "Ravenna Home Metal Torchiere Floor Lamp",
+       74,
+       15,
+       89
+      ],
+      [
+       5,
+       "Rivet Mid-Century Floor Lamp",
+       75,
+       12,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  },
+  {
+   "id": "decaf",
+   "n": 9,
+   "query": "decaf coffee",
+   "english": null,
+   "pick": 4,
+   "results_found": 405,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B07BZQYZX2",
+     "title": "Decaf Columbia Ground Coffee, 12 oz",
+     "brand": "Allegro Coffee",
+     "price": 11.99,
+     "stars": 4.5,
+     "reviews": 702,
+     "detail": "Caffeine: decaf",
+     "badge": "Best seller",
+     "image": "img/B07BZQYZX2.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B073CVZ9GZ",
+     "title": "Colombia Ground Coffee, Medium Roast, 12 oz",
+     "brand": "AmazonFresh",
+     "price": 7.49,
+     "stars": 4.5,
+     "reviews": 8210,
+     "detail": "Caffeine: not listed",
+     "badge": null,
+     "image": "img/B073CVZ9GZ.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B07RM3H8HY",
+     "title": "Organic Buzz Free Decaf Coffee, 24 oz",
+     "brand": "365 Everyday Value",
+     "price": 16.99,
+     "stars": 4.6,
+     "reviews": 540,
+     "detail": "Caffeine: decaf",
+     "badge": null,
+     "image": "img/B07RM3H8HY.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B07CF8Q3BQ",
+     "title": "Decaf Organic French Roast Ground Coffee, 12 oz",
+     "brand": "Allegro Coffee",
+     "price": 12.99,
+     "stars": 4.4,
+     "reviews": 388,
+     "detail": "Caffeine: decaf",
+     "badge": null,
+     "image": "img/B07CF8Q3BQ.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B07BZLH3FP",
+     "title": "Organic French Roast Ground Coffee, 12 oz",
+     "brand": "Allegro Coffee",
+     "price": 12.49,
+     "stars": 4.5,
+     "reviews": 951,
+     "detail": "Caffeine: not listed",
+     "badge": null,
+     "image": "img/B07BZLH3FP.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B074MG1NK7",
+     "title": "Decaf House Blend Coffee Capsules, 12 ct",
+     "brand": "365 Everyday Value",
+     "price": 6.99,
+     "stars": 4.3,
+     "reviews": 466,
+     "detail": "Caffeine: decaf",
+     "badge": null,
+     "image": "img/B074MG1NK7.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B0721BDXZL",
+     "title": "Nicaragua Whole Bean Coffee, Medium Roast, 12 oz",
+     "brand": "AmazonFresh",
+     "price": 8.99,
+     "stars": 4.4,
+     "reviews": 2675,
+     "detail": "Caffeine: not listed",
+     "badge": null,
+     "image": "img/B0721BDXZL.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B015GJ2FNO",
+     "title": "Italian Roast Decaf Whole Bean Coffee, 12 oz",
+     "brand": "Happy Belly",
+     "price": 9.99,
+     "stars": 4.3,
+     "reviews": 318,
+     "detail": "Caffeine: decaf",
+     "badge": null,
+     "image": "img/B015GJ2FNO.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B07B5RFRLM",
+     "title": "Decaf Ristretto Espresso Pods, 50 ct",
+     "brand": "Solimo",
+     "price": 17.49,
+     "stars": 4.5,
+     "reviews": 1284,
+     "detail": "Caffeine: decaf",
+     "badge": null,
+     "image": "img/B07B5RFRLM.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B078ZMHD6Q",
+     "title": "Mocha Java Ground Coffee, 12 oz",
+     "brand": "Allegro Coffee",
+     "price": 11.99,
+     "stars": 4.6,
+     "reviews": 433,
+     "detail": "Caffeine: not listed",
+     "badge": null,
+     "image": "img/B078ZMHD6Q.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B074MFRLZB",
+     "title": "Organic Decaf Morning Blend Coffee, 24 oz",
+     "brand": "365 Everyday Value",
+     "price": 16.99,
+     "stars": 4.5,
+     "reviews": 297,
+     "detail": "Caffeine: decaf",
+     "badge": null,
+     "image": "img/B074MFRLZB.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B0756NK174",
+     "title": "Decaf Sumatra Ground Coffee, 12 oz",
+     "brand": "Allegro Coffee",
+     "price": 12.49,
+     "stars": 4.6,
+     "reviews": 255,
+     "detail": "Caffeine: decaf",
+     "badge": null,
+     "image": "img/B0756NK174.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "product_type": "coffee",
+     "attributes": {
+      "caffeine": "decaf"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "decaf coffee"
+     ]
+    },
+    "retrieval": {
+     "asked": "decaf coffee",
+     "rules": [
+      "Product type is coffee",
+      "Caffeine is decaf, or caffeine is blank"
+     ],
+     "found": 405,
+     "examples": [
+      {
+       "id": "B07BZQYZX2",
+       "why": "Coffee, caffeine: decaf"
+      },
+      {
+       "id": "B073CVZ9GZ",
+       "why": "Coffee, caffeine: blank"
+      },
+      {
+       "id": "B07BZLH3FP",
+       "why": "Coffee, caffeine: blank"
+      },
+      {
+       "id": "B07B5RFRLM",
+       "why": "Coffee, caffeine: decaf"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "Allegro Coffee Decaf Columbia Ground Coffee",
+       84,
+       13,
+       97
+      ],
+      [
+       2,
+       "AmazonFresh Colombia Ground Coffee",
+       76,
+       18,
+       94
+      ],
+      [
+       3,
+       "365 Everyday Value Organic Buzz Free Decaf Coffee",
+       79,
+       13,
+       92
+      ],
+      [
+       4,
+       "Allegro Coffee Decaf Organic French Roast Ground Coffee",
+       77,
+       12,
+       89
+      ],
+      [
+       5,
+       "Allegro Coffee Organic French Roast Ground Coffee",
+       73,
+       14,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  },
+  {
+   "id": "comoda",
+   "n": 10,
+   "query": "cómoda de madera para recámara",
+   "english": "wooden dresser for the bedroom",
+   "pick": 6,
+   "results_found": 531,
+   "items": [
+    {
+     "pos": 1,
+     "id": "B07B4MD55M",
+     "title": "Edmunds Leather Recliner, 30\" wide",
+     "brand": "Stone & Beam",
+     "price": 699.0,
+     "stars": 4.6,
+     "reviews": 412,
+     "detail": "Driftwood leather, wood legs",
+     "badge": "Best seller",
+     "image": "img/B07B4MD55M.webp"
+    },
+    {
+     "pos": 2,
+     "id": "B071P9WJBT",
+     "title": "Parson 6-Drawer Wood Dresser, 60\" wide",
+     "brand": "Stone & Beam",
+     "price": 799.0,
+     "stars": 4.5,
+     "reviews": 188,
+     "detail": "Natural oak finish",
+     "badge": null,
+     "image": "img/B071P9WJBT.webp"
+    },
+    {
+     "pos": 3,
+     "id": "B005T5ZSY4",
+     "title": "Redonda Hardwood Rocking Chair",
+     "brand": "Strathwood",
+     "price": 159.0,
+     "stars": 4.4,
+     "reviews": 930,
+     "detail": "Dark brown hardwood",
+     "badge": null,
+     "image": "img/B005T5ZSY4.webp"
+    },
+    {
+     "pos": 4,
+     "id": "B0725Z2499",
+     "title": "Parson King Wood Bed with Headboard",
+     "brand": "Stone & Beam",
+     "price": 899.0,
+     "stars": 4.6,
+     "reviews": 143,
+     "detail": "Natural oak finish",
+     "badge": null,
+     "image": "img/B0725Z2499.webp"
+    },
+    {
+     "pos": 5,
+     "id": "B075YZPG5Y",
+     "title": "Eastport 7-Drawer Wood Dresser, 49\" wide",
+     "brand": "Rivet",
+     "price": 749.0,
+     "stars": 4.4,
+     "reviews": 96,
+     "detail": "Oak finish",
+     "badge": null,
+     "image": "img/B075YZPG5Y.webp"
+    },
+    {
+     "pos": 6,
+     "id": "B07FGH49JL",
+     "title": "Winona Tufted Accent Chair, 28\" wide",
+     "brand": "Ravenna Home",
+     "price": 229.0,
+     "stars": 4.5,
+     "reviews": 587,
+     "detail": "Beige, turned wood legs",
+     "badge": null,
+     "image": "img/B07FGH49JL.webp"
+    },
+    {
+     "pos": 7,
+     "id": "B07B4SBZDV",
+     "title": "Jonathan Mid-Century Wood Dresser, 58\" wide",
+     "brand": "Rivet",
+     "price": 849.0,
+     "stars": 4.7,
+     "reviews": 121,
+     "detail": "Walnut finish, brass handles",
+     "badge": null,
+     "image": "img/B07B4SBZDV.webp"
+    },
+    {
+     "pos": 8,
+     "id": "B0856F2MYW",
+     "title": "Solid Pine Platform Bed, King",
+     "brand": "Rivet",
+     "price": 349.0,
+     "stars": 4.3,
+     "reviews": 204,
+     "detail": "Antique espresso finish",
+     "badge": null,
+     "image": "img/B0856F2MYW.webp"
+    },
+    {
+     "pos": 9,
+     "id": "B07B4YXRQ6",
+     "title": "Brecken Tall Wood Dresser, 42\" high",
+     "brand": "Rivet",
+     "price": 699.0,
+     "stars": 4.5,
+     "reviews": 77,
+     "detail": "Brown wood, brass handles",
+     "badge": null,
+     "image": "img/B07B4YXRQ6.webp"
+    },
+    {
+     "pos": 10,
+     "id": "B07HSL882C",
+     "title": "Rylee Acacia Wood King Bed",
+     "brand": "Stone & Beam",
+     "price": 999.0,
+     "stars": 4.5,
+     "reviews": 68,
+     "detail": "Gray-wash acacia",
+     "badge": null,
+     "image": "img/B07HSL882C.webp"
+    },
+    {
+     "pos": 11,
+     "id": "B084ZB8L8W",
+     "title": "Rustic 3-Drawer Bedroom Dresser, 32\" wide",
+     "brand": "Stone & Beam",
+     "price": 329.0,
+     "stars": 4.4,
+     "reviews": 152,
+     "detail": "Oak finish",
+     "badge": null,
+     "image": "img/B084ZB8L8W.webp"
+    },
+    {
+     "pos": 12,
+     "id": "B07HSNQW37",
+     "title": "Rylee 6-Drawer Acacia Dresser, 61\" wide",
+     "brand": "Stone & Beam",
+     "price": 899.0,
+     "stars": 4.6,
+     "reviews": 84,
+     "detail": "Gray-wash acacia",
+     "badge": null,
+     "image": "img/B07HSNQW37.webp"
+    }
+   ],
+   "layers": {
+    "understanding": {
+     "language": "es",
+     "english_query": "comfortable wood for bedroom",
+     "product_type": "bedroom furniture",
+     "attributes": {
+      "material": "wood",
+      "feature": "comfortable"
+     },
+     "exclusions": [],
+     "search_queries": [
+      "comfortable wood bedroom furniture"
+     ]
+    },
+    "retrieval": {
+     "asked": "comfortable wood bedroom furniture",
+     "rules": [
+      "Bedroom furniture and chairs",
+      "Wood and comfortable count as a plus"
+     ],
+     "found": 531,
+     "examples": [
+      {
+       "id": "B07B4MD55M",
+       "why": "Chair, wood, \"comfortable\" in reviews"
+      },
+      {
+       "id": "B0725Z2499",
+       "why": "Bed, wood"
+      },
+      {
+       "id": "B071P9WJBT",
+       "why": "Dresser, wood"
+      },
+      {
+       "id": "B005T5ZSY4",
+       "why": "Chair, wood, \"comfortable\" in reviews"
+      }
+     ]
+    },
+    "ranking": {
+     "columns": [
+      "Place",
+      "Item",
+      "Match with what it was asked",
+      "Popularity",
+      "Final score"
+     ],
+     "rows": [
+      [
+       1,
+       "Stone & Beam Edmunds Leather Recliner",
+       85,
+       12,
+       97
+      ],
+      [
+       2,
+       "Stone & Beam Parson 6-Drawer Wood Dresser",
+       84,
+       10,
+       94
+      ],
+      [
+       3,
+       "Strathwood Redonda Hardwood Rocking Chair",
+       78,
+       14,
+       92
+      ],
+      [
+       4,
+       "Stone & Beam Parson King Wood Bed with Headboard",
+       79,
+       10,
+       89
+      ],
+      [
+       5,
+       "Rivet Eastport 7-Drawer Wood Dresser",
+       78,
+       9,
+       87
+      ]
+     ],
+     "formula": "Score = match + popularity."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1988 @@
+{
+ "caseId": "sql",
+ "source": {
+  "name": "Spider 1.0 (Yale LILY text-to-SQL benchmark)",
+  "url": "https://github.com/taoyds/spider",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "citation": "Yu et al. 2018. Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task. EMNLP.",
+  "retrieved": "2026-12-21",
+  "notes": "Questions/gold SQL verbatim from train_spider.json + dev.json (whitespace collapsed), de-duplicated by question; seed 7. Schemas from tables.json (original table/column names; types are Spider's coarse types text/number/time/others/boolean). difficulty = our re-implementation of Spider eval_hardness over the shipped parsed SQL. SQLite database files are not included. Commercial use allowed under CC BY-SA 4.0 with attribution/share-alike."
+ },
+ "schemas": {
+  "store_1": {
+   "tables": [
+    {
+     "name": "artists",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "name",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "sqlite_sequence",
+     "columns": [
+      {
+       "name": "name",
+       "type": "text"
+      },
+      {
+       "name": "seq",
+       "type": "text"
+      }
+     ],
+     "primaryKey": []
+    },
+    {
+     "name": "albums",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "title",
+       "type": "text"
+      },
+      {
+       "name": "artist_id",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "employees",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "last_name",
+       "type": "text"
+      },
+      {
+       "name": "first_name",
+       "type": "text"
+      },
+      {
+       "name": "title",
+       "type": "text"
+      },
+      {
+       "name": "reports_to",
+       "type": "number"
+      },
+      {
+       "name": "birth_date",
+       "type": "time"
+      },
+      {
+       "name": "hire_date",
+       "type": "time"
+      },
+      {
+       "name": "address",
+       "type": "text"
+      },
+      {
+       "name": "city",
+       "type": "text"
+      },
+      {
+       "name": "state",
+       "type": "text"
+      },
+      {
+       "name": "country",
+       "type": "text"
+      },
+      {
+       "name": "postal_code",
+       "type": "text"
+      },
+      {
+       "name": "phone",
+       "type": "text"
+      },
+      {
+       "name": "fax",
+       "type": "text"
+      },
+      {
+       "name": "email",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "customers",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "first_name",
+       "type": "text"
+      },
+      {
+       "name": "last_name",
+       "type": "text"
+      },
+      {
+       "name": "company",
+       "type": "text"
+      },
+      {
+       "name": "address",
+       "type": "text"
+      },
+      {
+       "name": "city",
+       "type": "text"
+      },
+      {
+       "name": "state",
+       "type": "text"
+      },
+      {
+       "name": "country",
+       "type": "text"
+      },
+      {
+       "name": "postal_code",
+       "type": "text"
+      },
+      {
+       "name": "phone",
+       "type": "text"
+      },
+      {
+       "name": "fax",
+       "type": "text"
+      },
+      {
+       "name": "email",
+       "type": "text"
+      },
+      {
+       "name": "support_rep_id",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "genres",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "name",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "invoices",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "customer_id",
+       "type": "number"
+      },
+      {
+       "name": "invoice_date",
+       "type": "time"
+      },
+      {
+       "name": "billing_address",
+       "type": "text"
+      },
+      {
+       "name": "billing_city",
+       "type": "text"
+      },
+      {
+       "name": "billing_state",
+       "type": "text"
+      },
+      {
+       "name": "billing_country",
+       "type": "text"
+      },
+      {
+       "name": "billing_postal_code",
+       "type": "text"
+      },
+      {
+       "name": "total",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "media_types",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "name",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "tracks",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "name",
+       "type": "text"
+      },
+      {
+       "name": "album_id",
+       "type": "number"
+      },
+      {
+       "name": "media_type_id",
+       "type": "number"
+      },
+      {
+       "name": "genre_id",
+       "type": "number"
+      },
+      {
+       "name": "composer",
+       "type": "text"
+      },
+      {
+       "name": "milliseconds",
+       "type": "number"
+      },
+      {
+       "name": "bytes",
+       "type": "number"
+      },
+      {
+       "name": "unit_price",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "invoice_lines",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "invoice_id",
+       "type": "number"
+      },
+      {
+       "name": "track_id",
+       "type": "number"
+      },
+      {
+       "name": "unit_price",
+       "type": "number"
+      },
+      {
+       "name": "quantity",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "playlists",
+     "columns": [
+      {
+       "name": "id",
+       "type": "number"
+      },
+      {
+       "name": "name",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "id"
+     ]
+    },
+    {
+     "name": "playlist_tracks",
+     "columns": [
+      {
+       "name": "playlist_id",
+       "type": "number"
+      },
+      {
+       "name": "track_id",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "playlist_id"
+     ]
+    }
+   ],
+   "foreignKeys": [
+    {
+     "from": "albums.artist_id",
+     "to": "artists.id"
+    },
+    {
+     "from": "employees.reports_to",
+     "to": "employees.id"
+    },
+    {
+     "from": "customers.support_rep_id",
+     "to": "employees.id"
+    },
+    {
+     "from": "invoices.customer_id",
+     "to": "customers.id"
+    },
+    {
+     "from": "tracks.media_type_id",
+     "to": "media_types.id"
+    },
+    {
+     "from": "tracks.genre_id",
+     "to": "genres.id"
+    },
+    {
+     "from": "tracks.album_id",
+     "to": "albums.id"
+    },
+    {
+     "from": "invoice_lines.track_id",
+     "to": "tracks.id"
+    },
+    {
+     "from": "invoice_lines.invoice_id",
+     "to": "invoices.id"
+    },
+    {
+     "from": "playlist_tracks.track_id",
+     "to": "tracks.id"
+    },
+    {
+     "from": "playlist_tracks.playlist_id",
+     "to": "playlists.id"
+    }
+   ]
+  },
+  "hr_1": {
+   "tables": [
+    {
+     "name": "regions",
+     "columns": [
+      {
+       "name": "REGION_ID",
+       "type": "number"
+      },
+      {
+       "name": "REGION_NAME",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "REGION_ID"
+     ]
+    },
+    {
+     "name": "countries",
+     "columns": [
+      {
+       "name": "COUNTRY_ID",
+       "type": "text"
+      },
+      {
+       "name": "COUNTRY_NAME",
+       "type": "text"
+      },
+      {
+       "name": "REGION_ID",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "COUNTRY_ID"
+     ]
+    },
+    {
+     "name": "departments",
+     "columns": [
+      {
+       "name": "DEPARTMENT_ID",
+       "type": "number"
+      },
+      {
+       "name": "DEPARTMENT_NAME",
+       "type": "text"
+      },
+      {
+       "name": "MANAGER_ID",
+       "type": "number"
+      },
+      {
+       "name": "LOCATION_ID",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "DEPARTMENT_ID"
+     ]
+    },
+    {
+     "name": "jobs",
+     "columns": [
+      {
+       "name": "JOB_ID",
+       "type": "text"
+      },
+      {
+       "name": "JOB_TITLE",
+       "type": "text"
+      },
+      {
+       "name": "MIN_SALARY",
+       "type": "number"
+      },
+      {
+       "name": "MAX_SALARY",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "JOB_ID"
+     ]
+    },
+    {
+     "name": "employees",
+     "columns": [
+      {
+       "name": "EMPLOYEE_ID",
+       "type": "number"
+      },
+      {
+       "name": "FIRST_NAME",
+       "type": "text"
+      },
+      {
+       "name": "LAST_NAME",
+       "type": "text"
+      },
+      {
+       "name": "EMAIL",
+       "type": "text"
+      },
+      {
+       "name": "PHONE_NUMBER",
+       "type": "text"
+      },
+      {
+       "name": "HIRE_DATE",
+       "type": "time"
+      },
+      {
+       "name": "JOB_ID",
+       "type": "text"
+      },
+      {
+       "name": "SALARY",
+       "type": "number"
+      },
+      {
+       "name": "COMMISSION_PCT",
+       "type": "number"
+      },
+      {
+       "name": "MANAGER_ID",
+       "type": "number"
+      },
+      {
+       "name": "DEPARTMENT_ID",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "EMPLOYEE_ID"
+     ]
+    },
+    {
+     "name": "job_history",
+     "columns": [
+      {
+       "name": "EMPLOYEE_ID",
+       "type": "number"
+      },
+      {
+       "name": "START_DATE",
+       "type": "time"
+      },
+      {
+       "name": "END_DATE",
+       "type": "time"
+      },
+      {
+       "name": "JOB_ID",
+       "type": "text"
+      },
+      {
+       "name": "DEPARTMENT_ID",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "EMPLOYEE_ID"
+     ]
+    },
+    {
+     "name": "locations",
+     "columns": [
+      {
+       "name": "LOCATION_ID",
+       "type": "number"
+      },
+      {
+       "name": "STREET_ADDRESS",
+       "type": "text"
+      },
+      {
+       "name": "POSTAL_CODE",
+       "type": "text"
+      },
+      {
+       "name": "CITY",
+       "type": "text"
+      },
+      {
+       "name": "STATE_PROVINCE",
+       "type": "text"
+      },
+      {
+       "name": "COUNTRY_ID",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "LOCATION_ID"
+     ]
+    }
+   ],
+   "foreignKeys": [
+    {
+     "from": "countries.REGION_ID",
+     "to": "regions.REGION_ID"
+    },
+    {
+     "from": "employees.JOB_ID",
+     "to": "jobs.JOB_ID"
+    },
+    {
+     "from": "employees.DEPARTMENT_ID",
+     "to": "departments.DEPARTMENT_ID"
+    },
+    {
+     "from": "job_history.JOB_ID",
+     "to": "jobs.JOB_ID"
+    },
+    {
+     "from": "job_history.DEPARTMENT_ID",
+     "to": "departments.DEPARTMENT_ID"
+    },
+    {
+     "from": "job_history.EMPLOYEE_ID",
+     "to": "employees.EMPLOYEE_ID"
+    },
+    {
+     "from": "locations.COUNTRY_ID",
+     "to": "countries.COUNTRY_ID"
+    }
+   ]
+  },
+  "concert_singer": {
+   "tables": [
+    {
+     "name": "stadium",
+     "columns": [
+      {
+       "name": "Stadium_ID",
+       "type": "number"
+      },
+      {
+       "name": "Location",
+       "type": "text"
+      },
+      {
+       "name": "Name",
+       "type": "text"
+      },
+      {
+       "name": "Capacity",
+       "type": "number"
+      },
+      {
+       "name": "Highest",
+       "type": "number"
+      },
+      {
+       "name": "Lowest",
+       "type": "number"
+      },
+      {
+       "name": "Average",
+       "type": "number"
+      }
+     ],
+     "primaryKey": [
+      "Stadium_ID"
+     ]
+    },
+    {
+     "name": "singer",
+     "columns": [
+      {
+       "name": "Singer_ID",
+       "type": "number"
+      },
+      {
+       "name": "Name",
+       "type": "text"
+      },
+      {
+       "name": "Country",
+       "type": "text"
+      },
+      {
+       "name": "Song_Name",
+       "type": "text"
+      },
+      {
+       "name": "Song_release_year",
+       "type": "text"
+      },
+      {
+       "name": "Age",
+       "type": "number"
+      },
+      {
+       "name": "Is_male",
+       "type": "others"
+      }
+     ],
+     "primaryKey": [
+      "Singer_ID"
+     ]
+    },
+    {
+     "name": "concert",
+     "columns": [
+      {
+       "name": "concert_ID",
+       "type": "number"
+      },
+      {
+       "name": "concert_Name",
+       "type": "text"
+      },
+      {
+       "name": "Theme",
+       "type": "text"
+      },
+      {
+       "name": "Stadium_ID",
+       "type": "text"
+      },
+      {
+       "name": "Year",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "concert_ID"
+     ]
+    },
+    {
+     "name": "singer_in_concert",
+     "columns": [
+      {
+       "name": "concert_ID",
+       "type": "number"
+      },
+      {
+       "name": "Singer_ID",
+       "type": "text"
+      }
+     ],
+     "primaryKey": [
+      "concert_ID"
+     ]
+    }
+   ],
+   "foreignKeys": [
+    {
+     "from": "concert.Stadium_ID",
+     "to": "stadium.Stadium_ID"
+    },
+    {
+     "from": "singer_in_concert.Singer_ID",
+     "to": "singer.Singer_ID"
+    },
+    {
+     "from": "singer_in_concert.concert_ID",
+     "to": "concert.concert_ID"
+    }
+   ]
+  }
+ },
+ "records": [
+  {
+   "id": "sql-001",
+   "dbId": "store_1",
+   "question": "What is the full name of the employee who has the most customers?",
+   "gold_sql": "SELECT T1.first_name , T1.last_name FROM employees AS T1 JOIN customers AS T2 ON T1.id = T2.support_rep_id GROUP BY T1.id ORDER BY count(*) DESC LIMIT 1",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-002",
+   "dbId": "store_1",
+   "question": "What are the tracks that Dean Peeters bought?",
+   "gold_sql": "SELECT T1.name FROM tracks AS T1 JOIN invoice_lines AS T2 ON T1.id = T2.track_id JOIN invoices AS T3 ON T3.id = T2.invoice_id JOIN customers AS T4 ON T4.id = T3.customer_id WHERE T4.first_name = \"Daan\" AND T4.last_name = \"Peeters\";",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-003",
+   "dbId": "store_1",
+   "question": "List the name of all playlist.",
+   "gold_sql": "SELECT name FROM playlists;",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-004",
+   "dbId": "store_1",
+   "question": "What are the names of all Rock tracks that are stored on MPEG audio files?",
+   "gold_sql": "SELECT T2.name FROM genres AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id JOIN media_types AS T3 ON T3.id = T2.media_type_id WHERE T1.name = \"Rock\" AND T3.name = \"MPEG audio file\";",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-005",
+   "dbId": "store_1",
+   "question": "A list of the top 5 countries by number of invoices. List country name and number of invoices.",
+   "gold_sql": "SELECT billing_country , COUNT(*) FROM invoices GROUP BY billing_country ORDER BY count(*) DESC LIMIT 5;",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-006",
+   "dbId": "store_1",
+   "question": "Who is the youngest employee in the company? List employee's first and last name.",
+   "gold_sql": "SELECT first_name , last_name FROM employees ORDER BY birth_date DESC LIMIT 1;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-007",
+   "dbId": "store_1",
+   "question": "find the full name of employees who report to Nancy Edwards?",
+   "gold_sql": "SELECT T2.first_name , T2.last_name FROM employees AS T1 JOIN employees AS T2 ON T1.id = T2.reports_to WHERE T1.first_name = \"Nancy\" AND T1.last_name = \"Edwards\";",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-008",
+   "dbId": "store_1",
+   "question": "What is the title, phone number and hire date for the employee named Nancy Edwards?",
+   "gold_sql": "SELECT title , phone , hire_date FROM employees WHERE first_name = \"Nancy\" AND last_name = \"Edwards\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-009",
+   "dbId": "store_1",
+   "question": "How many invoices were billed from Chicago, IL?",
+   "gold_sql": "SELECT COUNT(*) FROM invoices WHERE billing_city = \"Chicago\" AND billing_state = \"IL\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-010",
+   "dbId": "store_1",
+   "question": "List the name of tracks belongs to genre Rock and whose media type is MPEG audio file.",
+   "gold_sql": "SELECT T2.name FROM genres AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id JOIN media_types AS T3 ON T3.id = T2.media_type_id WHERE T1.name = \"Rock\" AND T3.name = \"MPEG audio file\";",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-011",
+   "dbId": "store_1",
+   "question": "List total amount of  invoice from Chicago, IL.",
+   "gold_sql": "SELECT sum(total) FROM invoices WHERE billing_city = \"Chicago\" AND billing_state = \"IL\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-012",
+   "dbId": "store_1",
+   "question": "What is employee Nancy Edwards's phone number?",
+   "gold_sql": "SELECT phone FROM employees WHERE first_name = \"Nancy\" AND last_name = \"Edwards\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-013",
+   "dbId": "store_1",
+   "question": "List every album's title.",
+   "gold_sql": "SELECT title FROM albums;",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-014",
+   "dbId": "store_1",
+   "question": "Find the full name of employee who supported the most number of customers.",
+   "gold_sql": "SELECT T1.first_name , T1.last_name FROM employees AS T1 JOIN customers AS T2 ON T1.id = T2.support_rep_id GROUP BY T1.id ORDER BY count(*) DESC LIMIT 1",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-015",
+   "dbId": "store_1",
+   "question": "Find the name of tracks which are in Movies playlist but not in music playlist.",
+   "gold_sql": "SELECT T1.name FROM tracks AS T1 JOIN playlist_tracks AS T2 ON T1.id = T2.track_id JOIN playlists AS T3 ON T2.playlist_id = T3.id WHERE T3.name = 'Movies' EXCEPT SELECT T1.name FROM tracks AS T1 JOIN playlist_tracks AS T2 ON T1.id = T2.track_id JOIN playlists AS T3 ON T2.playlist_id = T3.id WHERE T3.name = 'Music'",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-016",
+   "dbId": "store_1",
+   "question": "How many customers in state of CA?",
+   "gold_sql": "SELECT count(*) FROM customers WHERE state = \"CA\";",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-017",
+   "dbId": "store_1",
+   "question": "What is Astrid Gruber's email and phone number?",
+   "gold_sql": "SELECT email , phone FROM customers WHERE first_name = \"Astrid\" AND last_name = \"Gruber\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-018",
+   "dbId": "store_1",
+   "question": "List the number of invoices from the US, grouped by state.",
+   "gold_sql": "SELECT billing_state , COUNT(*) FROM invoices WHERE billing_country = \"USA\" GROUP BY billing_state;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-019",
+   "dbId": "store_1",
+   "question": "What si the youngest employee's first and last name?",
+   "gold_sql": "SELECT first_name , last_name FROM employees ORDER BY birth_date DESC LIMIT 1;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-020",
+   "dbId": "store_1",
+   "question": "Find the name of tracks which are in both Movies and music playlists.",
+   "gold_sql": "SELECT T1.name FROM tracks AS T1 JOIN playlist_tracks AS T2 ON T1.id = T2.track_id JOIN playlists AS T3 ON T2.playlist_id = T3.id WHERE T3.name = 'Movies' INTERSECT SELECT T1.name FROM tracks AS T1 JOIN playlist_tracks AS T2 ON T1.id = T2.track_id JOIN playlists AS T3 ON T2.playlist_id = T3.id WHERE T3.name = 'Music'",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-021",
+   "dbId": "store_1",
+   "question": "A list of the top 8 countries by gross/total invoice size. List country name and gross invoice size.",
+   "gold_sql": "SELECT billing_country , SUM(total) FROM invoices GROUP BY billing_country ORDER BY SUM(total) DESC LIMIT 8;",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-022",
+   "dbId": "store_1",
+   "question": "What is the the phone number of Nancy Edwards?",
+   "gold_sql": "SELECT phone FROM employees WHERE first_name = \"Nancy\" AND last_name = \"Edwards\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-023",
+   "dbId": "store_1",
+   "question": "What are the top 5 countries by number of invoices and how many do they have?",
+   "gold_sql": "SELECT billing_country , COUNT(*) FROM invoices GROUP BY billing_country ORDER BY count(*) DESC LIMIT 5;",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-024",
+   "dbId": "store_1",
+   "question": "List all tracks bought by customer Daan Peeters.",
+   "gold_sql": "SELECT T1.name FROM tracks AS T1 JOIN invoice_lines AS T2 ON T1.id = T2.track_id JOIN invoices AS T3 ON T3.id = T2.invoice_id JOIN customers AS T4 ON T4.id = T3.customer_id WHERE T4.first_name = \"Daan\" AND T4.last_name = \"Peeters\";",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-025",
+   "dbId": "store_1",
+   "question": "How many tracks are in each genre?",
+   "gold_sql": "SELECT count(*) , T1.name FROM genres AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id GROUP BY T1.name;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-026",
+   "dbId": "store_1",
+   "question": "List Aerosmith's albums.",
+   "gold_sql": "SELECT T1.title FROM albums AS T1 JOIN artists AS T2 ON T1.artist_id = T2.id WHERE T2.name = \"Aerosmith\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-027",
+   "dbId": "store_1",
+   "question": "List the top 10 customers by total gross sales. List customers' first and last name and total gross sales.",
+   "gold_sql": "SELECT T1.first_name , T1.last_name , SUM(T2.total) FROM customers AS T1 JOIN invoices AS T2 ON T2.customer_id = T1.id GROUP BY T1.id ORDER BY SUM(T2.total) DESC LIMIT 10;",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-028",
+   "dbId": "store_1",
+   "question": "What are the names of all tracks that are on playlists titled Movies?",
+   "gold_sql": "SELECT T1.name FROM tracks AS T1 JOIN playlist_tracks AS T2 ON T1.id = T2.track_id JOIN playlists AS T3 ON T3.id = T2.playlist_id WHERE T3.name = \"Movies\";",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-029",
+   "dbId": "store_1",
+   "question": "How many customers live in Prague city?",
+   "gold_sql": "SELECT count(*) FROM customers WHERE city = \"Prague\";",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-030",
+   "dbId": "store_1",
+   "question": "What are the names of all tracks that belong to the Rock genre and whose media type is MPEG?",
+   "gold_sql": "SELECT T2.name FROM genres AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id JOIN media_types AS T3 ON T3.id = T2.media_type_id WHERE T1.name = \"Rock\" OR T3.name = \"MPEG audio file\";",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-031",
+   "dbId": "store_1",
+   "question": "List every album ordered by album title in ascending order.",
+   "gold_sql": "SELECT title FROM albums ORDER BY title;",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-032",
+   "dbId": "store_1",
+   "question": "What is the composer who created the track \"Fast As a Shark\"?",
+   "gold_sql": "SELECT composer FROM tracks WHERE name = \"Fast As a Shark\";",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-033",
+   "dbId": "store_1",
+   "question": "How many employees live in Canada?",
+   "gold_sql": "SELECT count(*) FROM employees WHERE country = \"Canada\";",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-034",
+   "dbId": "store_1",
+   "question": "List title of albums have the number of tracks greater than 10.",
+   "gold_sql": "SELECT T1.title FROM albums AS T1 JOIN tracks AS T2 ON T1.id = T2.album_id GROUP BY T1.id HAVING count(T1.id) > 10;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-035",
+   "dbId": "store_1",
+   "question": "List all different genre types.",
+   "gold_sql": "SELECT DISTINCT name FROM genres;",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-036",
+   "dbId": "store_1",
+   "question": "What are the first and last names of the customers with the 10 cheapest invoices?",
+   "gold_sql": "SELECT T1.first_name , T1.last_name FROM customers AS T1 JOIN invoices AS T2 ON T2.customer_id = T1.id ORDER BY total LIMIT 10;",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-037",
+   "dbId": "store_1",
+   "question": "What is the name of all tracks in the album named Balls to the Wall?",
+   "gold_sql": "SELECT T2.name FROM albums AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id WHERE T1.title = \"Balls to the Wall\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-038",
+   "dbId": "store_1",
+   "question": "What are the titles of all the Aerosmith albums?",
+   "gold_sql": "SELECT T1.title FROM albums AS T1 JOIN artists AS T2 ON T1.artist_id = T2.id WHERE T2.name = \"Aerosmith\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-039",
+   "dbId": "store_1",
+   "question": "What country does Roberto Almeida live?",
+   "gold_sql": "SELECT country FROM customers WHERE first_name = \"Roberto\" AND last_name = \"Almeida\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-040",
+   "dbId": "store_1",
+   "question": "How many employees are living in Canada?",
+   "gold_sql": "SELECT count(*) FROM employees WHERE country = \"Canada\";",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-041",
+   "dbId": "store_1",
+   "question": "What are the names of all the media types?",
+   "gold_sql": "SELECT name FROM media_types;",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-042",
+   "dbId": "store_1",
+   "question": "What are the names of all the playlists?",
+   "gold_sql": "SELECT name FROM playlists;",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-043",
+   "dbId": "store_1",
+   "question": "What are the names of the albums that have more than 10 tracks?",
+   "gold_sql": "SELECT T1.title FROM albums AS T1 JOIN tracks AS T2 ON T1.id = T2.album_id GROUP BY T1.id HAVING count(T1.id) > 10;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-044",
+   "dbId": "store_1",
+   "question": "How much is the track Fast As a Shark?",
+   "gold_sql": "SELECT unit_price FROM tracks WHERE name = \"Fast As a Shark\";",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-045",
+   "dbId": "store_1",
+   "question": "Find number of tracks in each genre?",
+   "gold_sql": "SELECT count(*) , T1.name FROM genres AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id GROUP BY T1.name;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-046",
+   "dbId": "store_1",
+   "question": "Find the number of employees whose title is IT Staff from each city?",
+   "gold_sql": "SELECT count(*) , city FROM employees WHERE title = 'IT Staff' GROUP BY city",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-047",
+   "dbId": "store_1",
+   "question": "How many customers does Steve Johnson support?",
+   "gold_sql": "SELECT count(*) FROM employees AS T1 JOIN customers AS T2 ON T2.support_rep_id = T1.id WHERE T1.first_name = \"Steve\" AND T1.last_name = \"Johnson\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-048",
+   "dbId": "store_1",
+   "question": "What is the name of the album that has the track Ball to the Wall?",
+   "gold_sql": "SELECT T1.title FROM albums AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id WHERE T2.name = \"Balls to the Wall\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-049",
+   "dbId": "store_1",
+   "question": "What are the states with the most invoices?",
+   "gold_sql": "SELECT billing_state , COUNT(*) FROM invoices WHERE billing_country = \"USA\" GROUP BY billing_state ORDER BY COUNT(*) DESC LIMIT 1;",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-050",
+   "dbId": "store_1",
+   "question": "List the customers first and last name of 10 least expensive invoices.",
+   "gold_sql": "SELECT T1.first_name , T1.last_name FROM customers AS T1 JOIN invoices AS T2 ON T2.customer_id = T1.id ORDER BY total LIMIT 10;",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-051",
+   "dbId": "store_1",
+   "question": "What is the count of customers that Steve Johnson supports?",
+   "gold_sql": "SELECT count(*) FROM employees AS T1 JOIN customers AS T2 ON T2.support_rep_id = T1.id WHERE T1.first_name = \"Steve\" AND T1.last_name = \"Johnson\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-052",
+   "dbId": "store_1",
+   "question": "List the name of all tracks in the playlists of Movies.",
+   "gold_sql": "SELECT T1.name FROM tracks AS T1 JOIN playlist_tracks AS T2 ON T1.id = T2.track_id JOIN playlists AS T3 ON T3.id = T2.playlist_id WHERE T3.name = \"Movies\";",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-053",
+   "dbId": "store_1",
+   "question": "How many albums does Billy Cobham has?",
+   "gold_sql": "SELECT count(*) FROM albums AS T1 JOIN artists AS T2 ON T1.artist_id = T2.id WHERE T2.name = \"Billy Cobham\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-054",
+   "dbId": "store_1",
+   "question": "How many customers are from California?",
+   "gold_sql": "SELECT count(*) FROM customers WHERE state = \"CA\";",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-055",
+   "dbId": "store_1",
+   "question": "What is the number of invoices and total money billed in them from CA?",
+   "gold_sql": "SELECT billing_state , COUNT(*) , SUM(total) FROM invoices WHERE billing_state = \"CA\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-056",
+   "dbId": "store_1",
+   "question": "What are the first and last names of the top 10 longest-serving employees?",
+   "gold_sql": "SELECT first_name , last_name FROM employees ORDER BY hire_date ASC LIMIT 10;",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-057",
+   "dbId": "store_1",
+   "question": "How many employees who are IT staff are from each city?",
+   "gold_sql": "SELECT count(*) , city FROM employees WHERE title = 'IT Staff' GROUP BY city",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-058",
+   "dbId": "store_1",
+   "question": "What are the names of the top 8 countries by total invoice size and what are those sizes?",
+   "gold_sql": "SELECT billing_country , SUM(total) FROM invoices GROUP BY billing_country ORDER BY SUM(total) DESC LIMIT 8;",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-059",
+   "dbId": "store_1",
+   "question": "Eduardo Martins is a customer at which company?",
+   "gold_sql": "SELECT company FROM customers WHERE first_name = \"Eduardo\" AND last_name = \"Martins\";",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-060",
+   "dbId": "store_1",
+   "question": "What are the names of the tracks that are Rock or Jazz songs?",
+   "gold_sql": "SELECT T2.name FROM genres AS T1 JOIN tracks AS T2 ON T1.id = T2.genre_id WHERE T1.name = \"Rock\" OR T1.name = \"Jazz\"",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-061",
+   "dbId": "hr_1",
+   "question": "display the employee number, name( first name and last name ) and job title for all employees whose salary is more than any salary of those employees whose job title is PU_MAN.",
+   "gold_sql": "SELECT employee_id , first_name , last_name , job_id FROM employees WHERE salary > ( SELECT max(salary) FROM employees WHERE job_id = 'PU_MAN' )",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-062",
+   "dbId": "hr_1",
+   "question": "What are the first names and department numbers for employees with last name McEwen?",
+   "gold_sql": "SELECT first_name , department_id FROM employees WHERE last_name = 'McEwen'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-063",
+   "dbId": "hr_1",
+   "question": "What are the first and last name for those employees who works either in department 70 or 90?",
+   "gold_sql": "SELECT first_name , last_name FROM employees WHERE department_id = 70 OR department_id = 90",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-064",
+   "dbId": "hr_1",
+   "question": "get the details of employees who manage a department.",
+   "gold_sql": "SELECT DISTINCT * FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id WHERE T1.employee_id = T2.manager_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-065",
+   "dbId": "hr_1",
+   "question": "What are the full names and department ids for the lowest paid employees across all departments.",
+   "gold_sql": "SELECT first_name , last_name , department_id FROM employees WHERE salary IN (SELECT MIN(salary) FROM employees GROUP BY department_id)",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-066",
+   "dbId": "hr_1",
+   "question": "What are the full name (first and last name) and salary for all employees who does not have any value for commission?",
+   "gold_sql": "SELECT first_name , last_name , salary FROM employees WHERE commission_pct = \"null\"",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-067",
+   "dbId": "hr_1",
+   "question": "what are the employee ids and job titles for employees in department 80?",
+   "gold_sql": "SELECT T1.employee_id , T2.job_title FROM employees AS T1 JOIN jobs AS T2 ON T1.job_id = T2.job_id WHERE T1.department_id = 80",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-068",
+   "dbId": "hr_1",
+   "question": "display job ID for those jobs that were done by two or more for more than 300 days.",
+   "gold_sql": "SELECT job_id FROM job_history WHERE end_date - start_date > 300 GROUP BY job_id HAVING COUNT(*) >= 2",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-069",
+   "dbId": "hr_1",
+   "question": "What is all the information about the Marketing department?",
+   "gold_sql": "SELECT * FROM departments WHERE department_name = 'Marketing'",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-070",
+   "dbId": "hr_1",
+   "question": "Find the ids of the employees who does not work in those departments where some employees works whose manager id within the range 100 and 200.",
+   "gold_sql": "SELECT * FROM employees WHERE department_id NOT IN (SELECT department_id FROM departments WHERE manager_id BETWEEN 100 AND 200)",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-071",
+   "dbId": "hr_1",
+   "question": "What are the full name, hire data, salary and department id for employees without the letter M in their first name, ordered by ascending department id?",
+   "gold_sql": "SELECT first_name , last_name , hire_date , salary , department_id FROM employees WHERE first_name NOT LIKE '%M%' ORDER BY department_id",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-072",
+   "dbId": "hr_1",
+   "question": "What are total salaries and department id for each department that has more than 2 employees?",
+   "gold_sql": "SELECT department_id , SUM(salary) FROM employees GROUP BY department_id HAVING count(*) >= 2",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-073",
+   "dbId": "hr_1",
+   "question": "Which job titles correspond to jobs with salaries over 9000?",
+   "gold_sql": "SELECT job_title FROM jobs WHERE min_salary > 9000",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-074",
+   "dbId": "hr_1",
+   "question": "display the employee id and salary of all employees who report to Payam (first name).",
+   "gold_sql": "SELECT employee_id , salary FROM employees WHERE manager_id = (SELECT employee_id FROM employees WHERE first_name = 'Payam' )",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-075",
+   "dbId": "hr_1",
+   "question": "display those employees who joined after 7th September, 1987.",
+   "gold_sql": "SELECT * FROM employees WHERE hire_date > '1987-09-07'",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-076",
+   "dbId": "hr_1",
+   "question": "What are the employee ids and job ids for employees who make less than the lowest earning employee with title MK_MAN?",
+   "gold_sql": "SELECT employee_id , job_id FROM employees WHERE salary < ( SELECT min(salary) FROM employees WHERE job_id = 'MK_MAN' )",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-077",
+   "dbId": "hr_1",
+   "question": "Find employee with ID and name of the country presently where (s)he is working.",
+   "gold_sql": "SELECT T1.employee_id , T4.country_name FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id JOIN locations AS T3 ON T2.location_id = T3.location_id JOIN countries AS T4 ON T3.country_id = T4.country_id",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-078",
+   "dbId": "hr_1",
+   "question": "What is all the job history info done by employees earning a salary greater than or equal to 12000?",
+   "gold_sql": "SELECT * FROM job_history AS T1 JOIN employees AS T2 ON T1.employee_id = T2.employee_id WHERE T2.salary >= 12000",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-079",
+   "dbId": "hr_1",
+   "question": "Find the first name and last name and department id for those employees who earn such amount of salary which is the smallest salary of any of the departments.",
+   "gold_sql": "SELECT first_name , last_name , department_id FROM employees WHERE salary IN (SELECT MIN(salary) FROM employees GROUP BY department_id)",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-080",
+   "dbId": "hr_1",
+   "question": "What are the ids for employees who do not work in departments with managers that have ids between 100 and 200?",
+   "gold_sql": "SELECT * FROM employees WHERE department_id NOT IN (SELECT department_id FROM departments WHERE manager_id BETWEEN 100 AND 200)",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-081",
+   "dbId": "hr_1",
+   "question": "Find job id and date of hire for those employees who was hired between November 5th, 2007 and July 5th, 2009.",
+   "gold_sql": "SELECT job_id , hire_date FROM employees WHERE hire_date BETWEEN '2007-11-05' AND '2009-07-05'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-082",
+   "dbId": "hr_1",
+   "question": "What are the ids and full names for employees who work in a department that has someone with a first name that contains the letter T?",
+   "gold_sql": "SELECT employee_id , first_name , last_name FROM employees WHERE department_id IN ( SELECT department_id FROM employees WHERE first_name LIKE '%T%' )",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-083",
+   "dbId": "hr_1",
+   "question": "display the first and last name, department, city, and state province for each employee.",
+   "gold_sql": "SELECT T1.first_name , T1.last_name , T2.department_name , T3.city , T3.state_province FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id JOIN locations AS T3 ON T2.location_id = T3.location_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-084",
+   "dbId": "hr_1",
+   "question": "display the employee number, name( first name and last name ), and salary for all employees who earn more than the average salary and who work in a department with any employee with a 'J' in their first name.",
+   "gold_sql": "SELECT employee_id , first_name , last_name , salary FROM employees WHERE salary > ( SELECT AVG (salary) FROM employees ) AND department_id IN ( SELECT department_id FROM employees WHERE first_name LIKE '%J%')",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-085",
+   "dbId": "hr_1",
+   "question": "What are the names of departments that have at least one employee.",
+   "gold_sql": "SELECT DISTINCT T2.department_name FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-086",
+   "dbId": "hr_1",
+   "question": "On what dates were employees without the letter M in their first names hired?",
+   "gold_sql": "SELECT hire_date FROM employees WHERE first_name NOT LIKE '%M%'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-087",
+   "dbId": "hr_1",
+   "question": "display the department name and number of employees in each of the department.",
+   "gold_sql": "SELECT T2.department_name , COUNT(*) FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id GROUP BY T2.department_name",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-088",
+   "dbId": "hr_1",
+   "question": "Give the first name and job id for all employees in the Finance department.",
+   "gold_sql": "SELECT T1.first_name , T1.job_id FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id WHERE T2.department_name = 'Finance'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-089",
+   "dbId": "hr_1",
+   "question": "display job Title, the difference between minimum and maximum salaries for those jobs which max salary within the range 12000 to 18000.",
+   "gold_sql": "SELECT job_title , max_salary - min_salary FROM jobs WHERE max_salary BETWEEN 12000 AND 18000",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-090",
+   "dbId": "hr_1",
+   "question": "return the smallest salary for every departments.",
+   "gold_sql": "SELECT MIN(salary) , department_id FROM employees GROUP BY department_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-091",
+   "dbId": "hr_1",
+   "question": "What is the minimum salary in each department?",
+   "gold_sql": "SELECT MIN(salary) , department_id FROM employees GROUP BY department_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-092",
+   "dbId": "hr_1",
+   "question": "What are the employee ids for employees who make more than the average?",
+   "gold_sql": "SELECT employee_id FROM employees WHERE salary > (SELECT AVG(salary) FROM employees)",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-093",
+   "dbId": "hr_1",
+   "question": "display the employee ID for each employee and the date on which he ended his previous job.",
+   "gold_sql": "SELECT employee_id , MAX(end_date) FROM job_history GROUP BY employee_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-094",
+   "dbId": "hr_1",
+   "question": "display the department name, city, and state province for each department.",
+   "gold_sql": "SELECT T1.department_name , T2.city , T2.state_province FROM departments AS T1 JOIN locations AS T2 ON T2.location_id = T1.location_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-095",
+   "dbId": "hr_1",
+   "question": "What are the employee ids, full names, and job ids for employees who make more than the highest earning employee with title PU_MAN?",
+   "gold_sql": "SELECT employee_id , first_name , last_name , job_id FROM employees WHERE salary > ( SELECT max(salary) FROM employees WHERE job_id = 'PU_MAN' )",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-096",
+   "dbId": "hr_1",
+   "question": "What is all the information regarding employees who are managers?",
+   "gold_sql": "SELECT DISTINCT * FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id WHERE T1.employee_id = T2.manager_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-097",
+   "dbId": "hr_1",
+   "question": "Find the salary and manager number for those employees who is working under a manager.",
+   "gold_sql": "SELECT salary , manager_id FROM employees WHERE manager_id != \"null\"",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-098",
+   "dbId": "hr_1",
+   "question": "What are the full name, hire date, salary, and department id for employees without the letter M in their first name?",
+   "gold_sql": "SELECT first_name , last_name , hire_date , salary , department_id FROM employees WHERE first_name NOT LIKE '%M%'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-099",
+   "dbId": "hr_1",
+   "question": "Display the first name, and department number for all employees whose last name is \"McEwen\".",
+   "gold_sql": "SELECT first_name , department_id FROM employees WHERE last_name = 'McEwen'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-100",
+   "dbId": "hr_1",
+   "question": "display the full name (first and last), hire date, salary, and department number for those employees whose first name does not containing the letter M.",
+   "gold_sql": "SELECT first_name , last_name , hire_date , salary , department_id FROM employees WHERE first_name NOT LIKE '%M%'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-101",
+   "dbId": "hr_1",
+   "question": "Provide the full names of employees earning more than the employee with id 163.",
+   "gold_sql": "SELECT first_name , last_name FROM employees WHERE salary > (SELECT salary FROM employees WHERE employee_id = 163 )",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-102",
+   "dbId": "hr_1",
+   "question": "Find the job ID for those jobs which average salary is above 8000.",
+   "gold_sql": "SELECT job_id FROM employees GROUP BY job_id HAVING AVG(salary) > 8000",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-103",
+   "dbId": "hr_1",
+   "question": "display the employee name ( first name and last name ) and hire date for all employees in the same department as Clara excluding Clara.",
+   "gold_sql": "SELECT first_name , last_name , hire_date FROM employees WHERE department_id = ( SELECT department_id FROM employees WHERE first_name = \"Clara\") AND first_name != \"Clara\"",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-104",
+   "dbId": "hr_1",
+   "question": "display all the details from Employees table for those employees who was hired before 2002-06-21.",
+   "gold_sql": "SELECT * FROM employees WHERE hire_date < '2002-06-21'",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-105",
+   "dbId": "hr_1",
+   "question": "Return all the information for all employees without any department number.",
+   "gold_sql": "SELECT * FROM employees WHERE department_id = \"null\"",
+   "difficulty": "easy",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-106",
+   "dbId": "hr_1",
+   "question": "Find the ids of the departments where any manager is managing 4 or more employees.",
+   "gold_sql": "SELECT DISTINCT department_id FROM employees GROUP BY department_id , manager_id HAVING COUNT(employee_id) >= 4",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-107",
+   "dbId": "hr_1",
+   "question": "What are the department ids, full names, and salaries for employees who make the most in their departments?",
+   "gold_sql": "SELECT first_name , last_name , salary , department_id , MAX(salary) FROM employees GROUP BY department_id",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-108",
+   "dbId": "hr_1",
+   "question": "Give the distinct department ids of departments in which a manager is in charge of 4 or more employees?",
+   "gold_sql": "SELECT DISTINCT department_id FROM employees GROUP BY department_id , manager_id HAVING COUNT(employee_id) >= 4",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-109",
+   "dbId": "hr_1",
+   "question": "What are the job ids and dates of hire for employees hired after November 5th, 2007 and before July 5th, 2009?",
+   "gold_sql": "SELECT job_id , hire_date FROM employees WHERE hire_date BETWEEN '2007-11-05' AND '2009-07-05'",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-110",
+   "dbId": "hr_1",
+   "question": "display the employee ID and job name for all those jobs in department 80.",
+   "gold_sql": "SELECT T1.employee_id , T2.job_title FROM employees AS T1 JOIN jobs AS T2 ON T1.job_id = T2.job_id WHERE T1.department_id = 80",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-111",
+   "dbId": "hr_1",
+   "question": "display those employees who contain a letter z to their first name and also display their last name, city.",
+   "gold_sql": "SELECT T1.first_name , T1.last_name , T3.city FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id JOIN locations AS T3 ON T2.location_id = T3.location_id WHERE T1.first_name LIKE '%z%'",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-112",
+   "dbId": "hr_1",
+   "question": "What are the full names and cities of employees who have the letter Z in their first names?",
+   "gold_sql": "SELECT T1.first_name , T1.last_name , T3.city FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id JOIN locations AS T3 ON T2.location_id = T3.location_id WHERE T1.first_name LIKE '%z%'",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-113",
+   "dbId": "hr_1",
+   "question": "display the full name (first and last name), and salary of those employees who working in any department located in London.",
+   "gold_sql": "SELECT first_name , last_name , salary FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id JOIN locations AS T3 ON T2.location_id = T3.location_id WHERE T3.city = 'London'",
+   "difficulty": "hard",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-114",
+   "dbId": "hr_1",
+   "question": "What are the full names and salaries for any employees earning less than 6000?",
+   "gold_sql": "SELECT first_name , last_name , salary FROM employees WHERE salary < 6000",
+   "difficulty": "medium",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-115",
+   "dbId": "hr_1",
+   "question": "What is the full name ( first name and last name ) for those employees who gets more salary than the employee whose id is 163?",
+   "gold_sql": "SELECT first_name , last_name FROM employees WHERE salary > (SELECT salary FROM employees WHERE employee_id = 163 )",
+   "difficulty": "extra",
+   "spiderSplit": "train"
+  },
+  {
+   "id": "sql-116",
+   "dbId": "concert_singer",
+   "question": "List all singer names in concerts in year 2014.",
+   "gold_sql": "SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T1.concert_id = T3.concert_id WHERE T3.year = 2014",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-117",
+   "dbId": "concert_singer",
+   "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+   "gold_sql": "SELECT LOCATION , name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-118",
+   "dbId": "concert_singer",
+   "question": "What is the year that had the most concerts?",
+   "gold_sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-119",
+   "dbId": "concert_singer",
+   "question": "What is the name and capacity for the stadium with highest average attendance?",
+   "gold_sql": "SELECT name , capacity FROM stadium ORDER BY average DESC LIMIT 1",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-120",
+   "dbId": "concert_singer",
+   "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+   "gold_sql": "SELECT name , country FROM singer WHERE song_name LIKE '%Hey%'",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-121",
+   "dbId": "concert_singer",
+   "question": "List singer names and number of concerts for each singer.",
+   "gold_sql": "SELECT T2.name , count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id = T2.singer_id GROUP BY T2.singer_id",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-122",
+   "dbId": "concert_singer",
+   "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+   "gold_sql": "SELECT name , country , age FROM singer ORDER BY age DESC",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-123",
+   "dbId": "concert_singer",
+   "question": "Show the stadium name and the number of concerts in each stadium.",
+   "gold_sql": "SELECT T2.name , count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id GROUP BY T1.stadium_id",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-124",
+   "dbId": "concert_singer",
+   "question": "What is the average, minimum, and maximum age of all singers from France?",
+   "gold_sql": "SELECT avg(age) , min(age) , max(age) FROM singer WHERE country = 'France'",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-125",
+   "dbId": "concert_singer",
+   "question": "How many concerts occurred in 2014 or 2015?",
+   "gold_sql": "SELECT count(*) FROM concert WHERE YEAR = 2014 OR YEAR = 2015",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-126",
+   "dbId": "concert_singer",
+   "question": "How many singers do we have?",
+   "gold_sql": "SELECT count(*) FROM singer",
+   "difficulty": "easy",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-127",
+   "dbId": "concert_singer",
+   "question": "Show the stadium names without any concert.",
+   "gold_sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-128",
+   "dbId": "concert_singer",
+   "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+   "gold_sql": "SELECT LOCATION , name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-129",
+   "dbId": "concert_singer",
+   "question": "What are all distinct countries where singers above age 20 are from?",
+   "gold_sql": "SELECT DISTINCT country FROM singer WHERE age > 20",
+   "difficulty": "easy",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-130",
+   "dbId": "concert_singer",
+   "question": "What are the names, countries, and ages for every singer in descending order of age?",
+   "gold_sql": "SELECT name , country , age FROM singer ORDER BY age DESC",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-131",
+   "dbId": "concert_singer",
+   "question": "What are the names of the singers who performed in a concert in 2014?",
+   "gold_sql": "SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T1.concert_id = T3.concert_id WHERE T3.year = 2014",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-132",
+   "dbId": "concert_singer",
+   "question": "List all song names by singers above the average age.",
+   "gold_sql": "SELECT song_name FROM singer WHERE age > (SELECT avg(age) FROM singer)",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-133",
+   "dbId": "concert_singer",
+   "question": "What are the names of the singers and number of concerts for each person?",
+   "gold_sql": "SELECT T2.name , count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id = T2.singer_id GROUP BY T2.singer_id",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-134",
+   "dbId": "concert_singer",
+   "question": "Show the name and the release year of the song by the youngest singer.",
+   "gold_sql": "SELECT song_name , song_release_year FROM singer ORDER BY age LIMIT 1",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-135",
+   "dbId": "concert_singer",
+   "question": "What is the name and capacity of the stadium with the most concerts after 2013 ?",
+   "gold_sql": "select t2.name , t2.capacity from concert as t1 join stadium as t2 on t1.stadium_id = t2.stadium_id where t1.year > 2013 group by t2.stadium_id order by count(*) desc limit 1",
+   "difficulty": "extra",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-136",
+   "dbId": "concert_singer",
+   "question": "How many concerts are there in year 2014 or 2015?",
+   "gold_sql": "SELECT count(*) FROM concert WHERE YEAR = 2014 OR YEAR = 2015",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-137",
+   "dbId": "concert_singer",
+   "question": "Find the number of concerts happened in the stadium with the highest capacity .",
+   "gold_sql": "select count(*) from concert where stadium_id = (select stadium_id from stadium order by capacity desc limit 1)",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-138",
+   "dbId": "concert_singer",
+   "question": "What are the number of concerts that occurred in the stadium with the largest capacity ?",
+   "gold_sql": "select count(*) from concert where stadium_id = (select stadium_id from stadium order by capacity desc limit 1)",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-139",
+   "dbId": "concert_singer",
+   "question": "Which year has most number of concerts?",
+   "gold_sql": "SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-140",
+   "dbId": "concert_singer",
+   "question": "What is the average and maximum capacities for all stadiums ?",
+   "gold_sql": "select avg(capacity) , max(capacity) from stadium",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-141",
+   "dbId": "concert_singer",
+   "question": "What are the names and release years for all the songs of the youngest singer?",
+   "gold_sql": "SELECT song_name , song_release_year FROM singer ORDER BY age LIMIT 1",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-142",
+   "dbId": "concert_singer",
+   "question": "Show the stadium name and capacity with most number of concerts in year 2014 or after.",
+   "gold_sql": "SELECT T2.name , T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.year >= 2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1",
+   "difficulty": "extra",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-143",
+   "dbId": "concert_singer",
+   "question": "What are the names of the stadiums without any concerts?",
+   "gold_sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-144",
+   "dbId": "concert_singer",
+   "question": "What are the names of all stadiums that did not have a concert in 2014?",
+   "gold_sql": "SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.year = 2014",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-145",
+   "dbId": "concert_singer",
+   "question": "How many singers are from each country?",
+   "gold_sql": "SELECT country , count(*) FROM singer GROUP BY country",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-146",
+   "dbId": "concert_singer",
+   "question": "Show names for all stadiums except for stadiums having a concert in year 2014.",
+   "gold_sql": "SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.year = 2014",
+   "difficulty": "hard",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-147",
+   "dbId": "concert_singer",
+   "question": "What is the maximum capacity and the average of all stadiums ?",
+   "gold_sql": "select max(capacity), average from stadium",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-148",
+   "dbId": "concert_singer",
+   "question": "What is the average, minimum, and maximum age for all French singers?",
+   "gold_sql": "SELECT avg(age) , min(age) , max(age) FROM singer WHERE country = 'France'",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-149",
+   "dbId": "concert_singer",
+   "question": "What is the name and capacity for the stadium with the highest average attendance?",
+   "gold_sql": "SELECT name , capacity FROM stadium ORDER BY average DESC LIMIT 1",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  },
+  {
+   "id": "sql-150",
+   "dbId": "concert_singer",
+   "question": "what is the name and nation of the singer who have a song having 'Hey' in its name?",
+   "gold_sql": "SELECT name , country FROM singer WHERE song_name LIKE '%Hey%'",
+   "difficulty": "medium",
+   "spiderSplit": "dev"
+  }
+ ]
+}

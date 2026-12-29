@@ -1,0 +1,181 @@
+import type { CourseExtra } from "./types";
+
+const m10: CourseExtra = {
+  n: 10,
+  minutes: 18,
+  subskills: [
+    { id: "sample", name: "Choosing which traces to review", skill: "Find failures" },
+    { id: "screen", name: "Designing the review screen", skill: "Find failures" },
+    { id: "patterns", name: "Finding patterns: grouping, clustering, search", skill: "Find failures" },
+  ],
+  diagnostic: [
+    {
+      id: "d1", sub: "sample", type: "diag", level: 2,
+      q: "Your judge is confidently wrong on one kind of output. Which sampling strategy can't catch it, and which can?",
+      key: "Uncertainty sampling can't, because it only picks outputs the judge is unsure about, and these mistakes are confident. Random sampling (and failure-driven sampling if you know the symptom) can surface them.",
+      kw: [["uncertain"], ["random", "failure-driven", "failure driven", "complaint"]],
+      nudges: ["Which strategy picks traces based on the judge's own confidence?", "If the judge is confident, would that strategy ever pick these traces? What picks traces without asking the judge?"],
+      push: "Random sampling could still miss it if the failure is rare. How would you raise the odds?",
+    },
+    {
+      id: "d2", sub: "screen", type: "diag", level: 3,
+      q: "Name the three things a reviewer must see on one screen to label the ₹95 lakh email correctly.",
+      key: "The customer's enquiry with its ₹80 lakh budget (input and context), the drafted email with the ₹95 lakh property (the output), and the rubric with the budget-adherence criterion and failure labels.",
+      kw: [["enquiry", "input", "query", "request", "budget"], ["draft", "output", "email", "response"], ["rubric", "criteria", "criterion", "label"]],
+      nudges: ["How would the reviewer know ₹95 lakh is wrong without seeing what the customer asked for?", "Once they see the problem, what tells them which label to use and how to score it?"],
+    },
+    {
+      id: "d3", sub: "patterns", type: "diag", level: 3,
+      q: "Clustering 5,000 failed support chats gives six clusters. Can you add them to your taxonomy as they are?",
+      key: "No. Clusters are hypotheses, not confirmed categories. Read representative traces in each, check they share a real failure, name and define them, and only then add them.",
+      kw: [["no", "not yet", "can't", "cannot", "shouldn't"], ["hypothes", "inspect", "read", "review", "check", "validat", "confirm"]],
+      nudges: ["What does the clustering algorithm actually group by: meaning of the failure, or similarity of the text?", "What would you need to see before you trust that a cluster is one failure mode?"],
+    },
+  ],
+  bank: [
+    // doc teaching questions
+    {
+      id: "t-predict", sub: "sample", type: "predict", level: 3,
+      q: "For a month you review only failure-driven samples. What happens to your sense of overall quality?",
+      key: "It skews pessimistic and narrow: you over-represent known failures, can't estimate the real rate, and miss new or unexpected failures that no failure signal points at.",
+      kw: [["worse", "pessimis", "over-represent", "overrepresent", "biased", "skew"], ["miss", "unknown", "new", "unexpected", "surpris"]],
+      need: 1,
+      nudges: ["If every trace you read was chosen because it looked broken, what share of them will be broken?", "Which failures does a failure-driven filter never point you to?"],
+    },
+    {
+      id: "t-explain", sub: "screen", type: "explain", level: 3,
+      q: "Why keep the original labels when the rubric changes?",
+      key: "So you can audit and compare: the originals show what reviewers decided under the old rubric, let you measure the effect of the change, re-label consistently and trace disagreements. Overwriting them destroys that history.",
+      kw: [["history", "audit", "compar", "version", "track", "before and after", "effect of the change", "re-label", "relabel", "overwrit"]],
+      nudges: ["After a rubric change, how would you know which labels moved and why?", "What could you no longer measure if the old labels were overwritten?"],
+    },
+    {
+      id: "t-flaw", sub: "screen", type: "flaw", level: 3,
+      q: "Find the flaw: \"Let's build an advanced review platform before we collect any traces.\"",
+      key: "You don't yet know what reviewers need to see or what the failures look like. Start with a spreadsheet or simple UI on real traces, and invest once volume and complexity justify it.",
+      kw: [["spreadsheet", "simple", "start small", "first"], ["requirement", "volume", "what reviewers", "what failures", "real traces", "what to show", "haven't seen", "havent seen", "no traces", "without traces", "before you"]], need: 1,
+      nudges: ["Without traces, how do you decide which panels the tool needs?", "What's the cheapest tool that would let you start labeling tomorrow?"],
+    },
+    {
+      id: "t-apply", sub: "screen", type: "apply", level: 4,
+      q: "Sketch the right-hand panel of a review screen for Photo-to-Listing condition checks. What goes in it?",
+      key: "The condition rubric (grades with definitions and examples), pass/fail or score controls, failure labels such as 'condition overstated', an evidence/comment field, confidence, and an escalate button.",
+      kw: [["rubric", "grade", "criteria", "definition"], ["label", "pass", "fail", "score"], ["evidence", "comment", "note", "reason"]],
+      need: 2,
+      nudges: ["What does the reviewer compare the photo against to decide 'Near Mint' vs 'Excellent'?", "Where do they record the verdict, and what makes the verdict useful to engineering later?"],
+    },
+    {
+      id: "t-connect", sub: "sample", type: "connect", level: 4,
+      q: "How does uncertainty sampling help the judge alignment work in Module 5?",
+      key: "It surfaces the outputs where the judge is unsure or evaluators disagree, which are exactly the cases that reveal ambiguous criteria. Labeling them gives the most useful human labels for refining the judge prompt and rubric.",
+      kw: [["unsure", "uncertain", "disagree", "borderline", "threshold"], ["judge", "rubric", "prompt", "align", "refine", "label"]],
+      nudges: ["Which traces teach you the most about where the judge's rubric is fuzzy?", "What do you do with human labels on those traces in Module 5?"],
+    },
+    // extra practice
+    {
+      id: "x-sample-mix", sub: "sample", type: "apply", level: 4,
+      q: "You can review 300 support conversations this week. Propose a sampling mix and say what each part is for.",
+      key: "Mix all three: a random slice (e.g. ~150) for an unbiased quality picture and surprises, an uncertainty slice (~75) to sharpen the judge and rubric, and a failure-driven slice (~75) from complaints or known symptoms to debug and confirm fixes.",
+      kw: [["random"], ["uncertain", "unsure", "disagree"], ["failure", "complaint", "known"]],
+      need: 3,
+      nudges: ["Which part of the 300 tells you the true overall quality?", "Which part improves your judge, and which part checks whether last week's fix worked?"],
+    },
+    {
+      id: "x-sample-random", sub: "sample", type: "explain", level: 3,
+      q: "Random sampling 500 of 10,000 shopping conversations gives lots of boring, repetitive traces. Why keep doing it anyway?",
+      key: "It's the only strategy that isn't biased by what you already suspect, so it gives an honest overall quality estimate and surfaces surprises that no other signal would flag.",
+      kw: [["unbiased", "bias", "honest", "representative", "overall", "true rate"], ["surpris", "unexpected", "unknown", "new"]],
+      need: 1,
+      nudges: ["What do the other two strategies need to know in advance to pick a trace?", "What failures can only be found by a strategy that knows nothing in advance?"],
+    },
+    {
+      id: "x-screen-overload", sub: "screen", type: "flaw", level: 3,
+      q: "Find the flaw: \"Show reviewers everything: the full system prompt, all 40 retrieved chunks, every token count, on one screen.\"",
+      key: "Too much at once slows reviewers and hides the evidence that matters. Show the input, output, rubric and key context first, and put details like chunks and token counts behind expandable sections.",
+      kw: [["too much", "overload", "slow", "hide", "clutter", "noise", "overwhelm"], ["demand", "expand", "collapse", "sections", "detail", "prioriti"]],
+      need: 1,
+      nudges: ["What happens to labeling speed and accuracy when the key evidence is buried?", "How could the screen keep those details available without showing them all the time?"],
+    },
+    {
+      id: "x-patterns-group", sub: "patterns", type: "apply", level: 3,
+      q: "Most wrong recommendations look like one-offs. Name three ways you'd group the traces to see whether they share a cause.",
+      key: "Group by dimensions such as intent or query type (e.g. multi-constraint queries), language or regional expressions, failure category, model or prompt version, conversation length, or tool/workflow.",
+      kw: [["intent", "query type", "constraint"], ["language", "region"], ["version", "model", "prompt"], ["length", "turn"], ["category", "failure"], ["tool", "workflow", "segment"]],
+      need: 3,
+      nudges: ["What properties of the request or the system differ between traces?", "Which of those could make one group fail much more than another?"],
+    },
+    {
+      id: "x-patterns-semantic", sub: "patterns", type: "predict", level: 3,
+      q: "You keyword-search reviewed traces for \"budget exceeded\". What will you miss, and what would catch it?",
+      key: "Traces with the same failure described in other words: over-budget picks, unapplied price filters, misread maximum prices, forgotten budgets. Semantic search by meaning (embeddings) catches them, followed by human inspection.",
+      kw: [["other words", "different word", "wording", "phras", "synonym", "describ"], ["semantic", "meaning", "embedding", "similar"]],
+      need: 2,
+      nudges: ["Would a reviewer note saying 'price filter not applied' contain the words 'budget exceeded'?", "What kind of search matches meaning instead of exact words?"],
+    },
+    {
+      id: "x-patterns-similar", sub: "patterns", type: "flaw", level: 4,
+      q: "Find the flaw: \"Semantic search returned 120 traces similar to the incident, so we have 120 more cases of the same failure.\"",
+      key: "Similar meaning doesn't guarantee the same failure. Inspect what comes back and label each before counting it.",
+      kw: [["not the same", "doesn't guarantee", "does not guarantee", "not guarantee", "similar", "may not"], ["inspect", "review", "read", "check", "label", "verify"]],
+      need: 2,
+      nudges: ["Could a trace about the same topic have succeeded?", "What must happen to each of the 120 before it counts?"],
+    },
+    {
+      id: "x-patterns-engineer", sub: "patterns", type: "connect", level: 4,
+      q: "A cluster of reviewed failures is confirmed. What should travel with it to engineering so it gets fixed and stays fixed?",
+      key: "Trace or session IDs, the failure category, evidence, severity, a root-cause hypothesis, an owner and a proposed fix; then the examples go into the regression dataset so the fix is re-evaluated.",
+      kw: [["trace id", "id", "evidence", "example"], ["severity", "owner", "root", "cause", "hypothes"], ["regression", "dataset", "re-evaluat", "reevaluat", "test"]],
+      need: 2,
+      nudges: ["How will the engineer find the exact runs you looked at?", "After the fix, what stops the same failure coming back unnoticed?"],
+    },
+  ],
+  edge: {
+    id: "l5-edge", sub: "screen", type: "edge", level: 5,
+    q: "Edge case: an extracted field is missing. On the review screen, how do you tell a prompt problem from an OCR problem?",
+    key: "Compare the source document with the OCR text and the extraction. If the value is missing or garbled in the OCR text, it's an OCR or document-quality problem; if the OCR text has it and the model didn't extract it, it's a prompt, schema or model problem. The screen must show all three side by side.",
+    kw: [["ocr text", "raw text", "extracted text", "source", "document", "ocr output"], ["present", "contains", "in the text", "has it", "visible", "missing in", "garbled"], ["side by side", "show", "compare", "screen"]],
+    need: 2,
+    nudges: ["What intermediate artifact sits between the scanned document and the extracted field?", "If that artifact already contains the value, which component dropped it?"],
+  },
+  teachBack: {
+    id: "l5-teach", sub: "sample", type: "teach", level: 5,
+    q: "Teach-back: explain to a new PM why the choice of traces matters as much as the labels.",
+    key: "Labels only describe the traces you picked. Failure-only samples overstate failure and miss new problems; uncertainty samples miss confident mistakes; random samples miss rare ones. Mixing strategies is what makes the conclusions true of the product, not just of the sample.",
+    kw: [["sample", "pick", "choose", "select"], ["bias", "skew", "miss", "overstat", "rare"], ["mix", "random", "uncertain", "failure"]],
+    need: 3,
+    nudges: ["If the sample is biased, does careful labeling fix the conclusion?", "Give one concrete thing each strategy misses on its own."],
+  },
+  quiz: [
+    {
+      q: "Which three elements must sit together on a review screen?",
+      options: ["Model version, latency and token count", "Input and context, the generated output, and the rubric with label controls", "The trace list, a dashboard and the team's pass rate", "Only the final answer and a thumbs up/down"],
+      answer: 1, why: "Reviewers need the evidence, the output and the criteria in one place to label consistently.", section: "10.2",
+    },
+    {
+      q: "Your goal is to improve a judge that keeps disagreeing with humans on borderline cases. Which sampling strategy fits best?",
+      options: ["Random", "Uncertainty-based", "Failure-driven", "Only the most recent traces"],
+      answer: 1, why: "Uncertainty sampling picks outputs where the judge is unsure or evaluators disagree, the cases that sharpen the rubric.", section: "10.5",
+    },
+    {
+      q: "Clustering groups 5,000 failed chats into six clusters. What's the right status for those clusters?",
+      options: ["Confirmed failure modes", "Hypotheses to inspect and validate by hand", "Noise to ignore", "Final taxonomy categories"],
+      answer: 1, why: "Clusters must be checked by a human before they become failure categories.", section: "10.7",
+    },
+    {
+      q: "When does a spreadsheet stop being enough for review?",
+      options: ["As soon as you have more than 10 traces", "When volume, multi-turn traces, filtering and engineering integration make it slow and error-prone", "Never: spreadsheets scale to any size", "Only when management asks for a dashboard"],
+      answer: 1, why: "Start cheap; invest in a custom tool when volume and complexity demand it.", section: "10.10",
+    },
+    {
+      q: "In the real estate walkthrough, what turned repeated ₹95 lakh recommendations into a lasting fix?",
+      options: ["Retraining the reviewers", "Switching to a bigger model", "Fixing the retrieval price filter and adding budget cases to the regression set", "Deleting the failing traces"],
+      answer: 2, why: "Review feeds an engineering fix and a regression test, so the failure stays fixed.", section: "10.9",
+    },
+  ],
+  cards: [
+    { title: "The traces you pick decide what you learn", body: "Random, uncertainty and failure-driven samples each miss something. Mix them, or your conclusions describe the sample, not the product." },
+    { title: "Every label needs evidence", body: "A label without the evidence behind it can't be audited, debated or turned into a fix. Record what in the trace made you decide." },
+  ],
+};
+
+export default m10;

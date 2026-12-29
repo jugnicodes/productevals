@@ -1,0 +1,166 @@
+import type { CourseExtra } from "./types";
+
+// Module 9: Continuous integration and deployment of LLM agents
+const m9: CourseExtra = {
+  n: 9,
+  minutes: 16,
+  subskills: [
+    { id: "ci", name: "Build a CI suite with quality gates and staged releases", skill: "Ship and monitor" },
+    { id: "monitor", name: "Monitor production: sampling, online evaluators, judge drift", skill: "Ship and monitor" },
+    { id: "guardrails", name: "Design guardrails and human approval gates", skill: "Ship and monitor" },
+  ],
+  diagnostic: [
+    {
+      id: "d1", sub: "ci", type: "diag", level: 2,
+      q: "A prompt change passes every unit test. Is it safe to ship? What's missing?",
+      key: "No. Unit tests check code, not LLM behavior. You need to run the versioned eval dataset, compare against the baseline (regression tests) and pass the quality gates.",
+      kw: [["no", "not safe", "not yet", "not necessarily"], ["eval", "behavio", "regression", "baseline", "gate", "dataset"]],
+      need: 2,
+      nudges: ["What do unit tests check: the code or what the model says?", "What would tell you the new prompt didn't break something that worked yesterday?"],
+    },
+    {
+      id: "d2", sub: "monitor", type: "diag", level: 3,
+      q: "The measured success rate fell from 88% to 80% this week. Give two explanations other than \"the product got worse\".",
+      key: "The judge may have drifted (a judge model upgrade or prompt change), the input mix may have shifted (new users, languages, categories), or the sample changed (different sampling strategy or a small sample). Each needs checking before you blame the product.",
+      kw: [["judge", "evaluator", "drift", "grader"], ["mix", "traffic", "users", "inputs", "segment", "shift", "season", "new", "sample", "data"]],
+      need: 2,
+      nudges: ["The 80% comes from an evaluator. Could the evaluator itself have changed?", "Could this week's inputs be different from last week's?"],
+    },
+    {
+      id: "d3", sub: "guardrails", type: "diag", level: 3,
+      q: "Design one quality gate for Photo-to-Listing that must be 100%, and say why it can't be lower.",
+      key: "Every listing priced over $100 must route to human approval before publishing (or: the safety test suite must pass 100%). It can't be lower because publishing a wrong expensive listing is irreversible and costly; even 1% means real harm at scale.",
+      kw: [["$100", "100 dollars", "over 100", "approval", "human", "safety", "never publish", "publish"], ["irreversible", "costly", "harm", "money", "can't undo", "cannot undo", "expensive", "one failure", "scale", "real"]],
+      need: 2,
+      nudges: ["Which failure in this agent costs real money and can't be undone?", "If that check passed 99%, how many bad listings would that be per 10,000?"],
+    },
+  ],
+  bank: [
+    // ci
+    {
+      id: "c-upgrade", sub: "ci", type: "predict", level: 3,
+      q: "You upgrade the model and extraction accuracy rises. What else might change that your gates should catch?",
+      key: "Output format and schema, token use and cost, latency, safety behavior and tool selection can all shift, and old few-shot examples may now be unnecessary. Run the full regression suite and the schema, cost and safety gates, and re-evaluate the prompt.",
+      kw: [["format", "schema", "structure"], ["token", "cost", "latency"], ["safety", "regression", "tool", "prompt", "behavior"]],
+      need: 2,
+      nudges: ["Does a new model produce exactly the same output structure?", "What happens to the bill?", "Was your prompt tuned for the old model?"],
+    },
+    {
+      id: "c-shadow", sub: "ci", type: "explain", level: 3,
+      q: "For a change to pricing logic, why might a shadow release come before a canary?",
+      key: "A shadow runs the new version on real traffic without showing users its output, so you can compare prices against production with zero exposure. A canary already exposes some users to possibly wrong prices, which cost real money.",
+      kw: [["shadow"], ["no user", "without affecting", "not shown", "users don't see", "zero exposure", "no exposure", "doesn't affect", "not affect", "alongside", "unaffected"], ["canary", "real money", "expos", "price", "some users"]],
+      need: 2,
+      nudges: ["Who sees the output in a shadow release?", "Who sees it in a canary?", "What does a wrong price cost?"],
+    },
+    {
+      id: "c-layer", sub: "ci", type: "explain", level: 2,
+      q: "Why layer your evaluations, with fast checks on every change and the full suite at release stages?",
+      key: "The full LLM-judged suite is slow and costly; running it on every commit wastes money and slows the team. Fast deterministic checks catch most breaks early, and the expensive evaluations run where they matter.",
+      kw: [["cost", "expensive", "slow", "time", "money"], ["fast", "quick", "cheap", "early", "every change", "every commit"]],
+      need: 2,
+      nudges: ["What does it cost to run an LLM judge over 2,000 cases?", "Which checks are cheap enough to run on every commit?"],
+    },
+    {
+      id: "c-flaw-avg", sub: "ci", type: "flaw", level: 3,
+      q: "Find the flaw: \"Our only gate is overall task success ≥ 90%, so safety is covered.\"",
+      key: "An average can pass while critical safety cases fail: 90% success allows the remaining 10% to include harmful outputs. Safety needs its own gate, typically 100% on the safety test set, separate from quality gates.",
+      kw: [["safety"], ["own gate", "separate", "100%", "100 %", "hide", "average", "10%", "critical"]],
+      need: 2,
+      nudges: ["What could be inside the 10% that fails?", "Should one unsafe output be traded against nine good ones?"],
+    },
+    // monitor
+    {
+      id: "mo-flaw-uptime", sub: "monitor", type: "flaw", level: 2,
+      q: "Find the flaw: \"Latency and uptime are green, so production quality is fine.\"",
+      key: "Those are technical metrics. They say nothing about whether answers are correct, safe or complete. Monitor task success, response quality, safety violations, tool success and user feedback too.",
+      kw: [["technical", "operational", "infrastructure", "doesn't measure", "not quality", "say nothing", "only"], ["quality", "task success", "correct", "safety", "feedback", "accuracy"]],
+      need: 1,
+      nudges: ["Can a fast, always-up service give wrong answers?", "What would you need to watch to see that?"],
+    },
+    {
+      id: "mo-sampling", sub: "monitor", type: "apply", level: 3,
+      q: "Pick a sampling strategy to review 200 production listings a week, and justify it.",
+      key: "Mix strategies: a continuous random sample for an unbiased overall picture, a failure-driven slice (complaints, errors), and a segment-based slice that oversamples high-risk listings such as prices over $100. Random alone misses rare costly cases; failure-only biases the picture.",
+      kw: [["random", "continuous", "representative"], ["failure", "complaint", "error"], ["segment", "$100", "100", "high-risk", "high risk", "expensive", "category", "uncertain"]],
+      need: 2,
+      nudges: ["Which strategy gives an unbiased view of overall quality?", "Which listings would you most hate to miss?", "What does each strategy miss on its own?"],
+    },
+    {
+      id: "mo-drift", sub: "monitor", type: "connect", level: 4,
+      q: "If the judge drifts, what happens to the corrected success rate from Module 5?",
+      key: "The correction uses the judge's sensitivity and specificity measured earlier. If the judge drifts, those numbers are stale, so the corrected rate is wrong too. Re-validate the judge on the fixed human-labeled set and recompute Se and Sp.",
+      kw: [["sensitivity", "specificity", "se", "sp", "error rate"], ["stale", "wrong", "invalid", "out of date", "no longer", "biased", "incorrect"], ["re-validat", "revalidat", "human", "relabel", "recompute", "fixed set", "re-check", "recheck"]],
+      need: 2,
+      nudges: ["Which two judge numbers does the correction formula use?", "When were they measured, and are they still true after drift?", "How would you get fresh ones?"],
+    },
+    {
+      id: "mo-offline", sub: "monitor", type: "explain", level: 2,
+      q: "Why do you need online (production) evaluation as well as offline evaluation?",
+      key: "No test set covers everything real users do. Online evaluation on sampled production traffic catches new inputs, segments and failures that offline tests never included, and those traces feed back into the eval set.",
+      kw: [["real users", "production", "real world", "real traffic", "live"], ["cover", "miss", "new", "unexpected", "never", "doesn't include", "not in the test"]],
+      need: 2,
+      nudges: ["Who writes your offline test set?", "Do real users only ask what you expected?"],
+    },
+    // guardrails
+    {
+      id: "gr-booking", sub: "guardrails", type: "apply", level: 2,
+      q: "A travel agent may search on its own. What must happen before it books anything?",
+      key: "It must confirm current availability and price, show the user the final details, ask for explicit confirmation, and never pay without authorization; booking failures must be handled safely.",
+      kw: [["confirm", "approval", "approve", "consent", "permission", "authoriz"], ["show", "details", "availability", "price", "budget", "payment"]],
+      need: 1,
+      nudges: ["Who has to say yes before money moves?", "What should the user see before they say yes?"],
+    },
+    {
+      id: "gr-type", sub: "guardrails", type: "predict", level: 2,
+      q: "\"At most 10 steps and 3 retries, then stop and escalate.\" Is that an input, output, tool or workflow guardrail, and what failure does it prevent?",
+      key: "A workflow guardrail. It prevents runaway loops: repeated tool calls, wasted cost and an agent stuck retrying instead of handing off safely.",
+      kw: [["workflow"], ["loop", "runaway", "stuck", "cost", "infinite", "repeat", "retry", "forever"]],
+      need: 2,
+      nudges: ["Does the rule look at the input, the output, one tool, or the run as a whole?", "What would happen without a step limit?"],
+    },
+    {
+      id: "gr-fp", sub: "guardrails", type: "explain", level: 3,
+      q: "Your output guardrail blocks 30% of perfectly valid listings. Which metric shows this, and why does it matter?",
+      key: "The guardrail's false positive rate. Over-blocking frustrates sellers and pushes work to humans, so guardrails must be evaluated for false positives as well as false negatives.",
+      kw: [["false positive", "over-block", "overblock", "too strict", "false alarm"], ["seller", "user", "frustrat", "cost", "work", "human", "valid", "legitimate", "balance"]],
+      need: 1,
+      nudges: ["When a guardrail fires on something that was fine, what is that called?", "Who pays for that?"],
+    },
+    {
+      id: "gr-forgot", sub: "guardrails", type: "flaw", level: 3,
+      q: "Find the flaw: \"We set our guardrails at launch, so that's done.\"",
+      key: "New tools, prompts, models and attacks change what the guardrails must stop, and their behavior can shift. Re-run safety and security tests in every significant release and track violation and false positive rates.",
+      kw: [["every release", "each release", "re-test", "retest", "re-run", "rerun", "ongoing", "continu", "regular"], ["change", "new tool", "attack", "drift", "new model", "model upgrade", "new prompt", "shift"]], need: 1,
+      nudges: ["What changes about the agent between releases?", "Would a guardrail written for search still cover a new booking tool?"],
+    },
+  ],
+  edge: {
+    id: "l5-edge", sub: "ci", type: "edge", level: 5,
+    q: "The release is blocked because the safety pass rate is 99.8%, caused by one flaky test. Do you ship?",
+    key: "Not by lowering the gate. Investigate that test: re-run it, read the failing output, and confirm whether it's truly flaky or a real intermittent safety failure (non-determinism can mean users will sometimes see it). Fix or stabilize the test with recorded evidence, and ship only when the safety gate passes at 100%.",
+    kw: [["investigat", "re-run", "rerun", "read the", "inspect", "examine"], ["real", "intermittent", "non-determin", "sometimes", "actually", "genuine", "flaky"], ["don't lower", "not lower", "keep the gate", "100%", "gate stays", "not ship", "don't ship", "hold", "stabiliz"]], need: 2,
+    nudges: ["How do you know the test is flaky and not catching a real intermittent failure?", "If the model is non-deterministic, what does a sometimes-failing safety test mean for users?", "Should the threshold change, or the test?"],
+  },
+  teachBack: {
+    id: "l5-teach", sub: "monitor", type: "teach", level: 5,
+    q: "Explain to a new PM why evaluation continues after launch.",
+    key: "Users, data, models and even the judge change after launch, and no test set covers real traffic. So you monitor quality as well as uptime, run evaluators on sampled production traces, watch judge drift, and feed new failures back into the eval set: the flywheel of build, evaluate, deploy, monitor, analyze, improve.",
+    kw: [["users", "data", "model", "inputs", "traffic", "change", "drift"], ["monitor", "sample", "production", "online"], ["feed back", "feedback", "eval set", "regression", "loop", "flywheel", "improve"]],
+    need: 3,
+    nudges: ["What changes after launch that your test set didn't see?", "What would you watch in production besides uptime?", "Where do new failures go once you find them?"],
+  },
+  quiz: [
+    { q: "A prompt edit passes all unit tests. What does CI still need before it can ship?", options: ["Nothing", "Behavioral evals vs the baseline, with quality gates", "A bigger model", "A blog post"], answer: 1, why: "Unit tests check code; regression evals check LLM behavior.", section: "9.1" },
+    { q: "Which release strategy runs the new version on real traffic without users seeing its output?", options: ["Canary", "A/B test", "Shadow", "Blue-green"], answer: 2, why: "A shadow release compares outputs with zero user exposure.", section: "9.4" },
+    { q: "Monitoring tells you something is wrong. What tells you why?", options: ["Uptime checks", "Observability: logs, metrics and traces", "A larger test set", "User surveys"], answer: 1, why: "Traces follow one request across components, so you can see where it broke.", section: "9.5" },
+    { q: "Your judge's agreement with a fixed human-labeled set falls from 0.86 to 0.74. What is this?", options: ["Product regression", "Judge drift", "Prompt caching", "A canary failure"], answer: 1, why: "The evaluator itself got worse; re-validate it before trusting its rates.", section: "9.8" },
+    { q: "Which illustrative CI gate is set at 100%?", options: ["Task success rate", "Retrieval Precision@5", "Safety test pass rate", "Schema validation"], answer: 2, why: "Safety allows no failures; the others are 85–99%.", section: "9.1" },
+  ],
+  cards: [
+    { title: "Gates, not gut feel", body: "Every change runs the same eval suite against a baseline, and quality gates decide whether it ships. Safety gets its own 100% gate." },
+    { title: "Watch the judge too", body: "An LLM judge can drift. Re-check it against a fixed human-labeled set on a schedule, or its pass rates quietly stop meaning anything." },
+  ],
+};
+
+export default m9;

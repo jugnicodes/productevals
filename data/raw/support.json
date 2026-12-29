@@ -1,0 +1,1954 @@
+{
+ "caseId": "support",
+ "source": {
+  "name": "Bitext Customer Support LLM Chatbot Training Dataset (v11, 27K)",
+  "url": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "license": "CDLA-Sharing-1.0",
+  "licenseUrl": "https://cdla.dev/sharing-1-0/",
+  "citation": "Bitext Innovations. Bitext Customer Support LLM Chatbot Training Dataset (2023).",
+  "retrieved": "2026-12-21",
+  "notes": "Customer utterances are synthetic-but-curated by Bitext (hybrid generation), not real customer logs. Placeholders like {{Order Number}} are in the original. 240 rows: all 27 intents across 11 categories, 8-9 per intent, seed 11, chosen to cover all language-variation flags. referenceResponse = Bitext's gold agent response (trimmed to 1500 chars). CDLA-Sharing permits commercial use; redistributed data must stay under CDLA-Sharing. Flag legend: B=basic syntactic structure; L=semantic variations (synonyms, hyphens, compounding); M=morphological variation (inflectional/derivational); I=interrogative structure; C=coordinated syntactic structure; N=negation; P=politeness variation; Q=colloquial variation; W=offensive language; K=keyword mode; E=use of abbreviations; Z=errors and typos; D=indirect speech; G=regional variations; R=respect structures; Y=code switching; S=(undocumented in README); V=(undocumented in README)"
+ },
+ "flagLegend": {
+  "B": "basic syntactic structure",
+  "L": "semantic variations (synonyms, hyphens, compounding)",
+  "M": "morphological variation (inflectional/derivational)",
+  "I": "interrogative structure",
+  "C": "coordinated syntactic structure",
+  "N": "negation",
+  "P": "politeness variation",
+  "Q": "colloquial variation",
+  "W": "offensive language",
+  "K": "keyword mode",
+  "E": "use of abbreviations",
+  "Z": "errors and typos",
+  "D": "indirect speech",
+  "G": "regional variations",
+  "R": "respect structures",
+  "Y": "code switching",
+  "S": "(undocumented in README)",
+  "V": "(undocumented in README)"
+ },
+ "records": [
+  {
+   "id": "sup-001",
+   "text": "i have issus setting the secondary delivery address up",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BLMQZ",
+   "referenceResponse": "I'm cognizant of the fact that you're experiencing difficulties in setting up the secondary delivery address, and I'm here to assist you. Resolving this issue promptly is essential to ensure smooth shipping operations. To address this concern, please follow these steps:\n\n1. Log in to your account.\n2. Navigate to the 'My Account' or 'Profile' section.\n3. Look for the 'Shipping Addresses' or similar option.\n4. Identify the section where you can add or edit shipping addresses.\n5. Input the necessary details for your secondary delivery address accurately.\n6. Save the changes.\n\nShould you encounter any obstacles during the process or if the steps don't align with what you're seeing, please provide more specific details about where you're facing difficulties. This information will enable me to provide you with targeted support and resolve the issue effectively. Your satisfaction is our priority, and I'm committed to guiding you every step of the way."
+  },
+  {
+   "id": "sup-002",
+   "text": "how could I get information about opening {{Account Category}} accounts?",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BILMP",
+   "referenceResponse": "I'd be more than happy to provide you with information about opening {{Account Category}} accounts! To get started, our website offers detailed information about the account options available to you. You can access this information by visiting our website and navigating to the account opening section. Additionally, our customer support team is always ready to assist you with any questions or concerns you may have about opening a {{Account Category}} account. They can provide personalized guidance and address any specific account requirements you may need assistance with. Feel free to reach out to them through our website's live chat or by calling our customer support helpline. We're here to ensure that your journey towards opening a {{Account Category}} account is smooth and hassle-free!"
+  },
+  {
+   "id": "sup-003",
+   "text": "I need to see order {{Order Number}} bloody status, can you help me?",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BCILW",
+   "referenceResponse": "Thank you for contacting us! I'm here to assist you in checking the status of your order with the order number {{Order Number}}. To view the current status, you can visit the '{{Order Status}}' section on our website. If you need further assistance or have any other questions, feel free to let me know. It's my goal to ensure you have a seamless and satisfying experience with us!"
+  },
+  {
+   "id": "sup-004",
+   "text": "editing information on gold account",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BKL",
+   "referenceResponse": "How marvelous that you're keen on editing the information on your gold account! We understand that your gold account is of immense importance to you, and we're thrilled to provide our support. Please remember to avoid sharing any personal identifiers, such as your full account number or password, for the sake of your security. To proceed with the necessary changes, I recommend securely logging into {{Online Company Portal Info}} or reaching out to our dedicated customer support team for personalized assistance. What specific details are you looking to modify? We're here to guide you through the process with the utmost care and attention."
+  },
+  {
+   "id": "sup-005",
+   "text": "I am very unhappy with your service, I try to lodge a claim",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BCL",
+   "referenceResponse": "I'm truly sorry to hear that you're feeling unhappy with our service. Please allow me to address your concerns and assist you in lodging a claim. Your feedback is essential to us, as it helps us improve our services and enhance your overall experience. Could you please provide me with more details about the issue you faced? I assure you that I'll do my best to resolve the situation promptly and to your satisfaction."
+  },
+  {
+   "id": "sup-006",
+   "text": "help me solve troubles with payments",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BLM",
+   "referenceResponse": "We understand that you're encountering troubles with your payments and you're seeking assistance in resolving them. Rest assured, we're here to help you every step of the way. To better assist you, could you please provide us with more details about the specific issues or errors you're facing? This information will enable us to analyze the situation in-depth and offer you the most effective solutions. We appreciate your patience and cooperation as we work towards resolving these payment troubles together."
+  },
+  {
+   "id": "sup-007",
+   "text": "I want assistance reporting an issue with a signup",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BL",
+   "referenceResponse": "Thank you for getting in touch to us for assistance in reporting the issue you encountered during the signup process. Your proactive approach in seeking help is commendable, and we are here to support you every step of the way. To better assist you, could you please provide us with more details about the specific problem you faced while signing up? Any information you share will greatly contribute to our understanding of the situation and help us provide you with a tailored solution. We appreciate your cooperation and look forward to resolving the issue promptly."
+  },
+  {
+   "id": "sup-008",
+   "text": "i dont know what to do to write a review for a prouct",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BLQZ",
+   "referenceResponse": "Writing a review can sometimes feel overwhelming, but don't worry, I'm here to assist you every step of the way! To write a review for one of our products, follow these simple steps:\n\n1. Start by opening our website and navigating to the product page of the item you want to review.\n2. Scroll down the page until you find the section dedicated to customer reviews.\n3. Click on the \"Write a Review\" button or a similar option provided.\n4. On the review form, provide your overall rating for the product using a star rating or other rating system available. Feel free to include specific details about what you liked or didn't like about the product.\n5. Make sure to give your review a catchy title that summarizes your experience.\n6. In the main review text, express your thoughts about the product in a clear and concise manner. You can mention its features, quality, performance, or any other aspects that stood out to you.\n7. If applicable, you can also provide recommendations or tips for other customers who might be interested in purchasing the product.\n8. Finally, double-check your review to ensure it accurately reflects your experience and is free from any errors.\n\nOnce you've completed these steps, hit the submit button, and your review will be sent to our team for review and publishing. Your feedback will not only help other customers make informed decisions but also aid us in improving our products. Thank you for your willingness to share your thoughts with us! Let me know if ..."
+  },
+  {
+   "id": "sup-009",
+   "text": "what is the ucstomer support working hours",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BILMQZ",
+   "referenceResponse": "We're here to help! I take note that you would like to know our customer support working hours. Our dedicated team is available to assist you during {{Customer Support Hours}}. Whether you have questions, concerns, or need assistance, our customer support is here to help you. Is there anything else I can assist you with?"
+  },
+  {
+   "id": "sup-010",
+   "text": "I want assisance to check when my product is going to arrive",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BLZ",
+   "referenceResponse": "We understand that you are seeking assistance to track the arrival of your product. To provide you with the most accurate information, could you kindly provide the {{Tracking Number}} or {{Order Number}}? With this information, we will be able to determine the estimated delivery date for your product. We appreciate your cooperation and patience as we work together to resolve your query."
+  },
+  {
+   "id": "sup-011",
+   "text": "were do i report damn troubles with payment",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BILMQWZ",
+   "referenceResponse": "I'm sorry to hear that you're experiencing troubles with your payment. We understand the importance of resolving payment issues promptly and efficiently. To report and address these troubles, I recommend reaching out to our dedicated customer support team. They are available 24/7 and will guide you through the process of resolving this problem. Rest assured that we are committed to providing you with the best possible assistance to ensure a seamless payment experience. Thank you for bringing this to our attention, and we appreciate your patience and understanding."
+  },
+  {
+   "id": "sup-012",
+   "text": "wanna make a damn claim willuhelp me",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BCILPQWZ",
+   "referenceResponse": "I catch on to the fact that you're frustrated and seeking assistance to make a claim. I apologize for any inconvenience you've experienced and I'm here to help. Could you please provide me with the details of your claim? This will help us understand the situation better and take appropriate action to address your concerns. We value your feedback and are committed to resolving any issues you may have. How can I assist you further in making this claim?"
+  },
+  {
+   "id": "sup-013",
+   "text": "I need to see your money back policy, can you hep me?",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BCILZ",
+   "referenceResponse": "I'll take care of it! I completely understand your need to review our money back policy. Our money back policy outlines the circumstances in which you may be eligible for a refund. It includes situations such as product/service defects, cancellations within the grace period, unauthorized charges, event cancellations, duplicate charges, and non-receipt of goods. However, please note that each vendor or service provider may have their own specific refund policies, so it's always a good idea to consult directly with them or review their terms and conditions for a comprehensive understanding. If you have any specific questions or concerns related to a particular purchase or order, please provide me with the necessary details, such as the order number, and I'll be happy to assist you further. Your satisfaction is our top priority, and we want to ensure that you have a clear understanding of our money back policy. Let me know how else I can assist you today!"
+  },
+  {
+   "id": "sup-014",
+   "text": "i do not know what to do to see what shipping methods i have",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BELMQ",
+   "referenceResponse": "Oh, I understand that it can be confusing to find the information you need. Allow me to guide you step by step on how to check the available shipping methods:\n\n1. Visit our website and navigate to the \"Shipping\" or \"Delivery\" section.\n2. Once you're on the shipping page, you should find detailed information about our shipping methods, including the options, estimated delivery times, and any additional charges if applicable.\n3. Take your time to review each shipping method carefully, considering factors such as delivery time, cost, and urgency.\n4. If you have any questions or require further assistance, don't hesitate to reach out to our friendly customer support team through our contact page or live chat. They'll be more than happy to help you with any queries you may have.\n\nRemember, we're here to make your shipping experience as seamless as possible. Feel free to explore your options and let us know if there's anything else we can assist you with!"
+  },
+  {
+   "id": "sup-015",
+   "text": "how can I see what hours I can reach customer service?",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BIL",
+   "referenceResponse": "We're listening! I'm keyed into the fact that you would like to know the hours during which you can reach our customer service team. You can find the customer support hours on our website at {{Website URL}} or by contacting our toll-free number at {{Customer Support Phone Number}}. Our team is committed to assisting you during those hours. Please let me know if there is anything else I can help you with."
+  },
+  {
+   "id": "sup-016",
+   "text": "I'd like to shop some goddamn products can i get some hel",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BCILMPQWZ",
+   "referenceResponse": "We appreciate your inquiry to us for assistance with shopping for products. I apologize for the language in your message; I assure you, we're here to help. To provide you with the best guidance, could you please specify the products you are interested in? Once you share the details, I'll ensure a smooth shopping experience for you."
+  },
+  {
+   "id": "sup-017",
+   "text": "i do nmot know what to do to change my delivery address",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BELQZ",
+   "referenceResponse": "I understand your concern about changing your delivery address. Let me guide you through the process. To update your delivery address, you can follow these steps:\n\n1. Log in to your account on our website.\n2. Go to the \"My Account\" section.\n3. Look for the \"Delivery Address\" or \"Shipping Address\" option.\n4. Click on it and select the address you want to change.\n5. Enter the new address details and save the changes.\n\nIf you encounter any issues or have further questions, please don't hesitate to reach out to our customer support team. They will be more than happy to assist you further."
+  },
+  {
+   "id": "sup-018",
+   "text": "could you give me information about an address correction?",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BILP",
+   "referenceResponse": "Of course! If you need to correct an address, you can visit our website's help center where you'll find detailed instructions on how to make the necessary changes. Alternatively, you can reach out to our customer service team who will be happy to assist you with the address correction process."
+  },
+  {
+   "id": "sup-019",
+   "text": "need assistnce acquiring an item",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BLQZ",
+   "referenceResponse": "Thank you for trusting to us! I understand that you're seeking assistance in acquiring an item. I'm here to guide you through the process and ensure that you have a smooth and satisfying experience. To get started, could you please provide me with more details about the item you are interested in? This will help me provide you with the necessary information and support you need to acquire it."
+  },
+  {
+   "id": "sup-020",
+   "text": "help me check in which cases can I request refunds",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BL",
+   "referenceResponse": "I'm happy to help! I completely understand your need to determine the situations in which you can request a refund. Here are some common scenarios where you may be eligible for a refund:\n\n1. **Product/Service Defect:** If you receive a product or service that is faulty, damaged, or doesn't match the description, you can usually request a refund.\n\n2. **Cancellation within the Grace Period:** If you change your mind about a purchase and cancel it within the specified grace period, you should be eligible for a refund.\n\n3. **Late Delivery or Non-Delivery:** If you don't receive your order within the expected timeframe or if it doesn't arrive at all, you may be entitled to a refund.\n\n4. **Unauthorized Charges:** If you notice any unauthorized charges on your account, it is important to report them immediately. Typically, you should be able to receive a refund for unauthorized transactions.\n\n5. **Event Cancellation:** If an event you purchased tickets for is canceled, and no alternative date is provided, you should be able to request a refund.\n\n6. **Duplicate Charges:** If you are accidentally charged multiple times for the same product or service, you have the right to seek a refund for the duplicate charges.\n\nPlease note that these are general guidelines, and refund policies may vary depending on the specific vendor or service provider. It's essential to review the terms and conditions or contact the seller directly for specific refund information. If you have any further ..."
+  },
+  {
+   "id": "sup-021",
+   "text": "i do not know how to report an issue wiht a sign-up",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BELQZ",
+   "referenceResponse": "We appreciate you reaching out to us for assistance in reporting an issue with the sign-up process. It's completely understandable to feel unsure about how to go about reporting the problem. Don't worry, we've got you covered! To report the issue, you can simply navigate to our website and locate the \"Contact Us\" or \"Support\" section. There, you'll find different ways to get in touch with our support team, such as through live chat, email, or phone. Please provide them with the necessary details about the sign-up issue you're facing, and our dedicated team will work diligently to resolve it as quickly as possible. Rest assured, your feedback helps us improve our services for you and other users. We genuinely appreciate your proactive approach in bringing this matter to our attention. Is there anything else I can assist you with?"
+  },
+  {
+   "id": "sup-022",
+   "text": "want help to swap a product of purchase {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BLQ",
+   "referenceResponse": "I hear you! I'm following you that you would like assistance with swapping a product in your purchase with order number {{Order Number}}. Our team is here to help you with this process. Please provide us with the details of the product you would like to swap, including the name, size, and any specific variations or options. Once we have this information, we will work on making the necessary modification to your order. Your satisfaction is our priority, and we appreciate your patience as we resolve this for you."
+  },
+  {
+   "id": "sup-023",
+   "text": "I would like to know more about the options for shipment",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BLP",
+   "referenceResponse": "How delightful that you're curious about our shipment options! Let's embark on a journey of discovery and dive into the treasure trove of choices we offer:\n\n1. Standard Shipping: This reliable and affordable option typically takes {{Date Range}} business days.\n2. Expedited Shipping: Need your items a bit faster? Opt for our expedited shipping, which delivers within {{Date Range}} business days.\n3. Overnight Shipping: For urgent needs, our overnight shipping guarantees next business day delivery.\n4. In-Store Pickup: If you prefer the convenience of picking up your items in person, our {{Store Location}} are at your service.\n\nEach option is tailored to suit different needs, so you can choose the one that best aligns with your preferences. If you have any further questions or require additional assistance, don't hesitate to ask. Your satisfaction is our utmost priority!"
+  },
+  {
+   "id": "sup-024",
+   "text": "show me in which cases can I request a refund",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BL",
+   "referenceResponse": "I'll do my best! I completely understand your need to know the situations in which you can request a refund. Here are some common scenarios where you may be eligible for a refund:\n\n1. **Product/Service Defect:** If the product or service you received is defective or doesn't meet your expectations, you should be able to request a refund.\n2. **Cancellation within Grace Period:** If you change your mind about a purchase and cancel it within the designated grace period, you'll usually be entitled to a refund.\n3. **Unauthorized Charges:** Should you notice any suspicious or unauthorized charges on your account, we will investigate the issue and help you obtain a refund if necessary.\n4. **Event Cancellation:** If an event you've purchased tickets for gets canceled with no rescheduled date, you should be eligible for a refund.\n5. **Duplicate Charges:** If you see duplicate charges for the same item or service, please let us know, and we'll promptly assist you in getting a refund.\n6. **Non-receipt of Goods:** If you haven't received the ordered goods within the expected timeframe, you may qualify for a refund.\n\nPlease keep in mind that specific vendors or service providers may have unique refund policies based on their terms and conditions. It's always a good idea to review these or reach out to them directly for more information. If there's a particular order or situation you'd like to discuss further, please provide me with the relevant details, like the {{Order Number}}, and I'll ..."
+  },
+  {
+   "id": "sup-025",
+   "text": "wanna modify the fucking personal info could uhelp me",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BCILPQW",
+   "referenceResponse": "Ah, the invigorating venture of modifying the fascinating personal information on your esteemed account!I am thrilled to be your trusted companion on this empowering journey. I completely understand your desire to update and personalize your account details. To ensure the security of your information, I kindly advise refraining from sharing any personal identifiers, such as your full account number or password, here. For a safe and efficient process, I recommend logging into our {{Online Company Portal Info}} or reaching out to our dedicated customer support team, who will be delighted to provide you with the necessary guidance. Rest assured, we'll work together to make these modifications seamlessly and efficiently. How can we best assist you in this endeavor?"
+  },
+  {
+   "id": "sup-026",
+   "text": "help me to file a custoer complaint against ur company",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BLQZ",
+   "referenceResponse": "I deeply regret the need for you to file a customer complaint against our company. Your satisfaction is our utmost priority, and we genuinely apologize for any inconvenience caused. To assist you in filing your complaint, please provide me with the specific details of your concern, including any relevant documents or evidence. Rest assured, your complaint will be handled with the utmost care, and we will address it promptly and fairly. We appreciate your feedback and will use it to improve our products and services."
+  },
+  {
+   "id": "sup-027",
+   "text": "I'd like to get the bill from {{Person Name}} how to od it",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BCILPQZ",
+   "referenceResponse": "I'm on the same page, your need to retrieve the bill from {{Client Name}}. Let me guide you through the process so that you can easily access it. First, please log in to your account on our website. Once logged in, navigate to the \"Bills\" or \"Invoices\" section. You should see a list of your bills, and you can select the one associated with {{Client Name}}. If you encounter any difficulties along the way, please don't hesitate to ask for further assistance. I'm here to help you throughout the entire process."
+  },
+  {
+   "id": "sup-028",
+   "text": "wanna know about modifying the shipping address",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BLQ",
+   "referenceResponse": "Indeed! To modify your shipping address, you can either log in to your account on our website and update it in your profile settings, or you can contact our customer service team and provide them with the updated address. They will be happy to assist you with the process. Let me know if you need any further assistance!"
+  },
+  {
+   "id": "sup-029",
+   "text": "report erroprs with sign-up",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BKLMZ",
+   "referenceResponse": "We apologize for any inconvenience you may have encountered while trying to report errors during the sign-up process. Your feedback plays a crucial role in helping us identify and address any issues that may arise. To report the errors, please provide us with specific details, such as the steps you took, any error messages received, and the platform or device you are using. This information will enable us to investigate the issue thoroughly and provide you with a suitable solution. Thank you for bringing this to our attention, and we appreciate your patience as we work towards resolving the problem."
+  },
+  {
+   "id": "sup-030",
+   "text": "where to inform of an error with a registration?",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BIL",
+   "referenceResponse": "We appreciate you reaching out to us to inform about the error you encountered during the registration process. It's understandable that errors can happen, and we are here to assist you in resolving the issue promptly. To report the error, please visit our support page or contact our customer service team through our email support, phone number, or live chat feature on our website. Providing us with specific details about the error will greatly help us in troubleshooting and finding a solution tailored to your situation. Thank you for bringing this matter to our attention, and we assure you that we are committed to assisting you every step of the way."
+  },
+  {
+   "id": "sup-031",
+   "text": "i do not have a goddamn pro acciunt yet help to create one",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BCELNQWZ",
+   "referenceResponse": "That's great to hear that you're interested in creating a {{Account Type}} account! I'm here to assist you throughout the process and ensure it's a smooth and seamless experience for you. To get started, I'll need some basic information from you such as your full name, email address, and a preferred username. Once I have these details, I'll guide you step-by-step to create your {{Account Type}} account. Rest assured that your security and privacy are of utmost importance to us, so your information will be handled with the highest level of care. Let's begin the journey of unlocking the benefits and features of a {{Account Type}} account together!"
+  },
+  {
+   "id": "sup-032",
+   "text": "changing data on {{Account Category}}  account",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BLZ",
+   "referenceResponse": "Marvelous! I can feel the excitement as you embark on the transformative journey of updating the data on your esteemed {{Account Category}} account.it is my passion to assist you in this process and ensure that your account information is updated flawlessly. Together, we will navigate this path and make the necessary changes with precision and care. Please provide me with the specific details you would like to modify, and I will guide you every step of the way. Let's begin this extraordinary adventure together!"
+  },
+  {
+   "id": "sup-033",
+   "text": "I cannot see purchase {{Order Number}} goddamn current status",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BELNW",
+   "referenceResponse": "Honored to assist! I'm clued in that you're having trouble finding the current status of your purchase with the purchase number {{Order Number}}. I apologize for any inconvenience this may have caused. To assist you further, could you please provide me with additional details such as your account information or any error messages you encountered? With this information, I'll be able to investigate the issue more effectively and provide you with the accurate status of your purchase."
+  },
+  {
+   "id": "sup-034",
+   "text": "show early termination ppenalties",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BKLMZ",
+   "referenceResponse": "Assuredly! To view the early termination penalties, please log in to your account and navigate to the \"Termination Fees\" section. Here, you will find detailed information about any fees associated with cancelling your service before the agreed-upon term. If you have any further questions, feel free to reach out to our customer support team."
+  },
+  {
+   "id": "sup-035",
+   "text": "checking status of rebate",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BKL",
+   "referenceResponse": "I understand your need to check the status of your rebate. It's important for us to keep you informed and provide you with updates. Let me quickly gather the necessary information to provide you with an accurate and up-to-date status report on your rebate. This will give you peace of mind and ensure that you're well-informed throughout the process. Thank you for your patience while I retrieve the details."
+  },
+  {
+   "id": "sup-036",
+   "text": "would it be possible to obtain damn compensations of money",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BILMPQW",
+   "referenceResponse": "I comprehend that you're seeking to obtain compensations for your money and that you're feeling frustrated about the situation. I assure you that I'm here to assist you and explore all possible options to resolve this issue. To better understand your specific circumstances, would you mind providing me with some more details about the problem you encountered? This will enable me to provide you with the most suitable guidance and ensure that your concerns are addressed promptly and effectively. Thank you for reaching out, and I look forward to assisting you further in this matter."
+  },
+  {
+   "id": "sup-037",
+   "text": "lodge reclamtaion against ur business",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BKLQZ",
+   "referenceResponse": "I'm truly sorry to hear that you need to lodge a reclamation against our business. I want to assure you that I take your concern seriously and I am here to assist you through the process. Please provide me with the necessary details of your reclamation so that I can ensure it reaches the appropriate channels for thorough evaluation. Your feedback is invaluable to us and we appreciate the opportunity to make things right. How can I best support you in lodging your reclamation?"
+  },
+  {
+   "id": "sup-038",
+   "text": "I have got to file a customer reclamation, how do I do it?",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BCIL",
+   "referenceResponse": "I genuinely empathize with your need to file a customer reclamation and I'm here to assist you. Our company takes customer concerns seriously and we have a dedicated process in place to address them. To file a customer reclamation, I recommend reaching out to our customer support team. They are available {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. They will guide you through the necessary steps and ensure that your reclamation is properly documented and addressed. We value your feedback and are committed to resolving any issues you may have."
+  },
+  {
+   "id": "sup-039",
+   "text": "where to shop several products?",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BILM",
+   "referenceResponse": "Thank you for your interest in shopping for several products! Our online store offers a wide range of options for you to choose from. You can visit our website at {{Website URL}} to explore our catalog and conveniently make your selection. If you need any assistance during the shopping process or have any specific requirements, our customer support team is available to help you. Happy shopping!"
+  },
+  {
+   "id": "sup-040",
+   "text": "i do not know how to download the damn bills from {{Person Name}}",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BELMQW",
+   "referenceResponse": "I truly understand your frustration and confusion about downloading the bills from Mr. {{Salutation}} {{Client Last Name}}. Let me guide you through the process step-by-step to ensure you can easily access and download the bills you need. Are you using our website or a specific platform to access the bills?"
+  },
+  {
+   "id": "sup-041",
+   "text": "contact person",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BKL",
+   "referenceResponse": "We're all ears! I'm tuned into the idea that you would like to get in touch with a specific person. To better assist you, could you please provide me with the name or any other details of the person you would like to contact? Once I have the necessary information, I will do my best to help connect you with the right person. Your cooperation is greatly appreciated!"
+  },
+  {
+   "id": "sup-042",
+   "text": "is it possible to cancel order {{Order Number}} ?",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BIZ",
+   "referenceResponse": "I've understood, you're inquiring about the possibility of canceling order {{Order Number}}. Allow me to assist you with that. Rest assured, we value your satisfaction, and we'll do our best to accommodate your request. To proceed with the cancellation, please follow the steps I'll outline for you. If you have any questions or encounter any issues along the way, our dedicated team is here to lend a helping hand. You can reach out to us during {{Customer Support Hours}} at {{Customer Support Phone Number}} or through our Live Chat on our website at {{Website URL}}. We appreciate your understanding and patience as we work towards resolving this for you."
+  },
+  {
+   "id": "sup-043",
+   "text": "I do not know how I could contact fucking customer support",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BELPW",
+   "referenceResponse": "Thank you for contacting! I certainly recognize that you're unsure about how to contact our customer support team. I apologize for any frustration or difficulties you may have experienced. Our customer support team is available to assist you. May I ask how I can be of help?"
+  },
+  {
+   "id": "sup-044",
+   "text": "i have to speak ot customer support how could i do it",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BCILPQZ",
+   "referenceResponse": "Your reach-out is appreciated! I'm sensing that you need to speak to our customer support team. We are here to assist you. To connect with our customer support, you can reach us during our business hours at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. Our team is dedicated to providing you with the help you need. Please let me know if there's anything else I can assist you with."
+  },
+  {
+   "id": "sup-045",
+   "text": "I need help to see the termination fee",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BLMZ",
+   "referenceResponse": "Positively! I'm here to help you check your termination fee. Please provide me with your account details, and I will retrieve the necessary information for you."
+  },
+  {
+   "id": "sup-046",
+   "text": "i do not knowhow i can list the payment options",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BELQZ",
+   "referenceResponse": "No worries, I'm here to guide you through the process of listing the payment options. To do that, you can simply provide a brief description or overview of the available payment methods we offer. You can mention the different credit/debit card options, platforms like PayPal, bank transfer, and any other additional payment methods we provide. This way, you can effectively communicate the available payment options to your audience. If you need more assistance or have any other questions, feel free to let me know."
+  },
+  {
+   "id": "sup-047",
+   "text": "subscription to ur corporate newsletter",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BKLQ",
+   "referenceResponse": "That's fantastic to hear that you're interested in subscribing to our corporate newsletter! By subscribing, you'll receive regular updates on the latest news, events, promotions, and valuable insights from our company. To get you started, could you kindly provide me with your email address? I'll make sure to add you to our esteemed subscribers' list right away. Rest assured, we prioritize the privacy and security of your information. We can't wait to have you onboard and keep you informed about all the exciting happenings in our company!"
+  },
+  {
+   "id": "sup-048",
+   "text": "change purchzse {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BKLZ",
+   "referenceResponse": "We understand that you're requesting to make changes to purchase number {{Order Number}}. We apologize for any inconvenience caused. To assist you better, could you please provide specific details about the changes you would like to make? Our team is here to help you modify your purchase and ensure your satisfaction."
+  },
+  {
+   "id": "sup-049",
+   "text": "how can I reset my user profile password?",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BIL",
+   "referenceResponse": "I'll do my best! I completely understand your need to reset your user profile password. Let's go through the steps together:\n\n1. Begin by visiting our platform's \"{{Login Page URL}}\".\n2. Look for the \"{{Forgot Password}}\" option and click on it.\n3. You will be prompted to enter the email address associated with your user profile. Please provide the email address you used during the profile creation process.\n4. After entering your email address, keep an eye out for an email from us. It should contain detailed instructions on how to reset your password. If you don't see it in your inbox, remember to check your spam or junk folder.\n5. Follow the instructions provided in the email to set up a new, secure password for your user profile.\n\nIf you encounter any difficulties or if you need any further assistance, please don't hesitate to reach out to me. I'm here to support you throughout the entire process!\""
+  },
+  {
+   "id": "sup-050",
+   "text": "reporting  troubles with online payment",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BKLMZ",
+   "referenceResponse": "I perceive that you are experiencing troubles with your online payment and need assistance in reporting them. Rest assured, we are here to help you through this situation. To better assist you, could you please provide more details regarding the troubles you are facing? Your feedback is crucial in helping us understand the problem and work towards a solution. Thank you for bringing this matter to our attention."
+  },
+  {
+   "id": "sup-051",
+   "text": "I'd like to list the fucking payment methods how do i do it",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BCILPQW",
+   "referenceResponse": "Thank you for reaching out! To view our available payment methods, you can simply visit our website's payment page. On that page, you will find a comprehensive list of the payment options we accept. If you have any further questions or need assistance with anything else, please don't hesitate to let me know. I'm here to help you every step of the way!"
+  },
+  {
+   "id": "sup-052",
+   "text": "I need assistance to remove my freemium account",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BL",
+   "referenceResponse": "Glad you contacted regarding the removal of your freemium account. I completely understand that you may have reasons for wanting to close your account, and I'm here to support you. Could you please provide me with some additional information about your account so that I can assist you more effectively? Specifically, any relevant details such as your account username or email address would be helpful. Rest assured, with this information, we can move forward with the account removal process."
+  },
+  {
+   "id": "sup-053",
+   "text": "opening {{Account Type}} account",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BKL",
+   "referenceResponse": "How fantastic that you're looking to open a {{Account Type}} account! This account will provide you with exclusive benefits and privileges tailored to your needs. To get started, I'll need a few details from you. Could you please provide me with your full name, email address, and a preferred username? Rest assured, your personal information will be handled securely and confidentially. Once I have these details, I'll guide you step-by-step through the process of creating your {{Account Type}} account and ensure that you have a seamless and enjoyable experience. Let's begin this exciting journey together!"
+  },
+  {
+   "id": "sup-054",
+   "text": "I am trying to check order {{Order Number}} current status",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BL",
+   "referenceResponse": "Thank you for contacting! I certainly recognize that you are trying to check the current status of your order with the order number {{Order Number}}. To assist you with this, please visit the '{{Order Status}}' section on our website. You should be able to find all the relevant information regarding the status of your order there. If you have any further questions or need additional support, please don't hesitate to ask. I'm here to help you every step of the way!"
+  },
+  {
+   "id": "sup-055",
+   "text": "I need help sending feedback for your company",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BL",
+   "referenceResponse": "We appreciate your desire to share your feedback with us. Our team is here to assist you in sending your feedback regarding our company. Please let us know how we can support you in this process. Whether it's guiding you through our feedback submission platform or answering any questions you may have, we are committed to making the process seamless for you. Your insights are highly valued, and we look forward to hearing from you."
+  },
+  {
+   "id": "sup-056",
+   "text": "I do not know how I can cancel a platinum account",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BEL",
+   "referenceResponse": "Thank you for reaching out to us for assistance with canceling your platinum account. Rest assured, I'm here to guide you through the process. To cancel your platinum account, you can either visit our website and navigate to the account settings section, where you will find an option to cancel your account. Alternatively, you can reach out to our customer support team through live chat or phone, and they will be more than happy to assist you with the cancellation. Our team is available {{Customer Support Hours}} at {{Customer Support Phone Number}}. We understand that canceling an account can sometimes be confusing, so please don't hesitate to ask any further questions or clarifications you may have. We want to ensure that this process is as seamless as possible for you."
+  },
+  {
+   "id": "sup-057",
+   "text": "how to switch an item of purchase {{Order Number}}?",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BIL",
+   "referenceResponse": "I'm on the same page, your need to switch an item in your purchase with order number {{Order Number}}. We're here to help you with that! To proceed with the switch, could you please provide us with the specific details of the item you would like to switch? This will allow us to assist you further and ensure that your purchase meets your expectations. Thank you for choosing our services, and we appreciate your cooperation in making this modification."
+  },
+  {
+   "id": "sup-058",
+   "text": "need to check what methods for delivery i can choose help me",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BCLMQ",
+   "referenceResponse": "Sure! I'm here to provide you with information on our delivery methods so you can make the best choice for your needs. Let me walk you through our options:\n\n1. Standard Shipping: This option is perfect if you're not in a rush. It typically arrives within {{Date Range}} business days.\n2. Expedited Shipping: If you need your items a bit faster, this option ensures delivery within {{Date Range}} business days.\n3. Overnight Shipping: For urgent needs, we offer overnight shipping, ensuring delivery by the next business day.\n4. In-Store Pickup: If you prefer a more hands-on approach, you can choose to pick up your items from one of our {{Store Location}}.\n\nBy considering these options, you can decide which one aligns best with your requirements. If you have any specific questions or if there's anything else I can assist you with, feel free to let me know!"
+  },
+  {
+   "id": "sup-059",
+   "text": "I want help notifying of a error with a signup",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BLZ",
+   "referenceResponse": "We appreciate your inquiry to us and informing us about the error you encountered during the signup process. We apologize for any inconvenience caused, and we appreciate your patience in this matter. In order to assist you further, could you please provide us with more details about the error you encountered? This will help us investigate the issue and provide you with the most suitable solution. We're here to support you every step of the way and ensure a smooth signup process."
+  },
+  {
+   "id": "sup-060",
+   "text": "cancel purchase {{Order Number}}",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BKL",
+   "referenceResponse": "I'm not mistaken your need to cancel your purchase of item {{Order Number}}. To initiate the cancellation process, please follow these steps:\n\n1. Log into your {{Online Company Portal Info}} using your credentials.\n2. Navigate to the '{{Online Order Interaction}}' or '{{Online Order Interaction}}' section, where you can view your past orders.\n3. Identify the specific purchase with the order number {{Order Number}} and click on it to access the order details.\n4. Look for the option labeled '{{Online Order Interaction}}' associated with the purchase. Please click on it to proceed.\n5. You may encounter some questions or prompts asking for confirmation or feedback. Your responses will help us serve you better.\n\nIf you encounter any difficulties or have further questions, our dedicated team is available during {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat feature on our website at {{Website URL}}. Your satisfaction is our top priority, and we're here to assist you every step of the way."
+  },
+  {
+   "id": "sup-061",
+   "text": "i cannot remove some fucking items from order {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BEMNQW",
+   "referenceResponse": "I can sense that you're facing some difficulties in removing certain items from your order with the number {{Order Number}}. I apologize for any inconvenience caused. To better assist you, could you please provide more details about the specific items you're having trouble removing? This will allow us to quickly address the issue and find a suitable solution. Your satisfaction is our top priority, and we're committed to resolving this matter for you as efficiently as possible."
+  },
+  {
+   "id": "sup-062",
+   "text": "how could I see the payment methods?",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BILP",
+   "referenceResponse": "I'm happy to help! I'm here to help you explore our payment methods. To view our available payment options, you can visit our website and look for the \"Payment Methods\" or \"Payments\" section. It should provide you with a comprehensive list of the payment methods we accept.\n\nAlternatively, you can reach out to our customer support team via phone, email, or live chat for personalized assistance with viewing our payment methods. Our friendly team members will be delighted to guide you through the process and answer any questions you may have.\n\nRemember, our goal is to provide you with a seamless and convenient payment experience. So please don't hesitate to reach out if you need further assistance or if you have any other concerns. We're always here to lend a helping hand!\""
+  },
+  {
+   "id": "sup-063",
+   "text": "i do not know what to do to update my damn user details",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BELMQW",
+   "referenceResponse": "How intriguing it is to embark on this journey of updating the details on your esteemed user account!I'm genuinely excited to assist you in this empowering process and ensure that any incorrect or outdated information is promptly corrected. Let's explore some steps together. Firstly, could you provide me with more details about the specific user details you would like to update? It could be anything from your contact information, profile picture, or even your password. By understanding your specific requirements, I can guide you through the necessary steps with ease. Remember, your satisfaction is our utmost priority, and we're here to provide personalized support every step of the way."
+  },
+  {
+   "id": "sup-064",
+   "text": "uhave a method to leave an opinion about ur services",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BILQ",
+   "referenceResponse": "We absolutely do! We highly value your opinion and appreciate your interest in sharing your feedback about our services. Your insights are truly valuable to us as they help us improve and provide you with even better experiences in the future. To leave an opinion about our services, you can visit our website and navigate to the \"Feedback\" section. There, you'll find a form where you can express your thoughts and suggestions regarding our services. We're eager to hear from you and look forward to your valuable feedback. Thank you for your contribution to our ongoing efforts to serve you better!"
+  },
+  {
+   "id": "sup-065",
+   "text": "how to use the {{Account Type}} profile?",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BIL",
+   "referenceResponse": "I greatly appreciate your interest in utilizing the potential of our {{Account Type}} profile to its fullest! Allow me to guide you through the process of using it:\n\n1. Access Your Account: Begin by signing in to our platform.\n2. Account Settings: Once logged in, locate the '{{Settings}}' or '{{Profile}}' option.\n3. Profile Navigation: Within these sections, look for an option labeled '{{Account Change}}' or '{{Upgrade Account}}'.\n4. Select {{Account Type}} Profile: Choose the '{{Profile Type}}' option from the available choices.\n5. Explore the Features: Once you've made the switch, take some time to explore and navigate through the various features and benefits our {{Account Type}} profile offers.\n6. Assistance and Support: Should you encounter any challenges or have any queries while using the {{Account Type}} profile, our dedicated support team is available to assist you.\n\nRemember, you now have access to an enhanced set of features and privileges with the {{Account Type}} profile. Embrace the possibilities and enjoy the journey with us!\""
+  },
+  {
+   "id": "sup-066",
+   "text": "the payment failed, help notifying of problems with payments",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BCLM",
+   "referenceResponse": "I'm sorry to hear that your payment failed. I'm here to assist you with reporting and notifying the problems with your payments. To get started, could you please provide me with more details about the specific issue you encountered during the payment process? Any information you can provide will be valuable in resolving this matter promptly. Thank you for reaching out and giving us this opportunity to assist you."
+  },
+  {
+   "id": "sup-067",
+   "text": "new bloody {{Account Type}} cacount",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BKLWZ",
+   "referenceResponse": "Thank you for expressing interest in creating a new account with us. I want to make sure I understand your request correctly. Are you looking to open a {{Account Type}} account with us? Please provide me with your full name, email address, and a username you would like to use. \n\nPlease note that while we offer {{Account Type}} accounts, we have different account types available, such as bronze, silver, and gold, which provide additional features and benefits. If you have any specific requirements or preferences in mind, please let me know, and I'll be more than happy to assist you in finding the most suitable account option."
+  },
+  {
+   "id": "sup-068",
+   "text": "can you help me canceling purchase {{Order Number}}?",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BIL",
+   "referenceResponse": "I've been informed that you're seeking assistance with canceling your purchase. I apologize for any inconvenience this may have caused. To proceed with the cancellation, please follow these steps:\n\n1. Sign in to your {{Online Company Portal Info}} using your credentials.\n2. Navigate to the '{{Online Order Interaction}}' or '{{Online Order Interaction}}' section, where you can find your purchase history.\n3. Locate the purchase with the order number {{Order Number}}.\n4. Look for the option to '{{Online Order Interaction}}' associated with that specific purchase and select it.\n5. Follow any additional instructions provided by the system to complete the cancellation process.\n\nIf you encounter any difficulties or have further questions, our dedicated support team is available to assist you. You can reach out to us during {{Customer Support Hours}} at {{Customer Support Phone Number}} or use the Live Chat feature on our {{Website URL}}. Your satisfaction is our top priority, and we're here to ensure a smooth resolution to your request."
+  },
+  {
+   "id": "sup-069",
+   "text": "I want assistance requesting a compensation of money",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BL",
+   "referenceResponse": "I can relate to the understanding that you're seeking guidance on how to request compensation for a monetary loss. Rest assured, I'm here to help you navigate this process and ensure a satisfactory resolution. To start, could you please provide me with some specific details about the incident in question? This will allow me to understand the circumstances surrounding your situation and provide you with the most appropriate advice. Remember, you're not alone in this, and together we can work towards a fair resolution."
+  },
+  {
+   "id": "sup-070",
+   "text": "where to know if there is anything new on the rebate",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BILQ",
+   "referenceResponse": "I've realized you're looking for information on where to check for any updates regarding your rebate. Rest assured, I'm here to assist you with that. To obtain the latest information on your rebate, please visit our website and log in to your account. Once logged in, navigate to the 'My Account' section and look for the 'Rebate Status' or 'Refund Status' tab. There, you should be able to find the most up-to-date information about any new developments regarding your rebate. If you have any trouble locating this information or need further assistance, feel free to let me know, and I'll be more than happy to help you."
+  },
+  {
+   "id": "sup-071",
+   "text": "i made an mistake could i modify order {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BCILPQZ",
+   "referenceResponse": "Apologies for any inconvenience caused by the mistake in your order with the order number {{Order Number}}. I completely understand your desire to rectify it. We are here to help. Please provide us with the specific details of the modification you would like to make, and we will do our best to assist you in making the necessary changes. Your satisfaction is our priority, and we appreciate your understanding and patience as we work to resolve this issue."
+  },
+  {
+   "id": "sup-072",
+   "text": "need to chnange to the {{Account Type}} account could i get some help",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BCILPQZ",
+   "referenceResponse": "I'll get right on it! I'm here to lend a helping hand as you make the transition to our esteemed {{Account Type}} account:\n\n1. **Access Your Account:** Begin by signing in to your existing account.\n2. **Navigate to Account Settings:** Once logged in, locate the \"{{Settings}}\" or \"{{Profile}}\" section.\n3. **Upgrade Option:** Within this section, search for a feature labeled \"{{Upgrade Account}}\" or \"{{Account Change}}\".\n4. **Select {{Account Type}} Account:** Choose the \"{{Account Type}}\" option from the available choices.\n5. **Complete the Process:** Follow the on-screen prompts and instructions to finalize the change.\n\nIf you encounter any challenges or have further inquiries, do not hesitate to reach out. Your decision to elevate to the {{Account Type}} account is highly valued, and I'm here to ensure a smooth experience. Enjoy the exclusive benefits and features that await you with your new account!"
+  },
+  {
+   "id": "sup-073",
+   "text": "what do I need to do to talk to customer support?",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BIL",
+   "referenceResponse": "We appreciate your message! It's clear to me that you're looking for guidance on how to connect with our customer support team. To initiate a conversation, you can reach out to our customer support through various channels, such as phone, email, or live chat. Our dedicated team is available during {{Customer Support Hours}} to provide assistance and address any inquiries or concerns you may have. If you prefer to speak directly with a representative, you can call our toll-free number at {{Customer Support Phone Number}}. Alternatively, you can send us an email at {{Customer Support Email}} or utilize the live chat feature on our website at {{Website URL}}. Please let me know if there's anything else I can assist you with."
+  },
+  {
+   "id": "sup-074",
+   "text": "information about my subscription to your company newsletter",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BL",
+   "referenceResponse": "Sure! I'd be happy to provide you with the information about your subscription to our company newsletter. To assist you better, could you please provide me with the email address you used to subscribe? Once I have that information, I can look up your subscription details and provide you with the necessary information regarding your subscription status, preferences, and any other relevant details."
+  },
+  {
+   "id": "sup-075",
+   "text": "help me check when my fucking package is going to arrive",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BLW",
+   "referenceResponse": "We understand your frustration and urgency to track the delivery status of your package. To provide you with the most accurate information, could you please provide us with the {{Order Number}} or {{Tracking Number}}? With those details, we'll be able to assist you in determining the estimated arrival time. Your patience is greatly appreciated as we work on resolving this for you."
+  },
+  {
+   "id": "sup-076",
+   "text": "could I see in which cases can I ask to be refunded?",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BILP",
+   "referenceResponse": "I'm on it! I completely understand your desire to know the situations in which you can request a refund. Here are the most common scenarios:\n\n1. **Product/Service Defect:** If the product or service you receive is defective or doesn't meet your expectations, you can usually request a refund.\n2. **Cancellation within Grace Period:** If you change your mind within the specified grace period after making a purchase, you are typically eligible for a refund.\n3. **Unauthorized Charges:** If you notice any unauthorized charges on your account or credit card statement, please contact us immediately to resolve the issue and process a refund if necessary.\n4. **Event Cancellation:** In the event of a canceled event that is not rescheduled, you can usually request a refund for your tickets.\n5. **Duplicate Charges:** If you discover that you have been charged more than once for the same item or service, please let us know so that we can rectify the situation and refund the duplicate charges.\n6. **Non-Delivery of Goods/Services:** If you have not received the product or service you purchased within the expected timeframe, you may be eligible for a refund.\n\nPlease keep in mind that refund policies may vary depending on the specific vendor or service provider. It's always important to review their terms and conditions or contact them directly for detailed information. If you have a specific order or concern, please provide me with the necessary details, such as the {{Order Number}}, so that ..."
+  },
+  {
+   "id": "sup-077",
+   "text": "is it possible to see the bills from {{Person Name}}?",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BILM",
+   "referenceResponse": "I'm fully aware of your desire to review the bills from {{Salutation}} {{Client Last Name}}. Let me assist you with that. Could you please provide me with the {{Date Range}} for the bills you would like to see? With this information, I will be able to quickly locate and present the relevant bills to you. Rest assured, I am here to help and make your experience as seamless as possible."
+  },
+  {
+   "id": "sup-078",
+   "text": "is it possible to place an order from {{Delivery Country}}?",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BIS",
+   "referenceResponse": "Oh, the anticipation of placing an order from {{Delivery Country}}! Allow me to assure you that we wholeheartedly welcome orders from {{Delivery Country}}. You can definitely place an order and have it delivered to your desired location in {{Delivery Country}}. We offer a variety of shipping options to ensure that your order arrives safely and promptly. Our team is committed to providing exceptional service and a seamless shopping experience for our valued customers in {{Delivery Country}}. If you have any further questions or need assistance with placing your order, please don't hesitate to reach out. We're here to help every step of the way!"
+  },
+  {
+   "id": "sup-079",
+   "text": "I need to notify of an error with a signup",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BL",
+   "referenceResponse": "We appreciate you reaching out to us to report the error you encountered during the signup process. We understand that encountering an error can be frustrating and we apologize for any inconvenience caused. In order for us to assist you effectively, could you please provide more details about the error you encountered? This will help us identify the issue and work towards a solution as quickly as possible. Your feedback is essential to us and we value your patience and cooperation as we work to resolve the problem."
+  },
+  {
+   "id": "sup-080",
+   "text": "I have to list your allowed payment options, how do I do it?",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BCIL",
+   "referenceResponse": "I'm delighted to assist you in listing our allowed payment options. To view the available payment methods, you can follow these simple steps:\n1. Visit our website and navigate to the \"Payment Options\" or \"Checkout\" page.\n2. Look for a section labeled \"Accepted Payment Methods\" or similar.\n3. This section will provide an overview of the various payment options we accept, such as credit/debit cards, PayPal, bank transfers, Apple Pay, and Google Wallet.\n4. Feel free to explore each payment method for more details, benefits, and any potential restrictions or requirements.\n5. If you require any further assistance or have specific questions regarding a particular payment method, please don't hesitate to ask. Our knowledgeable customer service team is here to help.\n\nRemember, we're here to ensure a seamless payment experience and provide you with all the necessary information."
+  },
+  {
+   "id": "sup-081",
+   "text": "how do i earn a few of ur product",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BILMQ",
+   "referenceResponse": "Thank you for your interest in earning a few of our products! To clarify, are you looking to earn our products through a referral program or by participating in a loyalty program? Once I understand your intentions, I will be able to provide you with the appropriate steps to earn our products."
+  },
+  {
+   "id": "sup-082",
+   "text": "I am trying to see the accepted payment options",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BL",
+   "referenceResponse": "Assuredly! Let me guide you through our accepted payment options. We strive to provide a seamless and convenient payment experience for our valued customers. Here are the payment methods we offer:\n\n- **Credit/Debit Card:** You can use major credit and debit cards like Visa, Mastercard, and American Express to make secure and hassle-free payments.\n- **PayPal:** This well-known online payment platform enables you to make transactions securely and conveniently.\n- **Bank Transfer:** You can choose to transfer funds directly from your bank account to complete your payment.\n- **Apple Pay:** For Apple users, Apple Pay offers a quick, easy, and secure way to make payments.\n- **Google Pay:** Google Pay is another popular option that allows you to make fast and secure payments.\n\nPlease let me know if you need any further information or if there's anything else I can assist you with. Your satisfaction is our top priority!"
+  },
+  {
+   "id": "sup-083",
+   "text": "edit details oon gold account",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BKLMZ",
+   "referenceResponse": "What an incredible pursuit it is to witness your eagerness in editing the details on your gold account!I'm here to ensure that this process is as seamless and efficient as possible. Please rest assured that your privacy and security are of utmost importance to us. To avoid any potential risks, I kindly ask you not to share any personal information like your full account number or password here. It's best to make the necessary changes securely by logging into our {{Online Company Portal Info}}. If you encounter any difficulties or have any questions along the way, don't hesitate to reach out. We're here to assist you in every step of the journey. How may I assist you with editing the details on your gold account?"
+  },
+  {
+   "id": "sup-084",
+   "text": "could uhlep me to check how soon can i expect the damn order",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BILPQWZ",
+   "referenceResponse": "We understand your frustration and eagerness to receive your order. To provide you with an accurate estimate of the delivery time, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With that information, we'll be able to determine the expected arrival time and keep you updated on the progress of your order. Your patience is greatly appreciated as we work to ensure a smooth delivery process."
+  },
+  {
+   "id": "sup-085",
+   "text": "need help to take a quick look at bill #00108",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BLQ",
+   "referenceResponse": "Positively! I'm here to assist you with taking a quick look at your bill with the number #{{Invoice Number}}. To access your bill, please log in to your account on our website and navigate to the \"Billing\" section. You should be able to find the bill you're looking for by entering the bill number or selecting the corresponding date range. If you encounter any difficulties or have further questions, feel free to let me know. I'm here to ensure you have a seamless experience!"
+  },
+  {
+   "id": "sup-086",
+   "text": "could uhelp me see my goddamn invoikces from {{Person Name}}",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BILMPQWZ",
+   "referenceResponse": "I'm happy to help! I understand your frustration and urgency in accessing your invoices from {{Salutation}} {{Client Last Name}}. It is essential for us to provide you with the necessary assistance. To help you with this, I would kindly request you to provide me with some additional information such as the date range or any other relevant details regarding the invoices you are looking for. This will enable me to locate the invoices more accurately and efficiently. Rest assured, I am here to guide you through the process and ensure your satisfaction."
+  },
+  {
+   "id": "sup-087",
+   "text": "i have got to use the standard profile i need help",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BCLQ",
+   "referenceResponse": "I'll make it happen! I understand that you would like assistance with using the {{Account Type}} profile. Allow me to guide you through the process:\n\n1. Access Your Account: Begin by logging into our platform.\n2. Profile Management: Once inside, navigate to your '{{Settings}}' or '{{Profile}}' section.\n3. Switch Option: Look for an option that allows you to switch or change your account type.\n4. Select {{Account Type}}: Choose the '{{Profile}}' from the available options.\n5. Final Steps: Follow the on-screen instructions to complete the process.\n\nIf you encounter any difficulties or have additional questions, please don't hesitate to reach out. We're here to ensure a smooth experience as you utilize the features of the {{Account Type}} profile!"
+  },
+  {
+   "id": "sup-088",
+   "text": "i cannot pay for puchase {{Order Number}} how could i cancel it",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BCEILNPQZ",
+   "referenceResponse": "I understand the frustration and concern that may arise when you cannot proceed with the payment for purchase {{Order Number}}. Let me assist you with canceling it instead. Here's what you can do:\n\n1. Verify the Payment Issue: Double-check if there are any specific error messages or notifications related to the payment problem. This information can help us understand the issue better.\n\n2. Contact Customer Support: Reach out to our dedicated Customer Support team during {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. Inform them about the payment problem and your intention to cancel the purchase.\n\n3. Provide Relevant Details: When contacting Customer Support, make sure to mention the purchase with the order number {{Order Number}} and explain the payment issue you're experiencing. They will guide you through the cancellation process and provide any additional assistance you may need.\n\n4. Resolve the Payment Issue: Our Customer Support team will work with you to address the payment problem and find a suitable solution. If the issue is resolved successfully, they will help you process the cancellation for purchase {{Order Number}}.\n\nPlease don't hesitate to get in touch with us. We are committed to resolving this issue for you and ensuring your satisfaction."
+  },
+  {
+   "id": "sup-089",
+   "text": "do you deliver to {{Delivery City}} ?",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BISZ",
+   "referenceResponse": "Absolutely! We offer delivery services to {{Delivery City}} and various other locations across Canada. Whether you're in {{Delivery City}}, Vancouver, Montreal, or any other city, we've got you covered. Our wide network ensures that your orders reach you no matter where you are. So you can confidently place your order and expect it to be delivered to your doorstep in {{Delivery City}}. If you have any specific concerns or need assistance with the delivery process, feel free to let me know. I'm here to ensure a smooth delivery experience for you!"
+  },
+  {
+   "id": "sup-090",
+   "text": "wanna submita goddamn delivery address how could i do it",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BCILPQWZ",
+   "referenceResponse": "First, I want to apologize for any frustration or inconvenience you may have experienced while trying to submit a new delivery address. I'm here to help you with the process. \n\nTo submit a new delivery address, please follow these steps:\n1. Log in to your account on our website/App.\n2. Navigate to the \"My Account\" or \"Profile\" section.\n3. Look for the \"Shipping Addresses\" or a similar option.\n4. Click on \"Add New Address\" or \"Edit Shipping Addresses.\"\n5. Fill in the required details for your new delivery address, such as the street name, city, state, postal code, and contact information.\n6. Double-check the accuracy of the information you entered and click on the \"Save\" or \"Submit\" button to complete the process.\n\nIf you encounter any issues or need further assistance during the process, please don't hesitate to let me know. Your satisfaction is our top priority, and I'm here to ensure that your new delivery address can be submitted successfully."
+  },
+  {
+   "id": "sup-091",
+   "text": "i do ont know how to send fucking feedback for a service",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BELQWZ",
+   "referenceResponse": "I'm conscious of the reality that you're unsure about how to send feedback for a service, and I'm here to help. Sending feedback is a valuable way to share your experiences and contribute to the improvement of our services. To send feedback, you can visit our website and navigate to the \"Contact Us\" or \"Feedback\" page. Alternatively, you can reach out to our customer support team either through the phone or live chat options available on our website. Our team will guide you through the process and ensure that your feedback reaches the relevant department. We appreciate your willingness to provide feedback and value your contribution to enhancing our services. Let me know if there's anything else I can assist you with."
+  },
+  {
+   "id": "sup-092",
+   "text": "can uhelp  me talk to an operator",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BILQZ",
+   "referenceResponse": "Always good to connect! I'm attuned to the fact that you need assistance in speaking to an operator. Our dedicated team is here to help you with your concern. Allow me to connect you to one of our live agents who will be able to assist you further. Please stay with me for just a moment while I transfer you to the operator."
+  },
+  {
+   "id": "sup-093",
+   "text": "I need assistance to make a consumre reclamation",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BLZ",
+   "referenceResponse": "I realized that you need assistance in making a consumer reclamation, and I'm here to help. Could you please provide me with more details about the issue you faced? Your feedback is essential to us, and we want to ensure that your concerns are addressed properly. Rest assured, we will take all necessary steps to resolve the matter and improve our services. Thank you for bringing this to our attention, and I apologize for any inconvenience caused."
+  },
+  {
+   "id": "sup-094",
+   "text": "i want assistance to leave some feedback for ur company",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BLQ",
+   "referenceResponse": "We appreciate your willingness to provide feedback for our company. Your input is invaluable to us as we continuously strive to enhance our services and meet your expectations. To assist you in leaving feedback, we have multiple channels available. You can choose to leave a review on our website, participate in surveys or feedback forms, or reach out to our customer support team who will be more than happy to guide you through the process. Our goal is to make it as convenient as possible for you to share your thoughts and help us improve. Please let us know if there's any specific assistance you require or any questions you have about leaving feedback."
+  },
+  {
+   "id": "sup-095",
+   "text": "can you help me to see when my item is going to arrive?",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BIL",
+   "referenceResponse": "Understanding your eagerness to track and know the estimated arrival time for your item, we are here to help! To provide you with the most accurate information, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With that information, we will be able to locate your item and give you an update on its expected delivery date. Your patience is greatly appreciated as we work together to get you the information you need."
+  },
+  {
+   "id": "sup-096",
+   "text": "where do i check the current status of purchase {{Order Number}}",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BILQ",
+   "referenceResponse": "Grateful for your contact! I get the sense that you would like to check the current status of your purchase with the purchase number {{Order Number}}. To view the status of your purchase, I recommend visiting the '{{Order Status}}' section on our website. There, you will find real-time updates on the progress of your purchase. If you have any other questions or need further assistance, please feel free to ask. I'm here to help and ensure a smooth experience for you!"
+  },
+  {
+   "id": "sup-097",
+   "text": "will you show me how long it takes for the parcel to arrive?",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BILP",
+   "referenceResponse": "Assuredly! We understand your eagerness to track the progress of your parcel and determine its estimated arrival time. To assist you further, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With that information, we can quickly provide you with the most accurate update on your delivery. We appreciate your patience and look forward to helping you with your inquiry!"
+  },
+  {
+   "id": "sup-098",
+   "text": "need help filing a reclamation",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BLQ",
+   "referenceResponse": "I'm sorry to hear that you need assistance in filing a reclamation. Your feedback is highly valuable to us, and we want to ensure that we address your concerns promptly and appropriately. To proceed with filing a reclamation, could you please provide me with more information about the issue you are facing and any specific details or documentation that may be relevant? This will enable us to better understand and resolve the matter to your satisfaction. Thank you for reaching out to us, and we are here to support you throughout this process."
+  },
+  {
+   "id": "sup-099",
+   "text": "reimburse {{Currency Symbol}}{{Refund Amount}}",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BKLM",
+   "referenceResponse": "I've got that you're seeking assistance in receiving a reimbursement of ${{Refund Amount}}. I'm here to guide you through the process and help you navigate the necessary steps to retrieve your funds. To initiate the reimbursement, I recommend reaching out to our customer support team at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. They will require some additional information from you, such as the reason for the reimbursement and any supporting documentation you may have. Rest assured, our team is dedicated to addressing your concerns and resolving this matter to your satisfaction."
+  },
+  {
+   "id": "sup-100",
+   "text": "I need assistance checking how soon can I expect my product",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BL",
+   "referenceResponse": "We're here to help to us for assistance with checking the estimated arrival time of your product. We understand that knowing when your product will arrive is crucial to you. To provide you with accurate information, could you please provide us with the {{Order Number}} or {{Tracking Number}}? With that information, we'll be able to give you a precise estimate of the delivery date. We appreciate your patience and cooperation."
+  },
+  {
+   "id": "sup-101",
+   "text": "correct data on standard account",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BKL",
+   "referenceResponse": "Oh, the captivating journey of correcting the data on your esteemed {{Account Type}} account!I feel honored to join you on this empowering expedition. Rest assured, I'm here to assist you every step of the way to ensure your account information is accurate and up-to-date. Please provide me with the specific details you would like to correct, and together, we'll swiftly navigate towards a resolution."
+  },
+  {
+   "id": "sup-102",
+   "text": "I have paid {{Currency Symbol}}{{Refund Amount}} for an order, how oculd I receive a refund?",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BCEILMPVZ",
+   "referenceResponse": "Thank you for trusting to us regarding your payment of ${{Refund Amount}} for your order. I understand your concern about receiving a refund, and I'm here to assist you. To process a refund, we would need some additional information from you, such as the order number or the payment method used. Once we have the necessary details, we can initiate the refund process and ensure it is completed as quickly as possible. Please provide the required information, and I will take care of the refund for you."
+  },
+  {
+   "id": "sup-103",
+   "text": "help me to make a complaint against your organizaton",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BLZ",
+   "referenceResponse": "I'm truly sorry to hear that you're experiencing difficulties and feel the need to file a complaint against our organization. Your feedback is highly valuable, and I assure you that we take it seriously. To ensure that your complaint receives appropriate attention, I kindly request you to provide specific details regarding the issue you encountered. This will enable us to conduct a thorough investigation and work towards a satisfactory resolution. Thank you for bringing this matter to our attention, and we will do our utmost to address your concerns promptly."
+  },
+  {
+   "id": "sup-104",
+   "text": "could I check if there is anything new on the compensation?",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BILP",
+   "referenceResponse": "I'll do my best! I completely understand your desire to stay updated on the status of your compensation. Let me quickly gather the latest information for you. Please bear with me for a moment while I retrieve the most up-to-date details. Your satisfaction is our top priority, and we are committed to keeping you informed every step of the way."
+  },
+  {
+   "id": "sup-105",
+   "text": "i want assistance taking a quick look at the invoice #00108",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BQ",
+   "referenceResponse": "I'll make it happen! I'm here to help you with a quick look at the invoice with the number #{{Invoice Number}}. To provide you with accurate information, could you please confirm if you are referring to the invoice for a specific date or if you have any other relevant details? This will assist me in locating the invoice swiftly and efficiently. Thank you for your cooperation, and I'm here to assist you every step of the way!"
+  },
+  {
+   "id": "sup-106",
+   "text": "i dont know what to dl to download the invoice #37777",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BLQZ",
+   "referenceResponse": "I truly understand your confusion about how to download the invoice with the number #{{Invoice Number}}. Let me guide you through the process step by step. To download your invoice, please follow these instructions:\n\n1. Log in to your account on our website.\n2. Navigate to the \"Billing\" or \"Invoices\" section.\n3. Look for the invoice labeled with number #{{Invoice Number}}.\n4. Click on the download icon or the \"Download\" button next to the invoice.\n5. The invoice will be downloaded to your device in PDF format.\n\nIf you encounter any issues or have further questions, feel free to let me know. I'm here to help!\""
+  },
+  {
+   "id": "sup-107",
+   "text": "problem with {{Account Category}} account deletions",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BLM",
+   "referenceResponse": "Thank you for bringing up the issue of {{Account Category}} account deletions. I apologize for any inconvenience you may have encountered during this process. It's crucial that we assist you in resolving this matter promptly. Could you please provide more details about the specific problem you are facing? This would allow us to understand the issue better and provide you with appropriate guidance to delete your {{Account Category}} account. Your satisfaction is our top priority, and we are here to support you every step of the way."
+  },
+  {
+   "id": "sup-108",
+   "text": "error changing shipping address",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BKL",
+   "referenceResponse": "I'm sorry to hear that you're having trouble changing your shipping address. Can you please provide me with more details about the error you're encountering? This will help me better understand the issue and assist you in resolving it."
+  },
+  {
+   "id": "sup-109",
+   "text": "icannot switch to the bloody standard account",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BENQWZ",
+   "referenceResponse": "I appreciate you bringing this matter to my attention. I understand that you're encountering difficulties while trying to switch to the {{Account Type}} account. Rest assured, I'm here to assist you in resolving this issue promptly.\n\nTo better assist you, could you please provide more details about the specific problem you're facing? This will allow me to identify the exact cause and provide you with the most effective solution. It could be an error message, a particular step in the process where you're encountering difficulties, or any other details that you think might be relevant.\n\nOnce I have a better understanding of the issue, I'll be able to guide you through the necessary steps to successfully switch to the {{Account Type}} account. Your satisfaction is of utmost importance to us, and I'm committed to ensuring that you have a smooth and seamless account transition experience."
+  },
+  {
+   "id": "sup-110",
+   "text": "show ur money back policcy",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BKLQZ",
+   "referenceResponse": "I'll take care of it! I understand your request to review our money back policy. Our company strives to ensure customer satisfaction, and we have a transparent refund policy in place to address various scenarios. Here are some key points to keep in mind:\n\n1. **Product/Service Defect:** If you receive a defective product or the service does not meet your expectations, we offer a refund.\n\n2. **Cancellation within Grace Period:** If you change your mind and decide to cancel your purchase within the grace period mentioned in our terms and conditions, you are eligible for a refund.\n\n3. **Unauthorized Charges:** If you notice any unauthorized charges on your account, please inform us immediately. We will investigate the issue and assist you in resolving it, which may include a refund if necessary.\n\n4. **Event Cancellation:** In the unfortunate event of a canceled event, we provide refunds to customers who purchased tickets. If the event is not rescheduled, you will be eligible for a refund.\n\n5. **Duplicate Charges:** If you have been charged twice for the same item or service, please contact our customer support team, and we will promptly rectify the issue and process a refund if applicable.\n\n6. **Non-Delivery of Goods:** If you have not received your ordered product within the specified timeframe or have any concerns about the delivery, please reach out to us. We will investigate the matter and offer appropriate solutions, including a refund if necessary.\n\nPlease note that these ..."
+  },
+  {
+   "id": "sup-111",
+   "text": "i need assistance downloading my invoices from {{Person Name}}",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BLMQ",
+   "referenceResponse": "Indeed! I completely understand your request to download your invoices from {{Salutation}} {{Client Name}}. Let's make sure you have all the information you need to access and download your invoices easily. First, could you please provide me with your account details, such as your customer ID or email address associated with your account? This will help me locate your invoices more accurately and guide you through the download process step by step. Rest assured, I'm here to assist you every step of the way."
+  },
+  {
+   "id": "sup-112",
+   "text": "I am looking for the shipping periods, how can I find them ?",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BCEILMZ",
+   "referenceResponse": "We understand that you're seeking information about the shipping periods. To find the shipping periods for our products, you can visit our website and go to the \"Shipping Information\" page. This page will provide you with all the details you need, including estimated delivery times for different shipping options. If you have any specific questions or need further assistance, please don't hesitate to let us know. We're here to help!"
+  },
+  {
+   "id": "sup-113",
+   "text": "i do not know whst to do to shop a few of ur item",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BELMQZ",
+   "referenceResponse": "We're here for you and expressing your uncertainty about the process of shopping for a few of our items. I'm here to assist you every step of the way and ensure that your shopping experience is seamless and enjoyable. To get started, let's break it down into simple steps:\n\n1. Browse our website or visit our store: You can explore our wide range of products by visiting our website or coming to our physical store. Take your time to find the articles that catch your interest.\n\n2. Add items to your cart: Once you've found the items you wish to purchase, simply click on the \"Add to Cart\" button. This will save your selected items in your shopping cart.\n\n3. Review your cart: After adding the items to your cart, you can review the contents by clicking on the cart icon. Here, you can make any necessary changes, such as adjusting quantities or removing items.\n\n4. Proceed to checkout: When you're satisfied with the items in your cart, click on the \"Checkout\" button. This will guide you through the payment and shipping process.\n\n5. Enter your information: At the checkout, you'll be prompted to provide your personal information, such as your name, shipping address, and payment details. Ensure that this information is accurate and complete to avoid any delays in processing your order.\n\n6. Confirm your order: Before finalizing your purchase, take a moment to review your order summary. Double-check the items, quantities, and shipping information to ensure everything is correct.\n\n7. ..."
+  },
+  {
+   "id": "sup-114",
+   "text": "wanna set a shipping address up help me",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BCLQ",
+   "referenceResponse": "Great to hear that you're looking to set up a shipping address! I'm here to assist you every step of the way. To get started, please follow these instructions:\n\n1. Log in to your account on our website.\n2. Navigate to the \"My Account\" or \"Profile\" section.\n3. Look for the \"Shipping Addresses\" or similar option.\n4. Click on \"Add New Address\" or \"Edit Shipping Addresses\".\n5. Fill in the required details for your shipping address, including the secondary address.\n6. Double-check that all the information is accurate and click on \"Save\" to submit your changes.\n\nIf you encounter any issues or have any further questions during the process, feel free to let me know. I'm here to make sure you have a smooth experience setting up your shipping address!"
+  },
+  {
+   "id": "sup-115",
+   "text": "how to check your accepted payment modalities?",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BIL",
+   "referenceResponse": "I'll make it happen! Allow me to guide you on how to check our accepted payment methods. To access this information, you can visit our website and navigate to the \"Payment Options\" or \"Checkout\" section. There, you will find a comprehensive list of all the payment methods we currently accept. If you need any further assistance or have any questions regarding a specific payment method, feel free to let me know. I'm here to help!"
+  },
+  {
+   "id": "sup-116",
+   "text": "I have troubles updating my delivery address",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BLM",
+   "referenceResponse": "We apologize for the difficulties you are experiencing while trying to update your delivery address. Our customer support team is here to assist you. Please provide us with the correct details, and we will ensure that your address is updated accurately in our system."
+  },
+  {
+   "id": "sup-117",
+   "text": "I'm waiting for an refund of {{Currency Symbol}}{{Refund Amount}} has it been processed",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BCILQZ",
+   "referenceResponse": "Thank you for bringing up your request for a refund of {{Currency Symbol}}{{Refund Amount}}. I completely understand that you're eager to know whether the refund has been processed. Let me quickly check the status of your refund for you. Please bear with me for a moment while I gather the necessary information. I appreciate your patience while I assist you with this."
+  },
+  {
+   "id": "sup-118",
+   "text": "i do not know how i can ese the termination charges",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BELMQZ",
+   "referenceResponse": "No problem! I can help you with that. To check the termination charges, you can either call our customer service team at [customer service number] or log in to your account on our website and navigate to the \"Billing\" or \"Account Summary\" section. There, you should be able to find the details about termination charges. Let me know if you need any further assistance!"
+  },
+  {
+   "id": "sup-119",
+   "text": "I don't know how to demand a restitution of money",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BL",
+   "referenceResponse": "I've realized you're unsure about how to go about demanding restitution for your money. Rest assured, I'm here to provide guidance and support. To start, it's important to gather all the necessary documentation related to your purchase, such as receipts, invoices, or any communication with the company. This evidence will help support your claim for restitution. Next, you can reach out to the company through their customer service channels, such as phone, email, or live chat, and explain your situation calmly and clearly. Make sure to provide all the relevant details and attach any supporting documents. The company should be able to guide you through their specific process for requesting restitution. Remember, persistence and clear communication are key. If you encounter any difficulties or need further assistance, feel free to reach out to me. Together, we can work towards achieving a satisfactory resolution."
+  },
+  {
+   "id": "sup-120",
+   "text": "update order {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BL",
+   "referenceResponse": "Thank you for getting in touch with us regarding your request to update order number {{Order Number}}. We understand that you may need to make changes to your order, and we are here to assist you with that. To provide you with the best possible solution, could you please let us know specifically what updates you would like to make? Once we have this information, we will do our best to accommodate your request and ensure your satisfaction with your order."
+  },
+  {
+   "id": "sup-121",
+   "text": "switch to platinum account",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BK",
+   "referenceResponse": "Indeed! Congratulations on your decision to upgrade to our prestigious {{Account Category}} account. Together, we'll make this transition smooth and seamless:\n\n1. **Login:** Start by logging into our platform using your existing credentials.\n2. **Account Settings:** Once logged in, navigate to your account settings or profile section.\n3. **Upgrade Option:** Look for an option that allows you to switch or upgrade your account type.\n4. **{{Account Category}} Selection:** Choose the '{{Account Category}} Account' option from the available choices.\n5. **Confirmation and Finalization:** Follow the prompts on the screen to confirm and finalize the switch to the {{Account Category}} account.\n\nIf you encounter any challenges during this process or have any additional questions, feel free to reach out. We're here to ensure your upgrade experience is exceptional. Welcome to our exclusive {{Account Category}} community, where extraordinary benefits await you!"
+  },
+  {
+   "id": "sup-122",
+   "text": "can i order from {{Delivery Country}}",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BIQS",
+   "referenceResponse": "I'll make it happen! I understand your excitement in wanting to place an order from {{Delivery Country}}. We are pleased to inform you that we offer international shipping, including delivery to {{Delivery Country}}. You can easily place your order through our website or contact our customer support team for further assistance. We value your interest in our products and look forward to serving you with a seamless shopping experience."
+  },
+  {
+   "id": "sup-123",
+   "text": "there are troubles correcting the shipping address",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BLM",
+   "referenceResponse": "I apologize for the inconvenience you are facing in trying to correct the shipping address. To help you with that, please follow these steps:\n1. Log in to your account on our website.\n2. Go to your account settings or profile section.\n3. Look for the option to update your shipping address.\n4. Enter the correct shipping details and save the changes.\nIf you're still having trouble, please don't hesitate to reach out to our customer support team for further assistance."
+  },
+  {
+   "id": "sup-124",
+   "text": "i cannot rettrieve my damn user pass",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BELNQWZ",
+   "referenceResponse": "Oh no! I understand the frustration and urgency you feel when you cannot retrieve your user password. Rest assured, I'm here to help you overcome this challenge and regain access to your account. Let's work together to resolve this:\n\n1. First, take a deep breath. It's completely normal to forget your password, and we've got your back throughout the entire process.\n2. Please navigate to our \"{{Login Page URL}}\" and look for the option that says \"{{Forgot Password}}\". Click on it.\n3. You'll be prompted to provide the email address associated with your account. Please enter that information to proceed further.\n4. In just a few moments, an email will be sent to you with detailed instructions on how to reset your password. Check your inbox, and if you don't see it, take a look at your spam or junk folder as well.\n5. Follow the instructions in the email carefully to create a new, secure password for your user account.\n\nIf you encounter any difficulties during this process or if you have any additional questions, please feel free to reach out to me at any time. Remember, you're not alone in this journey. Together, we'll get you back into your account securely and swiftly."
+  },
+  {
+   "id": "sup-125",
+   "text": "I have an error correcting the goddamn delivery address",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BLW",
+   "referenceResponse": "I apologize for the inconvenience you are facing while trying to correct your delivery address. To assist you further, could you please provide more information about the error you are encountering? With the details, I'll be able to provide you with the appropriate solution."
+  },
+  {
+   "id": "sup-126",
+   "text": "i cannot sign up i need to notify of signup proiblems",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BCELMNQZ",
+   "referenceResponse": "We understand the frustration you must be feeling regarding the sign-up difficulties you're encountering. Your earnestness in notifying us about these problems is greatly appreciated. This proactive approach aids us in resolving any hurdles you may face during the registration process and ensures a smoother experience for you and other users. To assist you effectively, could you kindly provide more details about the issues you're facing? This will allow us to better identify the root cause and offer you the most suitable solution. Your valuable insights will not only help us improve our services but also contribute to the overall enhancement of our registration process. We are committed to working hand in hand with you to resolve this matter promptly."
+  },
+  {
+   "id": "sup-127",
+   "text": "could uhelp me check the cancellation penalty",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BILPQ",
+   "referenceResponse": "Of course! I'm here to assist you in checking the cancellation penalty. Please provide me with your account details, and I'll gather the necessary information for you."
+  },
+  {
+   "id": "sup-128",
+   "text": "I don't know what to do to download the bill #00108",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BL",
+   "referenceResponse": "I hear you loud and clear your confusion about how to download the bill with the number #{{Invoice Number}}. Don't worry, I'm here to help! To download your invoice, you can follow these simple steps: 1. Log in to your account on our website. 2. Navigate to the \"Billing\" or \"Invoices\" section. 3. Locate the bill with the number #{{Invoice Number}}. 4. Click on the download button or link next to the invoice. If you encounter any difficulties or if you have any further questions, please let me know, and I'll be more than happy to guide you through the process."
+  },
+  {
+   "id": "sup-129",
+   "text": "need to write a comment about ur company could huelp me",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BCILPQZ",
+   "referenceResponse": "Thank you for your interest in providing feedback about our company. We greatly value customer comments as they help us improve our services and better understand our customers' needs. To write a comment, you can visit our website and navigate to the \"Contact Us\" page, where you will find a form to submit your comment. Alternatively, you can reach out to our customer support team, and they will be more than happy to assist you in leaving a comment. We appreciate your efforts in helping us enhance our services!"
+  },
+  {
+   "id": "sup-130",
+   "text": "where could I submit my shipping address?",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BILP",
+   "referenceResponse": "I've been informed that you're looking for guidance on where to submit your shipping address. Allow me to provide the information you need.\n\nTo submit your shipping address, please follow these steps:\n\n1. Log in to your account.\n2. Navigate to the \"My Account\" or \"Profile\" section.\n3. Look for the \"Shipping Addresses\" or similar section.\n4. Within this section, you should find an option to \"Add a New Address\" or \"Edit Shipping Addresses.\"\n5. Click on that option to proceed.\n6. A form will appear where you can input your shipping address details.\n7. Fill in all the required fields, such as street address, city, state, and postal code.\n8. Double-check the accuracy of the information you've entered.\n9. Once you're confident that everything is correct, click on the \"Submit\" or \"Save\" button to finalize the submission of your shipping address.\n\nIf you encounter any difficulties or if the process looks different for you, please provide me with more details about the issue you're facing. This will help me provide more targeted assistance."
+  },
+  {
+   "id": "sup-131",
+   "text": "I have to order some of your item, can I get some help?",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BCILM",
+   "referenceResponse": "Thank you for reaching out, and I appreciate your interest in our items! I'm more than happy to provide you with the assistance you need to place your order. Please let me know which specific item(s) you would like to order, and I'll guide you through the process step by step, ensuring a smooth and satisfying experience. Together, we'll make sure you acquire the item(s) you desire with confidence and ease!"
+  },
+  {
+   "id": "sup-132",
+   "text": "I can't pay, assistance reporting troubles with payment",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BCLM",
+   "referenceResponse": "We're sorry to hear that you're having trouble with your payment. We understand the importance of addressing this issue promptly and efficiently. In order to assist you further, could you please provide us with more details about the specific troubles you're experiencing? This will help us in identifying the root cause and finding a suitable solution. Thank you for reaching out to us and giving us the opportunity to assist you."
+  },
+  {
+   "id": "sup-133",
+   "text": "I'm not happy with ur work how do i make a claim",
+   "intent": "complaint",
+   "category": "FEEDBACK",
+   "flags": "BCEILQ",
+   "referenceResponse": "I'm aware that you're feeling dissatisfied with our work, and I apologize for any inconvenience caused. Your feedback is crucial to us, and I want to ensure that your concern is addressed promptly and effectively. To make a claim, I recommend reaching out to our customer support team. They are available {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. They will guide you through the process and provide the necessary assistance. We appreciate your patience and understanding and look forward to resolving this matter for you."
+  },
+  {
+   "id": "sup-134",
+   "text": "could I check if there are any updates on my goddamn rebate?",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BILMPW",
+   "referenceResponse": "Absolutely, I completely understand your eagerness to check for updates on your rebate. It's important for us to keep you informed every step of the way. Let me quickly access the system and provide you with the most up-to-date information about your refund. Please bear with me for a moment while I retrieve the relevant details. Your patience is greatly appreciated!"
+  },
+  {
+   "id": "sup-135",
+   "text": "I do not know how to recover the PIN code of my user account",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BEL",
+   "referenceResponse": "Oh, I understand that you're unsure about the process of recovering the PIN code for your user account. Don't worry, I'm here to guide you through it.\n\nTo recover your PIN code, please follow these steps:\n\n1. Visit the login page of our platform by navigating to \"{{Login Page URL}}\".\n2. Look for the option that says \"Forgot PIN code\" and click on it.\n3. You may be asked to verify your identity through a verification process, such as providing your email address or answering security questions.\n4. Once your identity is verified, a confirmation email will be sent to the email address associated with your user account. Keep an eye on your inbox, and don't forget to check your spam or junk folder in case the email gets redirected there.\n5. In the email, you will find detailed instructions on how to reset your PIN code. Follow those instructions carefully to complete the process.\n\nIf you encounter any difficulties or have any further questions, feel free to reach out to me. I'm here to assist you every step of the way."
+  },
+  {
+   "id": "sup-136",
+   "text": "i have top inform of goddamn sign-up problems could uhelp me",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BCILMPQWZ",
+   "referenceResponse": "Thank you for your message to us regarding the sign-up problems you're experiencing. We apologize for any frustration or inconvenience caused by this issue. Our team is here to assist you in resolving this matter promptly. To better understand the problem, could you please provide us with more details about the specific sign-up problems you encountered? This information will enable us to investigate the issue further and provide you with the appropriate assistance to get you started with your sign-up process. We appreciate your patience and cooperation as we work together to ensure a smooth registration experience for you."
+  },
+  {
+   "id": "sup-137",
+   "text": "I cannot register, inform of a signup issue",
+   "intent": "registration_problems",
+   "category": "ACCOUNT",
+   "flags": "BCELN",
+   "referenceResponse": "Thank you for bringing this to our attention. I apologize for the inconvenience you're facing with the registration process. We understand the importance of a seamless signup experience and we're here to assist you in resolving any issues you may encounter. Could you please provide more details about the specific problem you're encountering so that we can assist you accordingly? Your feedback is invaluable in improving our services and ensuring a smooth registration process for all users."
+  },
+  {
+   "id": "sup-138",
+   "text": "can uhelp me to see how long reimbursements usually take",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BILQ",
+   "referenceResponse": "Unquestionably! I completely understand your curiosity about the timeframe for reimbursements. Refunds generally take a certain amount of time to process depending on various factors. While I can provide you with a general overview, it's important to note that specific timelines may vary depending on the payment method you used and the policies of the vendor or service provider.\n\nIn most cases, refunds are processed within a few business days after the return or cancellation request is approved. However, it's essential to consider additional factors that might affect the overall processing time. These factors include the complexity of the refund request, any investigations required, and the financial institutions involved.\n\nTo get a more accurate estimate of the reimbursement timeframe, I recommend reaching out directly to the vendor or service provider and providing them with the necessary details, such as the {{Order Number}} or any other relevant information related to your specific refund request. They will be able to provide you with a more precise timeline based on their internal processes and policies.\n\nThank you for your understanding and patience. If you have any further questions or concerns, feel free to let me know, and I'll be more than happy to assist you throughout this process."
+  },
+  {
+   "id": "sup-139",
+   "text": "need assistance to switch to the {{Account Type}} account",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BQ",
+   "referenceResponse": "Thank you for trusting to us with your request to switch to the {{Account Type}} account. I'm here to assist you with this transition:\n\n1. **Access Your Account:** Start by logging into our platform using your credentials.\n2. **Account Settings:** Once you're logged in, navigate to your account settings.\n3. **Upgrade/Downgrade Option:** Look for an option labeled \"Switch Account Type\" or \"Manage Subscription\".\n4. **Select Free Account:** Within the account settings, choose the \"Free Account\" option from the available account types.\n5. **Confirm Changes:** Follow the prompts to confirm your selection and finalize the switch.\n\nIf you encounter any difficulties or have any further questions, please don't hesitate to ask. I'm here to ensure a smooth and seamless experience as you transition to the {{Account Type}} account."
+  },
+  {
+   "id": "sup-140",
+   "text": "modify info on {{Account Category}} account",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BKLQ",
+   "referenceResponse": "I am absolutely thrilled to embark on this remarkable journey of modifying the details of your esteemed {{Account Category}} account!it is my utmost pleasure to provide you with expert guidance and unwavering support to ensure that your account information is precisely tailored to meet your prestigious {{Account Category}} status and align with your evolving needs and preferences. Rest assured, together we will navigate through this process seamlessly, ensuring your complete satisfaction every step of the way. So, please feel free to share the specific details you wish to modify, and I will be here to assist you with the utmost dedication and care."
+  },
+  {
+   "id": "sup-141",
+   "text": "I am trying to locate order {{Order Number}}",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BL",
+   "referenceResponse": "Thank you for reaching out! I'm here to assist you in locating the order with the order number {{Order Number}}. To check the status and details of your order, please visit the '{{Online Order Interaction}}' section on our website. It will provide you with all the information you need, including the estimated time of arrival (ETA) and any updates regarding the shipping progress. If you have any other questions or need further assistance, please don't hesitate to let me know."
+  },
+  {
+   "id": "sup-142",
+   "text": "buy artilce",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BKLZ",
+   "referenceResponse": "Thank you for expressing your interest in purchasing an article from us! We're excited to assist you in finding the perfect item that meets your needs. Could you please provide us with more details about the article you are looking to buy? This will help us guide you through the process and ensure a smooth and satisfactory shopping experience."
+  },
+  {
+   "id": "sup-143",
+   "text": "I want to see under what circumstances can I request refunds",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BL",
+   "referenceResponse": "I'll make it happen! I completely understand your need to know the circumstances under which you can request refunds. Allow me to provide you with a comprehensive breakdown:\n\n1. **Product/Service Defect:** If the product or service you received is defective, damaged, or doesn't match the description, you can request a refund.\n2. **Cancellation within Grace Period:** Should you change your mind and decide to cancel your purchase within the specified grace period, you are generally eligible for a refund.\n3. **Unauthorized Charges:** If you notice any unauthorized charges on your account, please inform us immediately. We will investigate the matter and assist you in obtaining a refund if necessary.\n4. **Event Cancellation:** In the unfortunate event that a scheduled event is canceled and not rescheduled, you may be eligible for a refund for the purchased tickets.\n5. **Late or Non-Delivery of Goods:** If your product doesn't arrive within the expected delivery timeframe or is not delivered at all, you can request a refund.\n6. **Duplicate Charges:** If you encounter duplicate charges for the same item or service, please notify us, and we will promptly rectify the situation and issue a refund.\n7. **Change in Terms/Price:** In some cases, if there is a significant change in the terms or pricing of a product or service after your purchase, you may be entitled to a refund.\n\nPlease note that each refund policy may have its specific terms and conditions. It is always recommended to ..."
+  },
+  {
+   "id": "sup-144",
+   "text": "can you help me see the current status of order {{Order Number}}?",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BIL",
+   "referenceResponse": "Thank you for reaching out! I'm here to assist you in checking the current status of your order with the order number {{Order Number}}. To provide you with accurate information, may I kindly ask for a moment to retrieve the details?"
+  },
+  {
+   "id": "sup-145",
+   "text": "I do not know what to do to check the termination penalties",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BELM",
+   "referenceResponse": "No worries! I can guide you on how to check the termination penalties for your account. To do so, you will need to log in to your account on our website and navigate to the \"Billing\" or \"Account Settings\" section. There, you should find information about the termination penalties and any associated fees. If you are having trouble finding it, feel free to reach out to our customer support team, and they will be more than happy to assist you further."
+  },
+  {
+   "id": "sup-146",
+   "text": "i cannot see if there are any news on my rebate",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BELMNQ",
+   "referenceResponse": "I understand your concern about not being able to see any news or updates regarding your rebate. It's important for us to keep you informed about the progress of your rebate. Allow me to quickly check the status for you. In the meantime, I would like to address your current experience. Can you please provide me with more details about the specific issue you are facing? This will help us better understand and resolve the problem effectively. Thank you for your patience and cooperation as we work towards a resolution."
+  },
+  {
+   "id": "sup-147",
+   "text": "want help to get the invokces from {{Person Name}}",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BMQZ",
+   "referenceResponse": "I'll do my best! I fully comprehend the importance of acquiring the invoices for {{Person Name}}. Allow me to assist you in this endeavor and swiftly retrieve the desired invoices. Please bear with me as I navigate through our system to gather the requested information. Should you have any other questions or concerns, feel free to let me know. I'm here to provide comprehensive support and ensure your satisfaction."
+  },
+  {
+   "id": "sup-148",
+   "text": "wanna check what shipping methods uoffer can uhelp me",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BCILMQ",
+   "referenceResponse": "I'll take care of it! I would be delighted to assist you in exploring the different shipping methods we offer. Here are the shipping options available:\n\n1. Standard Shipping: This option typically takes {{Date Range}} business days for delivery. It's perfect for non-urgent items.\n2. Expedited Shipping: If you need your items faster, you can choose expedited shipping, which usually arrives within {{Date Range}} business days.\n3. Overnight Shipping: For urgent needs, we offer overnight shipping. Your items will be delivered the next business day.\n4. In-Store Pickup: If you prefer a more convenient option, you can choose in-store pickup. Simply select this option during checkout and collect your items from our {{Store Location}}.\n\nThese options are designed to cater to your preferences and convenience. If you have any other questions or if there's anything else I can assist you with, please feel free to let me know."
+  },
+  {
+   "id": "sup-149",
+   "text": "cancel purchase370795561790",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BKLZ",
+   "referenceResponse": "I'm on your side your need to cancel your purchase with the order number {{Order Number}}. We don't want you to worry, and we'll be here to assist you every step of the way. Here's what you need to do:\n\n1. Log into Your Account: Start by signing in to your {{Online Company Portal Info}}.\n2. Access Your Order History: Once logged in, navigate to the '{{Online Order Interaction}}' or '{{Online Order Interaction}}' section.\n3. Locate the Relevant Purchase: Look for the purchase associated with the order number {{Order Number}} and click on it to view the details.\n4. Initiate the Cancellation: You should see an option labeled '{{Online Order Interaction}}' next to your purchase. Please select this to begin the cancellation process.\n5. Follow Any Further Instructions: Depending on our system requirements, you may be asked to provide additional information or feedback. Please follow the instructions accordingly.\n\nIf you encounter any difficulties or have any questions, please don't hesitate to reach out to our dedicated support team. You can contact us during {{Customer Support Hours}} at {{Customer Support Phone Number}} or engage with our Live Chat feature on our {{Website URL}}. We value your satisfaction and are committed to ensuring a seamless experience for you."
+  },
+  {
+   "id": "sup-150",
+   "text": "I want assistance to sign up to the company newsletter",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BL",
+   "referenceResponse": "That's fantastic to hear that you're interested in signing up for our company newsletter! It's a wonderful way to stay updated with the latest news, promotions, and exclusive content. To proceed with the subscription, could you please provide me with your email address? I will ensure that you receive the newsletter promptly. Rest assured, we value your privacy and treat your personal information with the utmost care. By subscribing, you'll gain access to valuable insights and exciting updates. Is there anything specific you're hoping to receive from our newsletter, such as industry trends, tips, or special offers? Your preferences matter to us as we strive to create a personalized experience for our subscribers."
+  },
+  {
+   "id": "sup-151",
+   "text": "need to leave feedback for a product",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BLQ",
+   "referenceResponse": "Thank you for choosing to share your feedback about our product! Your input is highly valuable to us as it helps us understand how we can better meet your expectations and enhance our offerings. To leave feedback for a specific product, you can visit our website and navigate to the product page. There, you will find an option to leave a review or provide feedback. We greatly appreciate your time and effort in helping us improve. Should you need any further assistance or have any questions, feel free to let me know."
+  },
+  {
+   "id": "sup-152",
+   "text": "I want assistance to enter a new delivery address",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BL",
+   "referenceResponse": "Unquestionably! I'm here to guide you through the process of entering a new delivery address. Here are the steps you can follow:\n\n1. Login to your account and navigate to the \"Shipping Address\" section.\n2. Look for the option to \"Add a New Address\" or \"Create New Delivery Address\".\n3. Click on the option and a form will appear for you to input the details of the new delivery address.\n4. Fill in the required fields, such as the street address, city, state, and postal code.\n5. Double-check the information you've entered to ensure its accuracy.\n6. Once you've reviewed the details, click on the \"Save\" button to save the new delivery address.\n\nIf you encounter any issues or need further assistance, please don't hesitate to let me know. I'll be more than happy to help you throughout the process."
+  },
+  {
+   "id": "sup-153",
+   "text": "I want help seeing your available payment options",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BL",
+   "referenceResponse": "Thank you for trusting to us for assistance in viewing our available payment options. We understand the significance of having a diverse range of payment methods to cater to individual preferences. Here's a summary of our accepted payment options:\n\n- **Credit/Debit Card:** We accept major card brands like Visa, Mastercard, and American Express. It's a convenient and widely-used payment method.\n- **PayPal:** A globally recognized and secure online payment platform that offers flexibility and ease of use.\n- **Bank Transfer:** This method allows you to make direct payments from your bank account, providing a reliable and hassle-free option.\n- **Digital Wallets:** We also accept popular digital wallets like Apple Pay and Google Pay, which streamline and expedite the checkout process.\n\nTo explore each option in detail, you can visit our website's payment methods page or contact our customer support team directly. We're here to assist you and ensure a seamless payment experience."
+  },
+  {
+   "id": "sup-154",
+   "text": "have a problem with the deletion of my {{Account Category}} account",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BLQ",
+   "referenceResponse": "I'm sorry to hear that you're experiencing difficulties with deleting your {{Account Category}} account. I understand that this can be frustrating, and I'm here to help. To assist you better, could you please provide some more details about the specific problem you are encountering? This will allow us to identify the issue accurately and provide you with the appropriate solution. Your satisfaction is our top priority, and we are committed to resolving this matter for you as quickly as possible."
+  },
+  {
+   "id": "sup-155",
+   "text": "ya are not helpful could i speak with a fucking human agent",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BCEILPQW",
+   "referenceResponse": "Thank you for reaching out! I'm sorry to hear that you're not finding the assistance helpful. I understand that you're frustrated and would like to speak with a human agent. Please allow me a moment to connect you with one of our dedicated representatives who will be able to provide you with the support you need. Your satisfaction is our top priority, and we're here to assist you every step of the way. Thank you for your patience."
+  },
+  {
+   "id": "sup-156",
+   "text": "I'm trying to find information about creating users",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BEMQ",
+   "referenceResponse": "That's great to hear that you're interested in learning more about creating users! Whether it's for your website, software, or any other platform, I'm here to assist you. To get started, could you please provide me with some additional details? Are you looking to create individual user accounts or a system for managing multiple users? This information will help me tailor my response to your specific needs and guide you through the process."
+  },
+  {
+   "id": "sup-157",
+   "text": "i no lomger need my damn gold account can uhelp me delete it",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BCEILQWZ",
+   "referenceResponse": "We appreciate your inquiry to us regarding the cancellation of your {{Account Type}} account. I understand that you no longer need it and I'm here to assist you with the account deletion process. We value your experience and want to ensure that this transition is as seamless as possible. Could you please provide me with the necessary account details so that I can proceed with the deletion? Rest assured that we will take care of your request with utmost priority and ensure your satisfaction throughout this process."
+  },
+  {
+   "id": "sup-158",
+   "text": "assistance canceling the corporate newsletter subscription",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BL",
+   "referenceResponse": "I'm conscious of the reality that you're seeking assistance in canceling your corporate newsletter subscription. I apologize for any inconvenience caused by the process. To resolve this issue, could you please provide me with the email address you used to subscribe to the newsletter? This information will help me locate your subscription and ensure it is canceled successfully. Rest assured, we value your privacy and will handle your request promptly and diligently."
+  },
+  {
+   "id": "sup-159",
+   "text": "I want assistance talking with a human agent",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BL",
+   "referenceResponse": "We're all ears! I'm tuned into the idea that you need assistance in talking with a human agent. Rest assured, I am here to help guide you through the process. To quickly connect you with a representative, please provide me with some additional information about your query or concern. This will enable me to provide you with the best possible support and ensure that you are promptly connected with someone who can assist you further. Thank you for your cooperation, and I appreciate your patience as we work together to resolve your issue."
+  },
+  {
+   "id": "sup-160",
+   "text": "i want help leaving a comment about ur company",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BLQ",
+   "referenceResponse": "Indeed! I would be delighted to assist you in crafting a thoughtful comment about our company. Your feedback is an essential part of our growth and improvement. May I ask if there is a specific aspect of our company or a particular experience you would like to highlight in your comment? This will help me provide you with more tailored assistance."
+  },
+  {
+   "id": "sup-161",
+   "text": "getbills from {{Person Name}}",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BKLMZ",
+   "referenceResponse": "I understand your request to retrieve the bills from {{Salutation}} {{Client Last Name}}. Allow me a moment to access the system and locate the bills for you. While I'm doing that, is there anything else I can assist you with? Remember, I'm here to help!"
+  },
+  {
+   "id": "sup-162",
+   "text": "i need help changing several articles of purchase {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BLMQ",
+   "referenceResponse": "I've picked up that you need assistance with changing several articles in your purchase with the number {{Order Number}}. Thank you for reaching out to us. To ensure that we can provide you with the best possible support, could you please specify the articles you would like to change? This will allow us to assist you promptly and make sure your purchase meets your expectations."
+  },
+  {
+   "id": "sup-163",
+   "text": "how could I check the early termination fees?",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BILMP",
+   "referenceResponse": "To check the early termination fees, you can either refer to the contract you signed when you initiated your service or contact our customer service department. They will assist you in providing the necessary information about the fees applicable for terminating your service early."
+  },
+  {
+   "id": "sup-164",
+   "text": "i need assistance cancelling purchase {{Order Number}}",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BLQ",
+   "referenceResponse": "I've deduced from your message that you're seeking assistance with canceling your purchase with the purchase number {{Order Number}}. We apologize for any inconvenience this may have caused, and we are here to help you through the process. To cancel your purchase, please follow these steps:\n\n1. Sign in to your account on our {{Online Company Portal Info}}.\n2. Navigate to your \"{{Online Order Interaction}}\" or \"{{Online Order Interaction}}\" section.\n3. Locate the purchase with the order number {{Order Number}} and click on it.\n4. Look for the option \"{{Online Order Interaction}}\" associated with the purchase and click on it.\n5. Follow any additional prompts or instructions provided by the system to complete the cancellation process.\n\nIf you encounter any difficulties or have further questions, do not hesitate to reach out to our dedicated support team. You can contact them during {{Customer Support Hours}} at {{Customer Support Phone Number}}, or use the Live Chat feature on our {{Website URL}}. We are committed to ensuring your satisfaction and are ready to assist you every step of the way."
+  },
+  {
+   "id": "sup-165",
+   "text": "I want assistance to add a product to order {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BL",
+   "referenceResponse": "We understand that you would like to add a product to order number {{Order Number}}. We are here to help you with that. To proceed, could you please provide us with the details of the product you would like to add? This will enable us to ensure that the product is available and can be added to your order seamlessly. Thank you for your cooperation in this matter."
+  },
+  {
+   "id": "sup-166",
+   "text": "I do not know what I have to do to locate invoice #37777",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BEL",
+   "referenceResponse": "I've noticed that you're uncertain about the steps to take in order to find the details of invoice #{{Invoice Number}}. No worries, I'm here to guide you through the process. To locate your invoice, you can try accessing your account portal and navigating to the \"Billing\" or \"Invoices\" section. If you are having trouble locating it, you can reach out to our customer support team, and they will be happy to assist you further. Remember, we are committed to ensuring your satisfaction, and we will do everything we can to provide you with the help you need."
+  },
+  {
+   "id": "sup-167",
+   "text": "i dont understand ucould i contact a bloody live aent",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BCILPQWZ",
+   "referenceResponse": "Thank you for reaching out! I'm sorry to hear that you're having difficulty understanding. Rest assured, I'm here to help. Let me connect you with a live agent who will be able to assist you in a more personalized way. Just a moment, please. We appreciate your patience!"
+  },
+  {
+   "id": "sup-168",
+   "text": "assistance buying several of ur item",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BMQ",
+   "referenceResponse": "Thank you for considering purchasing several of our items! I'm here to assist you every step of the way in selecting and buying the products that you need. Could you please provide me with more details about the specific items you are interested in? This will enable me to offer you personalized recommendations and ensure a smooth purchasing process. Let's work together to make sure you find the perfect items that meet your requirements and preferences."
+  },
+  {
+   "id": "sup-169",
+   "text": "i need assistance to check the cancellation penalty",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BLQ",
+   "referenceResponse": "Sure! I can assist you with checking the cancellation penalty. Please provide me with your account details so that I can look into it for you."
+  },
+  {
+   "id": "sup-170",
+   "text": "I have bought some items, help canceling purchase {{Order Number}}",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BCELMVZ",
+   "referenceResponse": "I get that you have made some purchases and now require assistance with canceling your purchase associated with the order number {{Order Number}}. I apologize for any inconvenience caused and I will do my best to help you.\n\nTo proceed with canceling your purchase, please follow these steps:\n\n1. Log in to your {{Online Company Portal Info}} using your credentials.\n2. Navigate to the \"{{Online Order Interaction}}\" or \"{{Online Order Interaction}}\" section of your account.\n3. Look for the specific order number {{Order Number}} and click on it to view the order details.\n4. Within the order details page, you should find an option labeled \"{{Online Order Interaction}}\" or something similar. Click on that.\n5. Follow any additional prompts or questions to complete the cancellation process.\n\nIf you encounter any difficulties or have further questions along the way, our dedicated support team is available to assist you. Reach out to them during {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat feature on our website at {{Website URL}}.\n\nWe appreciate your understanding and cooperation. Your satisfaction is our top priority, and we aim to ensure a seamless cancellation experience for you."
+  },
+  {
+   "id": "sup-171",
+   "text": "I cannot remember my account PIN, I would like to recover it",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BCELP",
+   "referenceResponse": "I'll do my best! I completely understand the frustration of not being able to remember your account PIN. Let's work together to recover it:\n\n1. Visit the \"{{Account Recovery Page URL}}\" on our platform.\n2. Look for the option to recover your account PIN and click on it.\n3. You may be asked to provide some information to verify your identity, such as your registered email address or phone number.\n4. Once your identity is verified, you will be guided through the steps to reset your account PIN.\n5. Follow the instructions carefully and choose a new PIN that is both secure and easy for you to remember.\n\nRemember, if you encounter any difficulties during the process, don't hesitate to reach out to our support team. We're here to assist you every step of the way!"
+  },
+  {
+   "id": "sup-172",
+   "text": "ETA of oorder {{Order Number}}",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BKLQZ",
+   "referenceResponse": "We're here to help! I take note that you would like to know the estimated time of arrival (ETA) for your order with the order number {{Order Number}}. Please allow me a moment to check the status of your order and provide you with the accurate information."
+  },
+  {
+   "id": "sup-173",
+   "text": "download ibll #37777",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BKLZ",
+   "referenceResponse": "I understand your request to download bill {{Invoice Number}}. Let me assist you with that. Please give me a moment to retrieve the bill and generate a download link for you. Once it's ready, I'll provide you with the link so you can easily access and download your bill. Is there anything else I can help you with in the meantime?"
+  },
+  {
+   "id": "sup-174",
+   "text": "how could i find infrmation about pro account removals",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BILMPQZ",
+   "referenceResponse": "Thank you for trusting to us for information about removing a {{Account Type}} account. We understand that you may have questions or concerns regarding this process. To find detailed information on how to remove your {{Account Type}} account, I recommend visiting our website's support page. There you will find a step-by-step guide and all the necessary instructions to assist you in the account removal process. If you require any further assistance or have specific questions, please don't hesitate to reach out to our customer support team. We are here to help you navigate through this process and ensure a smooth account removal experience."
+  },
+  {
+   "id": "sup-175",
+   "text": "can I receive your newesletter?",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BILZ",
+   "referenceResponse": "Certainly! We would love to have you as a subscriber to our newsletter. It's a great way to stay updated on the latest news, product launches, promotions, and exclusive offers. To ensure you receive our newsletter straight to your inbox, please provide me with your email address so I can add you to our mailing list. I assure you that your privacy is of utmost importance to us and we will handle your information with the highest level of security. Thank you for expressing interest in our newsletter!"
+  },
+  {
+   "id": "sup-176",
+   "text": "delivery period",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BK",
+   "referenceResponse": "We understand that you're eager to know the estimated delivery period for your package. To provide you with accurate information, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With this information, we'll be able to check the status of your package and give you an estimated delivery timeframe. We appreciate your cooperation in helping us assist you better."
+  },
+  {
+   "id": "sup-177",
+   "text": "i need assistance restoring the pass of my profile",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BLQ",
+   "referenceResponse": "I'll make it happen! I'm here to lend a hand and guide you in restoring the password for your profile. It's completely understandable that you may encounter difficulties along the way, but fret not! Our team is well-equipped to handle any issues that may arise during this process. Just follow my lead, and we'll have your profile password restored in no time."
+  },
+  {
+   "id": "sup-178",
+   "text": "change data on pro account",
+   "intent": "edit_account",
+   "category": "ACCOUNT",
+   "flags": "BKL",
+   "referenceResponse": "How phenomenal it is to witness your determination to change the data on your {{Account Type}} account! Your commitment to personalization and optimizing your account to meet your evolving needs is truly inspiring. We are here to support you every step of the way. Could you please let us know specifically what data you would like to update or modify? We'll make sure to assist you accordingly and ensure your {{Account Type}} account is tailored exactly to your preferences."
+  },
+  {
+   "id": "sup-179",
+   "text": "I am waiting for a refund of {{Refund Amount}} dollars",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "B",
+   "referenceResponse": "I hear you loud and clear your anticipation for a refund of {{Currency Symbol}}{{Refund Amount}}. Your patience is greatly appreciated. Let me gather the necessary information to provide you with an update on the current status of your refund. I'll do my best to assist you promptly. Thank you for reaching out to us."
+  },
+  {
+   "id": "sup-180",
+   "text": "I have to see what hours I can call customer service",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BL",
+   "referenceResponse": "I'm on it! I'm here to assist you with that. Our dedicated customer service team is available to help you during our customer support hours. To provide you with accurate information, may I ask which time zone you are located in? This way, I can give you the precise hours when you can reach us."
+  },
+  {
+   "id": "sup-181",
+   "text": "how do i know if there are any updates on my rebate",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BILMQ",
+   "referenceResponse": "To check for any updates on your rebate, you can visit our website and log into your account. Once logged in, navigate to the \"My Rebates\" section. Here, you should be able to find the status of your rebate, including any updates or changes. If you prefer, you can also reach out to our customer support team through our live chat or email with your rebate details, and they will be happy to assist you with checking for any updates. We understand the importance of staying informed about the progress of your rebate, and we are here to provide you with the necessary information."
+  },
+  {
+   "id": "sup-182",
+   "text": "I cannot see your bloody reimbursement policy",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BELW",
+   "referenceResponse": "I apologize if you're having difficulty accessing our reimbursement policy. Our goal is to provide utmost transparency and assistance, so let me guide you through it. To view our reimbursement policy, please visit our website at {{Website URL}}. On the homepage, look for the \"Refund Policy\" section, usually located in the footer. Clicking on that link will redirect you to a page with detailed information about our reimbursement process, eligibility criteria, and any specific conditions. If you have any further questions or need assistance navigating the website, please don't hesitate to let me know. I'm here to help you every step of the way."
+  },
+  {
+   "id": "sup-183",
+   "text": "password recovery",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BK",
+   "referenceResponse": "I've understood that you're seeking assistance with password recovery. Don't worry, I'm here to help you. Follow these steps to recover your password:\n\n1. Visit our \"{{Login Page URL}}\" to access the password recovery option.\n2. Look for the \"{{Forgot Password}}\" link and click on it.\n3. Enter your registered email address associated with your profile when prompted.\n4. Keep an eye on your email inbox for a message containing detailed instructions on how to reset your password. Remember to check your spam or junk folders if you don't see it in your main inbox.\n5. Follow the instructions provided in the email to create a new, secure password.\n\nIf you encounter any difficulties during the process or if you need further assistance, feel free to reach out. We're here to support you every step of the way!\""
+  },
+  {
+   "id": "sup-184",
+   "text": "changkng to premium account",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BKLZ",
+   "referenceResponse": "I truly appreciate your decision to upgrade to the {{Account Category}} account! Let's make this transition smooth and hassle-free for you:\n\n1. Access Your Account: Begin by logging into our platform.\n2. Profile Management: Once logged in, navigate to your '{{Settings}}' or '{{Profile}}' section.\n3. Upgrade Option: Look for an option that says '{{Upgrade Account}}' or '{{Account Change}}'.\n4. Select {{Account Category}} Account: Choose the '{{Account Type}}' from the available options.\n5. Finalize the Switch: Follow the on-screen prompts to complete the switching process.\n\nIf you encounter any difficulties or if you have further questions, feel free to reach out. We want to ensure a delightful journey as you unlock the exclusive benefits of the {{Account Category}} account!\""
+  },
+  {
+   "id": "sup-185",
+   "text": "check options for delivery",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BK",
+   "referenceResponse": "I'm happy to help! I'm delighted to provide you with an overview of our delivery options. Here are some choices to consider:\n\n1. Standard Shipping: This option typically takes {{Date Range}} business days and is perfect for non-urgent items.\n2. Expedited Shipping: If you're looking for faster delivery, our expedited shipping option guarantees that your items will arrive within {{Date Range}} business days.\n3. Overnight Shipping: For urgent needs, our overnight shipping ensures next business day delivery.\n4. In-Store Pickup: If you prefer a more personalized experience, you can choose the in-store pickup option at one of our {{Store Location}}.\n\nThese options are designed to cater to your specific needs and ensure a seamless delivery experience. If you have any specific questions or require further assistance, feel free to let me know. Happy shopping!"
+  },
+  {
+   "id": "sup-186",
+   "text": "can I open a standard account?",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BIL",
+   "referenceResponse": "I'll do my best! I'm thrilled that you're interested in opening a standard account with us. It's a great choice to access our wide range of features and benefits. To get started, I'll need some essential information from you. Could you please provide your full name, email address, and a preferred username? Don't worry, your privacy and security are our top priorities, and your information will be protected. Once I have these details, I'll guide you through the account creation process step by step. If you have any questions along the way, feel free to ask. Let's make this process smooth and enjoyable for you!"
+  },
+  {
+   "id": "sup-187",
+   "text": "the shipping address is njot valid what can i do",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BCEILQZ",
+   "referenceResponse": "I've realized that you're facing an issue with a shipping address that is not valid. I apologize for the inconvenience caused. To resolve this, I recommend the following steps:\n\n1. Double-check the information you entered for the shipping address. Ensure that the address is accurate and complete, including the street name, building number, city, state, and postal code.\n\n2. Check if there are any formatting errors, such as missing spaces, incorrect abbreviations, or special characters. Make sure the address format matches the requirements of the shipping service provider.\n\n3. If you are still unable to proceed, try clearing your browser cache and cookies, and then attempt to enter the shipping address again.\n\n4. If the issue persists, reach out to our customer support team. They will be able to assist you further and provide real-time help in resolving the problem.\n\nI apologize for any inconvenience caused, and I appreciate your patience while we work to resolve this matter."
+  },
+  {
+   "id": "sup-188",
+   "text": "assistance ordering a few ofur article",
+   "intent": "place_order",
+   "category": "ORDER",
+   "flags": "BLMQZ",
+   "referenceResponse": "Thank you for your interest in ordering a few of our articles! We're here to provide you with all the assistance you need to make your purchase. Could you please provide me with more details about the articles you wish to order? This information will help us ensure a smooth ordering process for you."
+  },
+  {
+   "id": "sup-189",
+   "text": "I'd like to see order {{Order Number}} current status will  uhelp me",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BCILPQZ",
+   "referenceResponse": "Always good to connect! I'm attuned to the fact that you would like to check the current status of your order with the order number {{Order Number}}. To assist you with this, I recommend visiting our website's '{{Order Status}}' section. There, you will find all the details you need about the current status of your order. If you have any other questions or need further assistance, please feel free to let me know. I'm here to help you every step of the way!"
+  },
+  {
+   "id": "sup-190",
+   "text": "I would like to ask for compensations",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BLMP",
+   "referenceResponse": "I see that you would like to ask for compensations. I understand that situations where you feel the need to request compensation can be frustrating. Rest assured, I'm here to assist you and guide you through the process. Can you please provide me with more details about the specific incident or issue that occurred? It will help me determine the most appropriate course of action and ensure that the necessary steps are taken to address your concerns. Remember, your satisfaction is our priority, and I'm committed to finding a resolution that meets your needs."
+  },
+  {
+   "id": "sup-191",
+   "text": "i cannot find my invoices from {{Person Name}}",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BELMNQ",
+   "referenceResponse": "I'm not mistaken your concern about not being able to locate your invoices from {{Salutation}} {{Client Last Name}}. Let's work together to find a solution. Could you please provide me with more details such as the {{Date Range}} or any specific information that could help narrow down the search? Rest assured, I'm here to assist you every step of the way and ensure that you can access your invoices smoothly."
+  },
+  {
+   "id": "sup-192",
+   "text": "clsoe pro account",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BKLZ",
+   "referenceResponse": "Thank you for raising your concern about closing your {{Account Type}} account. I understand that you would like to terminate your {{Account Type}} account, and I'm here to assist you with that. To proceed with the closure, please provide me with the email associated with your {{Account Type}} account, and I will guide you through the necessary steps to complete the process. We value your satisfaction and want to ensure that this process is as smooth as possible for you."
+  },
+  {
+   "id": "sup-193",
+   "text": "I try to set up my delivery address",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BL",
+   "referenceResponse": "I realized you've been trying to set up your delivery address. Setting up your address is an important step to ensure accurate and efficient delivery of your orders. To assist you further, I would need some additional information from you. Could you please let me know the platform or website you are using to set up your delivery address? This will help me provide you with specific instructions tailored to that platform. Your satisfaction is my top priority, and I'm here to guide you every step of the way."
+  },
+  {
+   "id": "sup-194",
+   "text": "help me remove a product from purchase {{Order Number}}",
+   "intent": "change_order",
+   "category": "ORDER",
+   "flags": "BL",
+   "referenceResponse": "I've come to understand that you need assistance with removing a product from purchase number {{Order Number}}. Thank you for reaching out to us! We're here to help you with that. Could you please provide more details about the product you want to remove? This will allow us to quickly process your request and ensure your satisfaction."
+  },
+  {
+   "id": "sup-195",
+   "text": "seebills from {{Person Name}}",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BKLMZ",
+   "referenceResponse": "I appreciate your request to view the bills from {{Salutation}} {{Client Last Name}}. In order to assist you with this, could you please provide me with your account number or any other identifying information? Knowing these details will enable me to locate and provide you with the necessary information regarding the bills from {{Person Name}}."
+  },
+  {
+   "id": "sup-196",
+   "text": "question about canceling purchase {{Order Number}}",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BL",
+   "referenceResponse": "I certainly recognize that you have a question about canceling your purchase with the purchase number {{Order Number}}. I'm here to help, so please feel free to ask your question or share any concerns you may have regarding the cancellation process."
+  },
+  {
+   "id": "sup-197",
+   "text": "cancel freemium account",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BKL",
+   "referenceResponse": "Thank you for getting in touch to us regarding the cancellation of your freemium account. I understand that you no longer wish to continue with this account type, and I'm here to assist you in this process. To cancel your freemium account, you can follow these simple steps:\n1. Log in to your account on our website.\n2. Navigate to the account settings or profile section.\n3. Look for the cancellation or termination option.\n4. Follow the prompts and provide any necessary information to proceed with the cancellation.\nIf you encounter any difficulties or have any further questions along the way, please don't hesitate to reach out to our customer support team. They are available {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. We value your time with us and want to ensure a smooth experience as you cancel your freemium account."
+  },
+  {
+   "id": "sup-198",
+   "text": "how acn i get information about forgotten access keys",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BILMQZ",
+   "referenceResponse": "I appreciate you reaching out regarding forgotten access keys. Rest assured, I'm here to guide you through the process of retrieving the information you need. Here's what you can do:\n\n1. Head over to our platform's \"{{Login Page URL}}\" and navigate to the login section.\n2. Look for the option that says \"{{Forgot Access Key}}\" and click on it.\n3. You will be prompted to provide some necessary details, such as your registered email address or any other information associated with your account.\n4. Once you've submitted the required information, our team will review your request and initiate the process of recovering your access key.\n5. You will receive an email with instructions on how to regain access to your forgotten access key. Please check your inbox, as well as your spam or junk folders, just in case.\n\nRemember, if you encounter any difficulties along the way or if you have any additional questions, don't hesitate to reach out to our dedicated support team. We're always here to assist you and ensure a seamless experience."
+  },
+  {
+   "id": "sup-199",
+   "text": "i do not know what i have to do to get the bill #12588",
+   "intent": "get_invoice",
+   "category": "INVOICE",
+   "flags": "BELQ",
+   "referenceResponse": "I'll take care of it! I completely understand your uncertainty about the steps required to obtain the bill with the number #{{Invoice Number}}. Allow me to guide you through the process. To download your bill, you can log in to your account on our website and navigate to the \"Billing\" section. You should find an option to view and download your bill there. If you're having trouble locating it or need further assistance, please let me know. I'm here to help!"
+  },
+  {
+   "id": "sup-200",
+   "text": "i have to see ur refund policy will ya herlp me",
+   "intent": "check_refund_policy",
+   "category": "REFUND",
+   "flags": "BCILPQZ",
+   "referenceResponse": "Definitely! I understand that you would like to review our refund policy. I'll be more than happy to assist you with that. Our refund policy is designed to ensure that you have a clear understanding of the circumstances under which you might be eligible for a refund. Please allow me a moment to retrieve the details for you."
+  },
+  {
+   "id": "sup-201",
+   "text": "would it be possible toplace a fucking order from {{Delivery City}}",
+   "intent": "delivery_options",
+   "category": "DELIVERY",
+   "flags": "BIPQSWZ",
+   "referenceResponse": "Sure! I understand your enthusiasm in wanting to place an order from {{Delivery City}}. Our delivery services cover a wide range of locations, including dynamic cities like {{Delivery City}}. You can rest assured that we can fulfill your order and have it delivered to your desired location. Our diverse delivery options cater to various needs and preferences. Feel free to explore our selection and choose the option that best suits you. If you have any specific questions or need assistance in placing your order, I'm here to help! Let's make your ordering experience a smooth and delightful one."
+  },
+  {
+   "id": "sup-202",
+   "text": "I don't know how I can see the cancellation penalty",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BL",
+   "referenceResponse": "No worries! I can help you find the information on the cancellation penalty. To view the cancellation penalty, you can visit our website and look for the \"Fees and Charges\" section. It will provide detailed information about the cancellation fees and any other penalties associated with terminating your contract. If you have any trouble finding it, feel free to let me know, and I'll assist you further!"
+  },
+  {
+   "id": "sup-203",
+   "text": "locating order {{Order Number}}",
+   "intent": "track_order",
+   "category": "ORDER",
+   "flags": "BKL",
+   "referenceResponse": "Thank you for reaching out! I'm here to assist you in locating the order with the order number {{Order Number}}. To find the current status of your order, you can visit the '{{Online Order Interaction}}' section on our website. Once you're there, you'll be able to view all the details associated with your order, including its current status. If you need any further assistance or have any other questions, feel free to let me know. I'm here to help!"
+  },
+  {
+   "id": "sup-204",
+   "text": "I expect an refund of {{Refund Amount}} dollars",
+   "intent": "track_refund",
+   "category": "REFUND",
+   "flags": "BZ",
+   "referenceResponse": "I understand the importance of your expected refund of {{Currency Symbol}}{{Refund Amount}}. It's always frustrating when you're anticipating a reimbursement and haven't received it yet. Let me assure you that I'll look into the current status of your refund and provide you with an update shortly. In the meantime, I appreciate your patience as we work to resolve this for you."
+  },
+  {
+   "id": "sup-205",
+   "text": "what do i need to do to set up a different shipping address",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BIQ",
+   "referenceResponse": "Thank you for your interest in setting up a different shipping address. I'm here to guide you through the process step by step to ensure a seamless experience:\n\n1. Log in to your account on our website.\n2. Navigate to your account settings or profile section.\n3. Look for the \"Shipping Addresses\" or similar option.\n4. Select the option to \"Add a New Address\" or \"Edit Shipping Addresses\".\n5. Fill in the necessary details for your new shipping address, including the recipient's name, street address, city, state, postal code, and any additional information required.\n6. Double-check the accuracy of the entered information to avoid any delivery issues.\n7. Save the changes to complete the setup of your different shipping address.\n\nIf you encounter any difficulties or have further questions during the process, please don't hesitate to reach out. I'm here to provide any necessary assistance and make this process as smooth as possible for you!"
+  },
+  {
+   "id": "sup-206",
+   "text": "where do i open a freemium account",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BILQ",
+   "referenceResponse": "I appreciate your interest in opening a {{Account Category}} account with us! To begin the process, you can visit our website at {{Website URL}}. On the homepage, you will find a \"Sign Up\" or \"Create Account\" button. Click on that button to get started with the account creation process. If you encounter any difficulties or have any questions along the way, please don't hesitate to reach out to our customer support team. We are available {{Customer Support Hours}} and can be reached at {{Customer Support Phone Number}} or through the Live Chat on our website. We're here to assist you every step of the way in opening your {{Account Category}} account with us."
+  },
+  {
+   "id": "sup-207",
+   "text": "can you help me receive a rebate of money?",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BIL",
+   "referenceResponse": "Certainly! I'm here to guide you through the process of receiving a rebate for your money. Could you please provide me with some additional details about the situation? Knowing more about the rebate you are requesting, such as the product or service, the reason for the refund, and any relevant documentation you may have, will allow me to provide you with the most accurate and efficient assistance. Thank you for choosing us to help you with your refund, and I assure you that I will do my utmost to ensure a satisfactory resolution."
+  },
+  {
+   "id": "sup-208",
+   "text": "i have lost  my pwd could i reset it",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BCILPQVZ",
+   "referenceResponse": "Oh, I understand the frustration and concern when you lose your password. Don't worry, I'm here to guide you through the process of resetting it and ensuring you regain access to your account smoothly.\n\nTo reset your password, please follow these simple steps:\n\n1. First, visit our platform's \"{{Login Page URL}}\".\n2. Look for the \"{{Forgot Password}}\" option and click on it.\n3. It will prompt you to provide the email address associated with your account. Please enter the email address correctly.\n4. After confirming your email address, a password reset link will be sent to your registered email.\n5. Check your inbox for this email. If you can't find it, please remember to check your spam or junk folders as well.\n6. Click on the password reset link provided in the email, which will redirect you to a page where you can create a new password.\n7. Choose a strong and unique password that you haven't used before to enhance the security of your account.\n8. Once you've created your new password, save it securely and try logging in again using your updated credentials.\n\nIf you encounter any difficulties during this process or have any further questions, feel free to reach out to me. I'm here to assist you every step of the way. Remember, your account's security is our top priority, and we're always here to help you regain access swiftly."
+  },
+  {
+   "id": "sup-209",
+   "text": "I do not know how I can switch to the standard account",
+   "intent": "switch_account",
+   "category": "ACCOUNT",
+   "flags": "BE",
+   "referenceResponse": "I understand your uncertainty regarding switching to the standard account. Allow me to guide you through the process:\n\n1. Access Your Account: Start by logging into our platform.\n2. Navigate to Account Settings: Once logged in, locate the \"{{Settings}}\" or \"{{Profile}}\" section.\n3. Find the Account Type Option: Within this section, search for an option that allows you to switch or change the account type.\n4. Choose {{Account Type}} Account: Look for the \"{{Account Type}}\" option from the provided choices.\n5. Confirm and Save Changes: Follow the on-screen prompts to finalize the switch and save the changes to your account.\n\nIf you encounter any difficulties or have further questions, please feel free to reach out. I'm here to ensure a smooth transition and provide the support you need."
+  },
+  {
+   "id": "sup-210",
+   "text": "list payment emthods",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BKLZ",
+   "referenceResponse": "Thank you for your request! I'm more than happy to provide you with a list of our accepted payment methods. Here are the options available for making payments:\n\n- **Credit/Debit Card:** We accept all major credit and debit cards, including Visa, Mastercard, and American Express.\n- **PayPal:** A widely recognized and secure online payment platform.\n- **Bank Transfer:** You can make a direct payment from your bank account to ours.\n- **Apple Pay:** If you're an Apple user, you can conveniently make payments through this method.\n- **Google Pay:** For Android users, we offer the option to make payments using Google Pay.\n\nThese are our primary payment methods, designed to provide flexibility and convenience for our valued customers. If you have any questions or need further assistance, please don't hesitate to let me know. We're here to ensure you have a smooth and seamless payment experience."
+  },
+  {
+   "id": "sup-211",
+   "text": "open pro account",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "BKL",
+   "referenceResponse": "I appreciate your interest in opening a {{Account Type}} account! It's an excellent choice, and I'm here to help you through the process. To get started, please provide me with the necessary details, such as your full name, email address, and a preferred username for the account. Once I have these details, I'll guide you step by step to ensure a smooth and successful account creation. Rest assured that your information will be handled securely and with utmost care. Let's embark on this journey together and unlock the benefits of a {{Account Type}} account!"
+  },
+  {
+   "id": "sup-212",
+   "text": "awnt assistance talking to an agent",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BQZ",
+   "referenceResponse": "I hear you! I'm following you that you require assistance in talking to an agent. Customer service is our top priority, and I'm here to help you every step of the way. To better assist you, I need some more information about the nature of your request. Could you please let me know the specific issue you're facing or the question you have in mind? This will ensure that I connect you with the right agent who specializes in handling your particular concern. Feel free to share the details, and I'll make sure you receive the most personalized support. Your satisfaction is our utmost importance, and we are committed to resolving your issue as quickly and efficiently as possible. Thank you for your patience, and I look forward to assisting you further."
+  },
+  {
+   "id": "sup-213",
+   "text": "i do not know what to do to request a reimbursement of money",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BELQ",
+   "referenceResponse": "I realized you're unsure of the steps to take in order to request a reimbursement of money. Don't worry, I'm here to guide you through the process. To begin, it's important to gather any relevant documentation such as receipts, invoices, or order details that support your claim for reimbursement. Once you have these documents ready, you can reach out to our customer support team, either through our website or by phone, to request the reimbursement. They will guide you through the specific process and requirements for your situation. Remember, providing clear and detailed information regarding the reason for the reimbursement and the amount involved will expedite the process. Our team is dedicated to assisting you and ensuring a smooth reimbursement experience."
+  },
+  {
+   "id": "sup-214",
+   "text": "reimbursing {{Refund Amount}} ddollars",
+   "intent": "get_refund",
+   "category": "REFUND",
+   "flags": "BKLMZ",
+   "referenceResponse": "I get it that you are seeking a reimbursement for the amount of ${{Refund Amount}}. I apologize for any inconvenience or dissatisfaction this issue may have caused you. To assist you with this matter, I would recommend reaching out to our customer support team. They will be able to provide you with the necessary guidance and instructions on how to proceed with your reimbursement request. Please rest assured that we value your satisfaction and will do our best to resolve this promptly."
+  },
+  {
+   "id": "sup-215",
+   "text": "submitting differemt shipping address",
+   "intent": "set_up_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BKLZ",
+   "referenceResponse": "I've realized that you're trying to submit a different shipping address. Let's work together to resolve this issue. Here's what you can do:\n\n1. Double-check the address details: Make sure that you have entered the correct shipping address with all the necessary information, such as street number, city, state, and postal code. \n2. Check for any error messages: If you are receiving an error message while submitting the address, please provide more information about the error message or any specific error code you are encountering. This will help us understand the issue better and provide you with a more accurate solution.\n3. Clear cache and cookies: Sometimes, browser cache and cookies can interfere with the submission process. Clearing them can help refresh the page and resolve any technical glitches.\n4. Try a different browser or device: If the issue persists, try accessing the shipping address submission page using a different browser or device. This can help determine if the problem is specific to your current browser or device configuration.\n5. Contact customer support: If none of the above steps resolves the issue, I recommend reaching out to our customer support team. They are well-equipped to provide personalized assistance and guide you through the process of submitting a different shipping address.\n\nRemember, we're here to support you at every step. So, don't hesitate to ask any further questions or provide more details about the specific issue you're facing."
+  },
+  {
+   "id": "sup-216",
+   "text": "looking for bill #37777",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BKL",
+   "referenceResponse": "I've got that you need assistance with locating your bill with number {{Invoice Number}}. I'll be happy to help you with that. To access your bill, please log in to your account on our website and navigate to the \"Billing\" or \"Account\" section. From there, you should be able to find a list of your invoices, including the one with the specified bill number. If you encounter any difficulties or have further questions, please don't hesitate to let me know."
+  },
+  {
+   "id": "sup-217",
+   "text": "is it possible to retrieve my user account password?",
+   "intent": "recover_password",
+   "category": "ACCOUNT",
+   "flags": "BIL",
+   "referenceResponse": "For sure! I'm here to assist you in retrieving your user account password. Losing access to your account can be quite distressing, but worry not, we'll get you back on track. To start the retrieval process, please follow these steps:\n\n1. Head over to the \"{{Login Page URL}}\" of our platform.\n2. Look for the \"{{Forgot Password}}\" option and click on it.\n3. You will be prompted to provide the email address linked to your user account.\n4. Once you've submitted the email address, keep an eye on your inbox for an email titled \"Password Reset Instructions.\"\n5. In the email, you will find detailed instructions on how to reset your password. Follow them carefully to regain access to your user account.\n\nIf you're facing any difficulties during the process or have any further questions, don't hesitate to reach out to me. I'm here to help, and together we'll make sure you regain access to your account as smoothly as possible."
+  },
+  {
+   "id": "sup-218",
+   "text": "I do not know what to do to notify of payment problems",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BELM",
+   "referenceResponse": "I've understood that you're unsure about the steps to take in order to notify us of a payment problem. Don't worry, I'm here to guide you through the process. To report a payment problem, you can reach out to our customer support team via phone, email, or live chat. They will be able to assist you further and provide you with the necessary guidance to resolve the issue. If you can provide specific details about the problem you're facing, such as error messages or transaction details, it would greatly help our team in quickly assessing and addressing the problem. Thank you for bringing this to our attention, and rest assured, we will work together to find a solution."
+  },
+  {
+   "id": "sup-219",
+   "text": "can you give me information about standard account removals?",
+   "intent": "delete_account",
+   "category": "ACCOUNT",
+   "flags": "BILM",
+   "referenceResponse": "Sure! I'd be happy to provide you with information about removing standard accounts. Deleting a standard account is a straightforward process. To begin, please log in to your account and navigate to the account settings or preferences section. Look for an option related to account removal or cancellation. The specific steps may vary depending on the platform or service you're using. If you're unable to locate the option, I recommend reaching out to the customer support team for further guidance. They will be able to assist you with the necessary steps to remove your standard account. Remember, it's always a good idea to backup any important data or information before proceeding with the account removal process. Don't hesitate to ask if you have any more questions or need additional assistance."
+  },
+  {
+   "id": "sup-220",
+   "text": "see the available payment options",
+   "intent": "check_payment_methods",
+   "category": "PAYMENT",
+   "flags": "BL",
+   "referenceResponse": "Thank you for your interest in exploring our available payment options! We take pride in offering a variety of payment methods to cater to our customers' needs. To view the available payment options, you can visit our website and navigate to the payment page. There, you will find a comprehensive list of the payment methods we accept, including credit/debit cards, PayPal, bank transfers, Apple Pay, and Google Wallet. If you have any questions or need further assistance with any of these options, please don't hesitate to reach out. We're here to help make your payment process as smooth and convenient as possible!"
+  },
+  {
+   "id": "sup-221",
+   "text": "i cannot unsubscribe from urnewsletter",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BELQZ",
+   "referenceResponse": "I've got that you're experiencing difficulties unsubscribing from our newsletter. I apologize for any inconvenience caused. To assist you with this, could you please provide me with the email address you used to subscribe? Once I have this information, I'll personally ensure your subscription is canceled. Rest assured, we take your privacy seriously and will handle your request promptly and securely."
+  },
+  {
+   "id": "sup-222",
+   "text": "ihave bought some damn product cancel order {{Order Number}}",
+   "intent": "cancel_order",
+   "category": "ORDER",
+   "flags": "BCEQVWZ",
+   "referenceResponse": "I realized you have purchased a product and would like to cancel order {{Order Number}}. I apologize for any inconvenience you may have experienced, and I'm here to help you with the cancellation process. To cancel your order, please follow these steps:\n\n1. Log into your account: Access our {{Online Company Portal Info}} and sign in using your credentials.\n2. Go to your order history: Once you're signed in, navigate to the \"{{Online Order Interaction}}\" or \"{{Online Order Interaction}}\" section.\n3. Locate your order: Find the specific order with the order number {{Order Number}} and click on it to view the details.\n4. Initiate cancellation: Look for the \"{{Online Order Interaction}}\" option associated with your purchase and select it.\n5. Confirm cancellation: Follow any additional prompts or instructions to confirm the cancellation request.\n\nIf you encounter any difficulties during the process or have any further questions, please don't hesitate to reach out to our dedicated support team. You can contact us during {{Customer Support Hours}} at {{Customer Support Phone Number}} or chat with us live on our website at {{Website URL}}. We appreciate your understanding and apologize for any inconvenience caused by this cancellation."
+  },
+  {
+   "id": "sup-223",
+   "text": "i cant find the bloody early exit fee could yahelp me",
+   "intent": "check_cancellation_fee",
+   "category": "CANCEL",
+   "flags": "BCILPQWZ",
+   "referenceResponse": "Sure! I apologize for the inconvenience. To assist you with finding the early exit fee, could you please provide me with your account details? Once I have that information, I will be able to help you more efficiently."
+  },
+  {
+   "id": "sup-224",
+   "text": "my card was declined i wanna inform of troubles with payment",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BCLMQ",
+   "referenceResponse": "I'm sorry to hear that your card was declined. I understand that you want to inform us about the troubles you're facing with your payment. Rest assured, I'm here to assist you in resolving this issue. To better assist you, could you please provide some more details about the specific error or message you received when your card was declined? This information will help us investigate the matter and find an appropriate solution. Thank you for bringing this to our attention, and together we'll work towards resolving the payment troubles you're experiencing."
+  },
+  {
+   "id": "sup-225",
+   "text": "problems correcting address",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BKLM",
+   "referenceResponse": "I apologize if you are experiencing difficulties in correcting your address. Our customer support team is here to assist you and ensure that the necessary changes are made accurately. Please contact them with the correct address details and they will help resolve the issue promptly."
+  },
+  {
+   "id": "sup-226",
+   "text": "need to receive the damn newsletter will uhelp me",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BCILPQW",
+   "referenceResponse": "I'm happy to help! I understand your eagerness to receive our newsletter and stay updated with the latest news and offers. I'll gladly assist you in subscribing to our newsletter so you won't miss out on any valuable information. Just provide me with your email address, and I'll ensure you're added to our mailing list right away. Rest assured, our newsletter brings exciting content tailored to your interests, making it worth the read every time. We appreciate your enthusiasm and look forward to keeping you informed and engaged with our newsletters."
+  },
+  {
+   "id": "sup-227",
+   "text": "contact customer service",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BK",
+   "referenceResponse": "Thank you for contacting us regarding your need to reach our customer service. We understand the importance of providing timely assistance and resolving any concerns you may have. Our customer service team is available to assist you during our {{Customer Support Hours}}. You can reach us through our toll-free number {{Customer Support Phone Number}} or by visiting our website and accessing the live chat feature. Please don't hesitate to reach out if you have any further questions or require any assistance. We're here to help!"
+  },
+  {
+   "id": "sup-228",
+   "text": "want help solving a problem with payments",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BLMQ",
+   "referenceResponse": "I've picked up that you're seeking assistance in solving a problem with your payments. Rest assured, I'm here to help you navigate through this hurdle and find a solution. To better assist you, could you please provide some additional details about the specific issue you're facing? By sharing more information, we can dive deeper into the problem and devise the most suitable resolution. Remember, you're not alone in this journey, and together, we'll work towards resolving the problem and ensuring a seamless payment experience. Thank you for reaching out to us."
+  },
+  {
+   "id": "sup-229",
+   "text": "I have lost my invoices from {{Person Name}}, show it tome",
+   "intent": "check_invoice",
+   "category": "INVOICE",
+   "flags": "BCLMVZ",
+   "referenceResponse": "I understand your need to locate the invoices from {{Person Name}}. I'm here to assist you with that. Could you please provide me with any details that might help us in finding the specific invoices? This could include the invoice numbers, dates, or any other relevant information. With this information, I'll be able to locate and retrieve the invoices for you. Rest assured, I will do my best to help you in retrieving the invoices efficiently and promptly."
+  },
+  {
+   "id": "sup-230",
+   "text": "I don't know how I can talk with customer support",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BL",
+   "referenceResponse": "We appreciate your message! It's clear to me that you're unsure about how to reach our customer support team. Don't worry, I'm here to help you with that. You can easily connect with our customer support by calling {{Customer Support Phone Number}} or by visiting our website and initiating a live chat with one of our agents. They are available during our {{Customer Support Hours}} to assist you with any questions or concerns you may have. Feel free to reach out if you need further assistance."
+  },
+  {
+   "id": "sup-231",
+   "text": "can i contact someone",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BILQ",
+   "referenceResponse": "Thanks for getting in touch! I grasp that you would like to contact someone for assistance. Our dedicated team of experts is here to help you. To connect you with the right person, could you please provide some more information about the nature of your inquiry or the specific department you need assistance from? This will ensure that we direct you to the most suitable agent who can address your concerns effectively. Your cooperation is greatly appreciated, and we look forward to assisting you further."
+  },
+  {
+   "id": "sup-232",
+   "text": "writing review for ur company",
+   "intent": "review",
+   "category": "FEEDBACK",
+   "flags": "BKLQ",
+   "referenceResponse": "Thank you for choosing to share your thoughts and write a review about our company! Your feedback is incredibly valuable to us as it helps us understand what we are doing right and areas where we can improve. We greatly appreciate you taking the time to provide your honest opinion. Your review will help other customers make informed decisions and also motivate us to continue delivering exceptional service. If you have any specific details or experiences you'd like to include in your review, please feel free to let us know. We look forward to reading your feedback!"
+  },
+  {
+   "id": "sup-233",
+   "text": "I'm calling to see when my delivery is gonna arrive",
+   "intent": "delivery_period",
+   "category": "DELIVERY",
+   "flags": "BLQ",
+   "referenceResponse": "We completely understand your curiosity about the estimated arrival time for your delivery. To provide you with accurate information, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With those details, we can promptly check the status of your package and give you an estimated delivery date. Thank you for your patience and cooperation."
+  },
+  {
+   "id": "sup-234",
+   "text": "i do not know how to speak with someone",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BELQ",
+   "referenceResponse": "Thank you for reaching out! I completely understand that you are unsure about how to speak with someone. Don't worry, I'm here to help guide you through the process. To contact a person, you can try visiting our website and looking for the \"Contact Us\" or \"Support\" section, where you'll find different contact options such as phone numbers, email addresses, or live chat. Alternatively, you can check if there's a customer support number or email provided in your account settings. Let me know if you need further assistance in finding the best way to reach out to someone."
+  },
+  {
+   "id": "sup-235",
+   "text": "help me to see what hours I can reach customer support",
+   "intent": "contact_customer_service",
+   "category": "CONTACT",
+   "flags": "BL",
+   "referenceResponse": "Thanks for getting in touch! I grasp that you need assistance in finding out the hours when you can reach our customer support team. Our dedicated team is available to assist you during {{Customer Support Hours}}. Rest assured, they are ready to provide you with the support you need. If you have any other questions or concerns, feel free to let me know."
+  },
+  {
+   "id": "sup-236",
+   "text": "i dont know what i need to do to talk to someone",
+   "intent": "contact_human_agent",
+   "category": "CONTACT",
+   "flags": "BLQ",
+   "referenceResponse": "Thank you for reaching out! I see that you're unsure about the steps to talk to someone. Don't worry, I'm here to guide you through the process. To connect with a human agent, you can try the following options:\n\n1. Look for a \"Contact Us\" section on our website or app. There you should find phone numbers, email addresses, or a live chat option that will allow you to speak with a representative.\n\n2. If you're currently using our mobile app, check the settings menu. Sometimes, there's a dedicated support section or a \"Talk to a Representative\" option available.\n\n3. You can also search for our customer support phone number on a search engine or social media platform. Please note that the availability of phone support may vary based on your location and the nature of your inquiry.\n\n4. If you have an account with us, log in and navigate to your account settings. There, you may find a direct messaging feature or a support ticket system that will connect you with a representative.\n\nIf none of these options work or if you're experiencing difficulty, please provide me more details about the issue you're facing so that I can offer you further assistance. Remember, we're here to help you every step of the way."
+  },
+  {
+   "id": "sup-237",
+   "text": "I'd like to correct the bloody dadress can i get some help",
+   "intent": "change_shipping_address",
+   "category": "SHIPPING",
+   "flags": "BCILPQWZ",
+   "referenceResponse": "Sure! If you need assistance in correcting your address, please reach out to our customer service team. They will be happy to help you resolve the issue with your shipping address."
+  },
+  {
+   "id": "sup-238",
+   "text": "i did not get a payment confirmation could i report errors",
+   "intent": "payment_issue",
+   "category": "PAYMENT",
+   "flags": "BCEILMPQ",
+   "referenceResponse": "I understand your concern about not receiving a payment confirmation and the need to report any errors. We apologize for any inconvenience caused. Rest assured, I am here to assist you in resolving this issue promptly. To report any payment errors, please provide us with specific details about the transaction, such as the date and time of the payment, the payment method used, and the amount. This information will help us investigate the issue and provide you with a swift resolution. Thank you for bringing this to our attention, and we appreciate your patience as we work on resolving it."
+  },
+  {
+   "id": "sup-239",
+   "text": "help me to create a {{Account Category}} account",
+   "intent": "create_account",
+   "category": "ACCOUNT",
+   "flags": "B",
+   "referenceResponse": "Thank you for choosing to create a {{Account Category}} account with us! It would be my pleasure to guide you through the process. To begin, could you please provide me with your full name, email address, and a username of your preference? Once I have these details, I can assist you step-by-step in creating your {{Account Category}} account, ensuring that you have all the necessary information along the way. Rest assured that we prioritize the security and privacy of your personal information, and it will be handled with the utmost care."
+  },
+  {
+   "id": "sup-240",
+   "text": "wanna subscribe to the bloody ndwsletter help me",
+   "intent": "newsletter_subscription",
+   "category": "SUBSCRIPTION",
+   "flags": "BCLQWZ",
+   "referenceResponse": "That's fantastic to hear that you're interested in subscribing to our newsletter! I'm here to assist you with the subscription process. To get you started, could you please provide me with your email address? This way, I can ensure that you receive our latest updates, promotions, and exclusive content directly in your inbox. Rest assured, we prioritize your privacy and will handle your information with the utmost care. Feel free to let me know if you have any questions or if there's anything else I can assist you with."
+  }
+ ]
+}
