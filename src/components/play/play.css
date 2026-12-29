@@ -1418,476 +1418,476 @@ button.pl-node:hover { transform: translateY(-1px); border-color: var(--navy); }
 @media (max-width: 560px) { .pl > .pl-top { padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top)); } }
 
 /* ---- Phones: story text one size up (generated) ---- */
-@media (max-width: 560px) { .pl { font-size: 15px; } }
-@media (max-width: 560px) { .pl-top a { font-size: 14px; } }
-@media (max-width: 560px) { .pl-top .pl-case { font-size: 12px; } }
-@media (max-width: 380px) { .pl-query { font-size: 14px; } }
-@media (max-width: 380px) { .pl-gloss { font-size: 12px; } }
+@media (max-width: 560px) { .pl { font-size: 16px; } }
+@media (max-width: 560px) { .pl-top a { font-size: 15px; } }
+@media (max-width: 560px) { .pl-top .pl-case { font-size: 12.5px; } }
+@media (max-width: 380px) { .pl-query { font-size: 15px; } }
+@media (max-width: 380px) { .pl-gloss { font-size: 12.5px; } }
 @media (max-width: 380px) { .pl-h1 { font-size: 25px; } }
-@media (max-width: 380px) { .pl-opt { font-size: 14px; } }
-@media (max-width: 380px) { .pl-bar { font-size: 13px; } }
-@media (max-width: 560px) { .pl-mini { font-size: 12.5px; } }
-@media (max-width: 560px) { .pl-kicker { font-size: 12px; } }
+@media (max-width: 380px) { .pl-opt { font-size: 15px; } }
+@media (max-width: 380px) { .pl-bar { font-size: 14px; } }
+@media (max-width: 560px) { .pl-mini { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-kicker { font-size: 12.5px; } }
 @media (max-width: 560px) { .pl-h1 { font-size: 28px; } }
-@media (max-width: 560px) { .pl-lead { font-size: 14.5px; } }
-@media (max-width: 560px) { .pl-query { font-size: 15.5px; } }
-@media (max-width: 560px) { .pl-gloss { font-size: 12.5px; } }
-@media (max-width: 560px) { .pl-item b { font-size: 14px; } }
-@media (max-width: 560px) { .pl-item span { font-size: 13px; } }
-@media (max-width: 560px) { .pl-item em { font-size: 12px; } }
+@media (max-width: 560px) { .pl-lead { font-size: 15.5px; } }
+@media (max-width: 560px) { .pl-query { font-size: 16.5px; } }
+@media (max-width: 560px) { .pl-gloss { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-item b { font-size: 15px; } }
+@media (max-width: 560px) { .pl-item span { font-size: 14px; } }
+@media (max-width: 560px) { .pl-item em { font-size: 12.5px; } }
 @media (max-width: 560px) { .pl-stamp { font-size: 19px; } }
-@media (max-width: 560px) { .pl-note { font-size: 14px; } }
-@media (max-width: 560px) { .pl-tag { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-node b { font-size: 15px; } }
-@media (max-width: 560px) { .pl-node small { font-size: 13px; } }
-@media (max-width: 560px) { .pl-chip { font-size: 13px; } }
-@media (max-width: 560px) { .pl-after { font-size: 13px; } }
-@media (max-width: 560px) { .pl-opt { font-size: 14.5px; } }
-@media (max-width: 560px) { .pl-conf { font-size: 13px; } }
-@media (max-width: 560px) { .pl-conf .pl-opt { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-btn { font-size: 16px; } }
-@media (max-width: 560px) { .pl-link { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-verdict h3 { font-size: 16px; } }
-@media (max-width: 560px) { .pl-verdict .k { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-verdict p { font-size: 14px; } }
-@media (max-width: 560px) { .pl-pts { font-size: 14px; } }
-@media (max-width: 560px) { .pl-text { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-note { font-size: 15px; } }
+@media (max-width: 560px) { .pl-tag { font-size: 12px; } }
+@media (max-width: 560px) { .pl-node b { font-size: 16px; } }
+@media (max-width: 560px) { .pl-node small { font-size: 14px; } }
+@media (max-width: 560px) { .pl-chip { font-size: 14px; } }
+@media (max-width: 560px) { .pl-after { font-size: 14px; } }
+@media (max-width: 560px) { .pl-opt { font-size: 15.5px; } }
+@media (max-width: 560px) { .pl-conf { font-size: 14px; } }
+@media (max-width: 560px) { .pl-conf .pl-opt { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-btn { font-size: 17px; } }
+@media (max-width: 560px) { .pl-link { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-verdict h3 { font-size: 17px; } }
+@media (max-width: 560px) { .pl-verdict .k { font-size: 12px; } }
+@media (max-width: 560px) { .pl-verdict p { font-size: 15px; } }
+@media (max-width: 560px) { .pl-pts { font-size: 15px; } }
+@media (max-width: 560px) { .pl-text { font-size: 15.5px; } }
 @media (max-width: 560px) { .pl-big { font-size: 57px; } }
-@media (max-width: 560px) { .pl-bar { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-bar b { font-size: 13px; } }
-@media (max-width: 560px) { .pl-file h4 { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-file .row { font-size: 14px; } }
+@media (max-width: 560px) { .pl-bar { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-bar b { font-size: 14px; } }
+@media (max-width: 560px) { .pl-file h4 { font-size: 12px; } }
+@media (max-width: 560px) { .pl-file .row { font-size: 15px; } }
 @media (max-width: 560px) { .pl-file .num { font-size: 27px; } }
-@media (max-width: 560px) { .pl-file ul { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-file .empty { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-file ul { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-file .empty { font-size: 14.5px; } }
 @media (max-width: 560px) { .pl-float { font-size: 27px; } }
-@media (max-width: 560px) { .pl-words { font-size: 14px; } }
-@media (max-width: 560px) { .pl-replay > .pl-link { font-size: 13px; } }
-@media (max-width: 560px) { .pl-label { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-inside small { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-inside-list > div { font-size: 14px; } }
-@media (max-width: 560px) { .pl-tags span { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-roundbar { font-size: 13px; } }
-@media (max-width: 560px) { .pl-kinds span { font-size: 13px; } }
-@media (max-width: 560px) { .pl-notes { font-size: 14px; } }
-@media (max-width: 560px) { .pl-concept { font-size: 14px; } }
+@media (max-width: 560px) { .pl-words { font-size: 15px; } }
+@media (max-width: 560px) { .pl-replay > .pl-link { font-size: 14px; } }
+@media (max-width: 560px) { .pl-label { font-size: 12px; } }
+@media (max-width: 560px) { .pl-inside small { font-size: 12px; } }
+@media (max-width: 560px) { .pl-inside-list > div { font-size: 15px; } }
+@media (max-width: 560px) { .pl-tags span { font-size: 12px; } }
+@media (max-width: 560px) { .pl-roundbar { font-size: 14px; } }
+@media (max-width: 560px) { .pl-kinds span { font-size: 14px; } }
+@media (max-width: 560px) { .pl-notes { font-size: 15px; } }
+@media (max-width: 560px) { .pl-concept { font-size: 15px; } }
 @media (max-width: 560px) { .pl-concept b { font-size: 18px; } }
-@media (max-width: 560px) { .pl-concept em { font-size: 13px; } }
-@media (max-width: 560px) { .pl-words.tap button { font-size: 15px; } }
+@media (max-width: 560px) { .pl-concept em { font-size: 14px; } }
+@media (max-width: 560px) { .pl-words.tap button { font-size: 16px; } }
 @media (max-width: 560px) { .pl-pair > span { font-size: 27px; } }
-@media (max-width: 560px) { .pl-sticky { font-size: 14px; } }
-@media (max-width: 560px) { .pl-sticky small { font-size: 10.5px; } }
-@media (max-width: 560px) { .pl-sticky em { font-size: 12.5px; } }
-@media (max-width: 560px) { .pl-selnote { font-size: 14.5px; } }
-@media (max-width: 560px) { .pl-buckets .pl-opt { font-size: 14px; } }
-@media (max-width: 560px) { .pl-input { font-size: 14.5px; } }
-@media (max-width: 560px) { .pl-suggest { font-size: 13px; } }
-@media (max-width: 560px) { .pl-suggest button { font-size: 13px; } }
-@media (max-width: 560px) { .pl-defcard p { font-size: 17px; } }
-@media (max-width: 560px) { .pl-tagline { font-size: 11px; } }
-@media (max-width: 560px) { .pl-vote { font-size: 14px; } }
-@media (max-width: 560px) { .pl-av { font-size: 14px; } }
+@media (max-width: 560px) { .pl-sticky { font-size: 15px; } }
+@media (max-width: 560px) { .pl-sticky small { font-size: 11px; } }
+@media (max-width: 560px) { .pl-sticky em { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-selnote { font-size: 15.5px; } }
+@media (max-width: 560px) { .pl-buckets .pl-opt { font-size: 15px; } }
+@media (max-width: 560px) { .pl-input { font-size: 15.5px; } }
+@media (max-width: 560px) { .pl-suggest { font-size: 14px; } }
+@media (max-width: 560px) { .pl-suggest button { font-size: 14px; } }
+@media (max-width: 560px) { .pl-defcard p { font-size: 18px; } }
+@media (max-width: 560px) { .pl-tagline { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl-vote { font-size: 15px; } }
+@media (max-width: 560px) { .pl-av { font-size: 15px; } }
 @media (max-width: 560px) { .pl-av.big { font-size: 20px; } }
-@media (max-width: 560px) { .pl-person { font-size: 14px; } }
-@media (max-width: 560px) { .pl-step { font-size: 14px; } }
-@media (max-width: 560px) { .pl-step > b { font-size: 13px; } }
-@media (max-width: 560px) { .pl-satbars small { font-size: 12px; } }
-@media (max-width: 560px) { .pl-part { font-size: 14px; } }
-@media (max-width: 560px) { .pl-part small { font-size: 11px; } }
-@media (max-width: 560px) { .pl-quality { font-size: 14px; } }
+@media (max-width: 560px) { .pl-person { font-size: 15px; } }
+@media (max-width: 560px) { .pl-step { font-size: 15px; } }
+@media (max-width: 560px) { .pl-step > b { font-size: 14px; } }
+@media (max-width: 560px) { .pl-satbars small { font-size: 12.5px; } }
+@media (max-width: 560px) { .pl-part { font-size: 15px; } }
+@media (max-width: 560px) { .pl-part small { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl-quality { font-size: 15px; } }
 @media (max-width: 560px) { .pl-quality > b { font-size: 18px; } }
-@media (max-width: 560px) { .pl-quality em { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-sortrow { font-size: 14px; } }
-@media (max-width: 560px) { .pl-sortrow .pl-opt { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-why { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-table { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-table th { font-size: 11px; } }
-@media (max-width: 560px) { .pl-field { font-size: 13px; } }
-@media (max-width: 560px) { .pl-checkrow { font-size: 14px; } }
-@media (max-width: 560px) { .pl-dash small { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl-quality em { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-sortrow { font-size: 15px; } }
+@media (max-width: 560px) { .pl-sortrow .pl-opt { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-why { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-table { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-table th { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl-field { font-size: 14px; } }
+@media (max-width: 560px) { .pl-checkrow { font-size: 15px; } }
+@media (max-width: 560px) { .pl-dash small { font-size: 12px; } }
 @media (max-width: 560px) { .pl-dash strong { font-size: 35px; } }
-@media (max-width: 560px) { .pl-ranks span { font-size: 13px; } }
-@media (max-width: 560px) { .pl-mono { font-size: 13px; } }
-@media (max-width: 560px) { .pl-prompt pre { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-ranks span { font-size: 14px; } }
+@media (max-width: 560px) { .pl-mono { font-size: 14px; } }
+@media (max-width: 560px) { .pl-prompt pre { font-size: 14.5px; } }
 @media (max-width: 560px) { .pl-scale b { font-size: 23px; } }
-@media (max-width: 560px) { .pl-scale small { font-size: 12px; } }
-@media (max-width: 560px) { .pl-route { font-size: 14px; } }
-@media (max-width: 560px) { .pl-route > div:first-child small { font-size: 13px; } }
-@media (max-width: 560px) { .pl-route em { font-size: 13px; } }
-@media (max-width: 560px) { .pl-seg button { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-judge > div { font-size: 14px; } }
-@media (max-width: 560px) { .pl-matrix .h { font-size: 15px; } }
+@media (max-width: 560px) { .pl-scale small { font-size: 12.5px; } }
+@media (max-width: 560px) { .pl-route { font-size: 15px; } }
+@media (max-width: 560px) { .pl-route > div:first-child small { font-size: 14px; } }
+@media (max-width: 560px) { .pl-route em { font-size: 14px; } }
+@media (max-width: 560px) { .pl-seg button { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-judge > div { font-size: 15px; } }
+@media (max-width: 560px) { .pl-matrix .h { font-size: 16px; } }
 @media (max-width: 560px) { .pl-matrix .c { font-size: 25px; } }
-@media (max-width: 560px) { .pl-matrix .c small { font-size: 12px; } }
-@media (max-width: 560px) { .pl-matrix .r { font-size: 14px; } }
-@media (max-width: 560px) { .pl-matrix em { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-block { font-size: 14px; } }
-@media (max-width: 560px) { .pl-mini2 { font-size: 14px; } }
-@media (max-width: 560px) { .pl-league-h b { font-size: 13px; } }
-@media (max-width: 560px) { .pl-league-h small { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-league-r > div:first-child { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-league-r > div:first-child small { font-size: 12px; } }
-@media (max-width: 560px) { .pl-cell { font-size: 13px; } }
-@media (max-width: 560px) { .pl-cell button { font-size: 12px; } }
-@media (max-width: 560px) { .pl-cell small { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl-drawer b { font-size: 16px; } }
+@media (max-width: 560px) { .pl-matrix .c small { font-size: 12.5px; } }
+@media (max-width: 560px) { .pl-matrix .r { font-size: 15px; } }
+@media (max-width: 560px) { .pl-matrix em { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-block { font-size: 15px; } }
+@media (max-width: 560px) { .pl-mini2 { font-size: 15px; } }
+@media (max-width: 560px) { .pl-league-h b { font-size: 14px; } }
+@media (max-width: 560px) { .pl-league-h small { font-size: 12px; } }
+@media (max-width: 560px) { .pl-league-r > div:first-child { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-league-r > div:first-child small { font-size: 12.5px; } }
+@media (max-width: 560px) { .pl-cell { font-size: 14px; } }
+@media (max-width: 560px) { .pl-cell button { font-size: 12.5px; } }
+@media (max-width: 560px) { .pl-cell small { font-size: 12px; } }
+@media (max-width: 560px) { .pl-drawer b { font-size: 17px; } }
 @media (max-width: 560px) { .pl-drawer .n { font-size: 23px; } }
-@media (max-width: 560px) { .pl-drawer small { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-peek { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-envelope .body { font-size: 12px; } }
+@media (max-width: 560px) { .pl-drawer small { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-peek { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-envelope .body { font-size: 12.5px; } }
 @media (max-width: 560px) { .pl-filecard p { font-size: 20px; } }
-@media (max-width: 560px) { .pl-filecard .pl-tags small { font-size: 11px; } }
-@media (max-width: 560px) { .pl-fileres { font-size: 14px; } }
-@media (max-width: 560px) { .pl-pile b { font-size: 14.5px; } }
-@media (max-width: 560px) { .pl-pile small { font-size: 12.5px; } }
-@media (max-width: 560px) { .pl-pilenotes li { font-size: 12.5px; } }
-@media (max-width: 560px) { .pl-pilenotes em { font-size: 11px; } }
-@media (max-width: 560px) { .pl-metricmap .h { font-size: 11px; } }
-@media (max-width: 560px) { .pl-metricmap .pat { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-metricmap .met b { font-size: 13.5px; } }
-@media (max-width: 560px) { .pl-metricmap .met small { font-size: 12.5px; } }
-@media (max-width: 560px) { .pl-metricmap .met em { font-size: 11.5px; } }
-@media (max-width: 560px) { .lb-row { font-size: 14px; } }
-@media (max-width: 560px) { .lb-row > small { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-toggle button { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-results > div { font-size: 13px; } }
-@media (max-width: 560px) { .lb-tabs button { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-piles > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-piles b { font-size: 13px; } }
+@media (max-width: 560px) { .pl-filecard .pl-tags small { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl-fileres { font-size: 15px; } }
+@media (max-width: 560px) { .pl-pile b { font-size: 15.5px; } }
+@media (max-width: 560px) { .pl-pile small { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-pilenotes li { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-pilenotes em { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl-metricmap .h { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl-metricmap .pat { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-metricmap .met b { font-size: 14.5px; } }
+@media (max-width: 560px) { .pl-metricmap .met small { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl-metricmap .met em { font-size: 12px; } }
+@media (max-width: 560px) { .lb-row { font-size: 15px; } }
+@media (max-width: 560px) { .lb-row > small { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-toggle button { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-results > div { font-size: 14px; } }
+@media (max-width: 560px) { .lb-tabs button { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-piles > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-piles b { font-size: 14px; } }
 @media (max-width: 560px) { .lb-forge .top b, .lb-forge .bot b { font-size: 31px; } }
-@media (max-width: 560px) { .lb-forge small { font-size: 12px; } }
+@media (max-width: 560px) { .lb-forge small { font-size: 12.5px; } }
 @media (max-width: 560px) { .lb-forge .eq { font-size: 27px; } }
 @media (max-width: 560px) { .lb-forge .rate b { font-size: 41px; } }
-@media (max-width: 560px) { .lb-metric small { font-size: 13px; } }
-@media (max-width: 560px) { .lb-mform legend { font-size: 12px; } }
-@media (max-width: 560px) { .lb-mform small { font-size: 13px; } }
-@media (max-width: 560px) { .lb-checks { font-size: 13px; } }
-@media (max-width: 560px) { .lb-split i b { font-size: 17px; } }
-@media (max-width: 560px) { .lb-ex small { font-size: 13px; } }
-@media (max-width: 560px) { .lb-fix .nm b { font-size: 14.5px; } }
-@media (max-width: 560px) { .lb-fix .nm small { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-fix .v { font-size: 16px; } }
-@media (max-width: 560px) { .lb-gbar { font-size: 14px; } }
-@media (max-width: 560px) { .lb-gbar b { font-size: 14px; } }
-@media (max-width: 560px) { .lb-routine span { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-call legend { font-size: 12px; } }
-@media (max-width: 560px) { .lb-seg button { font-size: 13px; } }
-@media (max-width: 560px) { .lb-gate { font-size: 14px; } }
-@media (max-width: 560px) { .lb-chips button { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-timeline li { font-size: 14.5px; } }
-@media (max-width: 560px) { .lb-road b { font-size: 14px; } }
-@media (max-width: 560px) { .lb-road span { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-road small { font-size: 11.5px; } }
-@media (max-width: 560px) { .lb-acts a, .lb-acts span { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-steps-in .h { font-size: 11px; } }
-@media (max-width: 560px) { .lb-steps-in button { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-steps-in button .ic { font-size: 11px; } }
-@media (max-width: 560px) { .lb-stepsbtn { font-size: 13px; } }
-@media (max-width: 560px) { .lb-prog .row { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-mode { font-size: 11px; } }
-@media (max-width: 560px) { .lb-bars > div { font-size: 13px; } }
-@media (max-width: 560px) { .lb-bars small { font-size: 12px; } }
+@media (max-width: 560px) { .lb-metric small { font-size: 14px; } }
+@media (max-width: 560px) { .lb-mform legend { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-mform small { font-size: 14px; } }
+@media (max-width: 560px) { .lb-checks { font-size: 14px; } }
+@media (max-width: 560px) { .lb-split i b { font-size: 18px; } }
+@media (max-width: 560px) { .lb-ex small { font-size: 14px; } }
+@media (max-width: 560px) { .lb-fix .nm b { font-size: 15.5px; } }
+@media (max-width: 560px) { .lb-fix .nm small { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-fix .v { font-size: 17px; } }
+@media (max-width: 560px) { .lb-gbar { font-size: 15px; } }
+@media (max-width: 560px) { .lb-gbar b { font-size: 15px; } }
+@media (max-width: 560px) { .lb-routine span { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-call legend { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-seg button { font-size: 14px; } }
+@media (max-width: 560px) { .lb-gate { font-size: 15px; } }
+@media (max-width: 560px) { .lb-chips button { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-timeline li { font-size: 15.5px; } }
+@media (max-width: 560px) { .lb-road b { font-size: 15px; } }
+@media (max-width: 560px) { .lb-road span { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-road small { font-size: 12px; } }
+@media (max-width: 560px) { .lb-acts a, .lb-acts span { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-steps-in .h { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-steps-in button { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-steps-in button .ic { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-stepsbtn { font-size: 14px; } }
+@media (max-width: 560px) { .lb-prog .row { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-mode { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-bars > div { font-size: 14px; } }
+@media (max-width: 560px) { .lb-bars small { font-size: 12.5px; } }
 @media (max-width: 560px) { .lb-stats b { font-size: 31px; } }
-@media (max-width: 560px) { .lb-stats span { font-size: 13px; } }
-@media (max-width: 560px) { .lb-traps button { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-traps button.seen::after { font-size: 11px; } }
-@media (max-width: 560px) { .lb-vs { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-approach { font-size: 14px; } }
-@media (max-width: 560px) { .lb-meter > div { font-size: 13px; } }
-@media (max-width: 560px) { .lb-meter b { font-size: 13px; } }
+@media (max-width: 560px) { .lb-stats span { font-size: 14px; } }
+@media (max-width: 560px) { .lb-traps button { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-traps button.seen::after { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-vs { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-approach { font-size: 15px; } }
+@media (max-width: 560px) { .lb-meter > div { font-size: 14px; } }
+@media (max-width: 560px) { .lb-meter b { font-size: 14px; } }
 @media (max-width: 560px) { .lb-nudges span, .lb-nudge span { font-size: 19px; } }
-@media (max-width: 560px) { .lb-nudges p, .lb-nudge p { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-break > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-break b { font-size: 15px; } }
-@media (max-width: 560px) { .lb-picks button { font-size: 14px; } }
-@media (max-width: 560px) { .lb-picks .n { font-size: 13px; } }
-@media (max-width: 560px) { .lb-picks .go { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-flow .dot { font-size: 13px; } }
-@media (max-width: 560px) { .lb-flow .txt b { font-size: 14.5px; } }
-@media (max-width: 560px) { .lb-flow .txt small { font-size: 13px; } }
-@media (max-width: 560px) { .lb-flow .act { font-size: 11.5px; } }
-@media (max-width: 560px) { .lb-flowloop { font-size: 13px; } }
-@media (max-width: 560px) { .lb-exam .hd { font-size: 11px; } }
-@media (max-width: 560px) { .lb-exam .a { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-exam b { font-size: 14.5px; } }
-@media (max-width: 560px) { .lb-exam small { font-size: 13px; } }
-@media (max-width: 560px) { .lb-mini .q { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-mini .cmp { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-mini .cmp i { font-size: 11px; } }
-@media (max-width: 560px) { .lb-mini .v b { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-mini .v small { font-size: 11px; } }
-@media (max-width: 560px) { .pl .lb-run { font-size: 14px; } }
-@media (max-width: 560px) { .lb-score .line { font-size: 14px; } }
-@media (max-width: 560px) { .lb-score p { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-checkers b, .lb-gloss b { font-size: 14px; } }
-@media (max-width: 560px) { .lb-checkers span, .lb-gloss span { font-size: 13px; } }
-@media (max-width: 560px) { .lb-checkers small { font-size: 12px; } }
+@media (max-width: 560px) { .lb-nudges p, .lb-nudge p { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-break > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-break b { font-size: 16px; } }
+@media (max-width: 560px) { .lb-picks button { font-size: 15px; } }
+@media (max-width: 560px) { .lb-picks .n { font-size: 14px; } }
+@media (max-width: 560px) { .lb-picks .go { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-flow .dot { font-size: 14px; } }
+@media (max-width: 560px) { .lb-flow .txt b { font-size: 15.5px; } }
+@media (max-width: 560px) { .lb-flow .txt small { font-size: 14px; } }
+@media (max-width: 560px) { .lb-flow .act { font-size: 12px; } }
+@media (max-width: 560px) { .lb-flowloop { font-size: 14px; } }
+@media (max-width: 560px) { .lb-exam .hd { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-exam .a { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-exam b { font-size: 15.5px; } }
+@media (max-width: 560px) { .lb-exam small { font-size: 14px; } }
+@media (max-width: 560px) { .lb-mini .q { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-mini .cmp { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-mini .cmp i { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-mini .v b { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-mini .v small { font-size: 11.5px; } }
+@media (max-width: 560px) { .pl .lb-run { font-size: 15px; } }
+@media (max-width: 560px) { .lb-score .line { font-size: 15px; } }
+@media (max-width: 560px) { .lb-score p { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-checkers b, .lb-gloss b { font-size: 15px; } }
+@media (max-width: 560px) { .lb-checkers span, .lb-gloss span { font-size: 14px; } }
+@media (max-width: 560px) { .lb-checkers small { font-size: 12.5px; } }
 @media (max-width: 560px) { .lb-acts4 .top b { font-size: 18px; } }
-@media (max-width: 560px) { .lb-acts4 .num { font-size: 11px; } }
-@media (max-width: 560px) { .lb-acts4 .chip { font-size: 11.5px; } }
-@media (max-width: 560px) { .lb-acts4 .st { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-acts4 .you { font-size: 13px; } }
-@media (max-width: 560px) { .lb-acts4 .you i { font-size: 11px; } }
-@media (max-width: 560px) { .lb-count { font-size: 14px; } }
-@media (max-width: 560px) { .lb-count small { font-size: 12px; } }
-@media (max-width: 560px) { .lb-count .pl-streak { font-size: 12px; } }
-@media (max-width: 560px) { .lb-brief { font-size: 14.5px; } }
-@media (max-width: 560px) { .lb-how3 li { font-size: 14px; } }
-@media (max-width: 560px) { .lb-how3 li::before { font-size: 12px; } }
-@media (max-width: 560px) { .lb-opt3 .txt { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-opt3 .h b { font-size: 16px; } }
-@media (max-width: 560px) { .lb-opt3 .n { font-size: 12px; } }
-@media (max-width: 560px) { .lb-opt3 .tag { font-size: 11px; } }
+@media (max-width: 560px) { .lb-acts4 .num { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-acts4 .chip { font-size: 12px; } }
+@media (max-width: 560px) { .lb-acts4 .st { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-acts4 .you { font-size: 14px; } }
+@media (max-width: 560px) { .lb-acts4 .you i { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-count { font-size: 15px; } }
+@media (max-width: 560px) { .lb-count small { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-count .pl-streak { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-brief { font-size: 15.5px; } }
+@media (max-width: 560px) { .lb-how3 li { font-size: 15px; } }
+@media (max-width: 560px) { .lb-how3 li::before { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-opt3 .txt { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-opt3 .h b { font-size: 17px; } }
+@media (max-width: 560px) { .lb-opt3 .n { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-opt3 .tag { font-size: 11.5px; } }
 @media (max-width: 560px) { .lb-why3 span { font-size: 18px; } }
-@media (max-width: 560px) { .lb-why3 p { font-size: 14px; } }
+@media (max-width: 560px) { .lb-why3 p { font-size: 15px; } }
 @media (max-width: 560px) { .lb-mis-h b { font-size: 19px; } }
-@media (max-width: 560px) { .lb-mis-h span { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-mis-sub { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-mis-step { font-size: 12px; } }
-@media (max-width: 560px) { .lb-mis-step > span { font-size: 11px; } }
-@media (max-width: 560px) { .lb-diff { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-diff .hd { font-size: 11px; } }
-@media (max-width: 560px) { .lb-pages > div { font-size: 13px; } }
-@media (max-width: 560px) { .lb-pages small { font-size: 11px; } }
-@media (max-width: 560px) { .lb-mis-why { font-size: 14px; } }
-@media (max-width: 560px) { .lb-seven .w { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-seven .w i { font-size: 10.5px; } }
-@media (max-width: 560px) { .lb-seven .a { font-size: 10.5px; } }
-@media (max-width: 560px) { .lb-tl .dot { font-size: 14px; } }
+@media (max-width: 560px) { .lb-mis-h span { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-mis-sub { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-mis-step { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-mis-step > span { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-diff { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-diff .hd { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-pages > div { font-size: 14px; } }
+@media (max-width: 560px) { .lb-pages small { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-mis-why { font-size: 15px; } }
+@media (max-width: 560px) { .lb-seven .w { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-seven .w i { font-size: 11px; } }
+@media (max-width: 560px) { .lb-seven .a { font-size: 11px; } }
+@media (max-width: 560px) { .lb-tl .dot { font-size: 15px; } }
 @media (max-width: 560px) { .lb-tl .h b { font-size: 18px; } }
-@media (max-width: 560px) { .lb-tl .h em { font-size: 11.5px; } }
-@media (max-width: 560px) { .lb-tl p { font-size: 14.5px; } }
-@media (max-width: 560px) { .lb-tl small { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-tl .h .act { font-size: 11px; } }
-@media (max-width: 560px) { .lb-tl .steps span { font-size: 13px; } }
-@media (max-width: 560px) { .lb-tl .steps i { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-tl .h em { font-size: 12px; } }
+@media (max-width: 560px) { .lb-tl p { font-size: 15.5px; } }
+@media (max-width: 560px) { .lb-tl small { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-tl .h .act { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-tl .steps span { font-size: 14px; } }
+@media (max-width: 560px) { .lb-tl .steps i { font-size: 12px; } }
 @media (max-width: 560px) { .lb-h2 { font-size: 21px; } }
 @media (max-width: 560px) { .lb-len b { font-size: 25px; } }
-@media (max-width: 560px) { .lb-len span { font-size: 13px; } }
-@media (max-width: 560px) { .lb-len q { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-trap .q { font-size: 15px; } }
-@media (max-width: 560px) { .lb-trap .row { font-size: 14px; } }
-@media (max-width: 560px) { .lb-trap .row span { font-size: 11px; } }
-@media (max-width: 560px) { .lb-leaders b { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-leaders p { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-len span { font-size: 14px; } }
+@media (max-width: 560px) { .lb-len q { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-trap .q { font-size: 16px; } }
+@media (max-width: 560px) { .lb-trap .row { font-size: 15px; } }
+@media (max-width: 560px) { .lb-trap .row span { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-leaders b { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-leaders p { font-size: 14.5px; } }
 @media (max-width: 560px) { .lb-trend b { font-size: 25px; } }
-@media (max-width: 560px) { .lb-trend p { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-trend a { font-size: 11.5px; } }
-@media (max-width: 560px) { .lb-len .src { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-trend p { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-trend a { font-size: 12px; } }
+@media (max-width: 560px) { .lb-len .src { font-size: 12px; } }
 @media (max-width: 560px) { .lb-trend b { font-size: 23px; } }
-@media (max-width: 560px) { .lb-multitag { font-size: 14px; } }
-@media (max-width: 560px) { .lb-multi .box { font-size: 13px; } }
-@media (max-width: 560px) { .lb-multi .pl-opt em { font-size: 12px; } }
-@media (max-width: 560px) { .pl .lb-apps button { font-size: 12px; } }
-@media (max-width: 560px) { .lb-land .said, .lb-xq .said { font-size: 16px; } }
-@media (max-width: 560px) { .lb-land .said small, .lb-xq .said small, .lb-xq .fields > small { font-size: 11px; } }
-@media (max-width: 560px) { .lb-land li { font-size: 14px; } }
-@media (max-width: 560px) { .lb-land .then, .lb-xq .then { font-size: 14px; } }
-@media (max-width: 560px) { .lb-land .then span, .lb-xq .then span { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-land .risk p { font-size: 13.5px; } }
-@media (max-width: 560px) { .lb-same b { font-size: 14px; } }
-@media (max-width: 560px) { .lb-same .pair span { font-size: 13px; } }
-@media (max-width: 560px) { .lb-four li > span { font-size: 13px; } }
-@media (max-width: 560px) { .lb-four b { font-size: 14.5px; } }
-@media (max-width: 560px) { .lb-four small { font-size: 13px; } }
-@media (max-width: 560px) { .lb-mini4 li { font-size: 12.5px; } }
-@media (max-width: 560px) { .lb-mini4 li span { font-size: 11px; } }
-@media (max-width: 560px) { .lb-xq .top b { font-size: 15px; } }
-@media (max-width: 560px) { .lb-xq .top span { font-size: 12px; } }
-@media (max-width: 560px) { .lb-xq .q { font-size: 15px; } }
-@media (max-width: 560px) { .lb-xres { font-size: 14px; } }
-@media (max-width: 560px) { .lb-xres .ec { font-size: 13px; } }
-@media (max-width: 560px) { .d2-check .q { font-size: 15px; } }
-@media (max-width: 560px) { .d2-check .why { font-size: 14px; } }
-@media (max-width: 560px) { .d2-out .q { font-size: 15px; } }
-@media (max-width: 560px) { .d2-out .did { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-out .tg { font-size: 12px; } }
-@media (max-width: 560px) { .d2-gamebar { font-size: 13px; } }
+@media (max-width: 560px) { .lb-multitag { font-size: 15px; } }
+@media (max-width: 560px) { .lb-multi .box { font-size: 14px; } }
+@media (max-width: 560px) { .lb-multi .pl-opt em { font-size: 12.5px; } }
+@media (max-width: 560px) { .pl .lb-apps button { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-land .said, .lb-xq .said { font-size: 17px; } }
+@media (max-width: 560px) { .lb-land .said small, .lb-xq .said small, .lb-xq .fields > small { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-land li { font-size: 15px; } }
+@media (max-width: 560px) { .lb-land .then, .lb-xq .then { font-size: 15px; } }
+@media (max-width: 560px) { .lb-land .then span, .lb-xq .then span { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-land .risk p { font-size: 14.5px; } }
+@media (max-width: 560px) { .lb-same b { font-size: 15px; } }
+@media (max-width: 560px) { .lb-same .pair span { font-size: 14px; } }
+@media (max-width: 560px) { .lb-four li > span { font-size: 14px; } }
+@media (max-width: 560px) { .lb-four b { font-size: 15.5px; } }
+@media (max-width: 560px) { .lb-four small { font-size: 14px; } }
+@media (max-width: 560px) { .lb-mini4 li { font-size: 13.5px; } }
+@media (max-width: 560px) { .lb-mini4 li span { font-size: 11.5px; } }
+@media (max-width: 560px) { .lb-xq .top b { font-size: 16px; } }
+@media (max-width: 560px) { .lb-xq .top span { font-size: 12.5px; } }
+@media (max-width: 560px) { .lb-xq .q { font-size: 16px; } }
+@media (max-width: 560px) { .lb-xres { font-size: 15px; } }
+@media (max-width: 560px) { .lb-xres .ec { font-size: 14px; } }
+@media (max-width: 560px) { .d2-check .q { font-size: 16px; } }
+@media (max-width: 560px) { .d2-check .why { font-size: 15px; } }
+@media (max-width: 560px) { .d2-out .q { font-size: 16px; } }
+@media (max-width: 560px) { .d2-out .did { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-out .tg { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-gamebar { font-size: 14px; } }
 @media (max-width: 560px) { .d2-gamebar b { font-size: 19px; } }
-@media (max-width: 560px) { .d2-gamebar b small { font-size: 13px; } }
-@media (max-width: 560px) { .pl .d2-moves button { font-size: 11.5px; } }
-@media (max-width: 560px) { .d2-moves button span { font-size: 12px; } }
-@media (max-width: 560px) { .d2-move small { font-size: 12px; } }
-@media (max-width: 560px) { .d2-move p { font-size: 17px; } }
-@media (max-width: 560px) { .pl .d2-moves button { font-size: 10.5px; } }
-@media (max-width: 560px) { .d2-chips span { font-size: 13px; } }
-@media (max-width: 560px) { .d2-ticks { font-size: 14px; } }
-@media (max-width: 560px) { .pl .d2-fams button { font-size: 11px; } }
-@media (max-width: 560px) { .d2-fams button em { font-size: 10px; } }
-@media (max-width: 560px) { .d2-pat .h b { font-size: 17px; } }
-@media (max-width: 560px) { .d2-pat .m { font-size: 11.5px; } }
-@media (max-width: 560px) { .d2-pat p { font-size: 14px; } }
-@media (max-width: 560px) { .d2-pat .eg { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-pat small { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-mix { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-mix i { font-size: 12px; } }
-@media (max-width: 560px) { .d2-mix p { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-alike small { font-size: 12px; } }
-@media (max-width: 560px) { .d2-alike p { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-anchor small { font-size: 11px; } }
-@media (max-width: 560px) { .d2-anchor .d2-out .q { font-size: 17px; } }
-@media (max-width: 560px) { .d2-optbtn .l { font-size: 13px; } }
-@media (max-width: 560px) { .d2-review > div { font-size: 14px; } }
-@media (max-width: 560px) { .d2-review small { font-size: 13px; } }
-@media (max-width: 560px) { .d2-weak .w { font-size: 14px; } }
-@media (max-width: 560px) { .d2-weak .b { font-size: 14px; } }
-@media (max-width: 560px) { .d2-weak p { font-size: 13px; } }
-@media (max-width: 560px) { .d2-match .errs .q { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-match .errs .did { font-size: 13px; } }
-@media (max-width: 560px) { .d2-match .errs em { font-size: 12.5px; } }
-@media (max-width: 560px) { .pl .d2-match .tags button { font-size: 14px; } }
-@media (max-width: 560px) { .d2-dl a { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-mt > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-optxt b { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-optxt span { font-size: 13px; } }
-@media (max-width: 560px) { .d2-optxt small { font-size: 12px; } }
+@media (max-width: 560px) { .d2-gamebar b small { font-size: 14px; } }
+@media (max-width: 560px) { .pl .d2-moves button { font-size: 12px; } }
+@media (max-width: 560px) { .d2-moves button span { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-move small { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-move p { font-size: 18px; } }
+@media (max-width: 560px) { .pl .d2-moves button { font-size: 11px; } }
+@media (max-width: 560px) { .d2-chips span { font-size: 14px; } }
+@media (max-width: 560px) { .d2-ticks { font-size: 15px; } }
+@media (max-width: 560px) { .pl .d2-fams button { font-size: 11.5px; } }
+@media (max-width: 560px) { .d2-fams button em { font-size: 10.5px; } }
+@media (max-width: 560px) { .d2-pat .h b { font-size: 18px; } }
+@media (max-width: 560px) { .d2-pat .m { font-size: 12px; } }
+@media (max-width: 560px) { .d2-pat p { font-size: 15px; } }
+@media (max-width: 560px) { .d2-pat .eg { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-pat small { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-mix { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-mix i { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-mix p { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-alike small { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-alike p { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-anchor small { font-size: 11.5px; } }
+@media (max-width: 560px) { .d2-anchor .d2-out .q { font-size: 18px; } }
+@media (max-width: 560px) { .d2-optbtn .l { font-size: 14px; } }
+@media (max-width: 560px) { .d2-review > div { font-size: 15px; } }
+@media (max-width: 560px) { .d2-review small { font-size: 14px; } }
+@media (max-width: 560px) { .d2-weak .w { font-size: 15px; } }
+@media (max-width: 560px) { .d2-weak .b { font-size: 15px; } }
+@media (max-width: 560px) { .d2-weak p { font-size: 14px; } }
+@media (max-width: 560px) { .d2-match .errs .q { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-match .errs .did { font-size: 14px; } }
+@media (max-width: 560px) { .d2-match .errs em { font-size: 13.5px; } }
+@media (max-width: 560px) { .pl .d2-match .tags button { font-size: 15px; } }
+@media (max-width: 560px) { .d2-dl a { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-mt > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-optxt b { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-optxt span { font-size: 14px; } }
+@media (max-width: 560px) { .d2-optxt small { font-size: 12.5px; } }
 @media (max-width: 560px) { .d2-trio b { font-size: 18px; } }
-@media (max-width: 560px) { .d2-trio small { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-trio p { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-six .n { font-size: 12px; } }
-@media (max-width: 560px) { .d2-six b { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-six small { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-six p { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-trio small { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-trio p { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-six .n { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-six b { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-six small { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-six p { font-size: 14.5px; } }
 @media (max-width: 560px) { .d2-denom .frac b { font-size: 29px; } }
-@media (max-width: 560px) { .d2-denom .frac small { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-denom .frac small { font-size: 13.5px; } }
 @media (max-width: 560px) { .d2-denom .eq { font-size: 25px; } }
 @media (max-width: 560px) { .d2-denom .rate { font-size: 37px; } }
-@media (max-width: 560px) { .d2-four { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-vc > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-wstep .h span { font-size: 12px; } }
-@media (max-width: 560px) { .d2-wstep .h b { font-size: 15px; } }
-@media (max-width: 560px) { .d2-rows > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-rows small { font-size: 11.5px; } }
-@media (max-width: 560px) { .d2-rows .w { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-group > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-tagcard { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-four { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-vc > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-wstep .h span { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-wstep .h b { font-size: 16px; } }
+@media (max-width: 560px) { .d2-rows > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-rows small { font-size: 12px; } }
+@media (max-width: 560px) { .d2-rows .w { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-group > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-tagcard { font-size: 14.5px; } }
 @media (max-width: 560px) { .d2-tagcard b { font-size: 18px; } }
 @media (max-width: 560px) { .d2-count b { font-size: 25px; } }
-@media (max-width: 560px) { .d2-count small { font-size: 12px; } }
-@media (max-width: 560px) { .d2-count p { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-parts > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-parts small { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-quote { font-size: 15px; } }
-@media (max-width: 560px) { .d2-break > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-break em { font-size: 12px; } }
-@media (max-width: 560px) { .d2-rubric > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-map > div { font-size: 13px; } }
-@media (max-width: 560px) { .d2-prompt { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-ideas span { font-size: 12px; } }
-@media (max-width: 560px) { .d2-ideas b { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-ideas small { font-size: 13px; } }
-@media (max-width: 560px) { .d2-mcard summary { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-download b { font-size: 15px; } }
-@media (max-width: 560px) { .d2-download small { font-size: 13px; } }
-@media (max-width: 560px) { .d2-sets > div { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-sets b { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-sets small { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-promptbox { font-size: 13px; } }
+@media (max-width: 560px) { .d2-count small { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-count p { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-parts > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-parts small { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-quote { font-size: 16px; } }
+@media (max-width: 560px) { .d2-break > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-break em { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-rubric > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-map > div { font-size: 14px; } }
+@media (max-width: 560px) { .d2-prompt { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-ideas span { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-ideas b { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-ideas small { font-size: 14px; } }
+@media (max-width: 560px) { .d2-mcard summary { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-download b { font-size: 16px; } }
+@media (max-width: 560px) { .d2-download small { font-size: 14px; } }
+@media (max-width: 560px) { .d2-sets > div { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-sets b { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-sets small { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-promptbox { font-size: 14px; } }
 @media (max-width: 560px) { .d2-judge .top b { font-size: 29px; } }
-@media (max-width: 560px) { .d2-judge .top small { font-size: 14px; } }
-@media (max-width: 560px) { .d2-judge .two small { font-size: 12px; } }
+@media (max-width: 560px) { .d2-judge .top small { font-size: 15px; } }
+@media (max-width: 560px) { .d2-judge .two small { font-size: 12.5px; } }
 @media (max-width: 560px) { .d2-judge .two b { font-size: 23px; } }
-@media (max-width: 560px) { .d2-judge .two span { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-judge .kinds > div { font-size: 13px; } }
-@media (max-width: 560px) { .d2-judge details { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-judge .note { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-score small { font-size: 12px; } }
+@media (max-width: 560px) { .d2-judge .two span { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-judge .kinds > div { font-size: 14px; } }
+@media (max-width: 560px) { .d2-judge details { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-judge .note { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-score small { font-size: 12.5px; } }
 @media (max-width: 560px) { .d2-score b { font-size: 27px; } }
-@media (max-width: 560px) { .d2-score b span { font-size: 14px; } }
-@media (max-width: 560px) { .d2-games { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-score b span { font-size: 15px; } }
+@media (max-width: 560px) { .d2-games { font-size: 14.5px; } }
 @media (max-width: 560px) { .d2-badges span { font-size: 23px; } }
-@media (max-width: 560px) { .d2-badges b { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-badges small { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl .d2-fams button { font-size: 10px; } }
-@media (max-width: 560px) { .d2-match .tags::before { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-steps span { font-size: 13px; } }
-@media (max-width: 560px) { .r0-steps span b { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-steps small { font-size: 12px; } }
-@media (max-width: 560px) { .r0-bar { font-size: 13px; } }
-@media (max-width: 560px) { .r0-item .pos { font-size: 11px; } }
-@media (max-width: 560px) { .r0-item .chk { font-size: 14px; } }
-@media (max-width: 560px) { .r0-item .ad { font-size: 10.5px; } }
-@media (max-width: 560px) { .r0-item .nm { font-size: 13.5px; } }
-@media (max-width: 560px) { .r0-item .br { font-size: 12px; } }
-@media (max-width: 560px) { .r0-item .rt { font-size: 12px; } }
-@media (max-width: 560px) { .r0-stars { font-size: 12px; } }
-@media (max-width: 560px) { .r0-item .pr { font-size: 16px; } }
-@media (max-width: 560px) { .r0-item .tg em { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-item .verdict { font-size: 12px; } }
-@media (max-width: 560px) { .r0-flag { font-size: 14px; } }
-@media (max-width: 560px) { .r0-node .hd b { font-size: 15px; } }
-@media (max-width: 560px) { .r0-node .hd small { font-size: 13px; } }
-@media (max-width: 560px) { .r0-node .tap { font-size: 13px; } }
-@media (max-width: 560px) { .r0-fields .row { font-size: 13.5px; } }
-@media (max-width: 560px) { .r0-fields small { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-lines { font-size: 13.5px; } }
-@media (max-width: 560px) { .r0-lines b { font-size: 14px; } }
-@media (max-width: 560px) { .r0-end { font-size: 13px; } }
-@media (max-width: 560px) { .r0-score small { font-size: 12px; } }
+@media (max-width: 560px) { .d2-badges b { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-badges small { font-size: 12px; } }
+@media (max-width: 560px) { .pl .d2-fams button { font-size: 10.5px; } }
+@media (max-width: 560px) { .d2-match .tags::before { font-size: 12px; } }
+@media (max-width: 560px) { .r0-steps span { font-size: 14px; } }
+@media (max-width: 560px) { .r0-steps span b { font-size: 12px; } }
+@media (max-width: 560px) { .r0-steps small { font-size: 12.5px; } }
+@media (max-width: 560px) { .r0-bar { font-size: 14px; } }
+@media (max-width: 560px) { .r0-item .pos { font-size: 11.5px; } }
+@media (max-width: 560px) { .r0-item .chk { font-size: 15px; } }
+@media (max-width: 560px) { .r0-item .ad { font-size: 11px; } }
+@media (max-width: 560px) { .r0-item .nm { font-size: 14.5px; } }
+@media (max-width: 560px) { .r0-item .br { font-size: 12.5px; } }
+@media (max-width: 560px) { .r0-item .rt { font-size: 12.5px; } }
+@media (max-width: 560px) { .r0-stars { font-size: 12.5px; } }
+@media (max-width: 560px) { .r0-item .pr { font-size: 17px; } }
+@media (max-width: 560px) { .r0-item .tg em { font-size: 12px; } }
+@media (max-width: 560px) { .r0-item .verdict { font-size: 12.5px; } }
+@media (max-width: 560px) { .r0-flag { font-size: 15px; } }
+@media (max-width: 560px) { .r0-node .hd b { font-size: 16px; } }
+@media (max-width: 560px) { .r0-node .hd small { font-size: 14px; } }
+@media (max-width: 560px) { .r0-node .tap { font-size: 14px; } }
+@media (max-width: 560px) { .r0-fields .row { font-size: 14.5px; } }
+@media (max-width: 560px) { .r0-fields small { font-size: 12px; } }
+@media (max-width: 560px) { .r0-lines { font-size: 14.5px; } }
+@media (max-width: 560px) { .r0-lines b { font-size: 15px; } }
+@media (max-width: 560px) { .r0-end { font-size: 14px; } }
+@media (max-width: 560px) { .r0-score small { font-size: 12.5px; } }
 @media (max-width: 560px) { .r0-score b { font-size: 27px; } }
-@media (max-width: 560px) { .r0-score b span { font-size: 14px; } }
-@media (max-width: 560px) { .r0-item .badge { font-size: 10.5px; } }
-@media (max-width: 560px) { .r0-item .bt { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-item .pr s { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-item .sh { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-item .vr { font-size: 11.5px; } }
-@media (max-width: 560px) { .r0-item .pr s { font-size: 11.5px; } }
-@media (max-width: 560px) { .lb-xapp b { font-size: 16px; } }
-@media (max-width: 560px) { .lb-xapp span { font-size: 13px; } }
-@media (max-width: 560px) { .d2-wstep .h { font-size: 15px; } }
-@media (max-width: 560px) { .d2-wstep .h .n { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-wstep .h em { font-size: 11.5px; } }
-@media (max-width: 560px) { .d2-wstep .ask { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-wopts.fields .pl-opt { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-wopts.outs .d { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-wstep .hint { font-size: 14px; } }
-@media (max-width: 560px) { .d2-wstep .built small { font-size: 11.5px; } }
-@media (max-width: 560px) { .d2-wstep .built p { font-size: 16px; } }
-@media (max-width: 560px) { .d2-wstep .why { font-size: 13.5px; } }
+@media (max-width: 560px) { .r0-score b span { font-size: 15px; } }
+@media (max-width: 560px) { .r0-item .badge { font-size: 11px; } }
+@media (max-width: 560px) { .r0-item .bt { font-size: 12px; } }
+@media (max-width: 560px) { .r0-item .pr s { font-size: 12px; } }
+@media (max-width: 560px) { .r0-item .sh { font-size: 12px; } }
+@media (max-width: 560px) { .r0-item .vr { font-size: 12px; } }
+@media (max-width: 560px) { .r0-item .pr s { font-size: 12px; } }
+@media (max-width: 560px) { .lb-xapp b { font-size: 17px; } }
+@media (max-width: 560px) { .lb-xapp span { font-size: 14px; } }
+@media (max-width: 560px) { .d2-wstep .h { font-size: 16px; } }
+@media (max-width: 560px) { .d2-wstep .h .n { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-wstep .h em { font-size: 12px; } }
+@media (max-width: 560px) { .d2-wstep .ask { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-wopts.fields .pl-opt { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-wopts.outs .d { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-wstep .hint { font-size: 15px; } }
+@media (max-width: 560px) { .d2-wstep .built small { font-size: 12px; } }
+@media (max-width: 560px) { .d2-wstep .built p { font-size: 17px; } }
+@media (max-width: 560px) { .d2-wstep .why { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-freq { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-freq em { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-freq.h { font-size: 12px; } }
+@media (max-width: 560px) { .d2-big > b { font-size: 17px; } }
+@media (max-width: 560px) { .d2-big p { font-size: 15px; } }
 @media (max-width: 560px) { .d2-freq { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-freq em { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-freq.h { font-size: 11.5px; } }
-@media (max-width: 560px) { .d2-big > b { font-size: 16px; } }
-@media (max-width: 560px) { .d2-big p { font-size: 14px; } }
-@media (max-width: 560px) { .d2-freq { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-freqcard p { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-freqkey { font-size: 13px; } }
-@media (max-width: 560px) { .d2-bucket .t b { font-size: 16.5px; } }
-@media (max-width: 560px) { .d2-bucket .t small { font-size: 13px; } }
-@media (max-width: 560px) { .d2-bucket .sh small { font-size: 12px; } }
-@media (max-width: 560px) { .d2-bcheck { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-bcheck small { font-size: 12.5px; } }
-@media (max-width: 560px) { .d2-bmap span { font-size: 13px; } }
-@media (max-width: 560px) { .d2-bmap span em { font-size: 11px; } }
+@media (max-width: 560px) { .d2-freqcard p { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-freqkey { font-size: 14px; } }
+@media (max-width: 560px) { .d2-bucket .t b { font-size: 17.5px; } }
+@media (max-width: 560px) { .d2-bucket .t small { font-size: 14px; } }
+@media (max-width: 560px) { .d2-bucket .sh small { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-bcheck { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-bcheck small { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-bmap span { font-size: 14px; } }
+@media (max-width: 560px) { .d2-bmap span em { font-size: 11.5px; } }
 @media (max-width: 560px) { .d2-example .h b { font-size: 19px; } }
-@media (max-width: 560px) { .d2-bline > small { font-size: 11.5px; } }
-@media (max-width: 560px) { .pl .d2-addm { font-size: 15px; } }
+@media (max-width: 560px) { .d2-bline > small { font-size: 12px; } }
+@media (max-width: 560px) { .pl .d2-addm { font-size: 16px; } }
 @media (max-width: 560px) { .d2-addm span { font-size: 18px; } }
-@media (max-width: 560px) { .d2-addm small { font-size: 12px; } }
-@media (max-width: 560px) { .d2-ack small { font-size: 12px; } }
-@media (max-width: 560px) { .d2-ack p { font-size: 14.5px; } }
-@media (max-width: 560px) { .pl .d2-next2 { font-size: 15.5px; } }
-@media (max-width: 560px) { .d2-jparts span { font-size: 12px; } }
-@media (max-width: 560px) { .d2-jparts b { font-size: 14px; } }
-@media (max-width: 560px) { .d2-jparts small { font-size: 13px; } }
-@media (max-width: 560px) { .d2-jex summary { font-size: 14.5px; } }
-@media (max-width: 560px) { .d2-four4 > div small, .d2-box > small { font-size: 11.5px; } }
-@media (max-width: 560px) { .d2-four4 p { font-size: 14px; } }
-@media (max-width: 560px) { .d2-ownhead small { font-size: 13px; } }
-@media (max-width: 560px) { .d2-example .h small { font-size: 13.5px; } }
-@media (max-width: 560px) { .d2-sentlist > small { font-size: 13.5px; } }
+@media (max-width: 560px) { .d2-addm small { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-ack small { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-ack p { font-size: 15.5px; } }
+@media (max-width: 560px) { .pl .d2-next2 { font-size: 16.5px; } }
+@media (max-width: 560px) { .d2-jparts span { font-size: 12.5px; } }
+@media (max-width: 560px) { .d2-jparts b { font-size: 15px; } }
+@media (max-width: 560px) { .d2-jparts small { font-size: 14px; } }
+@media (max-width: 560px) { .d2-jex summary { font-size: 15.5px; } }
+@media (max-width: 560px) { .d2-four4 > div small, .d2-box > small { font-size: 12px; } }
+@media (max-width: 560px) { .d2-four4 p { font-size: 15px; } }
+@media (max-width: 560px) { .d2-ownhead small { font-size: 14px; } }
+@media (max-width: 560px) { .d2-example .h small { font-size: 14.5px; } }
+@media (max-width: 560px) { .d2-sentlist > small { font-size: 14.5px; } }
 @media (max-width: 560px) {
-  .pl [style*="font-size:10px"] { font-size: 11px !important; }
-  .pl [style*="font-size:10.5px"] { font-size: 11.5px !important; }
-  .pl [style*="font-size:11px"] { font-size: 12px !important; }
-  .pl [style*="font-size:11.5px"] { font-size: 12.5px !important; }
-  .pl [style*="font-size:12px"] { font-size: 13px !important; }
-  .pl [style*="font-size:12.5px"] { font-size: 13.5px !important; }
-  .pl [style*="font-size:13px"] { font-size: 14px !important; }
-  .pl [style*="font-size:13.5px"] { font-size: 14.5px !important; }
-  .pl [style*="font-size:14px"] { font-size: 15px !important; }
-  .pl [style*="font-size:15px"] { font-size: 16px !important; }
-  .pl [style*="font-size:16px"] { font-size: 17px !important; }
+  .pl [style*="font-size:10px"] { font-size: 11.5px !important; }
+  .pl [style*="font-size:10.5px"] { font-size: 12px !important; }
+  .pl [style*="font-size:11px"] { font-size: 12.5px !important; }
+  .pl [style*="font-size:11.5px"] { font-size: 13.5px !important; }
+  .pl [style*="font-size:12px"] { font-size: 14px !important; }
+  .pl [style*="font-size:12.5px"] { font-size: 14.5px !important; }
+  .pl [style*="font-size:13px"] { font-size: 15px !important; }
+  .pl [style*="font-size:13.5px"] { font-size: 15.5px !important; }
+  .pl [style*="font-size:14px"] { font-size: 16px !important; }
+  .pl [style*="font-size:15px"] { font-size: 17px !important; }
+  .pl [style*="font-size:16px"] { font-size: 18px !important; }
   .pl [style*="font-size:18px"] { font-size: 19px !important; }
   .pl [style*="font-size:20px"] { font-size: 21px !important; }
   .pl [style*="font-size:21px"] { font-size: 22px !important; }
