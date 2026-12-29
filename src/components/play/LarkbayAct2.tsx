@@ -17,7 +17,7 @@ import {
 } from "@/content/play/larkbay/act2";
 import { DATA } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton } from "./fx";
-import { Arrow, Cta, Head, I, Label } from "./kit";
+import { Arrow, Cta, Head, I, Label, toTop } from "./kit";
 import { BreakNudge, Nudge, ThinkCard } from "./larkbay-kit";
 import { ChainScene, CommonScene, COMMON_MIX, CoverScene, DropScene, FamiliesScene, FamilyIcon, GuideToJudgeScene, RareScene } from "./larkbay-define-scenes";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
@@ -104,7 +104,7 @@ export default function LarkbayAct2({ name }: { name: string }) {
   }, [s, loaded, saved]);
 
   const up = (p: Partial<State>) => { setSaved(null); setS((x) => ({ ...x, ...p })); };
-  const scrollTop = () => top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  const scrollTop = () => toTop();
   const go = (n: number) => { setErr(""); setFx((f) => ({ ...f, k: 0 })); setSaved(null); setS((x) => ({ ...x, step: n, max: reach(n, x.max ?? x.step) })); scrollTop(); };
   const next = () => go(Math.min(SCREENS.length - 1, s.step + 1));
   const screen = SCREENS[s.step];
@@ -227,7 +227,7 @@ export default function LarkbayAct2({ name }: { name: string }) {
 
   const chkProps = { s, pick: pickChk, check, busy };
   return (
-    <Shell act={2} steps={STEPS} step={s.step} max={s.max ?? s.step} jump={go} minutes={122} topRef={top}
+    <Shell act={2} steps={STEPS} step={s.step} max={s.max ?? s.step} jump={go} minutes={122} topRef={top} view={`${s.sPh}.${s.tPh}.${s.bPh}.${submitted(s) ? 1 : 0}`}
       mini={<><span>Define what “wrong” means</span><span>Eval Sense {pts}/300</span></>} cta={cta}>
       <div key={screen + s.sPh + "-" + s.tPh + "-" + s.bPh} className="pl-body pl-rise" style={{ flex: 1 }}>
         {screen === "define" && <Define name={name} s={s} up={up} c={chkProps} />}

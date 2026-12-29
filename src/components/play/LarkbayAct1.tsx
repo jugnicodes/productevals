@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { APPROACHES, APPS, SAME_MISTAKES, TREND, MULTI, CHECKERS, CHECKS, EVAL_ACTS, EXAM, HOOK, MINI_EVAL, LEADERS, LENGTHS, RESULTS, ROUNDS, TRACES, TRAPS } from "@/content/play/larkbay/act1";
 import { CONCEPTS, DASH, DATA, type LTrace, type View } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton, Roll } from "./fx";
-import { Arrow, ConceptCard, Cta, Flame, Head, I, Label, Replayable } from "./kit";
+import { Arrow, ConceptCard, Cta, Flame, Head, I, Label, Replayable, toTop } from "./kit";
 import { BreakNudge, Fields, Nudge, QueryHead, ThinkCard } from "./larkbay-kit";
 import { AppIcon, PatternScene, CoachScene, GaugesScene, LarkHowScene, LeaderAvatar, ApproachArt, ByEyeScene, EvalScene, LoudQuietScene, SwapScene, PileDrop, ReadScene, TrapIcon } from "./larkbay-scenes";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
@@ -83,7 +83,7 @@ export default function LarkbayAct1() {
   useEffect(() => { if (loaded && !saved) try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} }, [s, loaded, saved]);
 
   const up = (p: Partial<State>) => { setSaved(null); setS((x) => ({ ...x, ...p })); };
-  const scrollTop = () => top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  const scrollTop = () => toTop();
   const go = (n: number) => { setErr(""); setFx((f) => ({ ...f, k: 0 })); setSaved(null); setS((x) => ({ ...x, step: n, max: reach(n, x.max) })); scrollTop(); };
   const next = () => go(Math.min(SCREENS.length - 1, s.step + 1));
   const restart = () => { setS(fresh()); setErr(""); };

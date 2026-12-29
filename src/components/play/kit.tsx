@@ -6,6 +6,12 @@ import { FxButton } from "./fx";
 
 export const I = (i: number) => ({ ["--i" as string]: i });
 
+/** Jump to the top once the next screen has rendered. Instant: a smooth scroll on phones gets cut off when the page height changes. */
+export function toTop() {
+  if (typeof window === "undefined") return;
+  requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior })));
+}
+
 export function Head({ k, t, l, i = 0 }: { k: string; t: string; l?: string; i?: number }) {
   return <>
     <div className="pl-kicker" style={I(i)}>{k}</div>

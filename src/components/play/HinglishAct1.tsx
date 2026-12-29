@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { CHECK, CHOICES, HOOK, HOOK_RESULTS, ROUNDS, STEPS, TRACES, WORKED, WORKED_NOTE, WORKED_NOTES, WORKED_WORDS, type PlayTrace } from "@/content/play/hinglish/act1";
 import { CONCEPTS, SPREAD, STORE_NAME, VOLUME } from "@/content/play/hinglish/shared";
 import { Confetti, FloatPts, FxButton, Roll } from "./fx";
-import { Arrow, Bars, ConceptCard, Cta, Flame, Head, I, Label, Replayable, SearchIcon, Talk } from "./kit";
+import { Arrow, Bars, ConceptCard, Cta, Flame, Head, I, Label, Replayable, SearchIcon, Talk, toTop } from "./kit";
 import { HowScene, SortScene, HunchScene, IcebergScene, KurtaArt, LeadersScene, LoopScene, Road, ShopperScene, WhyScene } from "./scenes";
 import "./play.css";
 
@@ -73,7 +73,7 @@ export default function HinglishAct1() {
   useEffect(() => { if (loaded && !saved) try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} }, [s, loaded, saved]);
 
   const up = (p: Partial<State>) => { setSaved(null); setS((x) => ({ ...x, ...p })); };
-  const scrollTop = () => top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  const scrollTop = () => toTop();
   const go = (n: number) => { setErr(""); setFx((f) => ({ ...f, k: 0 })); up({ step: n }); scrollTop(); };
   const next = () => go(Math.min(SCREENS.length - 1, s.step + 1));
   const restart = () => { setS(fresh()); setErr(""); };

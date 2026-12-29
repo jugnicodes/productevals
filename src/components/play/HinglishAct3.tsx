@@ -16,7 +16,7 @@ import {
 import { CONCEPTS } from "@/content/play/hinglish/shared";
 import { Deck, type A, type DeckSpec, type Res } from "./deck";
 import { Confetti, FloatPts, FxButton } from "./fx";
-import { Arrow, ConceptCard, Cta, Head, I, Label, Lock } from "./kit";
+import { Arrow, ConceptCard, Cta, Head, I, Label, Lock, toTop } from "./kit";
 import { Road } from "./scenes";
 import "./play.css";
 
@@ -82,7 +82,7 @@ export default function HinglishAct3({ name }: { name: string }) {
   }, [s, loaded, saved]);
 
   const up = (p: Partial<State>) => { setSaved(null); setS((x) => ({ ...x, ...p })); };
-  const go = (n: number) => { setErr(""); setFx((f) => ({ ...f, k: 0 })); up({ step: n }); top.current?.scrollIntoView({ block: "start", behavior: "smooth" }); };
+  const go = (n: number) => { setErr(""); setFx((f) => ({ ...f, k: 0 })); up({ step: n }); toTop(); };
   const next = () => go(Math.min(SCREENS.length - 1, s.step + 1));
   const screen = SCREENS[s.step];
 
@@ -102,7 +102,7 @@ export default function HinglishAct3({ name }: { name: string }) {
   const nextItem = () => {
     if (!deck) return;
     setFx((f) => ({ ...f, k: 0 }));
-    if (di < deck.items.length - 1) { up({ idx: { ...s.idx, [screen]: di + 1 } }); top.current?.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    if (di < deck.items.length - 1) { up({ idx: { ...s.idx, [screen]: di + 1 } }); toTop(); }
     else next();
   };
 

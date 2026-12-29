@@ -5,8 +5,8 @@
  * learning, a quiz, an assignment or a scorecard. On phones the step list opens as a drawer.
  */
 import Link from "next/link";
-import { useEffect, useState, type ReactNode, type RefObject } from "react";
-import { Arrow } from "./kit";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Arrow, toTop } from "./kit";
 
 export type Mode = "learn" | "quiz" | "task" | "score";
 export type StepDef = { id: string; label: string; part: string; mode?: Mode };
@@ -27,10 +27,18 @@ export const reach = (step: number, max?: number) => Math.max(step, max ?? 0);
 type Props = {
   act: number; steps: StepDef[]; step: number; max: number; jump: (i: number) => void; minutes: number;
   mini?: ReactNode; children: ReactNode; cta: ReactNode; topRef?: RefObject<HTMLDivElement | null>;
+  /** Changes when the act moves to a new screen inside one step (a new round, the submitted view). */
+  view?: string;
 };
 
-export function Shell({ act, steps, step, max, jump, minutes, mini, children, cta, topRef }: Props) {
+export function Shell({ act, steps, step, max, jump, minutes, mini, children, cta, topRef, view = "" }: Props) {
   const [open, setOpen] = useState(false);
+  // Every new screen starts at the top, however it was reached (a button, the step list, back).
+  const seen = useRef(`${step}|${view}`);
+  useEffect(() => {
+    const k = `${step}|${view}`;
+    if (seen.current !== k) { seen.current = k; toTop(); }
+  }, [step, view]);
   const cur = steps[step] ?? steps[0];
   const mode = cur.mode ?? "learn";
   const left = Math.max(1, Math.round((minutes * (steps.length - step - 1)) / steps.length));

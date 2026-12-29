@@ -11,7 +11,7 @@ import { ANATOMY, BLIND, CORRECT, JUDGES, NOISE, PASS_BAR, PREDICT, ROUTE, SEAL,
 import { CONCEPTS, DATA, pct, type View } from "@/content/play/larkbay/shared";
 import { Deck, type A, type DeckSpec, type Res } from "./deck";
 import { Confetti, FloatPts, FxButton } from "./fx";
-import { Arrow, ConceptCard, Cta, Head, I, Label, Lock } from "./kit";
+import { Arrow, ConceptCard, Cta, Head, I, Label, Lock, toTop } from "./kit";
 import { Fields, InlineQ, BreakNudge, ThinkCard } from "./larkbay-kit";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
 import "./play.css";
@@ -79,7 +79,7 @@ export default function LarkbayAct3({ name }: { name: string }) {
   }, [s, loaded, saved]);
 
   const up = (p: Partial<State>) => { setSaved(null); setS((x) => ({ ...x, ...p })); };
-  const go = (n: number) => { setErr(""); setFx((f) => ({ ...f, k: 0 })); up({ step: n, max: reach(n, s.max ?? s.step) }); top.current?.scrollIntoView({ block: "start", behavior: "smooth" }); };
+  const go = (n: number) => { setErr(""); setFx((f) => ({ ...f, k: 0 })); up({ step: n, max: reach(n, s.max ?? s.step) }); toTop(); };
   const next = () => go(Math.min(SCREENS.length - 1, s.step + 1));
   const screen = SCREENS[s.step];
 
@@ -98,7 +98,7 @@ export default function LarkbayAct3({ name }: { name: string }) {
   const nextItem = () => {
     if (!deck) return;
     setFx((f) => ({ ...f, k: 0 }));
-    if (di < deck.items.length - 1) { up({ idx: { ...s.idx, [screen]: di + 1 } }); top.current?.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    if (di < deck.items.length - 1) { up({ idx: { ...s.idx, [screen]: di + 1 } }); toTop(); }
     else next();
   };
 
