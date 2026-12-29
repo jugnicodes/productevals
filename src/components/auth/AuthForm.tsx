@@ -47,6 +47,14 @@ export default function AuthForm({ mode, next = "/home", token, providers, error
     } finally { setBusy(false); }
   }
 
+  async function guest() {
+    setBusy(true); setErr(null);
+    try {
+      const r = await api<{ redirect?: string }>("/api/auth/guest", { next });
+      window.location.assign(r.redirect ?? next);
+    } catch (e: any) { setErr(e.message); setBusy(false); }
+  }
+
   if (mode === "forgot" && done) {
     return (
       <div className="col g16" role="status">
@@ -77,6 +85,13 @@ export default function AuthForm({ mode, next = "/home", token, providers, error
         <h1 style={{ fontSize: 30 }}>{title}</h1>
         <p className="mut">{sub}</p>
       </div>
+      {mode === "signin" && (
+        <div className="col g8">
+          <button type="button" className="btn acc block" onClick={guest} disabled={busy}>{busy ? <span className="spin" /> : null}Join as a guest</button>
+          <p className="hint" style={{ textAlign: "center" }}>No sign-in needed. You'll use the shared demo account.</p>
+          <div className="row mut xs" style={{ gap: 10 }}><hr className="divider grow" /> or sign in <hr className="divider grow" /></div>
+        </div>
+      )}
       {(mode === "signin" || mode === "signup") && providers && (
         <>
           <OAuthButtons providers={providers} next={next} />
