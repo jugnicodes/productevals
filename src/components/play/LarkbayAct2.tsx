@@ -351,7 +351,22 @@ function ResultRing({ got, of, label }: { got: number; of: number; label: string
 
 /* ───────────────────────── 1 · What Define is for ───────────────────────── */
 
+/** Same cause → one group → one tag → a family, walked through one real example. */
+function SortFlow() {
+  const g = SORT_GROUPS[0], ex = SORT_EX.filter((r) => r.g === 0);
+  const steps: [string, React.ReactNode][] = [
+    ["Same cause", <>The model {g.note}</>],
+    ["One group", <>{ex.map((r) => <span key={r.q} className="q">“{r.q}”</span>)}</>],
+    ["One tag", <span className="tg" style={{ background: g.c }}>{g.tag}</span>],
+    ["A family", <b>{FAMILIES[g.fam as "D"]}</b>],
+  ];
+  return <ol className="sf" style={I(3)} aria-label="From cause to family">
+    {steps.map(([h, body], k) => <li key={h} style={{ animationDelay: `${.2 + k * .25}s` }}><small><i>{k + 1}</i>{h}</small><div>{body}</div></li>)}
+  </ol>;
+}
+
 function Define({ n }: { n: number }) {
+  const [replay, setReplay] = useState(0);
   const [view, setView] = useState(n);
   useEffect(() => { setView(n); }, [n]);
   const G = SORT_GROUPS, k = view;
@@ -364,7 +379,11 @@ function Define({ n }: { n: number }) {
   };
   return <>
     <Head t="Step 2: decide what “wrong” means" l="Sort a pile of bad answers into a few groups you can name and count." />
-    <div className="ja-wrap" style={I(2)}><SortArt groups={SORT_GROUPS} /><p className="ja-cap">Same cause → one group → one tag → a family</p></div>
+    <div className="ja-wrap sa-wrap" style={I(2)}>
+      <SortArt key={replay} groups={SORT_GROUPS} />
+      <button className="sa-replay" onClick={() => setReplay((x) => x + 1)} aria-label="Replay the animation">↻ Replay</button>
+    </div>
+    <SortFlow />
     <h2 className="lb-h2" style={I(3)}>Solved example: sort six bad answers</h2>
     <div className="sb" style={I(4)}>
       <nav className="sb-steps" aria-label="Steps">
