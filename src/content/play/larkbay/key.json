@@ -1,0 +1,758 @@
+{
+ "q010": {
+  "answer": 1,
+  "answerName": "\"No\" turned into \"yes\"",
+  "why": "No memory foam became a filter for memory foam.",
+  "rule": "Words like no, without and allergy go in exclusions, never in the search.",
+  "metric": "Constraint Preservation",
+  "correct": {
+   "lang": "en",
+   "english": "queen mattress firm for back pain, ships in a box, under $700, no memory foam because i sleep hot",
+   "fields": [
+    [
+     "product type",
+     "mattress"
+    ],
+    [
+     "size",
+     "queen"
+    ],
+    [
+     "feature",
+     "firm, ships in a box"
+    ],
+    [
+     "use",
+     "back pain, hot sleepers"
+    ],
+    [
+     "price max",
+     "$700"
+    ],
+    [
+     "exclusions",
+     "memory foam"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q098": {
+  "answer": 3,
+  "answerName": "Number misread",
+  "why": "80k miles is a mileage limit. The app read it as an $80,000 price limit.",
+  "rule": "A number keeps its meaning: miles are not dollars, 2k is $2,000.",
+  "metric": "Constraint Preservation",
+  "correct": {
+   "lang": "en",
+   "english": "used toyota tacoma 4x4 under 80k miles",
+   "fields": [
+    [
+     "product type",
+     "pickup truck"
+    ],
+    [
+     "brand",
+     "Toyota"
+    ],
+    [
+     "model",
+     "Tacoma"
+    ],
+    [
+     "drivetrain",
+     "4x4"
+    ],
+    [
+     "max mileage",
+     "80000"
+    ],
+    [
+     "condition",
+     "used"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q071": {
+  "answer": 2,
+  "answerName": "Nothing broke",
+  "why": "Every field matches what the shopper asked for. Passes count too: they tell you how often it works.",
+  "rule": "Record the passes too.",
+  "metric": null,
+  "correct": {
+   "lang": "en",
+   "english": "desk lamp warm light dimmable for small apartment",
+   "fields": [
+    [
+     "product type",
+     "desk lamp"
+    ],
+    [
+     "feature",
+     "warm light, dimmable"
+    ],
+    [
+     "use",
+     "small apartment"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q455": {
+  "answer": 0,
+  "answerName": "Wrong product",
+  "why": "The shopper needs brake pads. The app is showing Accords for sale.",
+  "rule": "The product is what they want to buy. The other thing goes in compatible_with.",
+  "metric": "Product Classification Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "brake pads for 2014 honda accord ex front",
+   "fields": [
+    [
+     "product type",
+     "brake pads"
+    ],
+    [
+     "compatible with",
+     "2014 Honda Accord EX"
+    ],
+    [
+     "position",
+     "front"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q003": {
+  "answer": 3,
+  "answerName": "Limit lost",
+  "why": "Tonight was lost. Next month's shows are no help.",
+  "rule": "Every limit the shopper typed must reach a field.",
+  "metric": "Constraint Preservation",
+  "correct": {
+   "lang": "en",
+   "english": "last minute broadway tickets tonight",
+   "fields": [
+    [
+     "product type",
+     "theater tickets"
+    ],
+    [
+     "event",
+     "Broadway"
+    ],
+    [
+     "date",
+     "tonight"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q426": {
+  "answer": 2,
+  "answerName": "Brand mix-up",
+  "why": "Hanes makes underwear. Haynes makes car repair manuals.",
+  "rule": "The brand field must be the company the shopper meant.",
+  "metric": "Brand Recognition Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "hanes boxer briefs 6 pack large",
+   "fields": [
+    [
+     "product type",
+     "boxer briefs"
+    ],
+    [
+     "brand",
+     "Hanes"
+    ],
+    [
+     "quantity",
+     "6 pack"
+    ],
+    [
+     "size",
+     "L"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q135": {
+  "answer": 1,
+  "answerName": "Invented detail",
+  "why": "No color was typed. The app invented black and hides every other one.",
+  "rule": "Never add a detail the shopper didn't type.",
+  "metric": "Unsupported Attribute Prevention",
+  "correct": {
+   "lang": "en",
+   "english": "carhartt beanie",
+   "fields": [
+    [
+     "product type",
+     "beanie"
+    ],
+    [
+     "brand",
+     "Carhartt"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q004": {
+  "answer": 0,
+  "answerName": "Nothing broke",
+  "why": "Every field matches what the shopper asked for. Passes count too: they tell you how often it works.",
+  "rule": "Record the passes too.",
+  "metric": null,
+  "correct": {
+   "lang": "en",
+   "english": "espresso machine breville barista express stainless",
+   "fields": [
+    [
+     "product type",
+     "espresso machine"
+    ],
+    [
+     "brand",
+     "Breville"
+    ],
+    [
+     "model",
+     "Barista Express"
+    ],
+    [
+     "color",
+     "stainless steel"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q387": {
+  "answer": 3,
+  "answerName": "Translation error",
+  "why": "Robe means dress in French. The bride is being shown bathrobes.",
+  "rule": "The English version must keep the meaning.",
+  "metric": "Semantic Translation Accuracy",
+  "correct": {
+   "lang": "fr",
+   "english": "wedding dress size 12 without lace",
+   "fields": [
+    [
+     "product type",
+     "wedding dress"
+    ],
+    [
+     "size",
+     "12"
+    ],
+    [
+     "exclusions",
+     "lace"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q309": {
+  "answer": 0,
+  "answerName": "Model number changed",
+  "why": "Super was dropped. That's a slower card.",
+  "rule": "Exact identifiers are copied exactly.",
+  "metric": "Identifier Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "rtx 4070 super 12gb",
+   "fields": [
+    [
+     "product type",
+     "graphics card"
+    ],
+    [
+     "brand",
+     "NVIDIA"
+    ],
+    [
+     "model",
+     "GeForce RTX 4070 SUPER"
+    ],
+    [
+     "capacity",
+     "12 GB"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q017": {
+  "answer": 2,
+  "answerName": "Big idea not broken down",
+  "why": "The question was passed straight to the index. No listing title contains it.",
+  "rule": "A broad idea becomes 3 to 6 different products.",
+  "metric": "Query Decomposition Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "what do you wear to a rodeo in texas",
+   "fields": [],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q006": {
+  "answer": 1,
+  "answerName": "Nothing broke",
+  "why": "Every field matches what the shopper asked for. Passes count too: they tell you how often it works.",
+  "rule": "Record the passes too.",
+  "metric": null,
+  "correct": {
+   "lang": "en",
+   "english": "lg c4 55 inch wall mount",
+   "fields": [
+    [
+     "product type",
+     "TV wall mount"
+    ],
+    [
+     "compatible with",
+     "LG C4 55 inch"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q058": {
+  "answer": 1,
+  "answerName": "Guess on gibberish",
+  "why": "The app can't know what the shopper saw. It guessed an iPhone.",
+  "rule": "Noise gets a safe answer, not a guess.",
+  "metric": "Ambiguity Handling",
+  "correct": {
+   "lang": "en",
+   "english": "the one i saw yesterday",
+   "fields": [],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q009": {
+  "answer": 2,
+  "answerName": "Brand mix-up",
+  "why": "Dove chocolate and Dove soap are separate companies.",
+  "rule": "The brand field must be the company the shopper meant.",
+  "metric": "Brand Recognition Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "dove dark chocolate promises",
+   "fields": [
+    [
+     "product type",
+     "chocolate"
+    ],
+    [
+     "brand",
+     "Dove"
+    ],
+    [
+     "model",
+     "Promises dark chocolate"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q002": {
+  "answer": 3,
+  "answerName": "Nothing broke",
+  "why": "Every field matches what the shopper asked for. Passes count too: they tell you how often it works.",
+  "rule": "Record the passes too.",
+  "metric": null,
+  "correct": {
+   "lang": "en",
+   "english": "quiet luxury outfits for fall",
+   "fields": [],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q022": {
+  "answer": 0,
+  "answerName": "Limit lost",
+  "why": "California legal was lost. The cheaper federal part can't be legally fitted there.",
+  "rule": "Every limit the shopper typed must reach a field.",
+  "metric": "Constraint Preservation",
+  "correct": {
+   "lang": "en",
+   "english": "catalytic converter california legal 2008 prius",
+   "fields": [
+    [
+     "product type",
+     "catalytic converter"
+    ],
+    [
+     "compatible with",
+     "2008 Toyota Prius"
+    ],
+    [
+     "feature",
+     "California legal (CARB)"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q020": {
+  "answer": 3,
+  "answerName": "Brand mix-up",
+  "why": "This Weber makes carburetors. The app picked the grill company.",
+  "rule": "The brand field must be the company the shopper meant.",
+  "metric": "Brand Recognition Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "weber carburetor 32/36 dgev kit",
+   "fields": [
+    [
+     "product type",
+     "carburetor kit"
+    ],
+    [
+     "brand",
+     "Weber"
+    ],
+    [
+     "model",
+     "32/36 DGEV"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q007": {
+  "answer": 2,
+  "answerName": "Nothing broke",
+  "why": "Every field matches what the shopper asked for. Passes count too: they tell you how often it works.",
+  "rule": "Record the passes too.",
+  "metric": null,
+  "correct": {
+   "lang": "ar",
+   "english": "thick prayer rug",
+   "fields": [
+    [
+     "product type",
+     "prayer rug"
+    ],
+    [
+     "feature",
+     "thick"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q015": {
+  "answer": 1,
+  "answerName": "Broken output",
+  "why": "Single quotes and None are Python, not JSON. The parser fails.",
+  "rule": "The output must be valid and readable.",
+  "metric": "Output Schema Compliance",
+  "correct": {
+   "lang": "en",
+   "english": "nerf darts refill",
+   "fields": [
+    [
+     "product type",
+     "foam dart refill"
+    ],
+    [
+     "brand",
+     "Nerf"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q001": {
+  "answer": 0,
+  "answerName": "Number misread",
+  "why": "500 is part of the race's name. The app set a $500 limit.",
+  "rule": "A number keeps its meaning: miles are not dollars, 2k is $2,000.",
+  "metric": "Constraint Preservation",
+  "correct": {
+   "lang": "en",
+   "english": "indy 500 general admission",
+   "fields": [
+    [
+     "product type",
+     "race tickets"
+    ],
+    [
+     "event",
+     "Indianapolis 500"
+    ],
+    [
+     "section",
+     "general admission"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q068": {
+  "answer": 0,
+  "answerName": "\"No\" turned into \"yes\"",
+  "why": "No real fur became a filter for real fur.",
+  "rule": "Words like no, without and allergy go in exclusions, never in the search.",
+  "metric": "Constraint Preservation",
+  "correct": {
+   "lang": "en",
+   "english": "winter coat rated for minus 20 with a hood, no real fur, mens xl tall",
+   "fields": [
+    [
+     "product type",
+     "winter coat"
+    ],
+    [
+     "feature",
+     "rated to -20°F, hood"
+    ],
+    [
+     "audience",
+     "men"
+    ],
+    [
+     "size",
+     "XL"
+    ],
+    [
+     "fit",
+     "tall"
+    ],
+    [
+     "exclusions",
+     "real fur"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q029": {
+  "answer": 2,
+  "answerName": "Limit lost",
+  "why": "Gluten free was lost. For some shoppers that's a health risk.",
+  "rule": "Every limit the shopper typed must reach a field.",
+  "metric": "Constraint Preservation",
+  "correct": {
+   "lang": "en",
+   "english": "gluten free pasta that doesnt turn to mush",
+   "fields": [
+    [
+     "product type",
+     "pasta"
+    ],
+    [
+     "diet",
+     "gluten free"
+    ],
+    [
+     "feature",
+     "holds its texture"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q047": {
+  "answer": 3,
+  "answerName": "Nothing broke",
+  "why": "Every field matches what the shopper asked for. Passes count too: they tell you how often it works.",
+  "rule": "Record the passes too.",
+  "metric": null,
+  "correct": {
+   "lang": "en",
+   "english": "vitamix 5200",
+   "fields": [
+    [
+     "product type",
+     "blender"
+    ],
+    [
+     "brand",
+     "Vitamix"
+    ],
+    [
+     "model",
+     "5200"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q011": {
+  "answer": 1,
+  "answerName": "Invented detail",
+  "why": "No brand was named. The app added IKEA to every search.",
+  "rule": "Never add a detail the shopper didn't type.",
+  "metric": "Unsupported Attribute Prevention",
+  "correct": {
+   "lang": "en",
+   "english": "ramadan decorations for living room",
+   "fields": [],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q005": {
+  "answer": 3,
+  "answerName": "Wrong product",
+  "why": "The truck that needs the hitch is the 2019. The app fitted the old one.",
+  "rule": "The product is what they want to buy. The other thing goes in compatible_with.",
+  "metric": "Product Classification Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "will a tow hitch from a 2016 f150 fit my 2019 f150 or do i need a different one",
+   "fields": [
+    [
+     "product type",
+     "tow hitch"
+    ],
+    [
+     "compatible with",
+     "2019 Ford F-150"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q103": {
+  "answer": 0,
+  "answerName": "Model number changed",
+  "why": "16610 and 116610 are different watches with very different prices.",
+  "rule": "Exact identifiers are copied exactly.",
+  "metric": "Identifier Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "rolex submariner 16610 box and papers",
+   "fields": [
+    [
+     "product type",
+     "watch"
+    ],
+    [
+     "brand",
+     "Rolex"
+    ],
+    [
+     "model",
+     "Submariner 16610"
+    ],
+    [
+     "includes",
+     "box and papers"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q042": {
+  "answer": 2,
+  "answerName": "Big idea not broken down",
+  "why": "Two near copies of the same search. The lamp, blanket and shelf are missing.",
+  "rule": "A broad idea becomes 3 to 6 different products.",
+  "metric": "Query Decomposition Accuracy",
+  "correct": {
+   "lang": "en",
+   "english": "cozy reading corner",
+   "fields": [],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q008": {
+  "answer": 1,
+  "answerName": "Nothing broke",
+  "why": "Every field matches what the shopper asked for. Passes count too: they tell you how often it works.",
+  "rule": "Record the passes too.",
+  "metric": null,
+  "correct": {
+   "lang": "en",
+   "english": "gloves that work with touch screens and are actually warm",
+   "fields": [
+    [
+     "product type",
+     "gloves"
+    ],
+    [
+     "feature",
+     "touchscreen, warm"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q031": {
+  "answer": 3,
+  "answerName": "Translation error",
+  "why": "Silla de carro is an infant car seat. A word for word translation lost that.",
+  "rule": "The English version must keep the meaning.",
+  "metric": "Semantic Translation Accuracy",
+  "correct": {
+   "lang": "es",
+   "english": "car seat for newborn baby",
+   "fields": [
+    [
+     "product type",
+     "infant car seat"
+    ],
+    [
+     "audience",
+     "newborn"
+    ]
+   ],
+   "search": "",
+   "clarify": false
+  }
+ },
+ "q221": {
+  "answer": 0,
+  "answerName": "Guess on gibberish",
+  "why": "The app made up a product called QWOP 88.",
+  "rule": "Noise gets a safe answer, not a guess.",
+  "metric": "Ambiguity Handling",
+  "correct": {
+   "lang": "und",
+   "english": null,
+   "fields": [],
+   "search": "",
+   "clarify": false
+  }
+ }
+}

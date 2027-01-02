@@ -1,0 +1,50 @@
+/* Course pages: animated diagrams, module layout, Socratic tutor. */
+.dg {
+  --c1: #3346D3; --c1b: #E8EBFF;   /* indigo */
+  --c2: #C23B16; --c2b: #FDE6DE;   /* red */
+  --c3: #7A4BD1; --c3b: #EFE7FC;   /* violet */
+  --c4: #0E7C86; --c4b: #DDF1F3;   /* teal */
+  --c5: #B7791F; --c5b: #FCF0D8;   /* amber */
+  --c6: #2F855A; --c6b: #E1F3E8;   /* green */
+  --c7: #C2417A; --c7b: #FBE4EE;   /* pink */
+  --c8: #15171A; --c8b: #EFEDE6;   /* ink */
+  --mut: #5B606A; --line: #D9D6CB;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 12px; overflow: hidden;
+  background-image: linear-gradient(#F1EFE8 1px, transparent 1px), linear-gradient(90deg, #F1EFE8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dg svg { fill: var(--c8); } /* default ink; fill attributes on groups and text still win */
+.dg-cap { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 10px; }
+
+/* entrance: hidden until .in */
+.dg .dg-pop, .dg .dg-rise, .dg .dg-grow, .dg .dg-growy { opacity: 0; }
+.dg .dg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.dg.in .dg-pop { animation: dgPop .55s cubic-bezier(.2,.8,.2,1.2) var(--d, 0s) both; transform-box: fill-box; transform-origin: center; }
+.dg.in .dg-rise { animation: dgRise .6s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+.dg.in .dg-draw { animation: dgDraw 1.1s ease-out var(--d, 0s) forwards; }
+.dg.in .dg-grow { animation: dgGrow .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; transform-box: fill-box; transform-origin: left center; }
+.dg.in .dg-growy { animation: dgGrowY .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; transform-box: fill-box; transform-origin: center bottom; }
+/* loops: start after entrance */
+.dg .dg-flow { stroke-dasharray: 6 8; }
+.dg.in .dg-flow { animation: dgFlow 1.2s linear infinite; }
+.dg.in .dg-pulse { animation: dgPulse 2.4s ease-in-out calc(var(--d, 0s) + .8s) infinite; transform-box: fill-box; transform-origin: center; }
+.dg.in .dg-blink { animation: dgBlink 1.6s ease-in-out calc(var(--d, 0s) + 1s) infinite; }
+.dg.in .dg-float { animation: dgFloat 3.2s ease-in-out var(--d, 0s) infinite; }
+.dg.in .dg-spin { animation: dgSpin 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+
+@keyframes dgPop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes dgRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes dgDraw { to { stroke-dashoffset: 0; } }
+@keyframes dgGrow { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes dgGrowY { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes dgFlow { to { stroke-dashoffset: -28; } }
+@keyframes dgPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes dgBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes dgFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes dgSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dg .dg-pop, .dg .dg-rise, .dg .dg-grow, .dg .dg-growy { opacity: 1 !important; animation: none !important; transform: none !important; }
+  .dg .dg-draw { stroke-dashoffset: 0 !important; animation: none !important; }
+  .dg .dg-flow, .dg .dg-pulse, .dg .dg-blink, .dg .dg-float, .dg .dg-spin { animation: none !important; }
+}

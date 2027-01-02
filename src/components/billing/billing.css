@@ -1,0 +1,4 @@
+/* Plans board: visual polish only */
+.pt-pro { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc), 0 8px 24px rgba(51, 70, 211, .08); }
+.pt-period { padding: 3px; gap: 3px; border-color: var(--ink); background: #fff; }
+.pt-period button { border: 0; border-radius: 3px; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; min-height: 36px; }

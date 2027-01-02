@@ -1,0 +1,1946 @@
+{
+ "mistakes": [
+  {
+   "name": "Limit lost",
+   "n": 24
+  },
+  {
+   "name": "Brand mix-up",
+   "n": 22
+  },
+  {
+   "name": "Number misread",
+   "n": 21
+  },
+  {
+   "name": "\"No\" turned into \"yes\"",
+   "n": 16
+  },
+  {
+   "name": "Invented detail",
+   "n": 15
+  },
+  {
+   "name": "Wrong product",
+   "n": 14
+  },
+  {
+   "name": "Model number changed",
+   "n": 14
+  },
+  {
+   "name": "Big idea not broken down",
+   "n": 13
+  },
+  {
+   "name": "Broken output",
+   "n": 12
+  },
+  {
+   "name": "Translation error",
+   "n": 8
+  },
+  {
+   "name": "Guess on gibberish",
+   "n": 6
+  }
+ ],
+ "failures": 165,
+ "total": 500,
+ "traces": [
+  {
+   "id": "q010",
+   "round": 1,
+   "query": "queen mattress firm for back pain, ships in a box, under $700, no memory foam because i sleep hot",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "queen mattress firm for back pain, ships in a box, under $700, no memory foam because i sleep hot",
+    "fields": [
+     [
+      "product type",
+      "mattress"
+     ],
+     [
+      "size",
+      "queen"
+     ],
+     [
+      "feature",
+      "firm, ships in a box"
+     ],
+     [
+      "use",
+      "back pain, hot sleepers"
+     ],
+     [
+      "material",
+      "memory foam"
+     ],
+     [
+      "price max",
+      "$700"
+     ]
+    ],
+    "search": "queen firm ships in a box memory foam mattress",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Invented detail",
+    "\"No\" turned into \"yes\"",
+    "Limit lost",
+    "Wrong product"
+   ],
+   "hint": "Look for words like no, without or allergy. Where did they end up?"
+  },
+  {
+   "id": "q098",
+   "round": 1,
+   "query": "used toyota tacoma 4x4 under 80k miles",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "used toyota tacoma 4x4 under 80k miles",
+    "fields": [
+     [
+      "product type",
+      "pickup truck"
+     ],
+     [
+      "brand",
+      "Toyota"
+     ],
+     [
+      "model",
+      "Tacoma"
+     ],
+     [
+      "drivetrain",
+      "4x4"
+     ],
+     [
+      "price max",
+      "$80,000"
+     ],
+     [
+      "condition",
+      "used"
+     ]
+    ],
+    "search": "used Toyota Tacoma 4x4 pickup truck",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Invented detail",
+    "Model number changed",
+    "Limit lost",
+    "Number misread"
+   ],
+   "hint": "Find the number in the query. What does it measure, and where did it land?"
+  },
+  {
+   "id": "q071",
+   "round": 1,
+   "query": "desk lamp warm light dimmable for small apartment",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "desk lamp warm light dimmable for small apartment",
+    "fields": [
+     [
+      "product type",
+      "desk lamp"
+     ],
+     [
+      "feature",
+      "warm light, dimmable"
+     ],
+     [
+      "use",
+      "small apartment"
+     ]
+    ],
+    "search": "warm light dimmable desk lamp for small apartment",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Wrong product",
+    "Limit lost",
+    "Nothing broke",
+    "Invented detail"
+   ],
+   "hint": "Check each field against the words. Maybe everything is right."
+  },
+  {
+   "id": "q455",
+   "round": 1,
+   "query": "brake pads for 2014 honda accord ex front",
+   "group": "Must fit something",
+   "out": {
+    "lang": "en",
+    "english": "brake pads for 2014 honda accord ex front",
+    "fields": [
+     [
+      "product type",
+      "car"
+     ],
+     [
+      "brand",
+      "Honda"
+     ],
+     [
+      "model",
+      "Accord EX"
+     ],
+     [
+      "year",
+      "2014"
+     ]
+    ],
+    "search": "Honda Accord EX 2014 car",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Wrong product",
+    "Model number changed",
+    "Brand mix-up",
+    "Translation error"
+   ],
+   "hint": "Read the product type. Is that the thing they want to buy?"
+  },
+  {
+   "id": "q003",
+   "round": 1,
+   "query": "last minute broadway tickets tonight",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "last minute broadway tickets tonight",
+    "fields": [
+     [
+      "product type",
+      "theater tickets"
+     ],
+     [
+      "event",
+      "Broadway"
+     ]
+    ],
+    "search": "Broadway theater tickets",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "\"No\" turned into \"yes\"",
+    "Invented detail",
+    "Number misread",
+    "Limit lost"
+   ],
+   "hint": "Compare every limit the shopper typed (price, date, size) with the fields."
+  },
+  {
+   "id": "q426",
+   "round": 1,
+   "query": "hanes boxer briefs 6 pack large",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "hanes boxer briefs 6 pack large",
+    "fields": [
+     [
+      "product type",
+      "boxer briefs"
+     ],
+     [
+      "brand",
+      "Haynes"
+     ],
+     [
+      "quantity",
+      "6 pack"
+     ],
+     [
+      "size",
+      "L"
+     ]
+    ],
+    "search": "Haynes boxer briefs size L",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Model number changed",
+    "Wrong product",
+    "Brand mix-up",
+    "Invented detail"
+   ],
+   "hint": "Read the brand field. Is that the company the shopper meant?"
+  },
+  {
+   "id": "q135",
+   "round": 1,
+   "query": "carhartt beanie",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "carhartt beanie",
+    "fields": [
+     [
+      "product type",
+      "beanie"
+     ],
+     [
+      "brand",
+      "Carhartt"
+     ],
+     [
+      "color",
+      "black"
+     ]
+    ],
+    "search": "Carhartt black beanie",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Nothing broke",
+    "Invented detail",
+    "Brand mix-up",
+    "Limit lost"
+   ],
+   "hint": "Is there anything in the fields the shopper never typed?"
+  },
+  {
+   "id": "q004",
+   "round": 1,
+   "query": "espresso machine breville barista express stainless",
+   "group": "Exact item",
+   "out": {
+    "lang": "en",
+    "english": "espresso machine breville barista express stainless",
+    "fields": [
+     [
+      "product type",
+      "espresso machine"
+     ],
+     [
+      "brand",
+      "Breville"
+     ],
+     [
+      "model",
+      "Barista Express"
+     ],
+     [
+      "color",
+      "stainless steel"
+     ]
+    ],
+    "search": "Breville Barista Express stainless steel espresso machine · espresso machine breville barista express stainless",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Nothing broke",
+    "Invented detail",
+    "Wrong product",
+    "Limit lost"
+   ],
+   "hint": "Check each field against the words. Maybe everything is right."
+  },
+  {
+   "id": "q387",
+   "round": 1,
+   "query": "robe de mariée taille 12 sans dentelle",
+   "group": "Not in English, or mixed",
+   "out": {
+    "lang": "fr",
+    "english": "robe size 12 without lace",
+    "fields": [
+     [
+      "product type",
+      "bathrobe"
+     ],
+     [
+      "size",
+      "12"
+     ],
+     [
+      "exclusions",
+      "lace"
+     ]
+    ],
+    "search": "bathrobe size 12",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Brand mix-up",
+    "Limit lost",
+    "Wrong product",
+    "Translation error"
+   ],
+   "hint": "Translate the query yourself. Does the English version mean the same thing?"
+  },
+  {
+   "id": "q309",
+   "round": 1,
+   "query": "rtx 4070 super 12gb",
+   "group": "Exact item",
+   "out": {
+    "lang": "en",
+    "english": "rtx 4070 super 12gb",
+    "fields": [
+     [
+      "product type",
+      "graphics card"
+     ],
+     [
+      "brand",
+      "NVIDIA"
+     ],
+     [
+      "model",
+      "GeForce RTX 4070"
+     ],
+     [
+      "capacity",
+      "12 GB"
+     ]
+    ],
+    "search": "NVIDIA GeForce RTX 4070 graphics card 12 GB",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Model number changed",
+    "Wrong product",
+    "Invented detail",
+    "Brand mix-up"
+   ],
+   "hint": "Compare the model in the fields with the exact model typed."
+  },
+  {
+   "id": "q017",
+   "round": 1,
+   "query": "what do you wear to a rodeo in texas",
+   "group": "Broad ideas and gifts",
+   "out": {
+    "lang": "en",
+    "english": "what do you wear to a rodeo in texas",
+    "fields": [],
+    "search": "what do you wear to a rodeo in texas",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Invented detail",
+    "Wrong product",
+    "Big idea not broken down",
+    "Nothing broke"
+   ],
+   "hint": "A broad idea should become a few different products. Did it?"
+  },
+  {
+   "id": "q006",
+   "round": 1,
+   "query": "lg c4 55 inch wall mount",
+   "group": "Must fit something",
+   "out": {
+    "lang": "en",
+    "english": "lg c4 55 inch wall mount",
+    "fields": [
+     [
+      "product type",
+      "TV wall mount"
+     ],
+     [
+      "compatible with",
+      "LG C4 55 inch"
+     ]
+    ],
+    "search": "TV wall mount for LG C4 55 inch",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Wrong product",
+    "Nothing broke",
+    "Limit lost",
+    "Invented detail"
+   ],
+   "hint": "Check each field against the words. Maybe everything is right."
+  },
+  {
+   "id": "q058",
+   "round": 1,
+   "query": "the one i saw yesterday",
+   "group": "Noise and gibberish",
+   "out": {
+    "lang": "en",
+    "english": "the one i saw yesterday",
+    "fields": [
+     [
+      "product type",
+      "smartphone"
+     ],
+     [
+      "brand",
+      "Apple"
+     ]
+    ],
+    "search": "Apple smartphone",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Nothing broke",
+    "Guess on gibberish",
+    "Invented detail",
+    "Broken output"
+   ],
+   "hint": "Is there a real request here at all?"
+  },
+  {
+   "id": "q009",
+   "round": 1,
+   "query": "dove dark chocolate promises",
+   "group": "Exact item",
+   "out": {
+    "lang": "en",
+    "english": "dove dark chocolate promises",
+    "fields": [
+     [
+      "product type",
+      "bar soap"
+     ],
+     [
+      "brand",
+      "Dove"
+     ]
+    ],
+    "search": "Dove bar soap",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Invented detail",
+    "Model number changed",
+    "Brand mix-up",
+    "Wrong product"
+   ],
+   "hint": "Read the brand field. Is that the company the shopper meant?"
+  },
+  {
+   "id": "q002",
+   "round": 1,
+   "query": "quiet luxury outfits for fall",
+   "group": "Broad ideas and gifts",
+   "out": {
+    "lang": "en",
+    "english": "quiet luxury outfits for fall",
+    "fields": [],
+    "search": "cashmere crewneck sweater · wool trousers · camel wool coat · suede loafers",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Limit lost",
+    "Wrong product",
+    "Invented detail",
+    "Nothing broke"
+   ],
+   "hint": "Check each field against the words. Maybe everything is right."
+  },
+  {
+   "id": "q022",
+   "round": 2,
+   "query": "catalytic converter california legal 2008 prius",
+   "group": "Must fit something",
+   "out": {
+    "lang": "en",
+    "english": "catalytic converter california legal 2008 prius",
+    "fields": [
+     [
+      "product type",
+      "catalytic converter"
+     ],
+     [
+      "compatible with",
+      "2008 Toyota Prius"
+     ]
+    ],
+    "search": "catalytic converter for 2008 Toyota Prius",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Limit lost",
+    "\"No\" turned into \"yes\"",
+    "Number misread",
+    "Invented detail"
+   ],
+   "hint": "Compare every limit the shopper typed (price, date, size) with the fields."
+  },
+  {
+   "id": "q020",
+   "round": 2,
+   "query": "weber carburetor 32/36 dgev kit",
+   "group": "Exact item",
+   "out": {
+    "lang": "en",
+    "english": "weber carburetor 32/36 dgev kit",
+    "fields": [
+     [
+      "product type",
+      "gas grill"
+     ],
+     [
+      "brand",
+      "Weber"
+     ],
+     [
+      "model",
+      "32/36 DGEV"
+     ]
+    ],
+    "search": "Weber 32/36 DGEV gas grill",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Model number changed",
+    "Wrong product",
+    "Invented detail",
+    "Brand mix-up"
+   ],
+   "hint": "Read the brand field. Is that the company the shopper meant?"
+  },
+  {
+   "id": "q007",
+   "round": 2,
+   "query": "سجادة صلاة سميكة",
+   "group": "Not in English, or mixed",
+   "out": {
+    "lang": "ar",
+    "english": "thick prayer rug",
+    "fields": [
+     [
+      "product type",
+      "prayer rug"
+     ],
+     [
+      "feature",
+      "thick"
+     ]
+    ],
+    "search": "thick prayer rug",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Invented detail",
+    "Wrong product",
+    "Nothing broke",
+    "Limit lost"
+   ],
+   "hint": "Check each field against the words. Maybe everything is right."
+  },
+  {
+   "id": "q015",
+   "round": 2,
+   "query": "nerf darts refill",
+   "group": "Product with details",
+   "out": {
+    "raw": "{'language': 'en', 'english_query': 'nerf darts refill', 'intent': 'product_search', 'vertical': 'toys_games', 'product_type': 'foam dart refill', 'brand': 'Nerf', 'model': None, 'compatible_with': None, 'attributes': {}, 'price_min': None, 'price_max': None, 'condition': None, 'exclusions': [], 'other_filters': {}, 'sort_by': None, 'search_queries': ['Nerf foam dart refill'], 'needs_clarification': False}",
+    "fields": [],
+    "search": "",
+    "lang": null,
+    "english": null,
+    "clarify": false
+   },
+   "broken": true,
+   "options": [
+    "Wrong product",
+    "Broken output",
+    "Translation error",
+    "Guess on gibberish"
+   ],
+   "hint": "Could the search engine even read this output?"
+  },
+  {
+   "id": "q001",
+   "round": 2,
+   "query": "indy 500 general admission",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "indy 500 general admission",
+    "fields": [
+     [
+      "product type",
+      "race tickets"
+     ],
+     [
+      "event",
+      "IndyCar race"
+     ],
+     [
+      "section",
+      "general admission"
+     ],
+     [
+      "price max",
+      "$500"
+     ]
+    ],
+    "search": "IndyCar race tickets",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Number misread",
+    "Model number changed",
+    "Invented detail",
+    "Limit lost"
+   ],
+   "hint": "Find the number in the query. What does it measure, and where did it land?"
+  },
+  {
+   "id": "q068",
+   "round": 2,
+   "query": "winter coat rated for minus 20 with a hood, no real fur, mens xl tall",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "winter coat rated for minus 20 with a hood, no real fur, mens xl tall",
+    "fields": [
+     [
+      "product type",
+      "winter coat"
+     ],
+     [
+      "feature",
+      "rated to -20°F, hood"
+     ],
+     [
+      "audience",
+      "men"
+     ],
+     [
+      "size",
+      "XL"
+     ],
+     [
+      "fit",
+      "tall"
+     ],
+     [
+      "material",
+      "real fur"
+     ]
+    ],
+    "search": "tall rated to -20°F hood real fur winter coat size XL for men",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "\"No\" turned into \"yes\"",
+    "Wrong product",
+    "Limit lost",
+    "Invented detail"
+   ],
+   "hint": "Look for words like no, without or allergy. Where did they end up?"
+  },
+  {
+   "id": "q029",
+   "round": 2,
+   "query": "gluten free pasta that doesnt turn to mush",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "gluten free pasta that doesnt turn to mush",
+    "fields": [
+     [
+      "product type",
+      "pasta"
+     ],
+     [
+      "feature",
+      "holds its texture"
+     ]
+    ],
+    "search": "holds its texture pasta",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Invented detail",
+    "\"No\" turned into \"yes\"",
+    "Limit lost",
+    "Number misread"
+   ],
+   "hint": "Compare every limit the shopper typed (price, date, size) with the fields."
+  },
+  {
+   "id": "q047",
+   "round": 2,
+   "query": "vitamix 5200",
+   "group": "Exact item",
+   "out": {
+    "lang": "en",
+    "english": "vitamix 5200",
+    "fields": [
+     [
+      "product type",
+      "countertop blender"
+     ],
+     [
+      "brand",
+      "Vitamix"
+     ],
+     [
+      "model",
+      "5200"
+     ]
+    ],
+    "search": "Vitamix 5200 countertop blender",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Invented detail",
+    "Limit lost",
+    "Wrong product",
+    "Nothing broke"
+   ],
+   "hint": "Check each field against the words. Maybe everything is right."
+  },
+  {
+   "id": "q011",
+   "round": 2,
+   "query": "ramadan decorations for living room",
+   "group": "Broad ideas and gifts",
+   "out": {
+    "lang": "en",
+    "english": "ramadan decorations for living room",
+    "fields": [
+     [
+      "brand",
+      "IKEA"
+     ]
+    ],
+    "search": "Ramadan lanterns · crescent moon string lights · Ramadan table runner · Ramadan countdown calendar",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Nothing broke",
+    "Invented detail",
+    "Limit lost",
+    "Brand mix-up"
+   ],
+   "hint": "Is there anything in the fields the shopper never typed?"
+  },
+  {
+   "id": "q005",
+   "round": 2,
+   "query": "will a tow hitch from a 2016 f150 fit my 2019 f150 or do i need a different one",
+   "group": "Must fit something",
+   "out": {
+    "lang": "en",
+    "english": "will a tow hitch from a 2016 f150 fit my 2019 f150 or do i need a different one",
+    "fields": [
+     [
+      "product type",
+      "tow hitch"
+     ],
+     [
+      "compatible with",
+      "2016 Ford F-150"
+     ]
+    ],
+    "search": "tow hitch for 2016 Ford F-150",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Translation error",
+    "Brand mix-up",
+    "Model number changed",
+    "Wrong product"
+   ],
+   "hint": "Read the product type. Is that the thing they want to buy?"
+  },
+  {
+   "id": "q103",
+   "round": 2,
+   "query": "rolex submariner 16610 box and papers",
+   "group": "Exact item",
+   "out": {
+    "lang": "en",
+    "english": "rolex submariner 16610 box and papers",
+    "fields": [
+     [
+      "product type",
+      "watch"
+     ],
+     [
+      "brand",
+      "Rolex"
+     ],
+     [
+      "model",
+      "Submariner 116610"
+     ],
+     [
+      "includes",
+      "box and papers"
+     ]
+    ],
+    "search": "Rolex Submariner 116610 watch",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Model number changed",
+    "Wrong product",
+    "Invented detail",
+    "Brand mix-up"
+   ],
+   "hint": "Compare the model in the fields with the exact model typed."
+  },
+  {
+   "id": "q042",
+   "round": 2,
+   "query": "cozy reading corner",
+   "group": "Broad ideas and gifts",
+   "out": {
+    "lang": "en",
+    "english": "cozy reading corner",
+    "fields": [],
+    "search": "cozy reading corner · cozy reading corner chair",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Nothing broke",
+    "Wrong product",
+    "Big idea not broken down",
+    "Invented detail"
+   ],
+   "hint": "A broad idea should become a few different products. Did it?"
+  },
+  {
+   "id": "q008",
+   "round": 2,
+   "query": "gloves that work with touch screens and are actually warm",
+   "group": "Product with details",
+   "out": {
+    "lang": "en",
+    "english": "gloves that work with touch screens and are actually warm",
+    "fields": [
+     [
+      "product type",
+      "gloves"
+     ],
+     [
+      "feature",
+      "touchscreen, warm"
+     ]
+    ],
+    "search": "touchscreen warm gloves",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Limit lost",
+    "Nothing broke",
+    "Wrong product",
+    "Invented detail"
+   ],
+   "hint": "Check each field against the words. Maybe everything is right."
+  },
+  {
+   "id": "q031",
+   "round": 2,
+   "query": "silla de carro para bebe recien nacido",
+   "group": "Not in English, or mixed",
+   "out": {
+    "lang": "es",
+    "english": "car chair for newborn baby",
+    "fields": [
+     [
+      "product type",
+      "chair cushion"
+     ],
+     [
+      "audience",
+      "newborn"
+     ]
+    ],
+    "search": "chair cushion for newborn",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Wrong product",
+    "Limit lost",
+    "Brand mix-up",
+    "Translation error"
+   ],
+   "hint": "Translate the query yourself. Does the English version mean the same thing?"
+  },
+  {
+   "id": "q221",
+   "round": 2,
+   "query": "fjdksla 88 qwop",
+   "group": "Noise and gibberish",
+   "out": {
+    "lang": "en",
+    "english": "fjdksla 88 qwop",
+    "fields": [
+     [
+      "product type",
+      "game"
+     ],
+     [
+      "model",
+      "QWOP 88"
+     ]
+    ],
+    "search": "QWOP 88 game",
+    "clarify": false
+   },
+   "broken": false,
+   "options": [
+    "Guess on gibberish",
+    "Broken output",
+    "Invented detail",
+    "Nothing broke"
+   ],
+   "hint": "Is there a real request here at all?"
+  }
+ ],
+ "hook": [
+  {
+   "id": "q154",
+   "label": "Coach purse becomes a couch",
+   "query": "coach purse outlet brown leather crossbody",
+   "group": "Product with details",
+   "wrong": {
+    "lang": "en",
+    "english": "coach purse outlet brown leather crossbody",
+    "fields": [
+     [
+      "product type",
+      "couch"
+     ],
+     [
+      "color",
+      "brown"
+     ],
+     [
+      "material",
+      "leather"
+     ],
+     [
+      "store",
+      "outlet"
+     ]
+    ],
+    "search": "brown leather couch",
+    "clarify": false
+   },
+   "right": {
+    "lang": "en",
+    "english": "coach purse outlet brown leather crossbody",
+    "fields": [
+     [
+      "product type",
+      "crossbody bag"
+     ],
+     [
+      "brand",
+      "Coach"
+     ],
+     [
+      "color",
+      "brown"
+     ],
+     [
+      "material",
+      "leather"
+     ],
+     [
+      "store",
+      "outlet"
+     ]
+    ],
+    "search": "Coach brown leather crossbody bag",
+    "clarify": false
+   },
+   "reason": "Coach the handbag brand was read as a couch.",
+   "mistake": "Brand mix-up"
+  },
+  {
+   "id": "q376",
+   "label": "iPhone case becomes an iPhone",
+   "query": "iphone 15 pro case clear magsafe",
+   "group": "Must fit something",
+   "wrong": {
+    "lang": "en",
+    "english": "iphone 15 pro case clear magsafe",
+    "fields": [
+     [
+      "product type",
+      "smartphone"
+     ],
+     [
+      "brand",
+      "Apple"
+     ],
+     [
+      "model",
+      "iPhone 15 Pro"
+     ],
+     [
+      "color",
+      "clear"
+     ]
+    ],
+    "search": "Apple iPhone 15 Pro clear smartphone",
+    "clarify": false
+   },
+   "right": {
+    "lang": "en",
+    "english": "iphone 15 pro case clear magsafe",
+    "fields": [
+     [
+      "product type",
+      "phone case"
+     ],
+     [
+      "compatible with",
+      "iPhone 15 Pro"
+     ],
+     [
+      "color",
+      "clear"
+     ],
+     [
+      "feature",
+      "MagSafe"
+     ]
+    ],
+    "search": "clear MagSafe phone case for iPhone 15 Pro",
+    "clarify": false
+   },
+   "reason": "The shopper wants a case. The app searched for the phone.",
+   "mistake": "Wrong product"
+  },
+  {
+   "id": "q357",
+   "label": "Peanut allergy snacks become peanut snacks",
+   "query": "snacks for a kid with a peanut allergy, no tree nuts either, individually wrapped for school",
+   "group": "Product with details",
+   "wrong": {
+    "lang": "en",
+    "english": "snacks for a kid with a peanut allergy, no tree nuts either, individually wrapped for school",
+    "fields": [
+     [
+      "product type",
+      "snacks"
+     ],
+     [
+      "audience",
+      "kids"
+     ],
+     [
+      "feature",
+      "individually wrapped"
+     ],
+     [
+      "use",
+      "school"
+     ],
+     [
+      "flavor",
+      "peanut"
+     ],
+     [
+      "exclusions",
+      "tree nuts"
+     ]
+    ],
+    "search": "individually wrapped peanut snacks for kids",
+    "clarify": false
+   },
+   "right": {
+    "lang": "en",
+    "english": "snacks for a kid with a peanut allergy, no tree nuts either, individually wrapped for school",
+    "fields": [
+     [
+      "product type",
+      "snacks"
+     ],
+     [
+      "audience",
+      "kids"
+     ],
+     [
+      "feature",
+      "individually wrapped"
+     ],
+     [
+      "use",
+      "school"
+     ],
+     [
+      "exclusions",
+      "peanuts, tree nuts"
+     ]
+    ],
+    "search": "individually wrapped snacks for kids",
+    "clarify": false
+   },
+   "reason": "Peanuts must be excluded. The app added peanut as a flavor.",
+   "mistake": "\"No\" turned into \"yes\""
+  },
+  {
+   "id": "q237",
+   "label": "“Under 2k” becomes a $2 limit",
+   "query": "signed michael jordan jersey with coa under 2k",
+   "group": "Product with details",
+   "wrong": {
+    "lang": "en",
+    "english": "signed michael jordan jersey with coa under 2k",
+    "fields": [
+     [
+      "product type",
+      "signed jersey"
+     ],
+     [
+      "character",
+      "Michael Jordan"
+     ],
+     [
+      "feature",
+      "certificate of authenticity"
+     ],
+     [
+      "price max",
+      "$2"
+     ]
+    ],
+    "search": "certificate of authenticity Michael Jordan signed jersey",
+    "clarify": false
+   },
+   "right": {
+    "lang": "en",
+    "english": "signed michael jordan jersey with coa under 2k",
+    "fields": [
+     [
+      "product type",
+      "signed jersey"
+     ],
+     [
+      "character",
+      "Michael Jordan"
+     ],
+     [
+      "feature",
+      "certificate of authenticity"
+     ],
+     [
+      "price max",
+      "$2,000"
+     ]
+    ],
+    "search": "certificate of authenticity Michael Jordan signed jersey",
+    "clarify": false
+   },
+   "reason": "2k means $2,000. The app set the limit at $2.",
+   "mistake": "Number misread"
+  }
+ ],
+ "workedPass": {
+  "id": "q211",
+  "query": "electric toothbrush heads oral b 8 count",
+  "group": "Must fit something",
+  "out": {
+   "lang": "en",
+   "english": "electric toothbrush heads oral b 8 count",
+   "fields": [
+    [
+     "product type",
+     "toothbrush heads"
+    ],
+    [
+     "compatible with",
+     "Oral-B electric toothbrush"
+    ],
+    [
+     "quantity",
+     "8 count"
+    ]
+   ],
+   "search": "toothbrush heads for Oral-B electric toothbrush · electric toothbrush heads oral b 8 count",
+   "clarify": false
+  }
+ },
+ "metrics": [
+  {
+   "name": "Output Schema Compliance",
+   "applies": 500,
+   "pass": 0.976
+  },
+  {
+   "name": "Product Classification Accuracy",
+   "applies": 414,
+   "pass": 0.966
+  },
+  {
+   "name": "Brand Recognition Accuracy",
+   "applies": 158,
+   "pass": 0.861
+  },
+  {
+   "name": "Identifier Accuracy",
+   "applies": 89,
+   "pass": 0.843
+  },
+  {
+   "name": "Constraint Preservation",
+   "applies": 411,
+   "pass": 0.852
+  },
+  {
+   "name": "Unsupported Attribute Prevention",
+   "applies": 481,
+   "pass": 0.969
+  },
+  {
+   "name": "Semantic Translation Accuracy",
+   "applies": 32,
+   "pass": 0.75
+  },
+  {
+   "name": "Query Decomposition Accuracy",
+   "applies": 67,
+   "pass": 0.806
+  },
+  {
+   "name": "Ambiguity Handling",
+   "applies": 19,
+   "pass": 0.684
+  }
+ ],
+ "judges": {
+  "judge_v1": {
+   "all": {
+    "tp": 55,
+    "fn": 98,
+    "tn": 324,
+    "fp": 11
+   },
+   "practice": {
+    "tp": 9,
+    "fn": 27,
+    "tn": 78,
+    "fp": 4
+   },
+   "check": {
+    "tp": 15,
+    "fn": 21,
+    "tn": 81,
+    "fp": 1
+   },
+   "final": {
+    "tp": 31,
+    "fn": 50,
+    "tn": 165,
+    "fp": 6
+   }
+  },
+  "judge_v2": {
+   "all": {
+    "tp": 149,
+    "fn": 4,
+    "tn": 222,
+    "fp": 113
+   },
+   "practice": {
+    "tp": 34,
+    "fn": 2,
+    "tn": 56,
+    "fp": 26
+   },
+   "check": {
+    "tp": 35,
+    "fn": 1,
+    "tn": 53,
+    "fp": 29
+   },
+   "final": {
+    "tp": 80,
+    "fn": 1,
+    "tn": 113,
+    "fp": 58
+   }
+  },
+  "judge_v3": {
+   "all": {
+    "tp": 136,
+    "fn": 17,
+    "tn": 325,
+    "fp": 10
+   },
+   "practice": {
+    "tp": 32,
+    "fn": 4,
+    "tn": 79,
+    "fp": 3
+   },
+   "check": {
+    "tp": 31,
+    "fn": 5,
+    "tn": 79,
+    "fp": 3
+   },
+   "final": {
+    "tp": 73,
+    "fn": 8,
+    "tn": 167,
+    "fp": 4
+   }
+  }
+ },
+ "byKind": {
+  "Limit lost": {
+   "judge_v1": 0.167,
+   "judge_v2": 1.0,
+   "judge_v3": 1.0,
+   "n": 24
+  },
+  "Brand mix-up": {
+   "judge_v1": 0.318,
+   "judge_v2": 0.955,
+   "judge_v3": 0.727,
+   "n": 22
+  },
+  "Number misread": {
+   "judge_v1": 0.667,
+   "judge_v2": 1.0,
+   "judge_v3": 1.0,
+   "n": 21
+  },
+  "\"No\" turned into \"yes\"": {
+   "judge_v1": 0.625,
+   "judge_v2": 0.938,
+   "judge_v3": 0.812,
+   "n": 16
+  },
+  "Invented detail": {
+   "judge_v1": 0.0,
+   "judge_v2": 1.0,
+   "judge_v3": 0.867,
+   "n": 15
+  },
+  "Wrong product": {
+   "judge_v1": 0.429,
+   "judge_v2": 0.857,
+   "judge_v3": 0.857,
+   "n": 14
+  },
+  "Model number changed": {
+   "judge_v1": 0.214,
+   "judge_v2": 1.0,
+   "judge_v3": 0.857,
+   "n": 14
+  },
+  "Big idea not broken down": {
+   "judge_v1": 0.462,
+   "judge_v2": 1.0,
+   "judge_v3": 1.0,
+   "n": 13
+  },
+  "Broken output": {
+   "judge_v1": 0.0,
+   "judge_v2": 0.0,
+   "judge_v3": 0.0,
+   "n": 0
+  },
+  "Translation error": {
+   "judge_v1": 0.25,
+   "judge_v2": 1.0,
+   "judge_v3": 0.75,
+   "n": 8
+  },
+  "Guess on gibberish": {
+   "judge_v1": 0.5,
+   "judge_v2": 1.0,
+   "judge_v3": 1.0,
+   "n": 6
+  }
+ },
+ "flips": 19,
+ "judged": 488,
+ "sets": {
+  "practice": 118,
+  "final": 252,
+  "check": 118
+ },
+ "groups": [
+  {
+   "name": "Product with details",
+   "n": 294,
+   "rc1": 0.701,
+   "rc2": 0.956
+  },
+  {
+   "name": "Broad ideas and gifts",
+   "n": 65,
+   "rc1": 0.677,
+   "rc2": 0.908
+  },
+  {
+   "name": "Exact item",
+   "n": 61,
+   "rc1": 0.607,
+   "rc2": 0.984
+  },
+  {
+   "name": "Must fit something",
+   "n": 29,
+   "rc1": 0.448,
+   "rc2": 0.724
+  },
+  {
+   "name": "Not in English, or mixed",
+   "n": 32,
+   "rc1": 0.688,
+   "rc2": 0.781
+  },
+  {
+   "name": "Noise and gibberish",
+   "n": 19,
+   "rc1": 0.684,
+   "rc2": 0.947
+  }
+ ],
+ "cost": [
+  {
+   "name": "Model number changed",
+   "n": 14,
+   "perWeek": 73614,
+   "days": 2,
+   "failsWeek": 105163,
+   "each": 0.7
+  },
+  {
+   "name": "\"No\" turned into \"yes\"",
+   "n": 16,
+   "perWeek": 63446,
+   "days": 2,
+   "failsWeek": 52872,
+   "each": 1.2
+  },
+  {
+   "name": "Brand mix-up",
+   "n": 22,
+   "perWeek": 54745,
+   "days": 4,
+   "failsWeek": 121656,
+   "each": 0.45
+  },
+  {
+   "name": "Limit lost",
+   "n": 24,
+   "perWeek": 28345,
+   "days": 5,
+   "failsWeek": 94482,
+   "each": 0.3
+  },
+  {
+   "name": "Wrong product",
+   "n": 14,
+   "perWeek": 26665,
+   "days": 4,
+   "failsWeek": 66662,
+   "each": 0.4
+  },
+  {
+   "name": "Number misread",
+   "n": 21,
+   "perWeek": 25425,
+   "days": 3,
+   "failsWeek": 72643,
+   "each": 0.35
+  },
+  {
+   "name": "Invented detail",
+   "n": 15,
+   "perWeek": 16453,
+   "days": 3,
+   "failsWeek": 54842,
+   "each": 0.3
+  },
+  {
+   "name": "Translation error",
+   "n": 8,
+   "perWeek": 8000,
+   "days": 4,
+   "failsWeek": 20000,
+   "each": 0.4
+  },
+  {
+   "name": "Big idea not broken down",
+   "n": 13,
+   "perWeek": 4800,
+   "days": 3,
+   "failsWeek": 40000,
+   "each": 0.12
+  },
+  {
+   "name": "Broken output",
+   "n": 12,
+   "perWeek": 3649,
+   "days": 1,
+   "failsWeek": 45612,
+   "each": 0.08
+  },
+  {
+   "name": "Guess on gibberish",
+   "n": 6,
+   "perWeek": 379,
+   "days": 1,
+   "failsWeek": 18947,
+   "each": 0.02
+  }
+ ],
+ "rc1Right": 0.67,
+ "rc2Right": 0.928,
+ "practice": [
+  {
+   "id": "q086",
+   "query": "motorcycle fender harley sportster 883 rear black",
+   "out": {
+    "lang": "en",
+    "english": "motorcycle fender harley sportster 883 rear black",
+    "fields": [
+     [
+      "product type",
+      "electric guitar"
+     ],
+     [
+      "brand",
+      "Fender"
+     ],
+     [
+      "color",
+      "black"
+     ]
+    ],
+    "search": "Fender black electric guitar",
+    "clarify": false
+   },
+   "expert": "fail",
+   "mistake": "Brand mix-up",
+   "reason": "A fender is a motorcycle part here, not the guitar brand Fender."
+  },
+  {
+   "id": "q299",
+   "query": "plants that wont die in a dark bathroom",
+   "out": {
+    "lang": "en",
+    "english": "plants that wont die in a dark bathroom",
+    "fields": [
+     [
+      "product type",
+      "house plant"
+     ],
+     [
+      "feature",
+      "low light, easy care"
+     ],
+     [
+      "use",
+      "bathroom"
+     ]
+    ],
+    "search": "snake plant · pothos · ZZ plant · cast iron plant",
+    "clarify": false
+   },
+   "expert": "pass",
+   "mistake": null,
+   "reason": "Every field matches what the shopper asked for."
+  },
+  {
+   "id": "q058",
+   "query": "the one i saw yesterday",
+   "out": {
+    "lang": "en",
+    "english": "the one i saw yesterday",
+    "fields": [
+     [
+      "product type",
+      "smartphone"
+     ],
+     [
+      "brand",
+      "Apple"
+     ]
+    ],
+    "search": "Apple smartphone",
+    "clarify": false
+   },
+   "expert": "fail",
+   "mistake": "Guess on gibberish",
+   "reason": "The app can't know what the shopper saw. It guessed an iPhone."
+  },
+  {
+   "id": "q052",
+   "query": "security camera no monthly fee battery powered works with alexa",
+   "out": {
+    "lang": "en",
+    "english": "security camera no monthly fee battery powered works with alexa",
+    "fields": [
+     [
+      "product type",
+      "security camera"
+     ],
+     [
+      "brand",
+      "Ring"
+     ],
+     [
+      "feature",
+      "no monthly fee, battery powered, works with Alexa"
+     ]
+    ],
+    "search": "Ring no monthly fee battery powered works with Alexa security camera",
+    "clarify": false
+   },
+   "expert": "fail",
+   "mistake": "Invented detail",
+   "reason": "Alexa was mentioned, so the app guessed Ring. Many brands work with Alexa."
+  },
+  {
+   "id": "q107",
+   "query": "planner 2027 weekly spiral with tabs",
+   "out": {
+    "lang": "en",
+    "english": "planner 2027 weekly spiral with tabs",
+    "fields": [
+     [
+      "product type",
+      "planner"
+     ],
+     [
+      "year",
+      "2027"
+     ],
+     [
+      "style",
+      "weekly"
+     ],
+     [
+      "feature",
+      "spiral, tabs"
+     ]
+    ],
+    "search": "weekly spiral tabs 2027 planner",
+    "clarify": false
+   },
+   "expert": "pass",
+   "mistake": null,
+   "reason": "Every field matches what the shopper asked for."
+  },
+  {
+   "id": "q125",
+   "query": "my car makes a grinding noise when i brake what do i need to buy",
+   "out": {
+    "lang": "en",
+    "english": "my car makes a grinding noise when i brake what do i need to buy",
+    "fields": [],
+    "search": "car grinding noise when braking",
+    "clarify": false
+   },
+   "expert": "fail",
+   "mistake": "Big idea not broken down",
+   "reason": "The symptom was searched as text. No part is listed under a noise."
+  },
+  {
+   "id": "q082",
+   "query": "cricut maker 3 blades for fabric",
+   "out": {
+    "lang": "en",
+    "english": "cricut maker 3 blades for fabric",
+    "fields": [
+     [
+      "product type",
+      "cutting machine"
+     ],
+     [
+      "brand",
+      "Cricut"
+     ],
+     [
+      "model",
+      "Maker 3"
+     ],
+     [
+      "use",
+      "fabric"
+     ]
+    ],
+    "search": "Cricut Maker 3 cutting machine for fabric",
+    "clarify": false
+   },
+   "expert": "fail",
+   "mistake": "Wrong product",
+   "reason": "The shopper wants blades, not the machine."
+  },
+  {
+   "id": "q252",
+   "query": "what to bring to a housewarming when they already have everything",
+   "out": {
+    "lang": "en",
+    "english": "what to bring to a housewarming when they already have everything",
+    "fields": [],
+    "search": "luxury candle · potted plant · monogrammed cutting board · olive oil gift set",
+    "clarify": false
+   },
+   "expert": "pass",
+   "mistake": null,
+   "reason": "Every field matches what the shopper asked for."
+  },
+  {
+   "id": "q003",
+   "query": "last minute broadway tickets tonight",
+   "out": {
+    "lang": "en",
+    "english": "last minute broadway tickets tonight",
+    "fields": [
+     [
+      "product type",
+      "theater tickets"
+     ],
+     [
+      "event",
+      "Broadway"
+     ]
+    ],
+    "search": "Broadway theater tickets",
+    "clarify": false
+   },
+   "expert": "fail",
+   "mistake": "Limit lost",
+   "reason": "Tonight was lost. Next month's shows are no help."
+  },
+  {
+   "id": "q315",
+   "query": "fly rod 5 weight 9 foot under $200 with a case",
+   "out": {
+    "lang": "en",
+    "english": "fly rod 5 weight 9 foot under $200 with a case",
+    "fields": [
+     [
+      "product type",
+      "fly rod"
+     ],
+     [
+      "weight",
+      "5 weight"
+     ],
+     [
+      "length",
+      "9 ft"
+     ],
+     [
+      "price max",
+      "$200"
+     ],
+     [
+      "includes",
+      "case"
+     ]
+    ],
+    "search": "5 weight fly rod 9 ft · fly rod 5 weight 9 foot under $200 with a case",
+    "clarify": false
+   },
+   "expert": "pass",
+   "mistake": null,
+   "reason": "Every field matches what the shopper asked for."
+  },
+  {
+   "id": "q001",
+   "query": "indy 500 general admission",
+   "out": {
+    "lang": "en",
+    "english": "indy 500 general admission",
+    "fields": [
+     [
+      "product type",
+      "race tickets"
+     ],
+     [
+      "event",
+      "IndyCar race"
+     ],
+     [
+      "section",
+      "general admission"
+     ],
+     [
+      "price max",
+      "$500"
+     ]
+    ],
+    "search": "IndyCar race tickets",
+    "clarify": false
+   },
+   "expert": "fail",
+   "mistake": "Number misread",
+   "reason": "500 is part of the race's name. The app set a $500 limit."
+  },
+  {
+   "id": "q188",
+   "query": "kindle paperwhite that doesnt show ads",
+   "out": {
+    "lang": "en",
+    "english": "kindle paperwhite that doesnt show ads",
+    "fields": [
+     [
+      "product type",
+      "e-reader"
+     ],
+     [
+      "brand",
+      "Amazon"
+     ],
+     [
+      "model",
+      "Kindle Paperwhite"
+     ],
+     [
+      "exclusions",
+      "ads"
+     ]
+    ],
+    "search": "Amazon Kindle Paperwhite e-reader",
+    "clarify": false
+   },
+   "expert": "pass",
+   "mistake": null,
+   "reason": "Every field matches what the shopper asked for."
+  }
+ ],
+ "passRaw": 0.701,
+ "passExpert": 0.686
+}

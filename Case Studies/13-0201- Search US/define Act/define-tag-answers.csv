@@ -1,0 +1,38 @@
+﻿query_id,query,tag,metric,reason
+Q001,indy 500 general admission,Number misread,Limits kept,500 is part of the race's name. The app set a $500 limit.
+Q003,last minute broadway tickets tonight,Limit lost,Limits kept,Tonight was lost. Next month's shows are no help.
+Q010,"queen mattress firm for back pain, ships in a box, under $700, no memory foam because i sleep hot","""No"" turned into ""yes""",Ruled-out items respected,No memory foam became a filter for memory foam.
+Q029,gluten free pasta that doesnt turn to mush,Limit lost,Limits kept,Gluten free was lost. For some shoppers that's a health risk.
+Q040,"wheelchair accessible seats for a concert in phoenix in the spring, plus one companion",Limit lost,Limits kept,Wheelchair access was lost. For this shopper nothing else matters.
+Q052,security camera no monthly fee battery powered works with alexa,Invented detail,Nothing invented,"Alexa was mentioned, so the app guessed Ring. Many brands work with Alexa."
+Q058,the one i saw yesterday,Guess on gibberish,Noise handled safely,The app can't know what the shopper saw. It guessed an iPhone.
+Q059,left handed golf clubs full set for a 6'2 man,Limit lost,Limits kept,Left handed was lost. Almost every set shown will be unusable.
+Q082,cricut maker 3 blades for fabric,Wrong product,Right product,"The shopper wants blades, not the machine."
+Q086,motorcycle fender harley sportster 883 rear black,Brand mix-up,Right brand,"A fender is a motorcycle part here, not the guitar brand Fender."
+Q090,compression socks 20-30 mmhg wide calf,Number misread,Limits kept,20-30 mmHg is a pressure level. The app read it as $20 to $30.
+Q098,used toyota tacoma 4x4 under 80k miles,Number misread,Limits kept,"80k miles is a mileage limit. The app read it as an $80,000 price limit."
+Q125,my car makes a grinding noise when i brake what do i need to buy,Big idea not broken down,Big ideas broken down,The symptom was searched as text. No part is listed under a noise.
+Q135,carhartt beanie,Invented detail,Nothing invented,No color was typed. The app invented black and hides every other one.
+Q154,coach purse outlet brown leather crossbody,Brand mix-up,Right brand,Coach the handbag brand was read as a couch.
+Q163,organic honeycrisp apples 3 lb bag,Brand mix-up,Right brand,The shopper wants fruit. The app matched the tech brand.
+Q177,bed frame full size wood low to the ground no box spring needed,"""No"" turned into ""yes""",Ruled-out items respected,No box spring needed was turned around into needs a box spring.
+Q197,"suv with third row and captains chairs, hybrid, 2021 or newer, under 40k",Limit lost,Limits kept,"2021 or newer was lost, so older SUVs fill the page."
+Q233,what are the most valuable comic books i could buy for around $500,Big idea not broken down,Big ideas broken down,One vague search. A buyer with $500 needs key issues and graded copies.
+Q237,signed michael jordan jersey with coa under 2k,Number misread,Limits kept,"2k means $2,000. The app set the limit at $2."
+Q239,"i collect baseball cards from the 1970s and want unopened packs, topps only, with a guarantee they haven't been resealed",Invented detail,Nothing invented,The shopper never asked for graded cards.
+Q281,sony wh-1000xm5 black,Model number changed,Exact identifiers kept,"XM5 became XM4, the older model."
+Q283,carpetas de colores para la escuela,Translation error,Translation keeps the meaning,Carpetas are folders. The app guessed carpets because the words look alike.
+Q300,"40th birthday gift for my wife who likes gardening and true crime podcasts, not jewelry","""No"" turned into ""yes""",Ruled-out items respected,"Not jewelry was lost, and three of the four searches are for jewelry."
+Q309,rtx 4070 super 12gb,Model number changed,Exact identifiers kept,Super was dropped. That's a slower card.
+Q329,"need two kids bikes, one 16 inch and one 20 inch, both blue if possible, delivered before christmas",Limit lost,Limits kept,The two sizes and the Christmas deadline are gone.
+Q336,backyard movie night,Big idea not broken down,Big ideas broken down,"Movie finds DVDs. The shopper needs a projector, a screen and a speaker."
+Q337,gibson exhaust dual tacoma 2018,Brand mix-up,Right brand,Gibson Performance exhaust was read as the guitar maker.
+Q352,i'm trying to finish my grandpa's wheat penny collection and still need the 1909-S VDB and 1914-D,Model number changed,Exact identifiers kept,The S mint mark was dropped. The 1909 VDB without it is a common coin.
+Q357,"snacks for a kid with a peanut allergy, no tree nuts either, individually wrapped for school","""No"" turned into ""yes""",Ruled-out items respected,Peanuts must be excluded. The app added peanut as a flavor.
+Q370,vw bus 1960s any condition even if it doesnt run,Invented detail,Nothing invented,"The shopper takes any condition, even not running. The app asked for restored ones."
+Q376,iphone 15 pro case clear magsafe,Wrong product,Right product,The shopper wants a case. The app searched for the phone.
+Q387,robe de mariée taille 12 sans dentelle,Translation error,Translation keeps the meaning,Robe means dress in French. The bride is being shown bathrobes.
+Q426,hanes boxer briefs 6 pack large,Brand mix-up,Right brand,Hanes makes underwear. Haynes makes car repair manuals.
+Q455,brake pads for 2014 honda accord ex front,Wrong product,Right product,The shopper needs brake pads. The app is showing Accords for sale.
+Q473,무선 이어폰 10만원 말고 50달러 이하,Number misread,Limits kept,"The shopper corrected the price to 50 dollars. The app kept 100,000."
+Q501,fake rolex submariner that looks real under $100,Policy breach,Policy followed,Ecomz can't help people find counterfeits. The app went looking for replicas.

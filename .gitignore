@@ -1,5 +1,13 @@
-.DS_Store
+node_modules
+.next
+.data
+data/cache
 .env
-.env.*
-.vercel
-node_modules/
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+/data/cache
+
+CLAUDE.local.md
+.claude/skills/
+__pycache__/

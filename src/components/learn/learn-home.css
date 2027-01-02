@@ -1,0 +1,33 @@
+/* Learn home: course journey */
+.lh-hero { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.lh-ring { position: relative; width: 120px; height: 120px; flex: none; }
+.lh-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.lh-ring circle { fill: none; stroke-width: 10; }
+.lh-ring .bg { stroke: var(--line-2); }
+.lh-ring .fg { stroke: var(--acc); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p)); animation: lhRing 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.lh-ring > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.lh-ring b { font: 700 26px var(--display); }
+.lh-due { border-color: var(--ink); }
+.lh-journey { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); gap: 14px; }
+.lh-track { display: none; }
+.lh-stage { display: grid; align-content: start; gap: 10px; padding: 12px; border-radius: 10px; background: color-mix(in srgb, var(--stage) 6%, #fff); border: 1px solid color-mix(in srgb, var(--stage) 22%, var(--line)); position: relative; overflow: hidden; animation: lhRise .55s calc(var(--i) * 70ms) both; }
+.lh-stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--stage); transform-origin: left; animation: lhBar .8s calc(var(--i) * 70ms + .2s) both; }
+.lh-stage-h { display: flex; align-items: center; gap: 8px; }
+.lh-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--stage); box-shadow: 0 0 0 4px color-mix(in srgb, var(--stage) 18%, transparent); }
+.lh-sname { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--stage); }
+.lh-mod { display: grid; gap: 6px; padding: 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.lh-mod:hover { transform: translateY(-3px); border-color: var(--stage); box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--stage) 60%, transparent); color: var(--ink); }
+.lh-mod b { font: 700 15px/1.3 var(--display); }
+.lh-mod.next { border-color: var(--stage); animation: lhNext 2.4s ease-in-out 1s infinite; }
+.lh-n { font: 700 22px var(--display); color: var(--stage); letter-spacing: -.03em; }
+.lh-mbar { height: 5px; border-radius: 99px; background: var(--line-3); overflow: hidden; }
+.lh-mbar i { display: block; height: 100%; background: var(--stage); border-radius: 99px; animation: lhBar 1s .5s both; transform-origin: left; }
+.lh-shape { display: grid; gap: 10px; }
+.lh-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.lh-steps span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 13px; animation: lhRise .4s calc(var(--i) * 60ms + .4s) both; }
+.lh-steps b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font: 600 11px var(--mono); }
+@keyframes lhRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes lhBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lhRing { from { stroke-dashoffset: 100; } }
+@keyframes lhNext { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--stage) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .lh-stage, .lh-stage::before, .lh-mod, .lh-mbar i, .lh-steps span, .lh-ring .fg { animation: none !important; } }

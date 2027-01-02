@@ -1,0 +1,4683 @@
+{
+ "caseId": "foodlabel",
+ "source": {
+  "name": "Open Food Facts",
+  "url": "https://world.openfoodfacts.org",
+  "license": "ODbL 1.0 (database); CC BY-SA 3.0 (images); DbCL (contents)",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "citation": "Open Food Facts contributors, https://world.openfoodfacts.org",
+  "retrieved": "2026-12-21",
+  "notes": "120 products via Search-a-licious API (search.openfoodfacts.org; classic /api/v2/search now needs login), top-scanned products per language slice (en/fr/de/es/it + India), shuffled (seed 20261221) and round-robin by first category. Images = selected nutrition-panel (and ingredients) photos, resized max 640px; images are CC BY-SA 3.0, attribute Open Food Facts contributors. Nutriment values are crowd-sourced and may themselves contain errors. \"slice\" = sampling bucket."
+ },
+ "records": [
+  {
+   "id": "5010044000404",
+   "name": "Wholemeal No Added Sugar",
+   "brand": "Warburtons",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breads",
+    "sliced-breads"
+   ],
+   "ingredientsText": "Wholemeal Wheat Flour, Water, Yeast, Vegetable Oils (Rapeseed and Sustainable Palm), Salt, Wheat Gluten, Emulsifiers: E471, E481, E472e; Soya Flour, Preservative: Calcium Propionate; Flour Treatment Agent: Ascorbic Acid (Vitamin C)",
+   "allergens": [
+    "gluten",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "1 portion (23.8 g)",
+   "quantity": null,
+   "nutriments": {
+    "energy_kcal_100g": 257.142857142857,
+    "fat_100g": 2.52100840336134,
+    "saturated_fat_100g": 0.420168067226891,
+    "carbohydrates_100g": 37.8151260504202,
+    "sugars_100g": 2.52100840336134,
+    "protein_100g": 10.5042016806723,
+    "salt_100g": 0.945378151260504,
+    "sodium_100g": 1.57142857142857,
+    "fiber_100g": 6.30252100840336
+   },
+   "img": "/cases/foodlabel/img/5010044000404.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/5010044000404_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5010044000404"
+  },
+  {
+   "id": "5410041001204",
+   "name": "Tuc Original",
+   "brand": "Mondelēz",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "snacks",
+    "salty-snacks",
+    "appetizers",
+    "biscuits-and-crackers",
+    "crackers-appetizers"
+   ],
+   "ingredientsText": "wheat  flour, palm oil, glucose syrup,  barley  malt extract, raising agents (ammonium carbonates, sodium carbonates), salt,  eggs , flavouring, flour treatment agent (sodium  metabisulfite ),",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "Metabisolfito"
+   ],
+   "traces": [
+    "milk",
+    "soybeans"
+   ],
+   "servingSize": "30 gram",
+   "quantity": "100 gram",
+   "nutriments": {
+    "energy_kcal_100g": 482.0,
+    "fat_100g": 19.0,
+    "saturated_fat_100g": 9.0,
+    "carbohydrates_100g": 67.0,
+    "sugars_100g": 7.1,
+    "protein_100g": 8.3,
+    "salt_100g": 1.7,
+    "sodium_100g": 0.669,
+    "fiber_100g": 2.4
+   },
+   "img": "/cases/foodlabel/img/5410041001204.jpg",
+   "imageW": 640,
+   "imageH": 151,
+   "imgIngredients": "/cases/foodlabel/img/5410041001204_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5410041001204"
+  },
+  {
+   "id": "42104964",
+   "name": "Ciel",
+   "brand": "Ciel",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "waters",
+    "spring-waters",
+    "mineral-waters",
+    "table-waters"
+   ],
+   "ingredientsText": "ماء مصفى (معالج ومنضح) وأملاح معدنية (ماغنسيوم)",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "330 ml",
+   "quantity": "33cl",
+   "nutriments": {
+    "energy_kcal_100g": 0.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.13,
+    "sodium_100g": 0.052,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/42104964.jpg",
+   "imageW": 640,
+   "imageH": 454,
+   "imgIngredients": "/cases/foodlabel/img/42104964_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/42104964"
+  },
+  {
+   "id": "4056489258346",
+   "name": "High Protein Blueberry milk product",
+   "brand": "LIDL, Pilos",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "desserts",
+    "fermented-milk-products",
+    "dairy-desserts",
+    "fermented-dairy-desserts"
+   ],
+   "ingredientsText": "79% пастьоризирано обезмаслено мляко, млечен белтък, 5% боровинки, 1,5% сок от боровинка от концентрат, царевично нишесте, оцветяващ концентрат от морков, подсладители: еритритол, сукралоза, ацесулфам К; млечнокисели култури, лактаза, естествен ароматизант.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [
+    "milk"
+   ],
+   "servingSize": "200 g",
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 65.0,
+    "fat_100g": 0.3,
+    "saturated_fat_100g": 0.2,
+    "carbohydrates_100g": 6.0,
+    "sugars_100g": 4.0,
+    "protein_100g": 10.0,
+    "salt_100g": 0.21,
+    "sodium_100g": 0.083,
+    "fiber_100g": 0.3
+   },
+   "img": "/cases/foodlabel/img/4056489258346.jpg",
+   "imageW": 536,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4056489258346_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4056489258346"
+  },
+  {
+   "id": "8000500426494",
+   "name": "Nutella Plant-Based",
+   "brand": "ferrero",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "pates-a-tartiner",
+    "hazelnut-spreads",
+    "chocolate-spreads"
+   ],
+   "ingredientsText": "Zucker, Palmöl, HASELNÜSSE (13%), Kichererbsen, fettarmer Kakao (7,4 %), Reissirup Pulver, Emulgator Lecithine (SOJA), Salz, Aromen. Kann MILCH enthalten, da das Produkt in einem Betrieb hergestellt wird, in dem auch Milch verarbeitet wird.",
+   "allergens": [
+    "nuts",
+    "soybeans"
+   ],
+   "traces": [
+    "milk"
+   ],
+   "servingSize": "15 gram",
+   "quantity": "350 g",
+   "nutriments": {
+    "energy_kcal_100g": 534.0,
+    "fat_100g": 31.8,
+    "saturated_fat_100g": 11.0,
+    "carbohydrates_100g": 53.4,
+    "sugars_100g": 45.4,
+    "protein_100g": 6.8,
+    "salt_100g": 0.071,
+    "sodium_100g": 0.028,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8000500426494.jpg",
+   "imageW": 604,
+   "imageH": 608,
+   "imgIngredients": "/cases/foodlabel/img/8000500426494_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8000500426494"
+  },
+  {
+   "id": "8715035110106",
+   "name": "Sojasaus",
+   "brand": "Kikkoman",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "condiments",
+    "sauces",
+    "soy-sauces",
+    "sauces-au-soja-salees"
+   ],
+   "ingredientsText": "water,  soybeans ,  wheat , salt,",
+   "allergens": [
+    "gluten",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "10 ml",
+   "quantity": "150ml",
+   "nutriments": {
+    "energy_kcal_100g": 77.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 3.2,
+    "sugars_100g": 0.6,
+    "protein_100g": 10.0,
+    "salt_100g": 16.9,
+    "sodium_100g": 6.76,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8715035110106.jpg",
+   "imageW": 640,
+   "imageH": 427,
+   "imgIngredients": "/cases/foodlabel/img/8715035110106_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8715035110106"
+  },
+  {
+   "id": "4056489254676",
+   "name": "Thunfisch Filets in Sonnenblumenöl",
+   "brand": "Lidl",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "seafood",
+    "fishes-and-their-products",
+    "canned-foods",
+    "fishes",
+    "canned-seafood",
+    "fatty-fishes"
+   ],
+   "ingredientsText": "tuna, sunflower oil, table salt",
+   "allergens": [
+    "fish"
+   ],
+   "traces": [],
+   "servingSize": "1 Can (140 g)",
+   "quantity": "185g",
+   "nutriments": {
+    "energy_kcal_100g": 165.0,
+    "fat_100g": 9.0,
+    "saturated_fat_100g": 1.5,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 21.0,
+    "salt_100g": 0.9,
+    "sodium_100g": 0.0009,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/4056489254676.jpg",
+   "imageW": 613,
+   "imageH": 640,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/4056489254676"
+  },
+  {
+   "id": "7613035040823",
+   "name": "Nestlé dessert Noir",
+   "brand": "nestle, nestle-dessert, Tablettes",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "desserts",
+    "snacks",
+    "sweet-snacks",
+    "cocoa-and-its-products",
+    "chocolates",
+    "cooking-helpers"
+   ],
+   "ingredientsText": "Sucre, pâte de cacao¹ (Afrique de l'Ouest, Amérique du Sud), beurre de cacao¹, émulsifiant (lécithines), arôme naturel de vanille de Madagascar. Peut contenir : LAIT, FRUITS À COQUE. ¹Bilan massique certifié Rainforest Alliance. www.ra.org/fr",
+   "allergens": [],
+   "traces": [
+    "milk",
+    "nuts"
+   ],
+   "servingSize": "25.6 g (5 carrés)",
+   "quantity": "205g",
+   "nutriments": {
+    "energy_kcal_100g": 548.0,
+    "fat_100g": 34.0,
+    "saturated_fat_100g": 20.2,
+    "carbohydrates_100g": 50.7,
+    "sugars_100g": 46.4,
+    "protein_100g": 6.0,
+    "salt_100g": 0.01,
+    "sodium_100g": 0.004,
+    "fiber_100g": 7.3
+   },
+   "img": "/cases/foodlabel/img/7613035040823.jpg",
+   "imageW": 339,
+   "imageH": 400,
+   "imgIngredients": "/cases/foodlabel/img/7613035040823_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/7613035040823"
+  },
+  {
+   "id": "3760324300015",
+   "name": "2 Steaks végétaux et gourmands",
+   "brand": "happyvore",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "vegan-products",
+    "meat-alternatives",
+    "meat-analogues",
+    "vegetarian-patties",
+    "vegan-patties"
+   ],
+   "ingredientsText": "rehydrated textured pea protein (water, pea protein (9,5%), pea extract), water, sunflower oil, faba bean protein (2,5%), pea protein (2%), potato starch, plant fiber (bamboo, plantain, potato), natural flavors, salt, beet juice concentrate, barley malt extract, maltodextrin, acidity regulators: buffered vinegar and citric acid,  antioxidant: rosemary extract, stabilizer: methylcellulose",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [
+    "gluten",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": null,
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 219.0,
+    "fat_100g": 16.0,
+    "saturated_fat_100g": 1.9,
+    "carbohydrates_100g": 3.5,
+    "sugars_100g": 0.5,
+    "protein_100g": 13.0,
+    "salt_100g": 0.6,
+    "sodium_100g": 0.26,
+    "fiber_100g": 5.9
+   },
+   "img": "/cases/foodlabel/img/3760324300015.jpg",
+   "imageW": 640,
+   "imageH": 557,
+   "imgIngredients": "/cases/foodlabel/img/3760324300015_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3760324300015"
+  },
+  {
+   "id": "3165433724019",
+   "name": "Cassonade pure canne",
+   "brand": "Daddy",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "sweeteners",
+    "sugars",
+    "brown-sugars",
+    "cane-sugars",
+    "cassonades"
+   ],
+   "ingredientsText": "100% pure brown sugar",
+   "allergens": [],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "750 g",
+   "nutriments": {
+    "energy_kcal_100g": 400.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 100.0,
+    "sugars_100g": 100.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.0,
+    "sodium_100g": 0.0,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/3165433724019.jpg",
+   "imageW": 640,
+   "imageH": 496,
+   "imgIngredients": "/cases/foodlabel/img/3165433724019_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3165433724019"
+  },
+  {
+   "id": "8719200269743",
+   "name": "BUTTERY",
+   "brand": "flora",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "spreads",
+    "salted-spreads",
+    "spreadable-fats",
+    "margarines"
+   ],
+   "ingredientsText": "vegetable oils (rapeseed, sunflower, linseed in variable proportions), water, coconut fat, emulsifier (sunflower lecithin), faba bean preparation, salt (1,3%), natural flavourings, colour (beta carotene),",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "1 portion (100 g)",
+   "quantity": "450 g",
+   "nutriments": {
+    "energy_kcal_100g": 677.0,
+    "fat_100g": 75.0,
+    "saturated_fat_100g": 28.0,
+    "carbohydrates_100g": 0.5,
+    "sugars_100g": 0.5,
+    "protein_100g": 0.5,
+    "salt_100g": 1.2775,
+    "sodium_100g": 0.511,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8719200269743.jpg",
+   "imageW": 568,
+   "imageH": 491,
+   "imgIngredients": "/cases/foodlabel/img/8719200269743_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8719200269743"
+  },
+  {
+   "id": "8437010848230",
+   "name": "Pechuguita de Pollo Asada al Horno",
+   "brand": "CARLOTEÑA DE ASADOS S.L.",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "meats-and-their-products",
+    "meats",
+    "prepared-meats",
+    "chicken-and-its-products",
+    "poultries",
+    "chickens"
+   ],
+   "ingredientsText": "Es: Pechuga de pollo (99 %), sal, estabilizante (E-452), dextrosa, antioxidante (E-301), aroma, conserva - dor (E-250).",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "100 g",
+   "quantity": "125 g",
+   "nutriments": {
+    "energy_kcal_100g": 100.0,
+    "fat_100g": 2.0,
+    "saturated_fat_100g": 0.6,
+    "carbohydrates_100g": 0.4,
+    "sugars_100g": 0.4,
+    "protein_100g": 26.8,
+    "salt_100g": 0.004,
+    "sodium_100g": 0.0016,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8437010848230.jpg",
+   "imageW": 295,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8437010848230_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8437010848230"
+  },
+  {
+   "id": "4056489232872",
+   "name": "CACAO",
+   "brand": "Belbake",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "cocoa-and-its-products",
+    "cocoa-and-chocolate-powders",
+    "cocoa-powders"
+   ],
+   "ingredientsText": "cocoa powder, acidity regulator: potassium carbonates.",
+   "allergens": [
+    "none"
+   ],
+   "traces": [
+    "Not indicated."
+   ],
+   "servingSize": "1 serving (5 g)",
+   "quantity": "250g",
+   "nutriments": {
+    "energy_kcal_100g": 389.0,
+    "fat_100g": 21.9,
+    "saturated_fat_100g": 13.9,
+    "carbohydrates_100g": 10.0,
+    "sugars_100g": 0.9,
+    "protein_100g": 23.3,
+    "salt_100g": 0.03,
+    "sodium_100g": 0.012,
+    "fiber_100g": 29.1
+   },
+   "img": "/cases/foodlabel/img/4056489232872.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4056489232872_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4056489232872"
+  },
+  {
+   "id": "8710445020878",
+   "name": "FIBRA & SÉSAMO",
+   "brand": "Biscuit International NL B.V.",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breads",
+    "rye-breads"
+   ],
+   "ingredientsText": "Harina integral de centeno (gluten) 85%, semillas de sésamo 11%, sal.",
+   "allergens": [
+    "gluten",
+    "sesame-seeds"
+   ],
+   "traces": [
+    "eggs",
+    "gluten",
+    "milk",
+    "mustard",
+    "nuts",
+    "soybeans"
+   ],
+   "servingSize": "9.6 g",
+   "quantity": "250 g",
+   "nutriments": {
+    "energy_kcal_100g": 395.833333333333,
+    "fat_100g": 7.6,
+    "saturated_fat_100g": 1.1,
+    "carbohydrates_100g": 60.1,
+    "sugars_100g": 3.0,
+    "protein_100g": 13.0,
+    "salt_100g": 1.13,
+    "sodium_100g": 0.452,
+    "fiber_100g": 24.7
+   },
+   "img": "/cases/foodlabel/img/8710445020878.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/8710445020878"
+  },
+  {
+   "id": "8410376061789",
+   "name": "GLuTEN FREE Sandwich Chocolate",
+   "brand": "GALLETAS GULLON S.A.",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "snacks",
+    "specific-products",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "products-for-specific-diets"
+   ],
+   "ingredientsText": "oat flakes, chocolate flavoured filling 27% (sugar, vegetable fat (palm, palm kernel), fat-reduced cocoa powder 15%, rice starch, flavour, emulsifier ( soya  lecithin)), rice flour, vegetable oil (high oleic sunflower oil), sugar, oligofructose, rice starch, linseed fibre, raising agents (potassium hydrogen carbonate and ammonium hydrogen carbonate), salt, emulsifier ( soya  lecithin), flavour, may contain traces of  milk , wheat free,  egg free, nuts free, high fibre,",
+   "allergens": [
+    "gluten",
+    "soybeans"
+   ],
+   "traces": [
+    "milk"
+   ],
+   "servingSize": "1 biscuit 22,5g",
+   "quantity": "225 g (5 x 45g ℮)",
+   "nutriments": {
+    "energy_kcal_100g": 477.0,
+    "fat_100g": 21.0,
+    "saturated_fat_100g": 7.0,
+    "carbohydrates_100g": 63.0,
+    "sugars_100g": 25.0,
+    "protein_100g": 5.7,
+    "salt_100g": 0.35,
+    "sodium_100g": 0.14,
+    "fiber_100g": 6.5
+   },
+   "img": "/cases/foodlabel/img/8410376061789.jpg",
+   "imageW": 552,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8410376061789_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410376061789"
+  },
+  {
+   "id": "42105220",
+   "name": "Coca Cola",
+   "brand": "Coca-Cola",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "non-alcoholic-beverages",
+    "soft-drinks",
+    "carbonated-drinks",
+    "flavoured-soft-drinks"
+   ],
+   "ingredientsText": "water, sugar, carbonic acid, e150d, e338, natural flavors including caffeine",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "450ml",
+   "quantity": "450 ml",
+   "nutriments": {
+    "energy_kcal_100g": 42.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 10.6,
+    "sugars_100g": 10.6,
+    "protein_100g": 0.0,
+    "salt_100g": 0.0,
+    "sodium_100g": 0.0,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/42105220.jpg",
+   "imageW": 366,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/42105220_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/42105220"
+  },
+  {
+   "id": "4088600060880",
+   "name": "Greek 10% fat authentic yogurt",
+   "brand": "Brooklea",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "desserts",
+    "fermented-milk-products",
+    "dairy-desserts",
+    "fermented-dairy-desserts"
+   ],
+   "ingredientsText": "Natural Yogurt (_Milk_, Cream (_Milk_)), Yogurt Cultures (L. bulgaricus, S. thermophilus)",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "125g",
+   "quantity": "500g",
+   "nutriments": {
+    "energy_kcal_100g": 132.0,
+    "fat_100g": 10.0,
+    "saturated_fat_100g": 6.7,
+    "carbohydrates_100g": 4.6,
+    "sugars_100g": 3.1,
+    "protein_100g": 5.9,
+    "salt_100g": 0.14,
+    "sodium_100g": 0.071,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/4088600060880.jpg",
+   "imageW": 482,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4088600060880_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4088600060880"
+  },
+  {
+   "id": "8052575090230",
+   "name": "Nocciolata",
+   "brand": "rigoni-di-asiago",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "pates-a-tartiner",
+    "chocolate-spreads",
+    "hazelnut-spreads"
+   ],
+   "ingredientsText": "raw sugar, hazelnut paste 18,5%, sunflower oil, skimmed milk powder, low-fat cocoa powder 6,5%, cocoa butter, emulsifier: soy lecithin, vanilla extract",
+   "allergens": [
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": null,
+   "quantity": "250 g",
+   "nutriments": {
+    "energy_kcal_100g": 544.0,
+    "fat_100g": 32.0,
+    "saturated_fat_100g": 5.7,
+    "carbohydrates_100g": 54.0,
+    "sugars_100g": 51.0,
+    "protein_100g": 8.1,
+    "salt_100g": 0.12,
+    "sodium_100g": 0.048,
+    "fiber_100g": 3.6
+   },
+   "img": "/cases/foodlabel/img/8052575090230.jpg",
+   "imageW": 640,
+   "imageH": 454,
+   "imgIngredients": "/cases/foodlabel/img/8052575090230_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8052575090230"
+  },
+  {
+   "id": "8076809513753",
+   "name": "Barilla PESTO alla GENOVESE",
+   "brand": "barilla",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "condiments",
+    "sauces",
+    "pasta-sauces",
+    "pestos",
+    "cooking-sauces",
+    "green-pestos"
+   ],
+   "ingredientsText": "sunflower oil, fresh basil 30%, cashew nuts, parmigiano reggiano pdo cheese 5%, (milk), maize fibre, whey powder (milk), salt, milk protein, extra virgin olive oil, sugar, basil extract, natural flavourings (milk), acidity regulator: lactic acid, garlic",
+   "allergens": [
+    "milk",
+    "nuts"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "47.5 g",
+   "quantity": "190 g",
+   "nutriments": {
+    "energy_kcal_100g": 492.0,
+    "fat_100g": 47.0,
+    "saturated_fat_100g": 5.3,
+    "carbohydrates_100g": 11.0,
+    "sugars_100g": 5.0,
+    "protein_100g": 4.7,
+    "salt_100g": 3.2,
+    "sodium_100g": 1.28,
+    "fiber_100g": 3.0
+   },
+   "img": "/cases/foodlabel/img/8076809513753.jpg",
+   "imageW": 283,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8076809513753_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8076809513753"
+  },
+  {
+   "id": "3263670113815",
+   "name": "Sardines",
+   "brand": "Connétable",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "seafood",
+    "fishes-and-their-products",
+    "canned-foods",
+    "fishes",
+    "canned-seafood",
+    "fatty-fishes"
+   ],
+   "ingredientsText": "_Sardines_ (Sardina pilchardus), huile d'olive vierge extra, sel (zone de pêche indiquée sur la tranche)",
+   "allergens": [
+    "fish"
+   ],
+   "traces": [],
+   "servingSize": "87 g égoutté",
+   "quantity": "115 g",
+   "nutriments": {
+    "energy_kcal_100g": 234.48275862069,
+    "fat_100g": 12.0,
+    "saturated_fat_100g": 2.9,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 24.0,
+    "salt_100g": 0.9,
+    "sodium_100g": 0.36,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/3263670113815.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/3263670113815"
+  },
+  {
+   "id": "8711327373105",
+   "name": "Cookie Dough Vanilla Ice Cream with Chunks of Chocolate Chip Cookie Dough",
+   "brand": "Magnum ICC Global Services B.V.",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "desserts",
+    "frozen-foods",
+    "frozen-desserts",
+    "ice-creams-and-sorbets",
+    "ice-creams",
+    "ice-cream-tubs"
+   ],
+   "ingredientsText": "Cream (MILK) (27%), water, condensed skimmed MILK sugar, WHEAT flour, brown sugar, free range EGG yolk, butter (MILK), vegetable oils (fully refined soybean, coconut), EGG, cocoa mass, fat-reduced cocoa powder, molasses vanilla extract, stabilisers (guar gum, carrageenan), salt, cocoa butter, natural vanila and brown sugar flavourings with other natural flavourings, natural butter flavouring (MILK), emulsifier (SOY lecithins), MILK fat",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "milk",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "100 ml",
+   "quantity": "406 g",
+   "nutriments": {
+    "energy_kcal_100g": 273.0,
+    "fat_100g": 15.0,
+    "saturated_fat_100g": 9.2,
+    "carbohydrates_100g": 31.0,
+    "sugars_100g": 25.0,
+    "protein_100g": 4.1,
+    "salt_100g": 0.17,
+    "sodium_100g": 0.00017,
+    "fiber_100g": 0.3
+   },
+   "img": "/cases/foodlabel/img/8711327373105.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8711327373105_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8711327373105"
+  },
+  {
+   "id": "87157215",
+   "name": "Tomato Ketchup",
+   "brand": "heinz",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "fruits-and-vegetables-based-foods",
+    "vegetable-based-foods-and-beverages",
+    "condiments",
+    "vegetables-based-foods"
+   ],
+   "ingredientsText": "tomatoes, vinegar, sugar, salt, extracts of herbs (celery), extracts of spices, spice",
+   "allergens": [
+    "celery"
+   ],
+   "traces": [],
+   "servingSize": "10 gram",
+   "quantity": "250g",
+   "nutriments": {
+    "energy_kcal_100g": 102.0,
+    "fat_100g": 0.1,
+    "saturated_fat_100g": 0.1,
+    "carbohydrates_100g": 23.2,
+    "sugars_100g": 22.8,
+    "protein_100g": 1.2,
+    "salt_100g": 1.8,
+    "sodium_100g": 0.72,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/87157215.jpg",
+   "imageW": 392,
+   "imageH": 400,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/87157215"
+  },
+  {
+   "id": "8410076801197",
+   "name": "Crunchy Oats & Dark Chocolate",
+   "brand": "nature-valley, GENERAL MILLS IBERICA S.A.U.",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "bars",
+    "cereal-bars",
+    "chocolate-cereal-bars"
+   ],
+   "ingredientsText": "whole grain oat flakes (56%), sugar, refined sunflower oil, chocolate chips (7%) (cocoa paste, sugar, emulsifier (soy lecithin), natural vanilla aroma), fat reduced cocoa powder, honey, salt, cane molasses, emulsifier (sunflower lecithin), raising agent (sodium acid carbonate), natural aroma",
+   "allergens": [
+    "soybeans"
+   ],
+   "traces": [
+    "gluten",
+    "nuts",
+    "peanuts"
+   ],
+   "servingSize": "42 g",
+   "quantity": "42 g",
+   "nutriments": {
+    "energy_kcal_100g": 473.0,
+    "fat_100g": 19.8,
+    "saturated_fat_100g": 3.4,
+    "carbohydrates_100g": 61.5,
+    "sugars_100g": 26.8,
+    "protein_100g": 8.7,
+    "salt_100g": 0.65,
+    "sodium_100g": 0.26,
+    "fiber_100g": 7.0
+   },
+   "img": "/cases/foodlabel/img/8410076801197.jpg",
+   "imageW": 640,
+   "imageH": 321,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410076801197"
+  },
+  {
+   "id": "8002270014901",
+   "name": "S. Pellegrino Water",
+   "brand": "san-pellegrino",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "waters",
+    "carbonated-drinks",
+    "spring-waters",
+    "mineral-waters"
+   ],
+   "ingredientsText": "water 100%\r\nGaz carbonique ajouté",
+   "allergens": [],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "1 L",
+   "nutriments": {
+    "energy_kcal_100g": 0.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.0,
+    "sodium_100g": 0.0,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8002270014901.jpg",
+   "imageW": 640,
+   "imageH": 640,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/8002270014901"
+  },
+  {
+   "id": "4056489163534",
+   "name": "Burrata",
+   "brand": "LIDL",
+   "lang": "en",
+   "slice": "en",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "fermented-milk-products",
+    "cheeses",
+    "italian-cheeses",
+    "stretched-curd-cheeses"
+   ],
+   "ingredientsText": "pasteurized cow's milk, 48% cream, table salt, microbial rennet, cheese cultures, acidity regulator: lactic acid, preservative: sorbic acid,",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "125 g",
+   "nutriments": {
+    "energy_kcal_100g": 254.0,
+    "fat_100g": 23.0,
+    "saturated_fat_100g": 16.0,
+    "carbohydrates_100g": 1.8,
+    "sugars_100g": 1.4,
+    "protein_100g": 10.0,
+    "salt_100g": 0.65,
+    "sodium_100g": 0.26,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/4056489163534.jpg",
+   "imageW": 640,
+   "imageH": 427,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/4056489163534"
+  },
+  {
+   "id": "3017760363990",
+   "name": "Heudebert Fibre +",
+   "brand": "Heudebert",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breads",
+    "rusks"
+   ],
+   "ingredientsText": "Farine de blé complète 58% (son de blé 9,5%, germe de blé 9,5%), farine de blé 30%, son de blé 7,5%, levure, huile de palme, gluten de blé, sirop de glucose-fructose, sucre, sel, farine de blé malté 0,7%, agent de traitement de la farine (acide ascorbique), amidon de blé, \r\nPeut contenir soja, lait, sésame,",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [
+    "milk",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": "8.8g, 1 biscotte",
+   "quantity": "280 grammes",
+   "nutriments": {
+    "energy_kcal_100g": 384.0,
+    "fat_100g": 5.7,
+    "saturated_fat_100g": 2.2,
+    "carbohydrates_100g": 63.0,
+    "sugars_100g": 5.4,
+    "protein_100g": 15.0,
+    "salt_100g": 1.1,
+    "sodium_100g": 0.44,
+    "fiber_100g": 12.0
+   },
+   "img": "/cases/foodlabel/img/3017760363990.jpg",
+   "imageW": 640,
+   "imageH": 448,
+   "imgIngredients": "/cases/foodlabel/img/3017760363990_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3017760363990"
+  },
+  {
+   "id": "3175681066632",
+   "name": "Biscuits pavot citron",
+   "brand": "gerble",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "biscuits",
+    "dry-biscuits"
+   ],
+   "ingredientsText": "Farine de blé 48,8%, sucre non raffiné, huile de colza, farine complète de blé 11%, germe de blé 5,6%, graines de pavot bleu 5%, fibre végétale, émulsifiant: lecithines, citrons déshydratés 0,9%, jus concentré de citron, amidon de maïs, magnésium, sucre, poudre à lever: carbonates de sodium, arôme naturel de citron, vitamines (D, B1, B9). Peut contenir des fruits à coque, du lupin, de la moutarde, du sésame, de l'œuf, du soja et du lait.",
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "traces": [
+    "eggs",
+    "lupin",
+    "milk",
+    "mustard",
+    "nuts",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": "12,5 g",
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 463.0,
+    "fat_100g": 18.0,
+    "saturated_fat_100g": 1.6,
+    "carbohydrates_100g": 62.0,
+    "sugars_100g": 16.0,
+    "protein_100g": 9.4,
+    "salt_100g": 0.2,
+    "sodium_100g": 0.08,
+    "fiber_100g": 7.6
+   },
+   "img": "/cases/foodlabel/img/3175681066632.jpg",
+   "imageW": 640,
+   "imageH": 160,
+   "imgIngredients": "/cases/foodlabel/img/3175681066632_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3175681066632"
+  },
+  {
+   "id": "6111242100206",
+   "name": "Le nature",
+   "brand": "Jaouda",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "desserts",
+    "fermented-milk-products",
+    "dairy-desserts",
+    "fermented-dairy-desserts"
+   ],
+   "ingredientsText": "lait frais entier, poudre de lait écrémé, amidon, ferment lactique sélectionné",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "100",
+   "quantity": "110 g",
+   "nutriments": {
+    "energy_kcal_100g": 161.0,
+    "fat_100g": 7.5,
+    "saturated_fat_100g": null,
+    "carbohydrates_100g": 15.7,
+    "sugars_100g": null,
+    "protein_100g": 7.6,
+    "salt_100g": null,
+    "sodium_100g": null,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/6111242100206.jpg",
+   "imageW": 640,
+   "imageH": 440,
+   "imgIngredients": "/cases/foodlabel/img/6111242100206_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/6111242100206"
+  },
+  {
+   "id": "5449000133328",
+   "name": "Coca-Cola zero sugar",
+   "brand": "COCA-COLA SERVICES SA/NV, Coke ZERO",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "non-alcoholic-beverages",
+    "soft-drinks",
+    "artificially-sweetened-beverages",
+    "carbonated-drinks"
+   ],
+   "ingredientsText": "Eau gazéifiée, colorant E150d, acidifiants , acide phosphorique, citrate de sodium, édulcorants , aspartame, acésulfame-K, arômes naturels (extraits végétaux), dont caféine, Contient une source de phénylalanine,",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "250 ml",
+   "quantity": "1 L",
+   "nutriments": {
+    "energy_kcal_100g": 0.3,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.02,
+    "sodium_100g": 0.008,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/5449000133328.jpg",
+   "imageW": 525,
+   "imageH": 509,
+   "imgIngredients": "/cases/foodlabel/img/5449000133328_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5449000133328"
+  },
+  {
+   "id": "8052575090254",
+   "name": "Rigoni di Asiago - Nocciolata bio",
+   "brand": "Rigoni di Asiago",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "pates-a-tartiner",
+    "chocolate-spreads",
+    "hazelnut-spreads"
+   ],
+   "ingredientsText": "Sucre*, pâte de noisettes* 18,5%, huile de tournesol*, lait écrémé en poudre*, cacao maigre en poudre* 6,5%, beurre de cacao*, émulsifiant: lécithine de soja*, extrait de vanille*, *Biologique",
+   "allergens": [
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": null,
+   "quantity": "650 g",
+   "nutriments": {
+    "energy_kcal_100g": 544.0,
+    "fat_100g": 32.0,
+    "saturated_fat_100g": 5.7,
+    "carbohydrates_100g": 54.0,
+    "sugars_100g": 51.0,
+    "protein_100g": 8.1,
+    "salt_100g": 0.12,
+    "sodium_100g": 0.048,
+    "fiber_100g": 3.6
+   },
+   "img": "/cases/foodlabel/img/8052575090254.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8052575090254_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8052575090254"
+  },
+  {
+   "id": "3302740058660",
+   "name": "Blanc de poulet 100% filet",
+   "brand": "Fleury Michon",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "meats-and-their-products",
+    "prepared-meats",
+    "cooked-charcuterie",
+    "chicken-and-its-products",
+    "prepared-poultry-meats",
+    "poultry-hams"
+   ],
+   "ingredientsText": "Filet de poulet, bouillon (eau, os de poulet, plantes aromatiques, ail, épices, oignon, poireau, _céleri_, carotte), sel, arômes naturels (présence naturėlle de polyphénols), antioxydant : acide ascorbique, dextrose, colorant : caramel ordinaire, Viande de poulet d'origine UE,",
+   "allergens": [
+    "celery"
+   ],
+   "traces": [],
+   "servingSize": "32,5g",
+   "quantity": "130 g",
+   "nutriments": {
+    "energy_kcal_100g": 116.666666666667,
+    "fat_100g": 1.6,
+    "saturated_fat_100g": 0.4,
+    "carbohydrates_100g": 0.5,
+    "sugars_100g": 0.5,
+    "protein_100g": 21.0,
+    "salt_100g": 1.5,
+    "sodium_100g": 0.6,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/3302740058660.jpg",
+   "imageW": 464,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/3302740058660_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3302740058660"
+  },
+  {
+   "id": "8720182556738",
+   "name": "Maille Moutarde Fine de Dijon L'Originale Bocal 360g",
+   "brand": "Maille",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "condiments",
+    "sauces",
+    "mustards",
+    "dijon-mustards",
+    "shelf-stable-other-sauces"
+   ],
+   "ingredientsText": "Eau, graines de MOUTARDE, vinaigre d'alcool, sel, acidifiant : acide citrique, conservateur : DISULFITE de potassium.",
+   "allergens": [
+    "mustard",
+    "sulphur-dioxide-and-sulphites"
+   ],
+   "traces": [],
+   "servingSize": "10 g (10 Gramme)",
+   "quantity": "360 g",
+   "nutriments": {
+    "energy_kcal_100g": 144.0,
+    "fat_100g": 10.0,
+    "saturated_fat_100g": 0.7,
+    "carbohydrates_100g": 2.6,
+    "sugars_100g": 2.0,
+    "protein_100g": 7.6,
+    "salt_100g": 4.9,
+    "sodium_100g": 1.96,
+    "fiber_100g": 3.8
+   },
+   "img": "/cases/foodlabel/img/8720182556738.jpg",
+   "imageW": 116,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8720182556738_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8720182556738"
+  },
+  {
+   "id": "3155251205296",
+   "name": "Tartine Doux",
+   "brand": "Primevère",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "spreads",
+    "salted-spreads",
+    "spreadable-fats",
+    "margarines",
+    "light-margarines"
+   ],
+   "ingredientsText": "Huiles végétales non hydrogénées 54% (de colza&quot; origine France, coco, palme*, palmiste, lin&quot;), eau, émulsifiant (lécithines de tournesol&quot;), sel, arômes naturels, jus de citron concentré, antioxydant (extrait de romarin&quot;), colorant (bêta-carotène), vitamine B1. &quot;Ingrédients d'origine végétale.",
+   "allergens": [],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "250 g",
+   "nutriments": {
+    "energy_kcal_100g": 495.0,
+    "fat_100g": 55.0,
+    "saturated_fat_100g": 15.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.4,
+    "sodium_100g": 0.16,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/3155251205296.jpg",
+   "imageW": 640,
+   "imageH": 596,
+   "imgIngredients": "/cases/foodlabel/img/3155251205296_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3155251205296"
+  },
+  {
+   "id": "3770018078144",
+   "name": "La Vie Jambon Végétal",
+   "brand": "LA VIE",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "meat-alternatives",
+    "meat-analogues",
+    "prepared-meat-cuts-substitutes",
+    "ham-substitutes"
+   ],
+   "ingredientsText": "Protéines de pois réhydratées 48%, Protéines de soja réhydratés, Arôme naturel, Jus concentré de radis, Sel, Correcteur d'acidité : acétates de potassium, Conservateur: acide lactique vegan",
+   "allergens": [
+    "soybeans"
+   ],
+   "traces": [
+    "eggs",
+    "milk",
+    "nuts"
+   ],
+   "servingSize": "4 Portion (30 g)",
+   "quantity": "120g",
+   "nutriments": {
+    "energy_kcal_100g": 115.0,
+    "fat_100g": 2.1,
+    "saturated_fat_100g": 0.8,
+    "carbohydrates_100g": 3.7,
+    "sugars_100g": 0.7,
+    "protein_100g": 19.0,
+    "salt_100g": 1.6725,
+    "sodium_100g": 0.669,
+    "fiber_100g": 2.8
+   },
+   "img": "/cases/foodlabel/img/3770018078144.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/3770018078144_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3770018078144"
+  },
+  {
+   "id": "3281780893915",
+   "name": "Mon Taboulé Oriental",
+   "brand": "pierre-martinet",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "meals",
+    "fresh-foods",
+    "savory-semolina-dishes",
+    "tabbouleh",
+    "eastern-tabbouleh"
+   ],
+   "ingredientsText": "Semoule de blé réhydratée 56% (semoule de blé, eau), légumes (poivrons, tomates, oignons), jus de citron à base de concentré, huile d'olive vierge extra, huile de colza, raisins secs, menthe, épices, vinaigre d'alcool, sel, conservateur: sorbate de potassium.",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [
+    "celery",
+    "crustaceans",
+    "eggs",
+    "fish",
+    "gluten",
+    "milk",
+    "mustard",
+    "nuts",
+    "peanuts",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": null,
+   "quantity": "310 g",
+   "nutriments": {
+    "energy_kcal_100g": 183.0,
+    "fat_100g": 6.7,
+    "saturated_fat_100g": 0.8,
+    "carbohydrates_100g": 25.0,
+    "sugars_100g": 5.4,
+    "protein_100g": 4.5,
+    "salt_100g": 0.9,
+    "sodium_100g": 0.36,
+    "fiber_100g": 2.1
+   },
+   "img": "/cases/foodlabel/img/3281780893915.jpg",
+   "imageW": 640,
+   "imageH": 415,
+   "imgIngredients": "/cases/foodlabel/img/3281780893915_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3281780893915"
+  },
+  {
+   "id": "3019081238643",
+   "name": "Sardines Huile d'Olive Vierge Extra",
+   "brand": "PARMENTIER",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "seafood",
+    "fishes-and-their-products",
+    "canned-foods",
+    "fishes",
+    "canned-seafood",
+    "fatty-fishes"
+   ],
+   "ingredientsText": "_Sardines_, huile d'olive vierge extra, sel",
+   "allergens": [
+    "fish"
+   ],
+   "traces": [],
+   "servingSize": "1 serving (41 g)",
+   "quantity": "135 g (95 g égoutté)",
+   "nutriments": {
+    "energy_kcal_100g": 227.0,
+    "fat_100g": 15.0,
+    "saturated_fat_100g": 3.5,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 23.0,
+    "salt_100g": 1.2,
+    "sodium_100g": 0.48,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/3019081238643.jpg",
+   "imageW": 640,
+   "imageH": 165,
+   "imgIngredients": "/cases/foodlabel/img/3019081238643_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3019081238643"
+  },
+  {
+   "id": "3178530410143",
+   "name": "Petites madeleines St Michel Pépites chocolat - 400g",
+   "brand": "St Michel, St michel",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "desserts",
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "biscuits"
+   ],
+   "ingredientsText": "Farine de BLÉ 27%, sucre, huile de colza, ŒUFS 14%, sirop de glucose, pépites de chocolat 6,8% (sucre, pâte de cacao, beurre de cacao, émulsifiant : lécithines (SOJA)), stabilisant : glycérol, LAIT demi-écrémé pasteurisé 2,4%, fécule, poudres à lever : carbonates et citrates de sodium (BLÉ), sel, arôme",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "milk",
+    "soybeans"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "15 g (1 madeleine)",
+   "quantity": "400 g",
+   "nutriments": {
+    "energy_kcal_100g": 425.0,
+    "fat_100g": 21.0,
+    "saturated_fat_100g": 2.9,
+    "carbohydrates_100g": 55.0,
+    "sugars_100g": 29.0,
+    "protein_100g": 5.1,
+    "salt_100g": 0.69,
+    "sodium_100g": 0.276,
+    "fiber_100g": 1.6
+   },
+   "img": "/cases/foodlabel/img/3178530410143.jpg",
+   "imageW": 640,
+   "imageH": 303,
+   "imgIngredients": "/cases/foodlabel/img/3178530410143_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3178530410143"
+  },
+  {
+   "id": "3046920022651",
+   "name": "Noir Intense",
+   "brand": "lindt",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "fermented-foods",
+    "snacks",
+    "sweet-snacks",
+    "cocoa-and-its-products",
+    "chocolates",
+    "chocolate-bars"
+   ],
+   "ingredientsText": "Pâte de cacao, sucre, beurre de cacao, vanille.",
+   "allergens": [],
+   "traces": [
+    "milk",
+    "nuts",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": "10 g",
+   "quantity": "100 g",
+   "nutriments": {
+    "energy_kcal_100g": 566.0,
+    "fat_100g": 41.0,
+    "saturated_fat_100g": 24.0,
+    "carbohydrates_100g": 35.0,
+    "sugars_100g": 30.0,
+    "protein_100g": 9.5,
+    "salt_100g": 0.02,
+    "sodium_100g": 0.008,
+    "fiber_100g": 12.2
+   },
+   "img": "/cases/foodlabel/img/3046920022651.jpg",
+   "imageW": 640,
+   "imageH": 488,
+   "imgIngredients": "/cases/foodlabel/img/3046920022651_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3046920022651"
+  },
+  {
+   "id": "3770016162098",
+   "name": "Chipos végétales aux herbes de Provence",
+   "brand": "happyvore",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "vegan-products",
+    "meat-alternatives",
+    "meat-analogues",
+    "vegetarian-sausages",
+    "vegan-sausages",
+    "Chips végétarienne"
+   ],
+   "ingredientsText": "Eau, huile de colza, protéines de pois texturées (protéines de pois (11%), extrait de pois), enveloppe végétale (gélifiant : alginate de calcium), fibres (agrumes, bambou), stabilisant : méthylcellulose, correcteur d'acidité : vinaigre tamponné, herbes aromatiques (dont herbes de Provence 0,5%), épices, isolat de protéines de pois (1,6%), farine de riz, extrait de betterave rouge, amidon de pomme de terre, arômes naturels.  Ce produit peut contenir des traces de : CELERI, CEREALES CONTENANT DU GLUTEN, FRUITS A COQUE, MOUTARDE, SESAME, SOJA",
+   "allergens": [
+    "celery"
+   ],
+   "traces": [
+    "celery",
+    "gluten",
+    "mustard",
+    "nuts",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": "50 g",
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 198.0,
+    "fat_100g": 15.0,
+    "saturated_fat_100g": 1.2,
+    "carbohydrates_100g": 8.3,
+    "sugars_100g": 0.5,
+    "protein_100g": 11.0,
+    "salt_100g": 0.76,
+    "sodium_100g": 0.283,
+    "fiber_100g": 5.9
+   },
+   "img": "/cases/foodlabel/img/3770016162098.jpg",
+   "imageW": 640,
+   "imageH": 591,
+   "imgIngredients": "/cases/foodlabel/img/3770016162098_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3770016162098"
+  },
+  {
+   "id": "3088542500285",
+   "name": "Sirop d'érable",
+   "brand": "Maple Joe",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "sweeteners",
+    "syrups",
+    "simple-syrups",
+    "maple-syrups",
+    "amber-maple-syrups"
+   ],
+   "ingredientsText": "sirop d'érable.",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "7 g",
+   "quantity": "250g",
+   "nutriments": {
+    "energy_kcal_100g": 268.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 67.0,
+    "sugars_100g": 66.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.02,
+    "sodium_100g": 0.008,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/3088542500285.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/3088542500285_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3088542500285"
+  },
+  {
+   "id": "3175680015228",
+   "name": "Levure de bière",
+   "brand": "gerble",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "food-additives",
+    "yeast"
+   ],
+   "ingredientsText": "Levure de bière 93%, extrait de malt d'orge 7%",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [
+    "eggs",
+    "lupin",
+    "milk",
+    "nuts",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": "5g",
+   "quantity": "150 g",
+   "nutriments": {
+    "energy_kcal_100g": 331.0,
+    "fat_100g": 4.5,
+    "saturated_fat_100g": 0.8,
+    "carbohydrates_100g": 16.0,
+    "sugars_100g": 0.8,
+    "protein_100g": 45.0,
+    "salt_100g": 0.25,
+    "sodium_100g": 0.1,
+    "fiber_100g": 23.0
+   },
+   "img": "/cases/foodlabel/img/3175680015228.jpg",
+   "imageW": 640,
+   "imageH": 283,
+   "imgIngredients": "/cases/foodlabel/img/3175680015228_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3175680015228"
+  },
+  {
+   "id": "7311070032598",
+   "name": "Krisprolls complets sans sucres ajoutés",
+   "brand": "KRISPROLLS",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breads",
+    "toasts"
+   ],
+   "ingredientsText": "Farine de blé complet (62%) Farine de blé, huiles végétales (huile de colza, huile de colza totalement hydrogénée), malt d'orge, levure, sel.",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [],
+   "servingSize": "13g",
+   "quantity": "240 g",
+   "nutriments": {
+    "energy_kcal_100g": 400.0,
+    "fat_100g": 6.6,
+    "saturated_fat_100g": 0.9,
+    "carbohydrates_100g": 68.0,
+    "sugars_100g": 1.1,
+    "protein_100g": 13.0,
+    "salt_100g": 1.1,
+    "sodium_100g": 0.44,
+    "fiber_100g": 8.3
+   },
+   "img": "/cases/foodlabel/img/7311070032598.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/7311070032598_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/7311070032598"
+  },
+  {
+   "id": "3061990143365",
+   "name": "Goût chocolat",
+   "brand": "BN, United Biscuits",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "biscuits",
+    "chocolate-biscuits"
+   ],
+   "ingredientsText": "Céréales [farine de froment (33%), céréales complètes (15,1%) (farine complète de froment (15%), farine complète de seigle, farine complète d'orge)] - sucre - matières grasses végétales (palme, palmiste, colza) - cacao maigre (4,7%) - amidons (blé) - sirop de glucose - poudres à lever : carbonates d'ammonium et de sodium - sel - lait écrémé en poudre perméat de lactosérum en poudre (lait) - émulsifiant : lecithines de tournesol - arômes. Peut contenir des traces de fruits à coque.",
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "18.1 g",
+   "quantity": "285 g",
+   "nutriments": {
+    "energy_kcal_100g": 463.0,
+    "fat_100g": 17.0,
+    "saturated_fat_100g": 8.6,
+    "carbohydrates_100g": 69.0,
+    "sugars_100g": 30.0,
+    "protein_100g": 6.5,
+    "salt_100g": 0.47,
+    "sodium_100g": 0.188,
+    "fiber_100g": 3.9
+   },
+   "img": "/cases/foodlabel/img/3061990143365.jpg",
+   "imageW": 613,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/3061990143365_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3061990143365"
+  },
+  {
+   "id": "3480341000674",
+   "name": "Carré frais 0% 200g",
+   "brand": "Elle & Vire",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "fermented-milk-products",
+    "cheeses",
+    "cream-cheeses",
+    "Fromages-à-la-crème"
+   ],
+   "ingredientsText": "Lait écrémé, sel, ferments lactiques.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "1 pi�ce",
+   "quantity": "8 × 25g",
+   "nutriments": {
+    "energy_kcal_100g": 84.0,
+    "fat_100g": 0.3,
+    "saturated_fat_100g": 0.2,
+    "carbohydrates_100g": 4.5,
+    "sugars_100g": 2.9,
+    "protein_100g": 16.0,
+    "salt_100g": 1.3,
+    "sodium_100g": 0.511,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/3480341000674.jpg",
+   "imageW": 640,
+   "imageH": 454,
+   "imgIngredients": "/cases/foodlabel/img/3480341000674_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3480341000674"
+  },
+  {
+   "id": "5449000214911",
+   "name": "Coca-Cola Original",
+   "brand": "Coca-Cola",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "non-alcoholic-beverages",
+    "soft-drinks",
+    "carbonated-drinks",
+    "flavoured-soft-drinks"
+   ],
+   "ingredientsText": "eau gazéifiée ; sucre ; colorant : E150d ; acidifiant : acide phosphorique ; arômes naturels ; arôme caféine.",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "330ml",
+   "quantity": "330ml",
+   "nutriments": {
+    "energy_kcal_100g": 42.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 10.6,
+    "sugars_100g": 10.6,
+    "protein_100g": 0.0,
+    "salt_100g": 0.0,
+    "sodium_100g": 0.0,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/5449000214911.jpg",
+   "imageW": 640,
+   "imageH": 447,
+   "imgIngredients": "/cases/foodlabel/img/5449000214911_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5449000214911"
+  },
+  {
+   "id": "3017620429484",
+   "name": "Nutella",
+   "brand": "nutella, Ferrero",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "pates-a-tartiner",
+    "chocolate-spreads",
+    "hazelnut-spreads"
+   ],
+   "ingredientsText": "Sucre, huile de palme, NOISETTES 13%, LAIT écrémé en poudre 8,7%, cacao maigre 7,4%, émulsifiants : lécithines [ SOJA ] vanilline",
+   "allergens": [
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "15g",
+   "quantity": "825 g",
+   "nutriments": {
+    "energy_kcal_100g": 539.0,
+    "fat_100g": 30.9,
+    "saturated_fat_100g": 10.6,
+    "carbohydrates_100g": 57.5,
+    "sugars_100g": 56.3,
+    "protein_100g": 6.3,
+    "salt_100g": 0.107,
+    "sodium_100g": 0.0428,
+    "fiber_100g": 3.4
+   },
+   "img": "/cases/foodlabel/img/3017620429484.jpg",
+   "imageW": 324,
+   "imageH": 400,
+   "imgIngredients": "/cases/foodlabel/img/3017620429484_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3017620429484"
+  },
+  {
+   "id": "3154230810131",
+   "name": "LE BON PARIS",
+   "brand": "HERTA, Herta, Le Bon Paris",
+   "lang": "fr",
+   "slice": "fr",
+   "categories": [
+    "meats-and-their-products",
+    "pork-and-its-products",
+    "prepared-meats",
+    "specific-products",
+    "cooked-charcuterie",
+    "prepared-pork-meats"
+   ],
+   "ingredientsText": "Jambon frais de porc, Sel, Arômes naturels (présence naturelle de polyphénols), Bouillon (eau, os de porc, sel, extraits de carotte et d'oignon, gras et couenne de porc, ail, poivre, persil, laurier, clou de girofle), Chlorure de potassium, Sucre, Antioxydant : acide ascorbique, Vinaigre en poudre.",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "35 g (1 tranche)",
+   "quantity": "140 g",
+   "nutriments": {
+    "energy_kcal_100g": 112.8,
+    "fat_100g": 2.4,
+    "saturated_fat_100g": 1.0,
+    "carbohydrates_100g": 0.8,
+    "sugars_100g": 0.0,
+    "protein_100g": 22.0,
+    "salt_100g": 1.375,
+    "sodium_100g": 0.55,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/3154230810131.jpg",
+   "imageW": 640,
+   "imageH": 272,
+   "imgIngredients": "/cases/foodlabel/img/3154230810131_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3154230810131"
+  },
+  {
+   "id": "4000405004562",
+   "name": "Vegetarischer Schinken-Spicker mit bunter Paprika",
+   "brand": "rugenwalder-muhle",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "meat-alternatives",
+    "meat-analogues",
+    "prepared-meat-cuts-substitutes",
+    "ham-substitutes"
+   ],
+   "ingredientsText": "Eiklar 65%, Rapsöl 13%, Trinkwasser, Paprika 6%, Kochsalz, Gewürze, Verdickungsmittel (Johannisbrotkernmehl, Xanthan, Carrageen), Säureregulatoren (Kaliumlactat, Natriumacetate), natürliches Aroma, Traubenzucker, Farbstoff (Carotin, Anthocyane)",
+   "allergens": [
+    "eggs"
+   ],
+   "traces": [
+    "gluten",
+    "soybeans"
+   ],
+   "servingSize": "11.43g",
+   "quantity": "80g",
+   "nutriments": {
+    "energy_kcal_100g": 161.0,
+    "fat_100g": 13.0,
+    "saturated_fat_100g": 1.0,
+    "carbohydrates_100g": 2.11,
+    "sugars_100g": 1.8,
+    "protein_100g": 7.4,
+    "salt_100g": 2.2,
+    "sodium_100g": 0.88,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/4000405004562.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4000405004562_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4000405004562"
+  },
+  {
+   "id": "5411188122661",
+   "name": "Alpro Mandeldrink Weiß Ungesüßt, Ungeröstet 1 LT",
+   "brand": "alpro",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "plant-based-foods-and-beverages",
+    "beverages",
+    "plant-based-foods",
+    "dairy-substitutes",
+    "milk-substitutes"
+   ],
+   "ingredientsText": "Wasser, MANDELN (2,3%), Calcium (Tricalciumphosphat), Meersalz, Stabilisatoren (Johannisbrotkernmehl, Gellan), Emulgator (Lecithine), natürliches Aroma, Vitamine (B2, B12, E, D2). Mandeln aus Italien und Spanien. Kann Spuren von Schalenfrüchten (keine Erdnüsse) enthalten.",
+   "allergens": [
+    "nuts"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "1 serving (100 g)",
+   "quantity": "1 l",
+   "nutriments": {
+    "energy_kcal_100g": 13.0,
+    "fat_100g": 1.1,
+    "saturated_fat_100g": 0.1,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 0.5,
+    "salt_100g": 0.14,
+    "sodium_100g": 0.056,
+    "fiber_100g": 0.2
+   },
+   "img": "/cases/foodlabel/img/5411188122661.jpg",
+   "imageW": 640,
+   "imageH": 527,
+   "imgIngredients": "/cases/foodlabel/img/5411188122661_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5411188122661"
+  },
+  {
+   "id": "40084077",
+   "name": "Kinder Riegel Einzelpackung",
+   "brand": "kinder",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "cocoa-and-its-products",
+    "confectioneries",
+    "chocolate-candies",
+    "Schokoriegel"
+   ],
+   "ingredientsText": "VOLLMILCHSCHOKOLADE 40 % (Zucker, VOLLMILCHPULVER, Kakaobutter, Kakaomasse, Emulgator Lecithine (SOJA), Vanillin), Zucker 21,05,2026 MAGERMILCHPULVER (18 %), Palmöl, BUTTERREINFETT, Emulgator Lecithine (SOJA), Vanillin, Gesamtmilchbestandteile im Produkt 33 %, L281 Gesamtkakaobestandteile im Produkt 13 %, Nährwerte (100 g): Energie 2360 kJ/ 566 kcal, Fett 35 g,",
+   "allergens": [
+    "milk",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "21.0g",
+   "quantity": "21g",
+   "nutriments": {
+    "energy_kcal_100g": 566.0,
+    "fat_100g": 35.0,
+    "saturated_fat_100g": 22.6,
+    "carbohydrates_100g": 53.5,
+    "sugars_100g": 53.5,
+    "protein_100g": 8.7,
+    "salt_100g": 0.31,
+    "sodium_100g": 0.123,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/40084077.jpg",
+   "imageW": 640,
+   "imageH": 56,
+   "imgIngredients": "/cases/foodlabel/img/40084077_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/40084077"
+  },
+  {
+   "id": "5411188102809",
+   "name": "Heidelbeere",
+   "brand": "alpro",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "dairies",
+    "Yoghurt en plantaardig alternatief"
+   ],
+   "ingredientsText": "soy base (water, peeled _soybeans_ (9,8%)), sugar, blueberry (5,7%), tricalcium citrate, stabilizer (pectins), acid icing regulators (citric acid, sodium citrates), natural aroma, blueberry extract, carrot extract, sea salt, antioxidants (tocopherolrich extract, fatty acid esters of ascorbic acid), vitamins (b2, b12, d2), ferments (s thermophilus, l bulgaricus)",
+   "allergens": [
+    "soybeans"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "100 gram",
+   "quantity": "500 g",
+   "nutriments": {
+    "energy_kcal_100g": 69.0,
+    "fat_100g": 2.1,
+    "saturated_fat_100g": 0.4,
+    "carbohydrates_100g": 8.1,
+    "sugars_100g": 7.9,
+    "protein_100g": 3.7,
+    "salt_100g": 0.16,
+    "sodium_100g": 0.064,
+    "fiber_100g": 1.0
+   },
+   "img": "/cases/foodlabel/img/5411188102809.jpg",
+   "imageW": 559,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/5411188102809_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5411188102809"
+  },
+  {
+   "id": "8001010076568",
+   "name": "Crema Aceto Balsamico di Modena",
+   "brand": "Ponti",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "condiments",
+    "vinegars",
+    "balsamic-vinegars",
+    "glazes-with-vinegar",
+    "balsamic-vinegars-of-modena"
+   ],
+   "ingredientsText": "gekochter Traubenmost, Aceto Balsamico Modena IGP 38% (Weinessig, konzentrierter Traubenmost, gekochter Traubenmost, Farbstoff: E 150d), Feinessig Farbstoff: E 150d, modifizierte Maisstärke, Verdickungsmittel: Xanthan.",
+   "allergens": [],
+   "traces": [
+    "sulphur-dioxide-and-sulphites"
+   ],
+   "servingSize": null,
+   "quantity": "250g",
+   "nutriments": {
+    "energy_kcal_100g": 195.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 44.0,
+    "sugars_100g": 41.0,
+    "protein_100g": 0.9,
+    "salt_100g": 0.14,
+    "sodium_100g": 0.02,
+    "fiber_100g": 1.1
+   },
+   "img": "/cases/foodlabel/img/8001010076568.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8001010076568_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8001010076568"
+  },
+  {
+   "id": "4008400401621",
+   "name": "Brotaufstrich",
+   "brand": "Nutella Creme",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "bread-coverings",
+    "pates-a-tartiner",
+    "chocolate-spreads"
+   ],
+   "ingredientsText": "Zucker, Palmöl, HASELNÜSSE (13%). MAGERMILCHPULVER (8,7%), fettarmer Kakao (7,4%), Emulgator Lecithine (SOJA), Vanillin.",
+   "allergens": [
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "15 gram",
+   "quantity": "450 g",
+   "nutriments": {
+    "energy_kcal_100g": 539.0,
+    "fat_100g": 30.9,
+    "saturated_fat_100g": 10.6,
+    "carbohydrates_100g": 57.5,
+    "sugars_100g": 56.3,
+    "protein_100g": 6.3,
+    "salt_100g": 0.11,
+    "sodium_100g": 0.044,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/4008400401621.jpg",
+   "imageW": 640,
+   "imageH": 450,
+   "imgIngredients": "/cases/foodlabel/img/4008400401621_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4008400401621"
+  },
+  {
+   "id": "4001724039143",
+   "name": "Ristorante Pizza Vegetale",
+   "brand": "Dr. August Oetker Nahrungsmittel KG Bereich Tiefkühlkost",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "frozen-foods",
+    "meals",
+    "pizzas-pies-and-quiches",
+    "pizzas",
+    "frozen-pizzas-and-pies",
+    "vegetarian-pizzas"
+   ],
+   "ingredientsText": "WEIZENMEHL, 15% Tomatenpüree, 12% KÄSE (schnittfester MOZZARELLA, EDAMER), 9,0% Cherrytomaten, 9,0% Gemüsepaprika, Wasser, SAUERRAHM, Rapsöl, 3,0% Zwiebeln, 3,0% eingelegte Peperonistücke (Peperoni, Wasser, Branntweinessig, Salz, Zucker, Säuerungsmittel (Citronensäure, Essigsäure), Antioxidationsmittel (Ascorbinsäure)), zerkleinerte Oliven, Backhefe, Salz, Zucker, Pfeffer, Knoblauch, Chilischoten, Oregano, Petersilie, Zitronensaft, Paprika, Chiliextrakt. Kann enthalten: SOJA, SENF.",
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "traces": [
+    "mustard",
+    "soybeans"
+   ],
+   "servingSize": "385 g",
+   "quantity": "385g",
+   "nutriments": {
+    "energy_kcal_100g": 192.727272727273,
+    "fat_100g": 7.9,
+    "saturated_fat_100g": 2.6,
+    "carbohydrates_100g": 22.0,
+    "sugars_100g": 3.5,
+    "protein_100g": 6.7,
+    "salt_100g": 0.97,
+    "sodium_100g": 0.388,
+    "fiber_100g": 2.0
+   },
+   "img": "/cases/foodlabel/img/4001724039143.jpg",
+   "imageW": 640,
+   "imageH": 163,
+   "imgIngredients": "/cases/foodlabel/img/4001724039143_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4001724039143"
+  },
+  {
+   "id": "4056489254683",
+   "name": "Thunfisch im eigenen Saft",
+   "brand": "nixe, Lidl",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "seafood",
+    "fishes-and-their-products",
+    "canned-foods",
+    "fishes",
+    "canned-seafood",
+    "fatty-fishes"
+   ],
+   "ingredientsText": "77% Thunfisch, Wasser, Speisesalz",
+   "allergens": [
+    "fish"
+   ],
+   "traces": [],
+   "servingSize": "150 g",
+   "quantity": "150g",
+   "nutriments": {
+    "energy_kcal_100g": 111.0,
+    "fat_100g": 0.7,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 26.0,
+    "salt_100g": 0.9,
+    "sodium_100g": 0.354,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/4056489254683.jpg",
+   "imageW": 398,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4056489254683_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4056489254683"
+  },
+  {
+   "id": "8719200282612",
+   "name": "Lätta original",
+   "brand": "latta, Flora Food",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "spreads",
+    "spreadable-fats",
+    "margarines",
+    "light-margarines"
+   ],
+   "ingredientsText": "Trinkwasser, pflanzliche Öle (Raps, Sonnenblumen, in veränderlichen Gewichtsanteilen), Kokosfett, 5% _Buttermilch_, modifizierte Stärke, Speisesalz (0,5%), Emulgatoren (Mono - und Diglyceride von Speisefettsäuren, Lecithine), Konservierungsstoff (Kaliumsorbat), Säuerungsmittel (Milchsäure), natürliche Aromen, Vitamin D, Farbstoff (Carotin)",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "5 g",
+   "quantity": "450 g e",
+   "nutriments": {
+    "energy_kcal_100g": 358.0,
+    "fat_100g": 39.0,
+    "saturated_fat_100g": 11.0,
+    "carbohydrates_100g": 1.4,
+    "sugars_100g": 0.5,
+    "protein_100g": 0.5,
+    "salt_100g": 0.51,
+    "sodium_100g": 0.204,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8719200282612.jpg",
+   "imageW": 512,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8719200282612_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8719200282612"
+  },
+  {
+   "id": "4000405004968",
+   "name": "Veganer Schinken-Spicker Mortadella",
+   "brand": "rugenwalder-muhle",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "meat-alternatives",
+    "meat-analogues",
+    "prepared-meat-cuts-substitutes"
+   ],
+   "ingredientsText": "Trinkwasser, Rapsöl, Gewürzextrakte, Inulin, Sonnenblumenprotein, Erbsenfasern, jodiertes Kochsalz (Kochsalz, Kaliumjodat), natürliches Aroma, Traubenzucker, Citrusfasern, Verdickungsmittel: Carrageen, Tarakernmehl, Konjak; Gewürze, Kartoffelprotein, Farbstoffe: Anthocyane, Carotine.",
+   "allergens": [],
+   "traces": [
+    "eggs",
+    "gluten",
+    "soybeans"
+   ],
+   "servingSize": "11,43 g",
+   "quantity": "80g",
+   "nutriments": {
+    "energy_kcal_100g": 117.0,
+    "fat_100g": 9.0,
+    "saturated_fat_100g": 0.7,
+    "carbohydrates_100g": 2.9,
+    "sugars_100g": 2.2,
+    "protein_100g": 8.0,
+    "salt_100g": 2.1,
+    "sodium_100g": 0.84,
+    "fiber_100g": 1.5
+   },
+   "img": "/cases/foodlabel/img/4000405004968.jpg",
+   "imageW": 482,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4000405004968_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4000405004968"
+  },
+  {
+   "id": "20481940",
+   "name": "Dunkle Ganze Mandel",
+   "brand": "fin-carre",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "Dunkle Schokoladen mit Mandeln"
+   ],
+   "ingredientsText": "Zucker, Kakaomasse, 25% Mandeln, Kakaobutter, Butterreinfett, Emulgator: Lecithine, Vanille-Extrakt.",
+   "allergens": [
+    "milk",
+    "nuts",
+    "Milch",
+    "Schalenfrüchte"
+   ],
+   "traces": [
+    "gluten",
+    "Eier",
+    "Schalenfrüchte",
+    "céréales"
+   ],
+   "servingSize": "40 g",
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 574.0,
+    "fat_100g": 38.0,
+    "saturated_fat_100g": 16.0,
+    "carbohydrates_100g": 43.1,
+    "sugars_100g": 37.3,
+    "protein_100g": 10.3,
+    "salt_100g": 0.01,
+    "sodium_100g": 0.004,
+    "fiber_100g": 9.1
+   },
+   "img": "/cases/foodlabel/img/20481940.jpg",
+   "imageW": 640,
+   "imageH": 259,
+   "imgIngredients": "/cases/foodlabel/img/20481940_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/20481940"
+  },
+  {
+   "id": "8711327370708",
+   "name": "Chocolate Fudge Brownie",
+   "brand": "Ben & Jerry's",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "desserts",
+    "frozen-foods",
+    "frozen-desserts",
+    "ice-creams-and-sorbets",
+    "ice-creams",
+    "ice-cream-tubs"
+   ],
+   "ingredientsText": "_RAHM_ 25%, Trinkwasser, Zucker, konzentrierte _MAGERMILCH_, Kakao 4,5%, _WEIZENMEHL_, fettarmer Kakao, Sojaöl, _EIGELB_, Invertzucker, _EIER_, _EIKLARPULVER_, Stabilisatoren (Guarkernmehl, Carrageen), Salz, Vanilleextrakt, _GERSTENMALZMEHL_, Backtriebmittel (Natriumcarbonat)",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "milk",
+    "soybeans",
+    "Lait",
+    "Œufs"
+   ],
+   "traces": [
+    "\u001fen:\u001fen:eggs\u001f  \u001fen:gluten\u001f  \u001fen:milk\u001f"
+   ],
+   "servingSize": "1 serving (87 g)",
+   "quantity": "408 g",
+   "nutriments": {
+    "energy_kcal_100g": 251.0,
+    "fat_100g": 13.0,
+    "saturated_fat_100g": 7.8,
+    "carbohydrates_100g": 30.0,
+    "sugars_100g": 26.0,
+    "protein_100g": 4.3,
+    "salt_100g": 0.2,
+    "sodium_100g": 0.079,
+    "fiber_100g": 2.0
+   },
+   "img": "/cases/foodlabel/img/8711327370708.jpg",
+   "imageW": 640,
+   "imageH": 535,
+   "imgIngredients": "/cases/foodlabel/img/8711327370708_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8711327370708"
+  },
+  {
+   "id": "5411188118121",
+   "name": "Fermentiertes Sojaprodukt, Ungesüßt",
+   "brand": "alpro",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "Plantaardige yoghurt",
+    "Plantaardige yoghurt naturel",
+    "Plantaardige zuivel alternatieven",
+    "Vegetarisch",
+    "vegan en plantaardig"
+   ],
+   "ingredientsText": "_Sojabasis_ (98,3%) (Wasser, geschälte _Sojabohnen_ (10,7%)), Calcium (Tricalciumcitrat), Säureregulatoren (Natriumcitrate, Citronensäure), Stabilisator (Pektine), natürliches Aroma, Meersalz, Antioxidationsmittel (stark tocopherolhaltige Extrakte, Fettsäureester der Ascorbinsäure), Vitamine B12, D2, Joghurtkulturen (S. thermophilus, L. bulgaricus)",
+   "allergens": [
+    "soybeans",
+    "Sojabasis"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "500 g",
+   "quantity": "0.5 kg",
+   "nutriments": {
+    "energy_kcal_100g": 42.0,
+    "fat_100g": 2.3,
+    "saturated_fat_100g": 0.4,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 4.0,
+    "salt_100g": 0.24,
+    "sodium_100g": 0.094,
+    "fiber_100g": 0.9
+   },
+   "img": "/cases/foodlabel/img/5411188118121.jpg",
+   "imageW": 491,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/5411188118121_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5411188118121"
+  },
+  {
+   "id": "4260744952133",
+   "name": "Vegan Protein",
+   "brand": "nu3",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "dietary-supplements",
+    "bodybuilding-supplements",
+    "protein-powders"
+   ],
+   "ingredientsText": "Erbsenproteinkonzentrat (78,2%), Kakaopulver (6%), Reiseweisskonzentrat (5%), Sonnenblumenproteinkonzentrat (5%), natürliches Aroma, Meersalz, Süssungsmittel: Steviolglykoside, Sucralose; Trennmittel Siliciumdioxid",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "1 portion (30 g)",
+   "quantity": "500g",
+   "nutriments": {
+    "energy_kcal_100g": 390.0,
+    "fat_100g": 8.33333333333333,
+    "saturated_fat_100g": 0.233333333333333,
+    "carbohydrates_100g": 5.33333333333333,
+    "sugars_100g": 0.333333333333333,
+    "protein_100g": 71.0,
+    "salt_100g": 3.93333333333333,
+    "sodium_100g": 1.57333333333333,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/4260744952133.jpg",
+   "imageW": 354,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4260744952133_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4260744952133"
+  },
+  {
+   "id": "20884260",
+   "name": "passierte Tomate",
+   "brand": "freshona, Baresa, Lidl",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "fruits-and-vegetables-based-foods",
+    "vegetable-based-foods-and-beverages",
+    "canned-foods",
+    "condiments"
+   ],
+   "ingredientsText": "99,62% Tomaten, Speisesalz, Säureregulator: Citronensäure",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "100 g",
+   "quantity": "400g",
+   "nutriments": {
+    "energy_kcal_100g": 35.0,
+    "fat_100g": 0.3,
+    "saturated_fat_100g": 0.1,
+    "carbohydrates_100g": 4.9,
+    "sugars_100g": 4.0,
+    "protein_100g": 1.7,
+    "salt_100g": 0.62,
+    "sodium_100g": 0.16,
+    "fiber_100g": 1.1
+   },
+   "img": "/cases/foodlabel/img/20884260.jpg",
+   "imageW": 522,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/20884260_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/20884260"
+  },
+  {
+   "id": "4025500287955",
+   "name": "Kalinka Kefir Fettarm Mild Pur",
+   "brand": "muller",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "dairies",
+    "fermented-foods",
+    "fermented-milk-products",
+    "dairy-drinks"
+   ],
+   "ingredientsText": "Milch.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "500 g",
+   "quantity": "500g",
+   "nutriments": {
+    "energy_kcal_100g": 46.0,
+    "fat_100g": 1.5,
+    "saturated_fat_100g": 1.0,
+    "carbohydrates_100g": 4.1,
+    "sugars_100g": 4.1,
+    "protein_100g": 3.4,
+    "salt_100g": 0.12,
+    "sodium_100g": 0.047,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/4025500287955.jpg",
+   "imageW": 418,
+   "imageH": 386,
+   "imgIngredients": "/cases/foodlabel/img/4025500287955_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4025500287955"
+  },
+  {
+   "id": "4017100376108",
+   "name": "Bahlsen Kipferl 4017100376108 Haselnuss-Mürbegebäck mit Vanillegeschmack",
+   "brand": "Bahlsen",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "biscuits",
+    "biscuits-cookies-shelf-stable"
+   ],
+   "ingredientsText": "WEIZENMEHL, Palmöl, Zucker, gemahlene HASELNÜSSE (12 %), VOLLMILCHPULVER, HÜHNERVOLLEI, Backtrieb mittel: Natriumcarbonate, Diphosphate; Dextrose, Stärke (WEIZEN), Aroma, Säuerungsmittel: Citronensäure; Trennmittel: Magnesiumsalze der Speisefettsäuren; Salz, Zimt. Kann enthalten: MANDELN.",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "milk",
+    "nuts"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "35 g",
+   "quantity": "125 g",
+   "nutriments": {
+    "energy_kcal_100g": 542.0,
+    "fat_100g": 31.0,
+    "saturated_fat_100g": 12.0,
+    "carbohydrates_100g": 56.0,
+    "sugars_100g": 23.0,
+    "protein_100g": 8.4,
+    "salt_100g": 0.23,
+    "sodium_100g": 0.1,
+    "fiber_100g": 2.5
+   },
+   "img": "/cases/foodlabel/img/4017100376108.jpg",
+   "imageW": 640,
+   "imageH": 355,
+   "imgIngredients": "/cases/foodlabel/img/4017100376108_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4017100376108"
+  },
+  {
+   "id": "7640101096682",
+   "name": "Bio Cottage Cheese",
+   "brand": "züger",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "desserts",
+    "fermented-milk-products",
+    "cheeses",
+    "dairy-desserts"
+   ],
+   "ingredientsText": "_Magermilch_**, _Rahm_**, _Milchprotein_, Salz, Laktase, Milchsäurekulturen, mikrobielles Lab. **aus kontrolliert biologischer Landwirtschaft.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [
+    "none"
+   ],
+   "servingSize": null,
+   "quantity": "150 g",
+   "nutriments": {
+    "energy_kcal_100g": 107.0,
+    "fat_100g": 4.5,
+    "saturated_fat_100g": 3.0,
+    "carbohydrates_100g": 3.5,
+    "sugars_100g": 3.5,
+    "protein_100g": 13.0,
+    "salt_100g": 0.8,
+    "sodium_100g": 0.32,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/7640101096682.jpg",
+   "imageW": 640,
+   "imageH": 472,
+   "imgIngredients": "/cases/foodlabel/img/7640101096682_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/7640101096682"
+  },
+  {
+   "id": "8076809545396",
+   "name": "Pesto con Rucola",
+   "brand": "barilla",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "condiments",
+    "sauces",
+    "pasta-sauces",
+    "pestos",
+    "cooking-sauces",
+    "green-pestos"
+   ],
+   "ingredientsText": "Sonnenblumenöl, Basilikum 21,6%, Petersilie 12,2%, Käse Pecorino Romano g.U. (Schafmilch), Cashewkerne, Rucola 3,1%, Molkepulver (Milch), Zucker, Ricotta-Käse (Molke (Milch), Milch), Salz, Säureregulatoren: Milchsäure und Citronensäure, Buttermilchpulver Milch), Thymian, natürliche Aromen (Milch), Knoblauch. Kann Spuren von anderen Schalenfrüchten enthalten.",
+   "allergens": [
+    "milk",
+    "nuts",
+    "Schafkäse"
+   ],
+   "traces": [
+    "nuts"
+   ],
+   "servingSize": "1 portion (27.5 g)",
+   "quantity": "190 g",
+   "nutriments": {
+    "energy_kcal_100g": 444.0,
+    "fat_100g": 44.0,
+    "saturated_fat_100g": 5.0,
+    "carbohydrates_100g": 6.7,
+    "sugars_100g": 4.9,
+    "protein_100g": 4.5,
+    "salt_100g": 3.0,
+    "sodium_100g": 1.2,
+    "fiber_100g": 1.8
+   },
+   "img": "/cases/foodlabel/img/8076809545396.jpg",
+   "imageW": 321,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8076809545396_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8076809545396"
+  },
+  {
+   "id": "4008400402222",
+   "name": "Nutella",
+   "brand": "ferrero",
+   "lang": "de",
+   "slice": "de",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "pates-a-tartiner",
+    "hazelnut-spreads"
+   ],
+   "ingredientsText": "Zucker, Palmöl, HASELNÜSSE (13%), MAGERMILCHPULVER (8,7 %), fettarmer Kakao (7,4%), Emulgator Lecithine (SOJA), Vanillin.",
+   "allergens": [
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "traces": [
+    "\u001fen:\u001fen:milk\u001f  \u001fen:nuts\u001f  \u001fen:soybeans\u001f"
+   ],
+   "servingSize": "15 g",
+   "quantity": "500g",
+   "nutriments": {
+    "energy_kcal_100g": 539.0,
+    "fat_100g": 30.9,
+    "saturated_fat_100g": 10.6,
+    "carbohydrates_100g": 57.5,
+    "sugars_100g": 56.3,
+    "protein_100g": 6.3,
+    "salt_100g": 0.11,
+    "sodium_100g": 0.044,
+    "fiber_100g": 3.0
+   },
+   "img": "/cases/foodlabel/img/4008400402222.jpg",
+   "imageW": 640,
+   "imageH": 517,
+   "imgIngredients": "/cases/foodlabel/img/4008400402222_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4008400402222"
+  },
+  {
+   "id": "8480000229663",
+   "name": "Corn flakes 0% azúcares añadidos",
+   "brand": "MERCADONA",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "breakfasts",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breakfast-cereals"
+   ],
+   "ingredientsText": "Maiz (98%), sal, antioxidante (extracto rico en tocoferoles). Puede contener trazas de gluten, leche, frutos de cascara y soja,",
+   "allergens": [],
+   "traces": [
+    "gluten",
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "servingSize": "100 g",
+   "quantity": "500 g",
+   "nutriments": {
+    "energy_kcal_100g": 373.333333333333,
+    "fat_100g": 1.1,
+    "saturated_fat_100g": 0.4,
+    "carbohydrates_100g": 82.0,
+    "sugars_100g": 0.9,
+    "protein_100g": 6.7,
+    "salt_100g": 1.0,
+    "sodium_100g": 0.4,
+    "fiber_100g": 4.4
+   },
+   "img": "/cases/foodlabel/img/8480000229663.jpg",
+   "imageW": 640,
+   "imageH": 380,
+   "imgIngredients": "/cases/foodlabel/img/8480000229663_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000229663"
+  },
+  {
+   "id": "8410679234002",
+   "name": "Chocolate 95%",
+   "brand": "EUROPRALINE S.L.",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "cocoa-and-its-products",
+    "chocolates",
+    "dark-chocolates"
+   ],
+   "ingredientsText": "Pasta de cacao, manteca de cacao, cacao desgrasado en polvo y azúcar.",
+   "allergens": [],
+   "traces": [
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "servingSize": null,
+   "quantity": "80 g",
+   "nutriments": {
+    "energy_kcal_100g": 580.0,
+    "fat_100g": 52.0,
+    "saturated_fat_100g": 33.0,
+    "carbohydrates_100g": 12.0,
+    "sugars_100g": 6.3,
+    "protein_100g": 11.0,
+    "salt_100g": 0.08,
+    "sodium_100g": 0.032,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8410679234002.jpg",
+   "imageW": 640,
+   "imageH": 364,
+   "imgIngredients": "/cases/foodlabel/img/8410679234002_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410679234002"
+  },
+  {
+   "id": "8480000223135",
+   "name": "Yogur natural",
+   "brand": "MERCADONA",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "desserts",
+    "fermented-milk-products",
+    "dairy-desserts",
+    "fermented-dairy-desserts"
+   ],
+   "ingredientsText": "_Leche_ entera pasteurizada, _leche_ desnatada en polvo y fermentos lácteos.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [
+    "none"
+   ],
+   "servingSize": "125 g",
+   "quantity": "750 g (6 x 125 g)",
+   "nutriments": {
+    "energy_kcal_100g": 62.0,
+    "fat_100g": 3.4,
+    "saturated_fat_100g": 2.2,
+    "carbohydrates_100g": 4.1,
+    "sugars_100g": 4.1,
+    "protein_100g": 3.7,
+    "salt_100g": 0.1,
+    "sodium_100g": 0.04,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8480000223135.jpg",
+   "imageW": 552,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8480000223135_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000223135"
+  },
+  {
+   "id": "9002490100070",
+   "name": "Bebida Energética Original Lata",
+   "brand": "red-bull",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "non-alcoholic-beverages",
+    "soft-drinks",
+    "carbonated-drinks",
+    "flavoured-soft-drinks"
+   ],
+   "ingredientsText": "Agua, Sacarosa, Glucosa, Acidulante Ácido Cítrico, Dióxido de carbono, Taurina 0,4%, Regulador de Acidez (CaRED BULLonatos de Sodio, CaRED BULLonato Magnésico), Cafeína 0,03%, Vitaminas (Niacina, Ácido Pantoténico, B6, B12), Aromas, Colorantes (Caramelo, Riboflavina)",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "250ml",
+   "quantity": "250 ml",
+   "nutriments": {
+    "energy_kcal_100g": 46.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 11.0,
+    "sugars_100g": 11.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.1,
+    "sodium_100g": 0.04,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/9002490100070.jpg",
+   "imageW": 640,
+   "imageH": 631,
+   "imgIngredients": "/cases/foodlabel/img/9002490100070_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/9002490100070"
+  },
+  {
+   "id": "8480000182104",
+   "name": "Sardinillas en aceite de oliva",
+   "brand": "MERCADONA",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "seafood",
+    "fishes-and-their-products",
+    "canned-foods",
+    "fishes",
+    "canned-seafood",
+    "fatty-fishes"
+   ],
+   "ingredientsText": "Sardina\r\n, aceite de oliva, \r\nsal.",
+   "allergens": [
+    "fish"
+   ],
+   "traces": [
+    "crustaceans",
+    "molluscs"
+   ],
+   "servingSize": "100 g",
+   "quantity": "2 x 90",
+   "nutriments": {
+    "energy_kcal_100g": 365.555555555556,
+    "fat_100g": 33.3333333333333,
+    "saturated_fat_100g": 6.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 16.6666666666667,
+    "salt_100g": 1.2,
+    "sodium_100g": 0.48,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8480000182104.jpg",
+   "imageW": 440,
+   "imageH": 222,
+   "imgIngredients": "/cases/foodlabel/img/8480000182104_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000182104"
+  },
+  {
+   "id": "8480000592569",
+   "name": "Jamón cocido lonchas",
+   "brand": "MERCADONA",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "meats-and-their-products",
+    "pork-and-its-products",
+    "prepared-meats",
+    "cooked-charcuterie",
+    "meats",
+    "prepared-pork-meats"
+   ],
+   "ingredientsText": "Jamón (92%), sal, jarabe de glucosa, antioxidante (ascorbato sódico), estabilizante (carragenato), aromas, conservador (nitrito sódico).",
+   "allergens": [],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 102.0,
+    "fat_100g": 2.5,
+    "saturated_fat_100g": 0.9,
+    "carbohydrates_100g": 0.9,
+    "sugars_100g": 0.9,
+    "protein_100g": 19.0,
+    "salt_100g": 1.9,
+    "sodium_100g": 0.76,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8480000592569.jpg",
+   "imageW": 640,
+   "imageH": 468,
+   "imgIngredients": "/cases/foodlabel/img/8480000592569_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000592569"
+  },
+  {
+   "id": "8480000154309",
+   "name": "Miel de flores",
+   "brand": "MERCADONA",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "bee-products",
+    "farming-products",
+    "sweeteners"
+   ],
+   "ingredientsText": "Miel",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "1 portion (100 g)",
+   "quantity": "500g",
+   "nutriments": {
+    "energy_kcal_100g": 333.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 83.0,
+    "sugars_100g": 79.0,
+    "protein_100g": 0.5,
+    "salt_100g": 0.04,
+    "sodium_100g": 0.016,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8480000154309.jpg",
+   "imageW": 640,
+   "imageH": 511,
+   "imgIngredients": "/cases/foodlabel/img/8480000154309_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000154309"
+  },
+  {
+   "id": "8719200232044",
+   "name": "Tulipan",
+   "brand": "Tulipan",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "spreads",
+    "salted-spreads",
+    "spreadable-fats",
+    "margarines"
+   ],
+   "ingredientsText": "aceites vegetales (girasol, nabina), grasa vegetal (coco), agua, suero de mantequilla, emulgente (lecitina), sal (0,25%), acidulante (ácido láctico), aroma natural, vitaminas (A, D, E).",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [
+    "Apto para vegetarianos. Sin conservantes. Sin aromas artificiales"
+   ],
+   "servingSize": null,
+   "quantity": "400 g",
+   "nutriments": {
+    "energy_kcal_100g": 678.0,
+    "fat_100g": 75.0,
+    "saturated_fat_100g": 28.0,
+    "carbohydrates_100g": 0.5,
+    "sugars_100g": 0.5,
+    "protein_100g": 0.5,
+    "salt_100g": 0.26,
+    "sodium_100g": 0.104,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8719200232044.jpg",
+   "imageW": 482,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8719200232044_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8719200232044"
+  },
+  {
+   "id": "8410300349051",
+   "name": "Caldo casero de pollo",
+   "brand": "GALLINA BLANCA S.A.U.",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "meals",
+    "soups",
+    "broths",
+    "liquid-broths",
+    "liquid-chicken-broths"
+   ],
+   "ingredientsText": "Agua, pollo 14%, apio 0,5%, patata 0,4%, cebolla 0,2%, zanahoria 0,2%, puerro 0,2%, grasa de cerdo, aromas naturales (con huevo y apio), sal, especias.",
+   "allergens": [
+    "celery",
+    "eggs"
+   ],
+   "traces": [],
+   "servingSize": "250 ml",
+   "quantity": "1 L",
+   "nutriments": {
+    "energy_kcal_100g": 5.0,
+    "fat_100g": 0.3,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 0.2,
+    "sugars_100g": 0.1,
+    "protein_100g": 0.4,
+    "salt_100g": 0.75,
+    "sodium_100g": 0.3,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8410300349051.jpg",
+   "imageW": 360,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8410300349051_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410300349051"
+  },
+  {
+   "id": "8410109121551",
+   "name": "Cacao puro desgrasado en polvo",
+   "brand": "CHOCOLATES VALOR S.A., La chocolatera",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "cocoa-and-its-products",
+    "cocoa-and-chocolate-powders",
+    "cocoa-powders"
+   ],
+   "ingredientsText": "Cacao desgrasado en polvo, correctores de acidez: carbonato de potasio, hidróxido de potasio. Manteca de cacao: 16%",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "250g",
+   "quantity": "265 g",
+   "nutriments": {
+    "energy_kcal_100g": 375.0,
+    "fat_100g": 16.0,
+    "saturated_fat_100g": 10.2,
+    "carbohydrates_100g": 16.3,
+    "sugars_100g": 0.7,
+    "protein_100g": 25.5,
+    "salt_100g": 0.03,
+    "sodium_100g": 0.012,
+    "fiber_100g": 31.7
+   },
+   "img": "/cases/foodlabel/img/8410109121551.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8410109121551_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410109121551"
+  },
+  {
+   "id": "8000500267035",
+   "name": "delice cacao",
+   "brand": "Ferrero Technical Services Srl",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "desserts",
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "cakes",
+    "filled-cakes"
+   ],
+   "ingredientsText": "GRASAS VEGETALES, AZÚCARES AÑADIDOS (SACAROSA, JARABE DE GLUCOSA Y FRUCTOSA, DEXTROSA, JUGO DE PERA), HARINA DE TRIGO 7.5% (GLUTEN), GLICEROL COMO HUMECTANTE, LECHE ENTERA RECONSTITUIDA 6%, LECHE DESCREMADA EN POLVO 4.5%, HUEVOS PASTEURIZADOS 4%, CACAO MAGRO 3%, SÓLIDOS DE LA LECHE (SUERO DE LECHE EN POLVO), CACAO EN POLVO, AGUA, AROMATIZANTES, GLUTEN DE TRIGO, LECHE EN POLVO, EMULSIONANTES (MONO Y DIGLICERIDOS, LECITINAS), CARBONATO DE AMONIO Y BICARBONATO DE SODIO COMO GASIFICANTES, MANTECA DE CACAO, SAL, JUGO DE LIMÓN, PASTA DE CACAO, GRASA DE LA LECHE ANHIDRICA. CONTIENE: LECHE, TRIGO (GLUTEN), HUEVOS, SOYA.",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "milk",
+    "soybeans"
+   ],
+   "traces": [
+    "mustard"
+   ],
+   "servingSize": "1 serving (39 g)",
+   "quantity": "39 g",
+   "nutriments": {
+    "energy_kcal_100g": 452.0,
+    "fat_100g": 22.8,
+    "saturated_fat_100g": 13.5,
+    "carbohydrates_100g": 58.3,
+    "sugars_100g": 43.0,
+    "protein_100g": 5.5,
+    "salt_100g": 0.32,
+    "sodium_100g": 0.128,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8000500267035.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8000500267035_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8000500267035"
+  },
+  {
+   "id": "8402001049873",
+   "name": "BARRITAS BANANA CACAO",
+   "brand": "hacendado",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "Barritas"
+   ],
+   "ingredientsText": "E Cereales crujientes (51%) (trigo espelta integral (gluten), avena integral (gluten), harina (arroz, trigo (gluten)), maíz), fibras vegetales (achicoria, garbanzo, maíz), dados de plátano (7%) (puré concentrado de manzana, puré concentrado de plátano (0,7%), gelificante (pectina), fibra de cítricos, aroma), humectante (glicerina), aceite refinado de girasol alto oleico, cacao desgrasado en polvo (0,5%), sal, emulgente (lecitina de soja), aromas, corrector de acidez (ácido cítrico), antioxidante (extracto rico en tocoferoles). Puede contener trazas de frutos de cáscara, leche, huevos y mostaza. Contiene azúcares naturalmente presentes.",
+   "allergens": [
+    "gluten",
+    "soybeans"
+   ],
+   "traces": [
+    "eggs",
+    "milk",
+    "mustard",
+    "nuts",
+    "frutos de cáscara",
+    "huevos",
+    "leche",
+    "mostaza"
+   ],
+   "servingSize": null,
+   "quantity": "120 gr (6 x 20 g)",
+   "nutriments": {
+    "energy_kcal_100g": 353.0,
+    "fat_100g": 6.2,
+    "saturated_fat_100g": 0.7,
+    "carbohydrates_100g": 56.0,
+    "sugars_100g": 13.0,
+    "protein_100g": 7.7,
+    "salt_100g": 0.28,
+    "sodium_100g": 0.112,
+    "fiber_100g": 20.0
+   },
+   "img": "/cases/foodlabel/img/8402001049873.jpg",
+   "imageW": 640,
+   "imageH": 584,
+   "imgIngredients": "/cases/foodlabel/img/8402001049873_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8402001049873"
+  },
+  {
+   "id": "8480000676375",
+   "name": "Eritritol y sucralosa",
+   "brand": "MERCADONA",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "food-additives",
+    "sweeteners",
+    "sugar-substitutes",
+    "artificial-sugar-substitutes",
+    "tabletop-sweeteners"
+   ],
+   "ingredientsText": "eritritol (99.5%), sucralosa (0.5%)",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "100 g",
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 0.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 99.5,
+    "sugars_100g": 0.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.0,
+    "sodium_100g": 0.0,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8480000676375.jpg",
+   "imageW": 593,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8480000676375_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000676375"
+  },
+  {
+   "id": "0811620022118",
+   "name": "High Quality Protein",
+   "brand": "fairlife",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "dietary-supplements",
+    "bodybuilding-supplements",
+    "protein-shakes",
+    "Batidos de proteínas",
+    "Bebidas",
+    "Lácteos"
+   ],
+   "ingredientsText": "Filtered Lowfat Grade A Milk, Contains Less Than 1% Of: Alkalized Cocoa, Natural Flavors, Cellulose Gel, Cellulose Gum, Salt, Carrageenan, Lactase Enzyme, Monk Fruit Juice Concentrate, Acesulfame Potassium, Sucralose, Stevia Leaf Extract, Vitamin A (Palmitate), Vitamin D3",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "1 bottle (340 ml)",
+   "quantity": "11.5 fl oz (340 ml)",
+   "nutriments": {
+    "energy_kcal_100g": 44.0,
+    "fat_100g": 0.74,
+    "saturated_fat_100g": 0.44,
+    "carbohydrates_100g": 1.18,
+    "sugars_100g": 0.59,
+    "protein_100g": 8.82,
+    "salt_100g": 4.97426470588235e-35,
+    "sodium_100g": 1.98970588235294e-35,
+    "fiber_100g": 0.29
+   },
+   "img": "/cases/foodlabel/img/0811620022118.jpg",
+   "imageW": 360,
+   "imageH": 640,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/0811620022118"
+  },
+  {
+   "id": "8480000828392",
+   "name": "Tostadas sin gluten",
+   "brand": "hacendado",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "biscuits-and-crackers",
+    "crackers-breakfast"
+   ],
+   "ingredientsText": "Harina de arroz, harina de maíz, sal, emulgente (lecitina de soja).",
+   "allergens": [
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "5g",
+   "quantity": "100 g",
+   "nutriments": {
+    "energy_kcal_100g": 387.0,
+    "fat_100g": 2.3,
+    "saturated_fat_100g": 0.4,
+    "carbohydrates_100g": 84.0,
+    "sugars_100g": 0.5,
+    "protein_100g": 6.7,
+    "salt_100g": 1.6,
+    "sodium_100g": 0.64,
+    "fiber_100g": 1.6
+   },
+   "img": "/cases/foodlabel/img/8480000828392.jpg",
+   "imageW": 640,
+   "imageH": 345,
+   "imgIngredients": "/cases/foodlabel/img/8480000828392_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000828392"
+  },
+  {
+   "id": "8410066112845",
+   "name": "Salsa Caesar",
+   "brand": "heinz, H.J. HEINZ SPAIN S.L.U.",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "condiments",
+    "sauces",
+    "salad-dressings",
+    "caesar-salad-dressings"
+   ],
+   "ingredientsText": "Aceite de soja 43%, agua, vinagre de vino, azúcar, _queso_ parmesano 3%, yema de _huevo_, sal, semillas de _mostaza_, especias, vinagre de alcohol, vinagre de malta (cebada), melaza, extracto de tamarindo, cebollas, anchoa (_pescado_), ajo, aromas (_leche_), corrector de acidez (ácido láctico), espesante (goma xantana), conservador (sorbato de potasio), colorante (caramelo natural), antioxidante (EDTA de calcio y disodio).",
+   "allergens": [
+    "eggs",
+    "fish",
+    "gluten",
+    "milk",
+    "mustard",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "1 portion (50 g)",
+   "quantity": "450 g",
+   "nutriments": {
+    "energy_kcal_100g": 450.047801147227,
+    "fat_100g": 45.0,
+    "saturated_fat_100g": 5.6,
+    "carbohydrates_100g": 8.0,
+    "sugars_100g": 7.4,
+    "protein_100g": 1.6,
+    "salt_100g": 0.002065,
+    "sodium_100g": 0.000826,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8410066112845.jpg",
+   "imageW": 530,
+   "imageH": 544,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410066112845"
+  },
+  {
+   "id": "8424465915228",
+   "name": "Pan 100% Integral Fino",
+   "brand": "hacendado",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breads",
+    "sliced-breads"
+   ],
+   "ingredientsText": "HARINA DE TRIGO INTEGRAL 50%, AGUA, MASA MADRE 6,9% (HARINA DE TRIGO INTEGRAL, AGUA), LEVADURA, GLUTEN DE TRIGO, ACEITE DE OLIVA VIRGEN EXTRA, SAL, HARINA DE MALTA DE CEBADA 0,5%, MASA MADRE INACTIVA 0,5% (ALMIDON DE TRIGO FERMENTADO, HARINA DE TRIGO INTEGRAL, HARINA DE CENTENO INTEGRAL), AROMA NATURAL, HARINA INTEGRAL DE TRIGO ESPELTA 0,2%",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "165 g",
+   "nutriments": {
+    "energy_kcal_100g": 223.0,
+    "fat_100g": 2.5,
+    "saturated_fat_100g": 0.4,
+    "carbohydrates_100g": 38.0,
+    "sugars_100g": 0.9,
+    "protein_100g": 9.1,
+    "salt_100g": 1.2,
+    "sodium_100g": 0.48,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8424465915228.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8424465915228_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8424465915228"
+  },
+  {
+   "id": "3270190127765",
+   "name": "Chocolate negro",
+   "brand": "CARREFOUR FRANCE",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "cocoa-and-its-products",
+    "chocolates",
+    "dark-chocolates",
+    "extra-fine-dark-chocolates"
+   ],
+   "ingredientsText": "Pasta de cacao*, azúcar*, manteca de cacao*, emulgente: lecitinas* (girasol), extracto de vainilla*.",
+   "allergens": [
+    "none"
+   ],
+   "traces": [
+    "milk",
+    "nuts",
+    "Cereales que contengan gluten"
+   ],
+   "servingSize": "20 g",
+   "quantity": "100 g",
+   "nutriments": {
+    "energy_kcal_100g": 576.0,
+    "fat_100g": 42.0,
+    "saturated_fat_100g": 26.0,
+    "carbohydrates_100g": 32.0,
+    "sugars_100g": 27.0,
+    "protein_100g": 9.6,
+    "salt_100g": 0.03,
+    "sodium_100g": 0.012,
+    "fiber_100g": 12.0
+   },
+   "img": "/cases/foodlabel/img/3270190127765.jpg",
+   "imageW": 640,
+   "imageH": 413,
+   "imgIngredients": "/cases/foodlabel/img/3270190127765_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3270190127765"
+  },
+  {
+   "id": "8480000505460",
+   "name": "Havarti light",
+   "brand": "MERCADONA",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "fermented-milk-products",
+    "cheeses",
+    "cow-cheeses",
+    "firm-ripened-cheeses"
+   ],
+   "ingredientsText": "Leche pasteurizada de vaca, sal, cuajo y fermentos lácticos.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "26.5 g",
+   "quantity": "12 lonchas",
+   "nutriments": {
+    "energy_kcal_100g": 267.0,
+    "fat_100g": 17.0,
+    "saturated_fat_100g": 12.0,
+    "carbohydrates_100g": 1.6,
+    "sugars_100g": 1.2,
+    "protein_100g": 27.0,
+    "salt_100g": 0.0115,
+    "sodium_100g": 0.0046,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8480000505460.jpg",
+   "imageW": 296,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8480000505460_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8480000505460"
+  },
+  {
+   "id": "8424790111005",
+   "name": "Kéfir",
+   "brand": "EL PASTORET DE LA SEGARRA S.L.",
+   "lang": "es",
+   "slice": "es",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "dairies",
+    "fermented-foods",
+    "fermented-milk-products",
+    "dairy-drinks"
+   ],
+   "ingredientsText": "_Leche*_ Pasteurizada de Vaca y Fermentos _Lácticos_. *Origen de la Leche: España.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [
+    "none"
+   ],
+   "servingSize": null,
+   "quantity": "500 g",
+   "nutriments": {
+    "energy_kcal_100g": 65.0,
+    "fat_100g": 3.8,
+    "saturated_fat_100g": 2.7,
+    "carbohydrates_100g": 3.8,
+    "sugars_100g": 3.8,
+    "protein_100g": 3.4,
+    "salt_100g": 0.1,
+    "sodium_100g": 0.04,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8424790111005.jpg",
+   "imageW": 640,
+   "imageH": 320,
+   "imgIngredients": "/cases/foodlabel/img/8424790111005_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8424790111005"
+  },
+  {
+   "id": "8410188012092",
+   "name": "Kelloggs corn flakes the original",
+   "brand": "KELLOGG ESPAÑA S.L.",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "breakfasts",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breakfast-cereals"
+   ],
+   "ingredientsText": "Mais, estratto di malto d'_orzo_, zucchero, sale, niacina, ferro, vitamina B6, riboflavina, tiamina, acido folico, vitamina D, vitamina B12.",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [
+    "gluten"
+   ],
+   "servingSize": "30 g",
+   "quantity": "500 g",
+   "nutriments": {
+    "energy_kcal_100g": 383.205863607393,
+    "fat_100g": 0.9,
+    "saturated_fat_100g": 0.2,
+    "carbohydrates_100g": 84.0,
+    "sugars_100g": 8.0,
+    "protein_100g": 7.0,
+    "salt_100g": 1.1,
+    "sodium_100g": 0.44,
+    "fiber_100g": 3.0
+   },
+   "img": "/cases/foodlabel/img/8410188012092.jpg",
+   "imageW": 384,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8410188012092_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410188012092"
+  },
+  {
+   "id": "8410376039979",
+   "name": "Cuor di cereale cioccolato",
+   "brand": "gullón",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "biscuits",
+    "chocolate-biscuits"
+   ],
+   "ingredientsText": "Farina integrale 17,5% (frumento, orzo, segale), farina di frumento 13,5%, zucchero, gocce di cioccolato nero 10% (zucchero, pasta di cacao, burro di cacao, emulsionante (lecitina di soia), aromi), olio vegetale (girasole altamente oleicol 9%, so soffiato 9% arma di gulined menta, mud frumento, zucchero, sale, destrusio), frumento soffiato 9% (farina di frumento, zucchero, malto di frumento, amido di frumento, agente lievitante (carbonato acido di sodio), sale, burro di cacao, aroma), fibra vegetale, fiocchi di avena 6%, cioccolato al latte 5% (zucchero, burro di cacao, pasta di cacao, latte in polvere, sed in polvet, ente (lecitina di soia), aromi), cacao in polvere, agenti lievitanti (carbonato acido di sodio, carbonato acido di ammonio), aromi, sale,",
+   "allergens": [
+    "gluten",
+    "milk",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": "1 piece (13 g)",
+   "quantity": "280g",
+   "nutriments": {
+    "energy_kcal_100g": 438.0,
+    "fat_100g": 15.0,
+    "saturated_fat_100g": 4.0,
+    "carbohydrates_100g": 63.0,
+    "sugars_100g": 22.0,
+    "protein_100g": 7.8,
+    "salt_100g": 0.98,
+    "sodium_100g": 0.386,
+    "fiber_100g": 10.0
+   },
+   "img": "/cases/foodlabel/img/8410376039979.jpg",
+   "imageW": 640,
+   "imageH": 312,
+   "imgIngredients": "/cases/foodlabel/img/8410376039979_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8410376039979"
+  },
+  {
+   "id": "8004192202008",
+   "name": "Acqua naturale Lauretana",
+   "brand": "Lauretana",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "waters",
+    "spring-waters",
+    "mineral-waters",
+    "natural-mineral-waters"
+   ],
+   "ingredientsText": "university of turin department of molecular biotechnology health sciences acou aurele 14 mg/l 15.2 ps/cm 6.3 1.0 mg/l fixed residue at 180°c electrical conductivity spec, at 20°c ph at 20°c lone sodium nat 9.1°c 0.55 4.0mg/ water temperature at source total hardness in french degrees carbon dioxide at source substances dissolved in a liter of water lone bicarbonate hco5 lore calcium catt lone sulphate so4 lone chloride cl ion nitrate no3 lone magnesium mg lone potassium k silica sio2 5.0 mg/l 1.5 mg/ 12mg/ 0.37 mg/l 2.3 mg/ 0.42mg/ 0.19mg/ 45 mg/ ra responsible for the analysis: prof, claudio baiocchi classification: minimally mineralized turin, 20 december 2015 aut, dec, min, sanità n, 861 del 19/04/1960",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "1 L",
+   "quantity": "1,5L",
+   "nutriments": {
+    "energy_kcal_100g": 0.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 0.0,
+    "salt_100g": 0.00022,
+    "sodium_100g": 8.8e-05,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8004192202008.jpg",
+   "imageW": 593,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8004192202008_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8004192202008"
+  },
+  {
+   "id": "5201054017111",
+   "name": "Yogurt Total 0%",
+   "brand": "FAGE",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "fermented-milk-products",
+    "desserts",
+    "dairy-desserts",
+    "fermented-dairy-desserts"
+   ],
+   "ingredientsText": "Latte scremato, fermenti lattici vivi.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "1 vasetto (150 g)",
+   "quantity": "150 g",
+   "nutriments": {
+    "energy_kcal_100g": 54.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 3.0,
+    "sugars_100g": 3.0,
+    "protein_100g": 10.3,
+    "salt_100g": 0.0975,
+    "sodium_100g": 0.039,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/5201054017111.jpg",
+   "imageW": 597,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/5201054017111_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5201054017111"
+  },
+  {
+   "id": "8076809580748",
+   "name": "Biscotti Pan di Stelle",
+   "brand": "Barilla G. e R. Fratelli SpA",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "breakfasts",
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "biscuits"
+   ],
+   "ingredientsText": "Farina di frumento, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità 7%, cacao 3,6%, cioccolato 3,5% (pasta di cacao, zucchero, burro di cacao, emulsionante (lecitine (soia)), aroma naturale vaniglia), granelli di zucchero 2%, uova fresche, miele, nocciole 0,8%, amido di frumento, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido di mais. Può contenere tracce di altra frutta a guscio, senape e sesamo.",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "milk",
+    "mustard",
+    "nuts",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "traces": [
+    "mustard",
+    "nuts",
+    "sesame-seeds"
+   ],
+   "servingSize": "8.5 g",
+   "quantity": "350",
+   "nutriments": {
+    "energy_kcal_100g": 485.0,
+    "fat_100g": 21.0,
+    "saturated_fat_100g": 7.4,
+    "carbohydrates_100g": 64.0,
+    "sugars_100g": 24.0,
+    "protein_100g": 7.8,
+    "salt_100g": 0.44,
+    "sodium_100g": 0.176,
+    "fiber_100g": 4.2
+   },
+   "img": "/cases/foodlabel/img/8076809580748.jpg",
+   "imageW": 640,
+   "imageH": 569,
+   "imgIngredients": "/cases/foodlabel/img/8076809580748_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8076809580748"
+  },
+  {
+   "id": "3770010799153",
+   "name": "Salmon",
+   "brand": "Ocean kiss",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "seafood",
+    "meat-alternatives",
+    "meat-analogues"
+   ],
+   "ingredientsText": "Acqua, maltodestrina di mais, proteine di piselli, oli vegetali (colza, lino), estratto di alghe marine (olio di Schizochytrium sp., Ascophyllum nodosum, Agar-agar) 1%*, fibre vegetali (limone, carota, bambù), farina di konjac, sale marino ridotto in sodio, addensante: xantano, aroma, coloranti: beta-carotene, carbonato di calcio.",
+   "allergens": [],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "100 g",
+   "nutriments": {
+    "energy_kcal_100g": 167.0,
+    "fat_100g": 7.9,
+    "saturated_fat_100g": 0.8,
+    "carbohydrates_100g": 14.9,
+    "sugars_100g": 0.7,
+    "protein_100g": 6.0,
+    "salt_100g": 1.7,
+    "sodium_100g": 0.68,
+    "fiber_100g": 6.2
+   },
+   "img": "/cases/foodlabel/img/3770010799153.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/3770010799153_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/3770010799153"
+  },
+  {
+   "id": "8720182394439",
+   "name": "Maionese ml 450 calve",
+   "brand": "Calvé",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "condiments",
+    "sauces",
+    "emulsified-sauces",
+    "mayonnaises"
+   ],
+   "ingredientsText": "Olio di semi di girasole 70%, acqua, aceto di vino bianco, tuorlo d'uovo, sale, amido modificato, addensante: gomma di xanthan; succo di limone concentrato, aromi.",
+   "allergens": [
+    "eggs"
+   ],
+   "traces": [],
+   "servingSize": "100ml (100 ml)",
+   "quantity": "450 ml",
+   "nutriments": {
+    "energy_kcal_100g": 614.0,
+    "fat_100g": 67.0,
+    "saturated_fat_100g": 8.1,
+    "carbohydrates_100g": 0.5,
+    "sugars_100g": 0.5,
+    "protein_100g": 0.8,
+    "salt_100g": 1.1,
+    "sodium_100g": 0.44,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8720182394439.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8720182394439_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8720182394439"
+  },
+  {
+   "id": "4335619023345",
+   "name": "Crunchy burger con lenticchie e spinaci",
+   "brand": "vemondo, Lidl",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "meat-alternatives",
+    "vegetarian-patties"
+   ],
+   "ingredientsText": "26% lenticchie, 25% panatura [panatura di corn flakes (13%** fiocchi di mais, sale, zucchero, estratto di malto d'orzo), pastella (acqua, farina di frumento, sale)], farina di soia fistrutturata e reidratata, olio di semi di girasole, 9% spinaci, carote, pangrattato (farina di grano tenero tipo &quot;0&quot;, lievito di birra, sale), cipolla, amido di pisello, glutine di grano, fibra di pisello, addensante: metilcellulosa; sale, aroma naturale, aglio disidratato, spezie, conservante: sorbato di potassio. **Riferito al prodotto finito. Può contenere tracce di sedano, senape e lupini.",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [
+    "celery",
+    "lupin",
+    "mustard"
+   ],
+   "servingSize": "80 g",
+   "quantity": "160 g",
+   "nutriments": {
+    "energy_kcal_100g": 183.75,
+    "fat_100g": 5.7,
+    "saturated_fat_100g": 0.6,
+    "carbohydrates_100g": 20.9,
+    "sugars_100g": 0.5,
+    "protein_100g": 8.4,
+    "salt_100g": 1.28,
+    "sodium_100g": 0.44,
+    "fiber_100g": 7.4
+   },
+   "img": "/cases/foodlabel/img/4335619023345.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4335619023345_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4335619023345"
+  },
+  {
+   "id": "5900130036335",
+   "name": "Panna e pistacchi dell’Anatolia",
+   "brand": "nestle, Froneri, Nuii",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "desserts",
+    "frozen-foods",
+    "frozen-desserts",
+    "ice-creams-and-sorbets",
+    "frozen-sticks",
+    "ice-creams"
+   ],
+   "ingredientsText": "_LAIT_ écrémé réhydraté, sucre, sirop de glucose, beurre de cacao , _CRÈME_ (9,5 %), poudre de _LAIT_ entier, granulés de _PISTACHE_ d'Anatolie, poudre de _LAIT_ écrémé, pâte de _PISTACHE_ d'Anatolie (1,7 %), farine de BLÉ (_GLUTEN_), poudre de _PISTACHE_ d'Anatolie (0,8 %), émulsifiants (mono - et diglycérides d'acides gras, lécithines (_SOJA_), E 476), épaississants (gomme de caroube, gomme de guar), sel (0,07 %), arôme naturel, extrait de vanille, huile de colza, graisse de coco, sirop de sucre caramélisé (sucre, eau). Peut contenir : _ARACHIDES_, autres _NOIX_, _ŒUFS_ et autres CÉRÉALES CONTENANT DES _GLUTEN_.",
+   "allergens": [
+    "eggs",
+    "gluten",
+    "milk",
+    "nuts",
+    "soybeans",
+    "BLÉ",
+    "CRÈME",
+    "LAIT",
+    "PISTACHE"
+   ],
+   "traces": [
+    "eggs",
+    "gluten",
+    "nuts",
+    "peanuts",
+    "ARACHIDES",
+    "NOIX",
+    "ŒUFS"
+   ],
+   "servingSize": "71 g",
+   "quantity": "284 g",
+   "nutriments": {
+    "energy_kcal_100g": 343.661971830986,
+    "fat_100g": 19.7183098591549,
+    "saturated_fat_100g": 10.7042253521127,
+    "carbohydrates_100g": 35.2112676056338,
+    "sugars_100g": 28.169014084507,
+    "protein_100g": 5.63380281690141,
+    "salt_100g": 0.345070422535211,
+    "sodium_100g": 0.138028169014085,
+    "fiber_100g": 0.704225352112676
+   },
+   "img": "/cases/foodlabel/img/5900130036335.jpg",
+   "imageW": 640,
+   "imageH": 480,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/5900130036335"
+  },
+  {
+   "id": "4251097405766",
+   "name": "Beef jerky",
+   "brand": "Jack Link's",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "meats-and-their-products",
+    "beef-and-its-products",
+    "meats",
+    "prepared-meats",
+    "dried-meats",
+    "prepared-beef-meats"
+   ],
+   "ingredientsText": "Viande de boeuf, sucre, sel, sauce fe soja en poudre (blé, graines de soja maltodextrine), protéine de maïs hydrolysée, extrait de levure, épices, sel nitrité pour saumure (sel, conservateur : nitrite de sodium), antioxydant extrait e romarin, correcteur d'acidité : acide citrique, arôme de fumée.",
+   "allergens": [
+    "gluten",
+    "blé"
+   ],
+   "traces": [],
+   "servingSize": "1 bag",
+   "quantity": "20g",
+   "nutriments": {
+    "energy_kcal_100g": 253.0,
+    "fat_100g": 3.5,
+    "saturated_fat_100g": 1.5,
+    "carbohydrates_100g": 20.0,
+    "sugars_100g": 18.0,
+    "protein_100g": 35.0,
+    "salt_100g": 5.0,
+    "sodium_100g": 2.0,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/4251097405766.jpg",
+   "imageW": 500,
+   "imageH": 640,
+   "imgIngredients": null,
+   "sourceUrl": "https://world.openfoodfacts.org/product/4251097405766"
+  },
+  {
+   "id": "8008343200134",
+   "name": "Rummo Linguine N°13",
+   "brand": "RUMMO",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "Bereide maaltijden",
+    "Bereidingen/Charcuterie/Vis/Veggie"
+   ],
+   "ingredientsText": "Semola di grano duro.",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [
+    "soybeans"
+   ],
+   "servingSize": "100 g",
+   "quantity": "500g",
+   "nutriments": {
+    "energy_kcal_100g": 356.0,
+    "fat_100g": 1.6,
+    "saturated_fat_100g": 0.3,
+    "carbohydrates_100g": 69.5,
+    "sugars_100g": 3.1,
+    "protein_100g": 14.5,
+    "salt_100g": 0.01,
+    "sodium_100g": 0.004,
+    "fiber_100g": 2.9
+   },
+   "img": "/cases/foodlabel/img/8008343200134.jpg",
+   "imageW": 364,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8008343200134_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8008343200134"
+  },
+  {
+   "id": "4056489406679",
+   "name": "Boisson lactée saveur chocolat",
+   "brand": "Envia",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "dietary-supplements",
+    "bodybuilding-supplements",
+    "protein-shakes"
+   ],
+   "ingredientsText": "81% latte scremato, 17% proteine del latte, 1,2% cacao magro, stabilizzante (carragenina); edulcorante (sucralosio); aroma.",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [
+    "gluten"
+   ],
+   "servingSize": "330 ml",
+   "quantity": "330 ml",
+   "nutriments": {
+    "energy_kcal_100g": 67.0,
+    "fat_100g": 0.3,
+    "saturated_fat_100g": 0.2,
+    "carbohydrates_100g": 5.3,
+    "sugars_100g": 5.2,
+    "protein_100g": 10.6,
+    "salt_100g": 0.15,
+    "sodium_100g": 0.051,
+    "fiber_100g": 0.4
+   },
+   "img": "/cases/foodlabel/img/4056489406679.jpg",
+   "imageW": 531,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/4056489406679_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/4056489406679"
+  },
+  {
+   "id": "5010029000382",
+   "name": "Formelle Frumento Integr. c/Vitamine e Ferro",
+   "brand": "weetabix",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "breakfasts",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breakfast-cereals"
+   ],
+   "ingredientsText": "Frumento integrale (95%), estratto di orzo maltato, zucchero, sale, niacina (vitamina PP), ferro solfato, Riboflavina (vitamina B2), Tiammina (vitamina B1), acido folico.",
+   "allergens": [
+    "gluten"
+   ],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "24 Formelle - 430g - €.3,98",
+   "nutriments": {
+    "energy_kcal_100g": 394.666666666667,
+    "fat_100g": 2.0,
+    "saturated_fat_100g": 0.6,
+    "carbohydrates_100g": 69.0,
+    "sugars_100g": 4.2,
+    "protein_100g": 12.0,
+    "salt_100g": 0.28,
+    "sodium_100g": 0.112,
+    "fiber_100g": 10.0
+   },
+   "img": "/cases/foodlabel/img/5010029000382.jpg",
+   "imageW": 266,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/5010029000382_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5010029000382"
+  },
+  {
+   "id": "7622201691042",
+   "name": "Oro saiwa",
+   "brand": "Oro Saiwa",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "biscuits-and-cakes",
+    "biscuits-and-crackers",
+    "biscuits",
+    "dry-biscuits"
+   ],
+   "ingredientsText": "Farina di FRUMENTO 34 %, farina integrale di FRUMENTO 26%, zucchero, olio di girasole, crusca di FRUMENTO 8,5 %, fibre (inulina) 5%, agenti lievitanti (carbonati di ammonio, carbonati di sodio, difosfati), glutine di FRUMENTO, sale, lattosio (da LATTE), emulsionante (lecitine di SOIA), amido di FRUMENTO, aromi, antiossidante (estratto di rosmarino). PUÒ CONTENERE SENAPE.",
+   "allergens": [
+    "gluten",
+    "milk",
+    "mustard",
+    "soybeans"
+   ],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "420 gr",
+   "nutriments": {
+    "energy_kcal_100g": 400.0,
+    "fat_100g": 11.0,
+    "saturated_fat_100g": 1.0,
+    "carbohydrates_100g": 60.0,
+    "sugars_100g": 19.0,
+    "protein_100g": 8.9,
+    "salt_100g": 1.1,
+    "sodium_100g": 0.44,
+    "fiber_100g": 14.0
+   },
+   "img": "/cases/foodlabel/img/7622201691042.jpg",
+   "imageW": 480,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/7622201691042_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/7622201691042"
+  },
+  {
+   "id": "80412021",
+   "name": "Acqua minerale naturale frizzante",
+   "brand": "Lete",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "carbonated-drinks",
+    "waters",
+    "spring-waters",
+    "carbonated-waters"
+   ],
+   "ingredientsText": "Acqua minerale",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "1 L",
+   "quantity": "1,5 l",
+   "nutriments": {
+    "energy_kcal_100g": 0.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": null,
+    "protein_100g": 0.0,
+    "salt_100g": 0.00125,
+    "sodium_100g": 0.0005,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/80412021.jpg",
+   "imageW": 545,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/80412021_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/80412021"
+  },
+  {
+   "id": "8034066303463",
+   "name": "yogurt kefir bianco",
+   "brand": "milk",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "dairies",
+    "fermented-foods",
+    "fermented-milk-products",
+    "desserts",
+    "dairy-desserts",
+    "fermented-dairy-desserts"
+   ],
+   "ingredientsText": "Latte vaccino scremato, fermenti lattici vivi (Lactococcus lactis, Lactococcus cremoris, Lactobacillus acidophilus, Lactococcus diacetilactis, Leuconostoc mesenteroides, Streptococcus thermophilus, Lactobacillus bulgaricus, Bifidobacterium lactis).",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "150 g",
+   "quantity": null,
+   "nutriments": {
+    "energy_kcal_100g": 60.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 4.0,
+    "sugars_100g": 4.0,
+    "protein_100g": 11.0,
+    "salt_100g": 0.1,
+    "sodium_100g": 0.04,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8034066303463.jpg",
+   "imageW": 586,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8034066303463_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8034066303463"
+  },
+  {
+   "id": "80841197",
+   "name": "La crema zero",
+   "brand": "valsoia",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "pates-a-tartiner",
+    "hazelnut-spreads",
+    "chocolate-spreads"
+   ],
+   "ingredientsText": "maltitolo, olio di girasole, nocciole (14%), cacao magro in polvere (8%), maltodestrine, burro di cacao, emulsionante: lecitina di girasole, aromi",
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
+   "traces": [
+    "nuts",
+    "soybeans"
+   ],
+   "servingSize": "100",
+   "quantity": "200 g",
+   "nutriments": {
+    "energy_kcal_100g": 430.0,
+    "fat_100g": 30.0,
+    "saturated_fat_100g": 5.0,
+    "carbohydrates_100g": 55.0,
+    "sugars_100g": 3.7,
+    "protein_100g": 3.6,
+    "salt_100g": 0.03,
+    "sodium_100g": 0.012,
+    "fiber_100g": 3.4
+   },
+   "img": "/cases/foodlabel/img/80841197.jpg",
+   "imageW": 640,
+   "imageH": 176,
+   "imgIngredients": "/cases/foodlabel/img/80841197_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/80841197"
+  },
+  {
+   "id": "8004030381681",
+   "name": "Tonno all Olio di Oliva",
+   "brand": "Rio Mare",
+   "lang": "it",
+   "slice": "it",
+   "categories": [
+    "seafood",
+    "fishes-and-their-products",
+    "canned-foods",
+    "fishes",
+    "canned-seafood",
+    "fatty-fishes"
+   ],
+   "ingredientsText": "Tonno, olio di oliva, sale",
+   "allergens": [
+    "fish"
+   ],
+   "traces": [],
+   "servingSize": "100 g dellintero prodotto valeurs nutritionnelles moyennes (104 g)",
+   "quantity": "160g",
+   "nutriments": {
+    "energy_kcal_100g": 410.0,
+    "fat_100g": 38.0,
+    "saturated_fat_100g": 6.2,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 17.0,
+    "salt_100g": 1.3,
+    "sodium_100g": 0.52,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8004030381681.jpg",
+   "imageW": 295,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8004030381681_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8004030381681"
+  },
+  {
+   "id": "7622202216695",
+   "name": "Gems",
+   "brand": "cadbury",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "snacks",
+    "sweet-snacks",
+    "confectioneries",
+    "gems"
+   ],
+   "ingredientsText": "Sugar, Hydrogenated Oils, Milk Solids, Cocoa Solids (8%*), Refined Wheat Flour (Maida), Emulsifiers (414, 442, 476), Colours (171, 102, 133, 124, 127, 122, 132, 110), Glazing Agent (903), Liquid Glucose, Flavours (Natural, Nature Identical and Artificial (Caramel and Vanilla) Flavouring Substances).\r\n\r\nAllergen Information: Contains Milk, Wheat, Sulphites.\r\n\r\nMay Contain Barley, Soy",
+   "allergens": [
+    "gluten",
+    "milk",
+    "sulphur-dioxide-and-sulphites"
+   ],
+   "traces": [
+    "gluten",
+    "soybeans"
+   ],
+   "servingSize": null,
+   "quantity": "7.11g",
+   "nutriments": {
+    "energy_kcal_100g": 469.0,
+    "fat_100g": 17.5,
+    "saturated_fat_100g": 17.1,
+    "carbohydrates_100g": 75.9,
+    "sugars_100g": 70.8,
+    "protein_100g": 3.5,
+    "salt_100g": 0.095,
+    "sodium_100g": 0.038,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/7622202216695.jpg",
+   "imageW": 599,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/7622202216695_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/7622202216695"
+  },
+  {
+   "id": "8901764012914",
+   "name": "Coca-Cola",
+   "brand": "The Coca-Cola Company",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "beverages-and-beverages-preparations",
+    "beverages",
+    "non-alcoholic-beverages",
+    "carbonated-drinks",
+    "soft-drinks",
+    "sodas"
+   ],
+   "ingredientsText": "CARBONATED WATER, SUGAR, ACIDITY REGULATOR (338), CAFFEINE (8.7 mg/100 g), COLOUR (150d), FLAVOURS (NATURAL FLAVORING SUBSTANCES).",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "200 ml",
+   "quantity": "250 ml",
+   "nutriments": {
+    "energy_kcal_100g": 44.0,
+    "fat_100g": 0.0,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 10.9,
+    "sugars_100g": 10.6,
+    "protein_100g": 0.0,
+    "salt_100g": 0.02125,
+    "sodium_100g": 0.0085,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8901764012914.jpg",
+   "imageW": 472,
+   "imageH": 382,
+   "imgIngredients": "/cases/foodlabel/img/8901764012914_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8901764012914"
+  },
+  {
+   "id": "8901491103794",
+   "name": "Quaker Oats",
+   "brand": "Pepsico, Quaker",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "plant-based-foods-and-beverages",
+    "plant-based-foods",
+    "breakfasts",
+    "cereals-and-potatoes",
+    "cereals-and-their-products",
+    "breakfast-cereals"
+   ],
+   "ingredientsText": "ROLLED OAT FLAKES ALLERGEN ADVICE: MAY CONTAIN WHEAT, BARLEY.",
+   "allergens": [],
+   "traces": [
+    "gluten"
+   ],
+   "servingSize": "1 serving (40 g)",
+   "quantity": "400g",
+   "nutriments": {
+    "energy_kcal_100g": 407.0,
+    "fat_100g": 9.5,
+    "saturated_fat_100g": 1.9,
+    "carbohydrates_100g": 68.5,
+    "sugars_100g": 1.8,
+    "protein_100g": 11.8,
+    "salt_100g": 0.02375,
+    "sodium_100g": 0.0095,
+    "fiber_100g": 10.0
+   },
+   "img": "/cases/foodlabel/img/8901491103794.jpg",
+   "imageW": 493,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8901491103794_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8901491103794"
+  },
+  {
+   "id": "8901262010320",
+   "name": "Amul Butter",
+   "brand": "AMUL",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "dairies",
+    "spreads",
+    "fats",
+    "spreadable-fats",
+    "animal-fats",
+    "dairy-spreads"
+   ],
+   "ingredientsText": "Butter, iodized salt, natural colour (annatto)",
+   "allergens": [
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": "10gm",
+   "quantity": "200gm",
+   "nutriments": {
+    "energy_kcal_100g": 724.0,
+    "fat_100g": 80.0,
+    "saturated_fat_100g": 48.0,
+    "carbohydrates_100g": 0.0,
+    "sugars_100g": 0.0,
+    "protein_100g": 1.0,
+    "salt_100g": 0.0,
+    "sodium_100g": 0.0,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8901262010320.jpg",
+   "imageW": 472,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8901262010320_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8901262010320"
+  },
+  {
+   "id": "8901595862726",
+   "name": "Dark Soy Sauce",
+   "brand": "ching-s-secret",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "condiments",
+    "sauces",
+    "soy-sauces"
+   ],
+   "ingredientsText": "water, sugar, lodised salt, natural colour (ins 150c), soybeans (10%), wheat, acidity regulator (ins 260), preservative (ins 202),",
+   "allergens": [
+    "gluten",
+    "soybeans"
+   ],
+   "traces": [
+    "milk",
+    "mustard",
+    "nuts",
+    "sesame-seeds"
+   ],
+   "servingSize": null,
+   "quantity": "210 g",
+   "nutriments": {
+    "energy_kcal_100g": 69.0,
+    "fat_100g": 0.1,
+    "saturated_fat_100g": 0.0,
+    "carbohydrates_100g": 15.3,
+    "sugars_100g": 9.3,
+    "protein_100g": 1.9,
+    "salt_100g": 0.0,
+    "sodium_100g": 6.03,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/8901595862726.jpg",
+   "imageW": 640,
+   "imageH": 245,
+   "imgIngredients": "/cases/foodlabel/img/8901595862726_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8901595862726"
+  },
+  {
+   "id": "18141207",
+   "name": "SHARE BAG You buy, we donate. Together we'll help",
+   "brand": null,
+   "lang": "en",
+   "slice": "india",
+   "categories": [],
+   "ingredientsText": null,
+   "allergens": [],
+   "traces": [],
+   "servingSize": "24 g (8 pieces)",
+   "quantity": null,
+   "nutriments": {
+    "energy_kcal_100g": 497.0,
+    "fat_100g": 26.0,
+    "saturated_fat_100g": 15.0,
+    "carbohydrates_100g": 59.0,
+    "sugars_100g": 52.0,
+    "protein_100g": 6.2,
+    "salt_100g": 0.4,
+    "sodium_100g": 0.16,
+    "fiber_100g": 3.2
+   },
+   "img": "/cases/foodlabel/img/18141207.jpg",
+   "imageW": 365,
+   "imageH": 420,
+   "imgIngredients": "/cases/foodlabel/img/18141207_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/18141207"
+  },
+  {
+   "id": "5000232192202",
+   "name": "FOOD",
+   "brand": "Princes",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "seafood",
+    "fishes-and-their-products",
+    "canned-foods",
+    "fishes",
+    "canned-seafood",
+    "fatty-fishes"
+   ],
+   "ingredientsText": "Mackerel [Fish], Sunflower Oil, Water, Salt.\n OCEAN OF CATCH: Atlantic, Northeast)",
+   "allergens": [
+    "fish"
+   ],
+   "traces": [],
+   "servingSize": "90g",
+   "quantity": "125 g",
+   "nutriments": {
+    "energy_kcal_100g": 217.0,
+    "fat_100g": 21.3,
+    "saturated_fat_100g": 3.8,
+    "carbohydrates_100g": 0.1,
+    "sugars_100g": 0.1,
+    "protein_100g": 19.7,
+    "salt_100g": 0.65,
+    "sodium_100g": 0.26,
+    "fiber_100g": 0.0
+   },
+   "img": "/cases/foodlabel/img/5000232192202.jpg",
+   "imageW": 421,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/5000232192202_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/5000232192202"
+  },
+  {
+   "id": "80177173",
+   "name": "Nutella",
+   "brand": "Ferrero",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "breakfasts",
+    "spreads",
+    "sweet-spreads",
+    "pates-a-tartiner",
+    "hazelnut-spreads",
+    "chocolate-spreads"
+   ],
+   "ingredientsText": "SUGAR, PALM OIL, HAZELNUTS (13%), SKIMMED COW MILK POWDER (8.7%), LOW FAT COCOA POWDER (7.4%), EMULSIFIER (LECITHIN - INS 322), NATURE-IDENTICAL FLAVOURING SUBSTANCE-VANILLIN.",
+   "allergens": [
+    "eggs",
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "traces": [
+    "milk",
+    "nuts",
+    "soybeans"
+   ],
+   "servingSize": "15.0 g (15 g | g)",
+   "quantity": "15.0 g",
+   "nutriments": {
+    "energy_kcal_100g": 539.0,
+    "fat_100g": 30.9,
+    "saturated_fat_100g": 10.6,
+    "carbohydrates_100g": 57.5,
+    "sugars_100g": 56.3,
+    "protein_100g": 6.3,
+    "salt_100g": 0.11,
+    "sodium_100g": 0.042,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/80177173.jpg",
+   "imageW": 525,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/80177173_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/80177173"
+  },
+  {
+   "id": "8901030902383",
+   "name": "Manchow Veg",
+   "brand": "knorr",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "meals",
+    "dried-products",
+    "soups",
+    "dried-products-to-be-rehydrated",
+    "dried-meals",
+    "soup-mixes"
+   ],
+   "ingredientsText": "Soup Powder. Ingrédients: Potato Starch, paration: Maltodextrin, Sugar, lodised Salt, *Dehydrated Vegetables (Cabbage Flakes (2.2%), Garlic Bits (1.8%), Onion Bits (1.8%), and Leeks (0.4%)), Hydrolyzed Vegetable Protein, Hydrogenated Palm Oil, Spices & Condiments (Chillies (1.8% ) ), Thickener - 415, Food Colour - Caramel IV, Flavours - Natural (Garlic) and Nature Identical flavouring substances (Soya Sauce), Acidity Regulator - 330, Anti caking agent - 551, Flavour Enhancer - 627 & 631. atents of this pack Contains Soya. May Contain Traces of Wheat, Milk, Mustard, Celery and Nuts. 11 g Soup powder + 150 ml water)",
+   "allergens": [
+    "soybeans"
+   ],
+   "traces": [
+    "celery",
+    "gluten",
+    "milk",
+    "mustard",
+    "nuts"
+   ],
+   "servingSize": "1 portion (11 g)",
+   "quantity": "11g",
+   "nutriments": {
+    "energy_kcal_100g": 327.0,
+    "fat_100g": 2.73,
+    "saturated_fat_100g": null,
+    "carbohydrates_100g": 70.9,
+    "sugars_100g": null,
+    "protein_100g": 4.55,
+    "salt_100g": null,
+    "sodium_100g": null,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8901030902383.jpg",
+   "imageW": 640,
+   "imageH": 88,
+   "imgIngredients": "/cases/foodlabel/img/8901030902383_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8901030902383"
+  },
+  {
+   "id": "8901071211161",
+   "name": "COCOA POWDER MEDIUM FAT COCOA POWDER",
+   "brand": "HERSHEY'S",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "cocoa-and-its-products",
+    "cocoa-and-chocolate-powders",
+    "cocoa-powders",
+    "Powder"
+   ],
+   "ingredientsText": "100% cacao",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "1 tbsp (15 g)",
+   "quantity": "225 g",
+   "nutriments": {
+    "energy_kcal_100g": 409.0,
+    "fat_100g": 11.0,
+    "saturated_fat_100g": 6.5,
+    "carbohydrates_100g": 58.0,
+    "sugars_100g": 1.8,
+    "protein_100g": 19.6,
+    "salt_100g": 0.01,
+    "sodium_100g": 0.004,
+    "fiber_100g": 33.0
+   },
+   "img": "/cases/foodlabel/img/8901071211161.jpg",
+   "imageW": 527,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8901071211161_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8901071211161"
+  },
+  {
+   "id": "8906010500368",
+   "name": "Tikha Mitha Mix",
+   "brand": "Balaji Namkeen",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "Ready-to-Eat Savouries"
+   ],
+   "ingredientsText": "Edible Vegetable Oil (Palmolein), Chickpea Flour (18%), Green Peas (12%), Rice Flakes (11%), Roasted Peanut (9%),  Chickpea Splits (7%), Sugar(7%), Corn Flakes (6%), Rice Flour, Spices & Condiments 5% (Chilli Powder. Sesame Seeds, Curry Leaves, Coriander Powder, Turmeric Powder, Fennel Powder, Dry Mango Powder, Black Pepper, Cumin Powder, Carom Seed, Ginger Powder, Clove Powder, Cinnamon, Cardamom, Nutmeg, Mace, Bay Leaves), lodized Salt, Acidity Regulator (INS 330).",
+   "allergens": [
+    "peanuts",
+    "sesame-seeds"
+   ],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "30 g",
+   "nutriments": {
+    "energy_kcal_100g": 468.0,
+    "fat_100g": 17.7,
+    "saturated_fat_100g": 7.0,
+    "carbohydrates_100g": 65.0,
+    "sugars_100g": 12.3,
+    "protein_100g": 12.1,
+    "salt_100g": null,
+    "sodium_100g": null,
+    "fiber_100g": null
+   },
+   "img": "/cases/foodlabel/img/8906010500368.jpg",
+   "imageW": 640,
+   "imageH": 549,
+   "imgIngredients": "/cases/foodlabel/img/8906010500368_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8906010500368"
+  },
+  {
+   "id": "7622202237416",
+   "name": "Bournvita 13.4g",
+   "brand": "bournvita, Cadbury",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "Cereal based beverage mix"
+   ],
+   "ingredientsText": "BIOTIN 24%, VITAMIN B2 (RIBOFLAVINJ 15%, PANTOTHENIC ACID) 25%, VITAMIN B6 (PYRIDOXINE) 21%, VITAMIN B9 (FOLIC ACID) 30%, VITAMIN B12 26% 202 1804 CODE: PKD: W51008 AS USE BY: 08/10/2025 05/07/2026 20%, VITAMIN BS Dist. Kolhap &quot;APPROXIMATE VALUES &quot;3serv (Recomme children (7 PRODU satisfied the pack Suggesti Mimba Packaging M Reg. No.: PR STORAGE CON Rs.0.37 M.R.P. Rs. 7 &quot;622202 237416 &gt; Ne",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "13.4 g",
+   "quantity": "13.4 g",
+   "nutriments": {
+    "energy_kcal_100g": 381.0,
+    "fat_100g": 1.8,
+    "saturated_fat_100g": 0.9,
+    "carbohydrates_100g": 86.0,
+    "sugars_100g": 46.0,
+    "protein_100g": 7.0,
+    "salt_100g": 0.4375,
+    "sodium_100g": 0.175,
+    "fiber_100g": 3.5
+   },
+   "img": "/cases/foodlabel/img/7622202237416.jpg",
+   "imageW": 640,
+   "imageH": 445,
+   "imgIngredients": "/cases/foodlabel/img/7622202237416_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/7622202237416"
+  },
+  {
+   "id": "0075779311145",
+   "name": "Organic Raw Cane Sugar",
+   "brand": "Florida Crystals",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "sweeteners",
+    "sugars"
+   ],
+   "ingredientsText": "Organic Raw Cane Sugar.",
+   "allergens": [],
+   "traces": [],
+   "servingSize": "1 tsp (4 g)",
+   "quantity": "32 oz",
+   "nutriments": {
+    "energy_kcal_100g": 535.71428571429,
+    "fat_100g": 28.571428571429,
+    "saturated_fat_100g": 3.5714285714286,
+    "carbohydrates_100g": 64.285714285714,
+    "sugars_100g": 0.0,
+    "protein_100g": 7.1428571428571,
+    "salt_100g": 1.0267857142857,
+    "sodium_100g": 0.41071428571428,
+    "fiber_100g": 3.5714285714286
+   },
+   "img": "/cases/foodlabel/img/0075779311145.jpg",
+   "imageW": 420,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/0075779311145_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/0075779311145"
+  },
+  {
+   "id": "8901595862962",
+   "name": "Schezwan Chutney",
+   "brand": "Ching's Secret",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "Schezean Chutney"
+   ],
+   "ingredientsText": "Water, Sunflower Oil, Sugar, Ginger, Salt, Chilli, Garlic, Onion, Corn Starch, Flavour Enhancer (E635), Thickener (E1422), Acidity Regulator (E260), Spices (Whte Pepper, Schezwan Pepper), Preservatives (E202, E211). Celery, Soy Sauce Powder (Soybean, Wheat, Salt).",
+   "allergens": [
+    "celery",
+    "gluten",
+    "soybeans"
+   ],
+   "traces": [
+    "gluten",
+    "milk",
+    "mustard",
+    "nuts",
+    "peanuts",
+    "sesame-seeds",
+    "soybeans"
+   ],
+   "servingSize": "1 tbsp (15 g)",
+   "quantity": "250 g",
+   "nutriments": {
+    "energy_kcal_100g": 177.0,
+    "fat_100g": 10.0,
+    "saturated_fat_100g": 3.33333333333333,
+    "carbohydrates_100g": 20.0,
+    "sugars_100g": 6.66666666666667,
+    "protein_100g": 0.0,
+    "salt_100g": 22.5166666666667,
+    "sodium_100g": 2.26666666666667,
+    "fiber_100g": 6.66666666666667
+   },
+   "img": "/cases/foodlabel/img/8901595862962.jpg",
+   "imageW": 478,
+   "imageH": 640,
+   "imgIngredients": "/cases/foodlabel/img/8901595862962_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8901595862962"
+  },
+  {
+   "id": "8906007611602",
+   "name": "Kreamy magic",
+   "brand": "Kwality",
+   "lang": "en",
+   "slice": "india",
+   "categories": [
+    "Cream pav"
+   ],
+   "ingredientsText": "(Bread): Refined Wheat Flour (Maida), Water, Sugar, Refined Vegetable (Palm) Oil, Milk Solids, Yeast, Iodised Salt, Class II Preservatives (INS 282), Acidity Regulator (INS 260), Emulsifier (INS 481), Improver (INS 170(i), INS 1100) & Antioxidant (300), Nature Identical Permitted Flavour (Vanillin). Ingredients (Cream): Hydrogenated Vegetable (Palm) Fat, Icing Sugar, Emulsifier (INS 471), Nature Identical Permitted Flavour (Vanilla). Allergen information: Contains wheat, milk solids.",
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "traces": [],
+   "servingSize": null,
+   "quantity": "60gram",
+   "nutriments": {
+    "energy_kcal_100g": 368.0,
+    "fat_100g": 10.8,
+    "saturated_fat_100g": 5.99,
+    "carbohydrates_100g": 60.53,
+    "sugars_100g": 26.28,
+    "protein_100g": 7.25,
+    "salt_100g": 0.627,
+    "sodium_100g": 0.2508,
+    "fiber_100g": 5.2
+   },
+   "img": "/cases/foodlabel/img/8906007611602.jpg",
+   "imageW": 640,
+   "imageH": 111,
+   "imgIngredients": "/cases/foodlabel/img/8906007611602_ing.jpg",
+   "sourceUrl": "https://world.openfoodfacts.org/product/8906007611602"
+  }
+ ]
+}

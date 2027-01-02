@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in to Evals Lab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#15171A;background:#F6F5F1;font-size:14px;line-height:1.5}
+h1,h2,h3,h4{font-family:'Inter Tight','Inter',sans-serif;margin:0;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}a{color:#2433A8}a:hover{color:#15171A}
+.mono{font-family:'JetBrains Mono',monospace}.mut{color:#5B606A}
+.card{background:#fff;border:1px solid #D9D6CB;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;background:#15171A;color:#fff;font:600 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;border:1px solid #15171A;text-decoration:none;cursor:pointer;box-sizing:border-box;text-align:center;line-height:1.3;transition:background .2s,color .2s}
+.btn:hover{color:#fff;background:#2B2F36}.btn.alt{background:#fff;color:#15171A;border-color:#CFCCC2}.btn.alt:hover{background:#F0EEE7;color:#15171A}.btn.acc{background:#3346D3;border-color:#3346D3}.btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:600;background:#EDEBE4;color:#3B3F47;white-space:nowrap}
+.chip.ok{background:#E8EBFF;color:#2433A8}.chip.free{background:#fff;color:#15171A;box-shadow:inset 0 0 0 1px #15171A}.chip.pro{background:#E8EBFF;color:#2433A8}.chip.bad{background:#FDE6DE;color:#9A2F10}.chip.warn{background:#FFF0CC;color:#7A4B00}
+.lbl{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B606A}.lbl::before{content:'[ ';opacity:.6}.lbl::after{content:' ]';opacity:.6}
+.ni{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:4px;color:#3B3F47;text-decoration:none;font-size:14px;font-weight:500;transition:padding .2s,background .2s}.ni:hover{background:#EFEDE6;color:#15171A;padding-left:16px}.ni.on{background:#15171A;color:#fff}
+.in{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #CFCCC2;border-radius:4px;background:#fff;font:400 14px 'Inter',sans-serif;color:#15171A}
+.bar{height:8px;border-radius:2px;background:#E9E7DF;overflow:hidden}.bar i{display:block;height:100%;border-radius:2px;background:#3346D3}
+.row{display:flex;gap:12px;align-items:center}.g{display:grid;gap:16px}
+th{text-align:left;font-size:12px;font-weight:600;color:#5B606A;padding:10px 14px;border-bottom:1px solid #E3E1DA;letter-spacing:.04em;text-transform:uppercase}td{padding:12px 14px;border-bottom:1px solid #EFEDE6;font-size:14px}table{border-collapse:collapse;width:100%}
+.dots{background:#F6F5F1 radial-gradient(#D9D6CB 1px,transparent 1px) 0 0/22px 22px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}@keyframes fill{from{transform:scaleX(0)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes pop{from{opacity:0;transform:scale(.4)}}@keyframes pulse{50%{opacity:.3}}@keyframes flow{to{stroke-dashoffset:-32}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes typing{from{width:0}}@keyframes blink{50%{opacity:0}}@keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes flash{from{box-shadow:0 0 0 7px rgba(194,59,22,.28)}}
+.card,.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}.card:nth-child(2){animation-delay:.07s}.card:nth-child(3){animation-delay:.14s}.card:nth-child(4){animation-delay:.21s}.card:nth-child(5){animation-delay:.28s}.card:nth-child(n+6){animation-delay:.35s}
+.bar i{transform-origin:left;animation:fill 1.2s cubic-bezier(.2,.7,.2,1) .25s backwards;position:relative;overflow:hidden}.bar i.live::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:sheen 1.8s linear infinite}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3346D3;animation:pulse 1.6s ease-in-out infinite}
+.flash{animation:flash 1.4s ease-out .6s backwards}
+.cb{position:relative}.cb::after{content:'';position:absolute;inset:-5px;pointer-events:none;transition:inset .2s;background:linear-gradient(#15171A,#15171A) 0 0/9px 1px,linear-gradient(#15171A,#15171A) 0 0/1px 9px,linear-gradient(#15171A,#15171A) 100% 0/9px 1px,linear-gradient(#15171A,#15171A) 100% 0/1px 9px,linear-gradient(#15171A,#15171A) 0 100%/9px 1px,linear-gradient(#15171A,#15171A) 0 100%/1px 9px,linear-gradient(#15171A,#15171A) 100% 100%/9px 1px,linear-gradient(#15171A,#15171A) 100% 100%/1px 9px;background-repeat:no-repeat}.cb:hover::after{inset:-8px}
+.btn.acc.cb::after{background:linear-gradient(#3346D3,#3346D3) 0 0/9px 1px,linear-gradient(#3346D3,#3346D3) 0 0/1px 9px,linear-gradient(#3346D3,#3346D3) 100% 0/9px 1px,linear-gradient(#3346D3,#3346D3) 100% 0/1px 9px,linear-gradient(#3346D3,#3346D3) 0 100%/9px 1px,linear-gradient(#3346D3,#3346D3) 0 100%/1px 9px,linear-gradient(#3346D3,#3346D3) 100% 100%/9px 1px,linear-gradient(#3346D3,#3346D3) 100% 100%/1px 9px;background-repeat:no-repeat}
+a.card{transition:border-color .2s,transform .2s;text-decoration:none}a.card:hover{border-color:#15171A;transform:translateY(-3px)}
+.cell{box-sizing:border-box;border:1px solid #D9D6CB;margin:0 -1px -1px 0;padding:24px;background:#fff;transition:background .25s}.cell:hover{background:#F0F2FF}.cell:hover .num{color:#3346D3}.num{font:500 13px 'JetBrains Mono',monospace;color:#5B606A;transition:color .25s}
+.type{overflow:hidden;white-space:nowrap;animation:typing 1.6s steps(34) backwards}.caret{display:inline-block;width:8px;height:15px;background:#3346D3;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.marq{overflow:hidden;border-top:1px solid #D9D6CB;border-bottom:1px solid #D9D6CB;background:#FBFAF7}.marq>div{display:flex;width:max-content;animation:marq 34s linear infinite}
+details.fq{border-bottom:1px solid #D9D6CB}details.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:500 17px 'Inter Tight',sans-serif;min-height:44px;align-items:center}details.fq summary::-webkit-details-marker{display:none}details.fq summary::after{content:'+';font:400 22px 'JetBrains Mono',monospace;transition:transform .25s}details.fq[open] summary::after{transform:rotate(45deg)}details.fq p{padding:0 0 20px;color:#5B606A;max-width:640px}
+.ring{animation:flow 1.6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}@keyframes sweep{from{background-size:0 40%}}@keyframes draw{from{stroke-dashoffset:var(--len,300)}}@keyframes scan{from{transform:translateY(0)}to{transform:translateY(156px)}}@keyframes travel{to{offset-distance:100%}}@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.1,.94) rotate(-4deg)}60%{transform:scale(.94,1.08) rotate(3deg)}}@keyframes stamp{from{opacity:0;transform:scale(1.7) rotate(-5deg)}}@keyframes slidein{from{opacity:0;transform:translateX(-18px)}}@keyframes nudge{20%{transform:translateX(12px) rotate(1.5deg)}45%{transform:translateX(-8px) rotate(-1deg)}70%{transform:none}}
+.hl{background:linear-gradient(#C9D3FF,#C9D3FF) 0 92%/100% 40% no-repeat;animation:sweep 1s cubic-bezier(.2,.7,.2,1) .7s backwards}.hl.rd{background-image:linear-gradient(#F6C3B2,#F6C3B2)}
+.beam{position:relative;padding:2px;border-radius:8px;background:conic-gradient(from var(--a),#D9D6CB 0 55%,#3346D3 85%,#D9D6CB);animation:spin 3.5s linear infinite;display:flex}.beam>.card{border:0;flex:1;border-radius:6px}
+.hatch{background-image:repeating-linear-gradient(135deg,transparent 0 9px,rgba(21,23,26,.045) 9px 10px)}
+.hm i{transition:transform .15s}.hm i:hover{transform:scale(1.8);position:relative;z-index:1}
+.flame{display:inline-flex;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.bp{background-color:#F6F5F1;background-image:linear-gradient(rgba(21,23,26,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(21,23,26,.045) 1px,transparent 1px),linear-gradient(rgba(21,23,26,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(21,23,26,.09) 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px;background-position:-1px -1px}
+.ruler{height:14px;background:repeating-linear-gradient(90deg,#8A8F99 0 1px,transparent 1px 12px) 0 0/100% 6px no-repeat,repeating-linear-gradient(90deg,#15171A 0 1px,transparent 1px 60px) 0 0/100% 14px no-repeat;border-bottom:1px solid #D9D6CB;background-color:#FBFAF7}
+.pk{position:absolute;left:0;top:0;width:10px;height:10px;background:#3346D3;animation:travel 6s linear infinite;offset-rotate:0deg}.pk.rd{background:#C23B16}
+.scan{animation:scan 2.6s ease-in-out infinite alternate}.box{animation:pulse 1.8s ease-in-out infinite}
+.stamp{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .3s backwards}.slide{animation:slidein .55s cubic-bezier(.2,.7,.2,1) backwards}
+.cbh{position:relative}.cbh::after{content:'';position:absolute;inset:-4px;pointer-events:none;opacity:0;transition:opacity .2s,inset .2s;background:linear-gradient(#15171A,#15171A) 0 0/9px 1px,linear-gradient(#15171A,#15171A) 0 0/1px 9px,linear-gradient(#15171A,#15171A) 100% 0/9px 1px,linear-gradient(#15171A,#15171A) 100% 0/1px 9px,linear-gradient(#15171A,#15171A) 0 100%/9px 1px,linear-gradient(#15171A,#15171A) 0 100%/1px 9px,linear-gradient(#15171A,#15171A) 100% 100%/9px 1px,linear-gradient(#15171A,#15171A) 100% 100%/1px 9px;background-repeat:no-repeat}.cbh:hover::after{opacity:1;inset:-7px}
+.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:820px">
+<div style="flex:1 1 520px;display:flex;flex-direction:column;padding:32px 56px;background:#FBFAF7"><a href="Main.dc.html" style="text-decoration:none"><span style="display:inline-flex;align-items:center;gap:10px;font:700 18px 'Inter Tight',sans-serif;letter-spacing:-.02em;color:#15171A"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#15171A"/><path d="M8 10h12M8 14h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M8 19l3 3 6-6" stroke="#9DB0FF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Evals Lab</span></a>
+<div style="margin:auto 0;max-width:400px;width:100%;display:flex;flex-direction:column;gap:20px;padding:32px 0"><div><h1 style="font-size:34px">Welcome back</h1><p class="mut" style="margin-top:6px">Sign in to pick up at the exact trace you left.</p></div>
+<div style="display:flex;border:1px solid #CFCCC2;border-radius:4px;padding:3px;background:#fff"><button class="btn sm" style="flex:1" type="button">Sign in</button><button class="btn sm" style="flex:1;background:transparent;color:#3B3F47;border-color:transparent" type="button">Create account</button></div>
+<div style="display:flex;flex-direction:column;gap:10px"><button class="btn alt" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#15171A" stroke-width="2"/><path d="M12 12h9" stroke="#15171A" stroke-width="2"/></svg>Continue with Google</button><button class="btn alt" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3a3 3 0 00-1-2c3 0 6-1.500 6-6a4.600 4.600 0 00-1-3 4 4 0 000-3s-1 0-3 1.500a10 10 0 00-6 0C6 4 5 4 5 4a4 4 0 000 3 4.600 4.600 0 00-1 3c0 4.500 3 6 6 6a3 3 0 00-1 2v3" fill="none" stroke="#15171A" stroke-width="1.800" stroke-linecap="round"/></svg>Continue with GitHub</button></div>
+<div class="row mut" style="font-size:12px"><span style="flex:1;height:1px;background:#E3E1DA"></span>or with email<span style="flex:1;height:1px;background:#E3E1DA"></span></div>
+<form style="display:flex;flex-direction:column;gap:14px"><div><label for="e" style="font-weight:600;display:block;margin-bottom:6px">Email</label><input id="e" class="in" type="email" value="digvijay@example.com"></div><div><div class="row" style="justify-content:space-between;margin-bottom:6px"><label for="p" style="font-weight:600">Password</label><a href="#" style="font-size:13px">Forgot password?</a></div><input id="p" class="in" type="password" value="password123"></div><a class="btn" href="Home.dc.html">Sign in</a></form>
+<span class="mut" style="font-size:13px">New here? Verification email arrives in under a minute. You can also <a href="Trace.dc.html">try the first station without an account</a>.</span></div>
+<span class="mut" style="font-size:12px">Sign out of all devices anytime from Account.</span></div>
+<div style="flex:1 1 520px;background:#15171A;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:56px;gap:20px"><span class="lbl" style="color:#9AA0AB">After you sign in</span><h2 style="font-size:32px;max-width:420px">Your anonymous work moves with you.</h2>
+<div style="background:#1F2329;border:1px solid #2F343C;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:440px"><div class="row" style="justify-content:space-between"><span style="font-weight:600">Found on this browser</span><span class="chip" style="background:#2B2F36;color:#fff">Will be merged</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#D5D8DE"><div class="row" style="justify-content:space-between"><span>Teaser: Photo to listing</span><span class="mono" style="color:#9DB0FF">complete</span></div><div class="row" style="justify-content:space-between"><span>Station 1: understand the product</span><span class="mono" style="color:#9DB0FF">draft saved</span></div><div class="row" style="justify-content:space-between"><span>6 labeled traces</span><span class="mono" style="color:#9DB0FF">kept</span></div></div></div>
+<div style="display:flex;flex-direction:column;gap:8px;color:#C9CCD3;max-width:440px"><span>Every draft, label, rubric and note is saved to your account.</span><span>Resume on any device, at the exact trace.</span></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {}
+}
+}
+</script>
+</body>
+</html>

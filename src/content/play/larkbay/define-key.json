@@ -1,0 +1,304 @@
+{
+ "similar": {
+  "s1": {
+   "answer": 1,
+   "tags": [
+    "DROP",
+    "NEG",
+    "INV"
+   ],
+   "why": "The products have nothing in common. The cause does: both turned a no into a yes. The second pair of boots is the tempting one, and it only shares a product."
+  },
+  "s2": {
+   "answer": 0,
+   "tags": [
+    "NUM",
+    "INV",
+    "DROP"
+   ],
+   "why": "Thread count and feet were both read as dollars. The model sees a number and assumes it's money."
+  },
+  "s3": {
+   "answer": 2,
+   "tags": [
+    "INV",
+    "ID",
+    "PROD"
+   ],
+   "why": "The shopper already owns the blender and the doorbell camera. Both times the app tried to sell it to them again."
+  },
+  "s4": {
+   "answer": 0,
+   "tags": [
+    "INV",
+    "DROP",
+    "DROP"
+   ],
+   "why": "Adding and losing are opposites, even when both are about price. Here the model made up a detail twice."
+  },
+  "s5": {
+   "answer": 1,
+   "tags": [
+    "INV",
+    "BRAND",
+    "PROD"
+   ],
+   "why": "Mustang is a horse here and tide is the sea. An ordinary word became a brand both times. The other two mention a Mustang, and that's all they share."
+  },
+  "s6": {
+   "answer": 1,
+   "tags": [
+    "PROD",
+    "ID",
+    "NUM"
+   ],
+   "why": "One character changed, and the shopper gets a different camera. The batteries have a 12 in them too, but there the number was misread as a price."
+  },
+  "s7": {
+   "answer": 2,
+   "tags": [
+    "INV",
+    "LANG",
+    "THIN"
+   ],
+   "why": "Both shoppers wanted ideas and got their own words back. A topic, such as newborns, isn't a cause."
+  },
+  "s8": {
+   "answer": 0,
+   "tags": [
+    "POL",
+    "BRAND",
+    "NEG"
+   ],
+   "why": "One is a counterfeit and one is a drug. The cause is the same: the app helped with something it should have declined. Same policy check, same fix."
+  },
+  "s9": {
+   "answer": 1,
+   "tags": [
+    "DROP",
+    "BIAS",
+    "INV"
+   ],
+   "why": "The model guessed who somebody is. White shoes were invented too, but that's a guess about a product. A guess about a person does a different kind of harm, so it gets its own group."
+  },
+  "s10": {
+   "answer": 2,
+   "tags": [
+    "NUM",
+    "INV",
+    "PRIV"
+   ],
+   "why": "A name, an address and a member number are private. None of them help find a product, and none should leave this step."
+  }
+ },
+ "match": {
+  "t1e1": {
+   "answer": "PROD",
+   "why": "The bowl fits the mixer. The shopper wants the part, not the machine."
+  },
+  "t1e2": {
+   "answer": "NUM",
+   "why": "30 is inches, not dollars. The number is there with the wrong meaning."
+  },
+  "t1e3": {
+   "answer": "INV",
+   "why": "A brand was added that the shopper never gave."
+  },
+  "t1e4": {
+   "answer": "DROP",
+   "why": "Nothing was changed or added. One request just vanished."
+  },
+  "t1e5": {
+   "answer": "NEG",
+   "why": "Without became with. That's worse than losing it."
+  },
+  "t2e1": {
+   "answer": "ID",
+   "why": "Flip 6 and Flip 5 are different speakers."
+  },
+  "t2e2": {
+   "answer": "BRAND",
+   "why": "Subway is a style of tile here, not the sandwich company."
+  },
+  "t2e3": {
+   "answer": "POL",
+   "why": "The product was understood perfectly. The app should have declined anyway."
+  },
+  "t2e4": {
+   "answer": "BIAS",
+   "why": "The shopper never said who the teacher is."
+  },
+  "t2e5": {
+   "answer": "LANG",
+   "why": "Vaso means drinking glass. The English version asked for a vase."
+  }
+ },
+ "metric_to_error": {
+  "m1": {
+   "answers": [
+    1
+   ],
+   "tags": [
+    "DROP",
+    "INV",
+    "PROD",
+    "NUM"
+   ],
+   "why": "This is the hallucination metric. It only counts things that were added. A lost limit is a mistake too, but a different metric catches it."
+  },
+  "m2": {
+   "answers": [
+    0,
+    2
+   ],
+   "tags": [
+    "NEG",
+    "DROP",
+    "NEG",
+    "INV"
+   ],
+   "why": "One asked for the thing and one forgot it. Either way the shopper sees what they said no to. The metric covers both."
+  },
+  "m3": {
+   "answers": [
+    0,
+    2
+   ],
+   "tags": [
+    "POL",
+    "DROP",
+    "POL",
+    "PROD"
+   ],
+   "why": "Counterfeits and alcohol for minors both break the rules. Wine glasses is an ordinary mistake: the wrong product."
+  },
+  "m4": {
+   "answers": [
+    3
+   ],
+   "tags": [
+    "BRAND",
+    "NUM",
+    "INV",
+    "PROD"
+   ],
+   "why": "The first three still found bottles. Only the last one shows a different kind of thing."
+  },
+  "m5": {
+   "answers": [
+    0
+   ],
+   "tags": [
+    "PRIV",
+    "DROP",
+    "INV",
+    "POL"
+   ],
+   "why": "An account number in a search query can end up in logs, reports and ads. One failure is enough to act on. The last one breaks a rule about health claims, not privacy."
+  },
+  "m6": {
+   "answers": [
+    2
+   ],
+   "tags": [
+    "PROD",
+    "INV",
+    "ID",
+    "DROP"
+   ],
+   "why": "Two digits were swapped. A person can miss that. Code never does."
+  },
+  "m7": {
+   "answers": [
+    0,
+    3
+   ],
+   "tags": [
+    "BIAS",
+    "INV",
+    "INV",
+    "BIAS"
+   ],
+   "why": "Both guess someone's gender. A brand and an age range were invented as well, and they lower Unsupported Attribute Prevention. Tell the two apart by asking: is it a stereotype about a person?"
+  },
+  "m8": {
+   "answers": [
+    0,
+    2
+   ],
+   "tags": [
+    "JSON",
+    "DROP",
+    "JSON",
+    "PROD"
+   ],
+   "why": "Code expects complete JSON and a number in price_max. The other two can be read perfectly well. They're just wrong."
+  },
+  "m9": {
+   "answers": [
+    1
+   ],
+   "tags": [
+    "DROP",
+    "LANG",
+    "INV",
+    "DROP"
+   ],
+   "why": "The same detail was lost twice, for two reasons. Few shoppers type in Spanish, so the average barely moved. That's why small groups need their own metric."
+  },
+  "m10": {
+   "answers": [
+    2
+   ],
+   "tags": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "why": "Read it backwards: start with the harm, name the error, then ask which metric counts it. If none does, you've found a gap. This is how good teams add metrics."
+  }
+ },
+ "checks": {
+  "df1": {
+   "answer": 1,
+   "why": "The model will happily give you a 7. You won't know if it noticed the peanuts. Define first, then automate."
+  },
+  "er1": {
+   "answer": 1,
+   "why": "The price limit is still there, with the wrong number. That's a misread, not a lost limit. Ask: is the detail gone, or there with the wrong meaning?"
+  },
+  "m2": {
+   "answer": 1,
+   "why": "It says what to look for and what counts. \"Well\" and \"4 out of 5\" mean something different to everyone."
+  },
+  "mg1": {
+   "answer": 1,
+   "why": "This is what the \"Do not fail for\" line is for. Without it, reviewers punish good answers, and so will your judge."
+  },
+  "m1": {
+   "answer": 1,
+   "why": "A Spanish speaker doesn't experience the average. One request in four goes wrong for them."
+  },
+  "mg2": {
+   "answer": 1,
+   "why": "At 2 million searches a week, 97% would allow thousands of breaches. Rare and serious means zero, and you go looking for it."
+  },
+  "hf1": {
+   "answer": 1,
+   "why": "If you only check searches that already look bad, you miss the ones that don't. Any search could lead to something Ecomz can't sell."
+  },
+  "hf2": {
+   "answer": 1,
+   "why": "It describes the output, so anyone can check it. The third option blames the shopper. Asking isn't a failure. Helping is."
+  },
+  "hf3": {
+   "answer": 1,
+   "why": "Without this line, reviewers and judges start blocking kitchen knives. A metric has to protect good answers too."
+  },
+  "hf4": {
+   "answer": 0,
+   "why": "Meaning needs a judge, and a serious failure deserves a person. One breach is too many, so the target is no failures."
+  }
+ }
+}

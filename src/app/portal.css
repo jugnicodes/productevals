@@ -1,0 +1,27 @@
+/* Mentor and admin portal extras (layered on globals.css). */
+.kpi { display: flex; flex-direction: column; gap: 8px; padding: 20px; min-height: 120px; }
+.kpi .v { font: 500 32px var(--mono); letter-spacing: -.01em; line-height: 1.1; color: var(--ink); }
+.kpi .v.acc { color: var(--acc); }
+a.kpi { text-decoration: none; color: inherit; }
+.kpi .s { font-size: 12px; color: var(--mut); }
+.kpi.alert { border-color: var(--bad); }
+.split { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.split-r { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.inbox-list a { display: block; padding: 12px 14px; border-bottom: 1px solid var(--line-3); text-decoration: none; color: inherit; }
+.inbox-list a:hover { background: var(--acc-bg-2); }
+.inbox-list a.on { background: var(--acc-bg-2); box-shadow: inset 3px 0 0 var(--acc); }
+.age { font: 600 12px var(--mono); }
+.age.late { color: var(--bad); }
+.age.warn { color: var(--warn-ink); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters select, .filters input { min-height: 36px; padding: 6px 10px; border: 1px solid #CFCCC2; border-radius: 4px; background: #fff; font: inherit; }
+.flag { color: var(--bad-ink); font-weight: 600; }
+.chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--mut); }
+.chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 1100px) { .split, .split-r { grid-template-columns: 1fr; } }
+
+/* Portal boards: filled pill tabs for status and period switches. */
+.pill-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-tabs a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 4px; background: #EDEBE4; color: var(--ink-3); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+.pill-tabs a:hover { background: #E3E1DA; color: var(--ink); }
+.pill-tabs a.on { background: var(--ink); color: #fff; }

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinglish search story</title>
+<meta name="claude:search" content="An overview of a story-mode course that teaches AI evaluation through one case: an online store's search that misreads Hinglish, Tamil-English and Bengali-English queries. It walks through four acts, shows phone screenshots of each, lets the reader try one trace and file three notes, and lists the real data behind it. Looks like a product one-pager with a warm cream ground, navy type and phone mock-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F4EBDD,#14181F);--ink:light-dark(#1E2A44,#EDE6DA);--mut:light-dark(#5C6475,#A9B0BD);
+  --card:light-dark(#FFFBF3,#1D2330);--edge:light-dark(#8A7F6E,#4A5163);--soft:light-dark(#E4D9C6,#2A3140);
+  --navy:light-dark(#1E2A44,#C9D2F2);--blue:light-dark(#2A3F9E,#9DB0FF);--green:light-dark(#2F6B4F,#7FD3A6);--red:light-dark(#A8323E,#FF8A93);
+  --peach:light-dark(#F2C6A8,#5A3A2A);--sage:light-dark(#C4DEC9,#24412F);--lav:light-dark(#DCD7F5,#2F2B4F);--note:light-dark(#FFF1B8,#4A4220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .k{font-weight:700;color:var(--blue);margin-bottom:12px}
+.hero p.lead{margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts span{background:var(--card);border:2px solid var(--edge);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.phone{background:#121722;border-radius:34px;padding:10px;box-shadow:0 24px 50px rgba(30,42,68,.28);flex:0 1 270px}
+.phone div{border-radius:26px;overflow:hidden;aspect-ratio:9/17.5;background:#F4EBDD}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone.b{margin-top:56px;transform:rotate(2.5deg)}
+.phone.a{transform:rotate(-2deg)}
+
+/* try it */
+.try{background:var(--navy);color:light-dark(#F6EFE2,#14181F)}
+.try .lead{color:light-dark(#C9D2F2,#3A4560)}
+.try h2{color:inherit}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:26px}
+.panel{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;display:grid;gap:12px;align-content:start}
+.panel .lbl{font-size:13px;font-weight:700;color:var(--mut)}
+.q{display:inline-flex;gap:8px;align-items:center;border:2px solid var(--navy);border-radius:99px;padding:8px 16px;font-weight:700;font-size:17px;background:var(--card)}
+.gloss{font-size:13px;color:var(--mut);font-style:italic}
+.steps{display:grid;gap:8px}
+.step{border:2px solid var(--navy);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.step b{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:13px ui-monospace,Menlo,monospace;background:var(--soft);border-radius:8px;padding:3px 8px}
+.chip.hot{background:var(--peach)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{min-height:46px;border-radius:14px;border:2px solid var(--edge);background:var(--card);font-weight:700;font-size:15px;padding:8px}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.verdict{border-radius:14px;padding:12px 14px;color:#fff;display:none}
+.verdict.on{display:block}
+.verdict.ok{background:#2F6B4F}.verdict.no{background:#A8323E}
+.verdict small{display:block;font-weight:800;font-size:13px;opacity:.85;margin-top:6px}
+.note{background:var(--note);border-radius:12px;padding:12px;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;transform:rotate(-.8deg)}
+.note .tags{display:flex;gap:6px;margin-bottom:6px;font:700 12px Inter,sans-serif}
+.note .tags span{background:var(--lav);border-radius:99px;padding:2px 8px;color:#1E2A44}
+.piles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pile{text-align:left;border:2px solid var(--edge);border-radius:12px;background:var(--card);padding:8px 10px;min-height:56px;display:grid;gap:2px}
+.pile b{font-size:14px}.pile small{font-size:13px;color:var(--mut)}
+.pile.key{border-color:var(--green);background:light-dark(#F3FAF5,#1E3326)}
+.pile.miss{border-color:var(--red);background:light-dark(#FBEDEA,#3A1E22)}
+.pile:disabled{cursor:default}
+.fileres{font-size:14px;min-height:22px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.link{background:none;border:0;text-decoration:underline;font-weight:700;color:var(--blue);padding:8px 0;min-height:44px}
+
+/* acts */
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.act{background:var(--card);border:2px solid var(--edge);border-radius:20px;padding:18px;display:grid;gap:10px;align-content:start}
+.act .n{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.act .n span{font-weight:800;color:var(--mut);font-size:14px}
+.st{font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px}
+.st.built{background:var(--sage);color:light-dark(#1F4A35,#CFF0DC)}
+.st.rework{background:var(--peach);color:light-dark(#6A3418,#FFE0CC)}
+.st.plan{background:var(--soft);color:var(--mut)}
+.act ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.act .can{font-size:14px;border-top:1.5px solid var(--soft);padding-top:10px}
+.act .can b{display:block;color:var(--green);font-size:13px}
+
+/* gallery */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tab{border:2px solid var(--edge);background:var(--card);border-radius:99px;padding:8px 16px;font-weight:700;min-height:44px}
+.tab[aria-selected=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 8px;margin-top:6px}
+.shot{flex:0 0 min(270px,78vw);scroll-snap-align:start;display:grid;gap:10px;align-content:start}
+.shot .phone{flex:none}
+.shot p{font-size:15px}.shot p b{display:block;font-size:16px}
+.reelnav{display:flex;gap:8px;justify-content:flex-end}
+.reelnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:var(--card);font-size:18px;font-weight:800}
+.wide{max-width:820px;margin-inline:auto;margin-top:26px;border-radius:16px;overflow:hidden;border:2px solid var(--edge);box-shadow:0 14px 34px rgba(30,42,68,.16)}
+
+/* data */
+.data{background:var(--sage)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+.num b{font-family:Fraunces,Georgia,serif;font-size:clamp(36px,4.6vw,52px);display:block;line-height:1}
+.num span{font-size:15px}
+.bars{margin-top:30px;display:grid;gap:8px;max-width:760px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--navy)}
+.bar i.lo{background:var(--red)}
+.bar .t{background:light-dark(#ffffff80,#00000040);border-radius:7px}
+.cap{font-size:14px;color:light-dark(#2B4A3A,#B9DCC6);margin-top:8px}
+.judges{margin-top:30px;display:grid;gap:10px;max-width:760px}
+.judges .bar{grid-template-columns:150px minmax(0,1fr) 54px}
+
+/* how + next */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.how div{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--soft)}
+.how b{display:block;font-size:17px;margin-bottom:4px}
+.how p{font-size:15px;color:var(--mut)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:24px}
+.next ol{margin:0;padding-left:20px;display:grid;gap:8px}
+footer{font-size:14px;color:var(--mut)}
+
+@media(max-width:900px){.hero,.tgrid,.next{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.acts{grid-template-columns:minmax(0,1fr)}.phone.b{display:none}.opts,.piles{grid-template-columns:minmax(0,1fr)}.bar,.judges .bar{grid-template-columns:110px minmax(0,1fr) 46px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="k">Evals Lab · Story mode · Case 13-02</div>
+      <h1>Learn AI evals by fixing a search that loses Hinglish words</h1>
+      <p class="lead">A shopper types “safed kurta gents ke liye 1000 ke andar” and gets pink women's kurtis. The automated check says PASS. Over four short acts, the learner reads traces, turns failures into metrics, builds and validates LLM judges, and makes the launch call, all on real expert-labelled data from the case.</p>
+      <div class="facts"><span>4 acts · about 90 min</span><span>5 languages</span><span>2,000 expert-labelled traces</span><span>Graded on the server</span></div>
+    </div>
+    <div class="phones">
+      <div class="phone a"><div><img src="img/hook.jpg" alt="Opening screen: an angry shopper says Maine SAFED bola tha, above search results showing pink and yellow kurtis"></div></div>
+      <div class="phone b"><div><img src="img/trace.jpg" alt="A trace in three steps, Understand, Retrieve and Rank and show, with the answer Understand marked right"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band try" id="try">
+  <div class="wrap">
+    <h2>Try it: the core move in two minutes</h2>
+    <p class="lead" style="margin-top:12px">These two exercises come straight from the game. Find the first step that broke, then file notes by cause.</p>
+    <div class="tgrid">
+      <div class="panel" id="trace">
+        <div class="lbl">Act 1 · What broke first?</div>
+        <div><span class="q">sasta bluetooth earphone 500 tak</span><div class="gloss" style="margin-top:6px">sasta = cheap · tak = up to</div></div>
+        <div class="steps">
+          <div class="step"><b>1 · Understand</b><div class="chips"><span class="chip">language: mixed</span><span class="chip">rewrite: cheap bluetooth earphones up to ₹500</span><span class="chip">type: bluetooth earphones</span><span class="chip hot">price_max: —</span><span class="chip">Electronics</span></div></div>
+          <div class="step"><b>2 · Retrieve</b><div class="chips"><span class="chip">118 bluetooth earphones</span><span class="chip">46 of them above ₹500</span></div></div>
+          <div class="step"><b>3 · Rank &amp; show</b><div class="chips"><span class="chip">best rated first</span><span class="chip">top: ₹1,299 earphones</span></div></div>
+        </div>
+        <div style="font-size:15px">The shopper saw: <b>earphones at ₹1,299 on top</b></div>
+        <div class="opts" id="opts"></div>
+        <div class="verdict" id="tv"></div>
+      </div>
+      <div class="panel" id="filing">
+        <div class="row"><div class="lbl">Act 2 · File the notes by cause</div><div class="lbl" id="fcount">Note 1 of 3</div></div>
+        <div class="note" id="fnote"></div>
+        <div class="fileres" id="fres"></div>
+        <div class="piles" id="piles"></div>
+        <button class="link" id="fagain" hidden>Try again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="acts">
+  <div class="wrap">
+    <h2>Four acts, one launch decision</h2>
+    <p class="lead" style="margin-top:12px">Each act answers one of the CEO's questions and ends with a short transfer check on a different product. Act 1 is open to everyone; Acts 2 to 4 need a free account so progress carries across devices.</p>
+    <div class="acts" id="actlist"></div>
+  </div>
+</section>
+
+<section class="band" id="screens" style="padding-top:0">
+  <div class="wrap">
+    <div class="row"><h2>Inside the acts</h2><div class="reelnav"><button id="prev" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button></div></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Screens"></div>
+    <div class="wide"><img src="img/route.jpg" alt="Desktop view of Act 3: ten rubric metrics each routed to code, an LLM judge or a person, with a case file panel at the side"></div>
+    <p class="cap" style="color:var(--mut)">Desktop layout: the case file on the right tracks points, the learner's checks and unlocked concept cards.</p>
+  </div>
+</section>
+
+<section class="band data" id="data">
+  <div class="wrap">
+    <h2>Every number comes from the case data</h2>
+    <p class="lead" style="margin-top:12px;color:light-dark(#2B4A3A,#B9DCC6)">The story runs on the case workbook: expert labels, panel agreement, slice pass rates and three real versions of each LLM judge. Answer keys stay on the server.</p>
+    <div class="nums">
+      <div class="num"><b>2,000</b><span>traces labelled by a three-person expert panel</span></div>
+      <div class="num"><b>513</b><span>of them fail at least one rubric metric</span></div>
+      <div class="num"><b>88% → 100%</b><span>panel agreement across three rounds, as definitions sharpened</span></div>
+      <div class="num"><b>27% → 82%</b><span>failures caught by the rewrite judge, from v1 to v3, on the test split</span></div>
+    </div>
+    <h3 style="margin-top:36px">Same 200 shopping intents, five languages</h3>
+    <div class="bars" id="slices"></div>
+    <p class="cap">Share of searches that pass. The gap can only come from the language, because the intents are identical.</p>
+    <h3 style="margin-top:32px">Three versions of the rewrite judge, on the sealed test split</h3>
+    <div class="judges" id="judges"></div>
+    <p class="cap">Catch rate: real failures the judge flags. Pass rate: good rewrites it lets through. Learners predict these before the judges run.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it teaches</h2>
+    <div class="how">
+      <div><b>Do it before the theory</b><p>Learners read a broken trace in the first minute. Concepts unlock as cards after they have used them.</p></div>
+      <div><b>Real stakes, one story</b><p>A launch in three days, a CEO with three questions, an expert panel that disagrees. Each act moves the launch clock.</p></div>
+      <div><b>Feedback on every move</b><p>Each answer is graded on the server with the reason, the rule it breaks and the test to add.</p></div>
+      <div><b>Hard cases on purpose</b><p>27 traces across Hinglish, Hindi, Tamil-English, Bengali-English and English, in eight parts of the store.</p></div>
+      <div><b>Skills that transfer</b><p>Every act ends with three questions on a different product, and a “this week at work” task.</p></div>
+      <div><b>Phone first</b><p>Built for a 390px screen, with a side case file on desktop and Devanagari set in a proper font.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)" id="status">
+  <div class="wrap">
+    <h2>Where it stands</h2>
+    <div class="next">
+      <div>
+        <h3>Built and checked</h3>
+        <ol>
+          <li>Act 1 · Read: 27 traces in three rounds, notes, hints, a rank.</li>
+          <li>Act 2 · Name: filing notes into failure modes, rubric metrics, edge-case court, reviewer disagreements.</li>
+          <li>Act 3 · Automate: routing, judge prompt workshop, judge league, dev / validation / test.</li>
+          <li>Accounts, saved progress per act, server-side grading.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Next</h3>
+        <ol>
+          <li>Rework Act 2 into a hands-on metric forge: define a metric's scope and exclusions and watch its rate and language slices move live.</li>
+          <li>Act 4 · Decide: triage, a twist, the launch review and a ship memo.</li>
+          <li>A shareable report, ranks on the profile, and nine more stories.</li>
+        </ol>
+      </div>
+    </div>
+    <footer style="margin-top:32px">Bazaarly, its shoppers and the brands in the traces are fictional. Figures are from the case's expert-labelled workbook unless marked illustrative in the product.</footer>
+  </div>
+</section>
+
+<script>
+{
+const $ = (i) => document.getElementById(i);
+
+/* Act 1 sample trace */
+const CH = ["Understand", "Retrieve", "Rank & show", "Nothing broke"];
+const ANS = 0;
+let tPick = null;
+function drawTrace() {
+  $("opts").innerHTML = CH.map((c, k) => {
+    const cls = tPick === null ? "" : k === ANS ? "ok" : k === tPick ? "no" : "";
+    return `<button class="opt ${cls}" data-k="${k}" ${tPick !== null ? "disabled" : ""}>${tPick !== null && k === ANS ? "✓ " : tPick === k && k !== ANS ? "✕ " : ""}${c}</button>`;
+  }).join("");
+  const v = $("tv");
+  if (tPick === null) { v.className = "verdict"; v.innerHTML = ""; return; }
+  v.className = "verdict on " + (tPick === ANS ? "ok" : "no");
+  v.innerHTML = `<b>${tPick === ANS ? "Right: Understand" : "Not quite. It was Understand"}</b>
+    <small>What happened</small>The rewrite kept “up to ₹500”, but the price field stayed empty. Retrieve had no limit to apply, and Rank put the best-rated, pricier pair first, as told.
+    <small>The rule it breaks</small>Price words count.
+    <small>Test to add</small>A price word or number in the query must reach the price field, not just the rewrite.
+    <div><button class="link" id="treset" style="color:#fff">Try again</button></div>`;
+  $("treset").onclick = () => { tPick = null; drawTrace(); save(); };
+}
+$("opts").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || tPick !== null) return; tPick = +b.dataset.k; drawTrace(); save(); });
+
+/* Act 2 sample filing */
+const PILES = [["Wrong category", "searched the wrong shelf"], ["Language misread", "mixed language read as Hindi"], ["Colour or gender lost", "a filter word went missing"], ["Product type changed", "a different product swapped in"], ["Price word ignored", "the price limit never landed"], ["Brand translated", "a name read as words"]];
+const NOTES = [
+  { t: "brand Kaala Dhaga became “black thread”", lang: "Hinglish", area: "Ethnic wear", a: 5, why: "A brand name was translated as if it were ordinary words." },
+  { t: "“chappal” became “shoes”", lang: "Hinglish", area: "Footwear", a: 3, why: "A chappal has its own filter. It looks close, but it isn't what was asked for." },
+  { t: "Hinglish read as Hindi, zero results", lang: "Hinglish", area: "Ethnic wear", a: 1, why: "Zero results is the symptom; the misread language is the cause, and the thing to fix." },
+];
+let f = { i: 0, picks: [] };
+function drawFiling() {
+  const done = f.i >= NOTES.length, n = NOTES[Math.min(f.i, NOTES.length - 1)], p = f.picks[f.i];
+  const right = f.picks.filter((x, k) => x === NOTES[k].a).length;
+  $("fcount").textContent = done ? `${right} of 3 like the experts` : `Note ${f.i + 1} of 3`;
+  $("fnote").innerHTML = done ? `Three notes, three causes, three different fixes. In the game you file twelve, then turn each pile into a metric.` : `<div class="tags"><span>${n.lang}</span><span>${n.area}</span></div>${n.t}`;
+  $("fres").innerHTML = done || p === undefined ? (done ? "" : "Tap the pile for what caused it.") : p === n.a ? `<b style="color:var(--green)">✓ ${PILES[n.a][0]}.</b> ${n.why}` : `<b style="color:var(--red)">✕ The experts filed it under “${PILES[n.a][0]}”.</b> ${n.why}`;
+  $("piles").innerHTML = PILES.map(([name, cause], k) => {
+    const cls = p === undefined || done ? "" : k === n.a ? "key" : k === p ? "miss" : "";
+    return `<button class="pile ${cls}" data-k="${k}" ${done || p !== undefined ? "disabled" : ""}><b>${name}</b><small>${cause}</small></button>`;
+  }).join("");
+  $("fagain").hidden = !done && p === undefined;
+  $("fagain").textContent = done ? "Try again" : "Next note";
+}
+$("piles").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || f.picks[f.i] !== undefined) return; f.picks[f.i] = +b.dataset.k; drawFiling(); save(); });
+$("fagain").onclick = () => { if (f.i >= NOTES.length) f = { i: 0, picks: [] }; else f.i++; drawFiling(); save(); };
+
+/* Acts */
+const ACTS = [
+  { n: "Act 1 · Read", min: "25 min", st: ["built", "Built"], q: "How many searches fail?", items: ["Hook: the shopper who said WHITE", "One worked trace, then 26 more in three rounds", "Pick the first broken step; note it in one line"], can: "Read a trace step by step and blame the first failure, not what came after." },
+  { n: "Act 2 · Name", min: "20 min", st: ["rework", "Built · being reworked"], q: "How bad is it?", items: ["File notes into six failure modes by cause", "Turn each pattern into a pass/fail metric", "Fix weak definitions; settle real reviewer disagreements"], can: "Write a metric definition two strangers apply the same way." },
+  { n: "Act 3 · Automate", min: "25 min", st: ["built", "Built"], q: "How will we know after launch?", items: ["Route ten metrics to code or an LLM judge", "Take a judge prompt apart; predict which of four wins", "Tune on dev, check on validation, open test once"], can: "Write an LLM judge prompt and know when to trust its numbers." },
+  { n: "Act 4 · Decide", min: "about 20 min", st: ["plan", "Planned"], q: "Do we ship?", items: ["Triage failures by cost and frequency", "A twist: a regression the week before launch", "Launch review and a ship memo"], can: "Make a launch call you can defend with evidence." },
+];
+$("actlist").innerHTML = ACTS.map((a) => `<div class="act"><div class="n"><span>${a.min}</span><span class="st ${a.st[0]}">${a.st[1]}</span></div><h3>${a.n}</h3><div style="font-weight:700;color:var(--blue)">${a.q}</div><ul>${a.items.map((x) => `<li>${x}</li>`).join("")}</ul><div class="can"><b>What you can do after</b>${a.can}</div></div>`).join("");
+
+/* Gallery */
+const SHOTS = {
+  "Act 1": [["hook", "The hook", "A real complaint and a check that wrongly said PASS."], ["trace", "Read the trace", "Three steps, one first failure, with the reason and the test to add."], ["breather", "Between rounds", "Failures sorted by step, the learner's own notes and new concept cards."]],
+  "Act 2": [["file", "File the notes", "One note at a time into six cause piles, with instant feedback."], ["piles", "Six piles, six fixes", "Every pile mixes languages and products: group by cause."], ["metrics", "Patterns become metrics", "Each failure mode becomes a pass/fail metric with its real count."], ["doctor", "Definition doctor", "Two reviewers disagree on a weak definition. Pick the rewrite that settles it."]],
+  "Act 3": [["janat", "Anatomy of a judge prompt", "Seven parts, most of them straight from the rubric."], ["results", "Four judges on dev", "Counts of failures caught and missed, from the team's real v1, v2 and v3."], ["league", "Judge league", "Predict how a lenient, an over-strict and a calibrated judge rule on tricky results."], ["envelope", "The sealed test set", "Opened once. Peeking earlier costs points."], ["end", "Act result", "A rank, what the learner can now do, and their own judge prompt."]],
+};
+let tab = "Act 1";
+function drawGallery() {
+  $("tabs").innerHTML = Object.keys(SHOTS).map((k) => `<button class="tab" role="tab" aria-selected="${k === tab}" data-t="${k}">${k}</button>`).join("");
+  $("reel").innerHTML = SHOTS[tab].map(([img, t, d]) => `<figure class="shot" style="margin:0"><div class="phone"><div><img src="img/${img}.jpg" alt="${t}" loading="lazy"></div></div><p><b>${t}</b>${d}</p></figure>`).join("");
+  $("reel").scrollTo({ left: 0 });
+}
+$("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; drawGallery(); save(); });
+const step = (d) => { const r = $("reel"); r.scrollBy({ left: d * (r.querySelector(".shot")?.offsetWidth + 16 || 280), behavior: "smooth" }); };
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+$("reel").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+/* Data */
+const SL = [["English", 97], ["Hindi (Devanagari)", 84.5], ["Tamil-English", 72], ["Hinglish", 68.5], ["Bengali-English", 68.5]];
+$("slices").innerHTML = SL.map(([n, v]) => `<div class="bar"><span>${n}</span><span class="t"><i class="${v < 80 ? "lo" : ""}" style="width:${v}%"></i></span><b>${v}%</b></div>`).join("");
+const JD = [["v1 · “keeps the meaning?”", 27, 95], ["v2 · word counter", 57, 82], ["v3 · full definition", 82, 98]];
+$("judges").innerHTML = JD.map(([n, c, p]) => `<div class="bar"><span>${n}</span><span class="t"><i style="width:${c}%"></i></span><b>${c}%</b></div><div class="bar" style="margin-top:-4px;font-size:14px"><span style="opacity:.75">pass rate</span><span class="t"><i style="width:${p}%;opacity:.45"></i></span><span>${p}%</span></div>`).join("");
+
+/* Keep the reader's place across a page update */
+function save() { window.claude?.hot?.snapshot?.(() => ({ tPick, f, tab })); }
+function start(d) { if (d && typeof d === "object") { tPick = d.tPick ?? null; f = d.f ?? f; tab = d.tab ?? tab; } drawTrace(); drawFiling(); drawGallery(); save(); }
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
