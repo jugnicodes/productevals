@@ -9,7 +9,7 @@
  */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { APPROACHES, APPS, SAME_MISTAKES, TREND, MULTI, CHECKS, EVAL_ACTS, HOOK, MINI_EVAL, LEADERS, LENGTHS, RESULTS, ROUNDS, TRACES, TRAPS } from "@/content/play/larkbay/act1";
+import { APPROACHES, APP_BREAK, APPS, SAME_MISTAKES, TREND, MULTI, CHECKS, EVAL_ACTS, HOOK, MINI_EVAL, LEADERS, LENGTHS, RESULTS, ROUNDS, TRACES, TRAPS } from "@/content/play/larkbay/act1";
 import { CONCEPTS, DASH, DATA, type LTrace, type View } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton, Roll } from "./fx";
 import { Arrow, ConceptCard, Cta, Flame, Head, I, Label, Replayable, toBottom, toTop } from "./kit";
@@ -790,35 +790,37 @@ function SameSwap() {
   );
 }
 
+const PAIR = ["#F8E3A6", "#F4CDB6", "#D3E8D6", "#DCD3F2", "#DCE6F6"];
+/** The sentence with each asked-for phrase marked in its pair colour. */
+function Marked({ said, words }: { said: string; words: string[] }) {
+  const out: React.ReactNode[] = []; let rest = said, k = 0;
+  words.forEach((w, i) => { const at = rest.toLowerCase().indexOf(w.toLowerCase()); if (at < 0) return;
+    if (at) out.push(<span key={k++}>{rest.slice(0, at)}</span>);
+    out.push(<mark key={k++} style={{ background: PAIR[i % PAIR.length], animationDelay: `${i * 90}ms` }}>{rest.slice(at, at + w.length)}</mark>);
+    rest = rest.slice(at + w.length); });
+  if (rest) out.push(<span key={k++}>{rest}</span>);
+  return <>{out}</>;
+}
+
 function Transfer({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
-  const x = APPS[s.app] ?? APPS[0];
+  const x = APPS[s.app] ?? APPS[0], br = APP_BREAK[x.k];
   return <>
-    <Head t="Same job, every app: a sentence becomes fields" l="Shopping, bookings, food, hotels. An LLM reads the request, then the app acts on it." />
-    <div className="pl-scene" style={I(3)}><PatternScene /></div>
-    <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>This job is called <mark className="lb-hl">query understanding</mark>.</p>
-
-    <h2 className="lb-h2" style={I(4)}>Where each word should land</h2>
-    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>Tap an app.</p>
-    <div className="lb-apps" role="group" aria-label="Pick an app" style={I(4)}>
-      {APPS.map((a, k) => <button key={a.k} aria-pressed={s.app === k} onClick={() => up({ app: k })}><AppIcon k={a.k} size={30} /><span>{a.app}</span></button>)}
+    <Head t="Same job, every app" l="A sentence becomes fields, then the app acts. The job is called query understanding." />
+    <div className="sj-tabs" role="tablist" aria-label="Pick an app" style={I(2)}>
+      {APPS.map((a, k) => <button key={a.k} role="tab" aria-selected={s.app === k} className={s.app === k ? "on" : ""} onClick={() => up({ app: k })}><AppIcon k={a.k} size={22} /><span>{a.app.split(" ")[0]}</span></button>)}
     </div>
-    <div key={x.k} className="lb-land" style={{ animation: "plRise .35s both" }}>
-      <div className="said"><small>They typed</small>“{x.said}”</div>
-      <ol>
-        {x.asked.map(([w, f], k) => (
-          <li key={w} style={{ animationDelay: `${0.1 + k * 0.12}s` }}>
-            <mark>{w}</mark>
-            <svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5 H22 M18 1.5 L22.5 5 L18 8.5" fill="none" stroke="#9A4A28" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <span className="pl-chip">{f}</span>
-          </li>
-        ))}
-      </ol>
-      <div className="then"><span>Then the app</span><b>{x.then.toLowerCase()}</b></div>
-      <div className="risk"><span aria-hidden="true">⚠</span><p><b>What could break:</b> {x.risk}</p></div>
+    <div key={x.k} className="sj-card" style={I(3)}>
+      <div className="said"><small>They type</small><p>“<Marked said={x.said} words={x.asked.map(([w]) => w)} />”</p></div>
+      <div className="llm" aria-hidden="true"><i /><b>LLM</b><i /></div>
+      <div className="fields"><small>It writes</small>
+        <div>{x.asked.map(([w, fl], i) => { const [k, v] = fl.split(": "); return <span key={w} style={{ background: PAIR[i % PAIR.length], animationDelay: `${.25 + i * .12}s` }}><em>{k}</em>{v}</span>; })}</div>
+      </div>
+      <div className="act"><AppIcon k={x.k} size={18} /><span>Then it <b>{x.then.charAt(0).toLowerCase() + x.then.slice(1)}</b></span></div>
     </div>
-
-    <h2 className="lb-h2" style={I(5)}>Same mistakes, new names</h2>
-    <SameSwap />
+    <div key={"b" + x.k} className="sj-break" style={I(4)}>
+      <span className="tg">{br.tag}</span><p><b>What breaks:</b> {br.what}</p>
+    </div>
+    <p className="sj-foot" style={I(5)}>Same mistakes as Ecomz, new names. Your tags still work.</p>
   </>;
 }
 

@@ -29,7 +29,20 @@ import "./play.css";
 type ChkRes = { right: boolean; answer: number; why: string };
 type SimRes = { right: boolean; answer: number; tags: string[]; points: number; why: string };
 type BwRes = { right: boolean; answers: number[]; tags: string[]; points: number; why: string };
-type MatchSt = { tries: number; tag: string | null; why: string; wrong: string | null };
+type MatchSt = { tries: number; tag: string | null; why: string; wrong: string | null; ws?: string[] };
+/** The ten tagging questions, one error each, with the five tags of its old table as the options. */
+const TAG_QS = MATCH.flatMap((t) => t.errors.map((e) => ({ ...e, tags: t.tags })));
+const TQ = TAG_QS.length;
+/** Right on the one tap (older saves with retries count only if the first try was right). */
+const firstRight = (m?: MatchSt) => !!m?.tag && m.tries === 1 && !m.wrong;
+
+/** The error being asked about: what the shopper searched, and what the model did. */
+function ErrCard({ query, did, style }: { query: string; did: string; style?: React.CSSProperties }) {
+  return <div className="d2-err" style={style}>
+    <div className="r"><span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M16 16l4 4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg></span><div><small>The shopper searched</small><b>“{query}”</b></div></div>
+    <div className="r bad"><span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" strokeWidth="2.2" /><circle cx="9.5" cy="13" r="1.4" fill="currentColor" /><circle cx="14.5" cy="13" r="1.4" fill="currentColor" /><path d="M12 7V4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg></span><div><small>The model</small><p>{did}</p></div></div>
+  </div>;
+}
 type Review = {
   metrics: { checks: boolean[]; note: string }[]; coverage: Record<string, boolean>; guideline: { score: number; note: string }; summary: string;
   quality: number; coveragePts: number; guidelinePts: number; total: number; n: number; by: "claude" | "check"; fallback: string;
@@ -77,7 +90,7 @@ const moveV1 = (n: number) => (n <= 1 ? n : n <= 5 ? n + 1 : n + 2);
 const moveV2 = (n: number) => (n <= 7 ? n : n === 8 ? 9 : n + 2);
 const GUIDE_Q = ["m2", "mg1", "m1", "mg2"];
 const blank = (): State => ({
-  v: 3, dg: 1, gq: 0, hq: 0, step: 0, move: 0, fam: "U", famSeen: ["U"], chk: {}, sPh: 0, sim: {}, tPh: 0, sel: null, mt: {}, ownTag: "", ownShown: false,
+  v: 4, dg: 1, gq: 0, hq: 0, step: 0, move: 0, fam: "U", famSeen: ["U"], chk: {}, sPh: 0, sim: {}, tPh: 0, sel: null, mt: {}, ownTag: "", ownShown: false,
   bPh: 0, bw: {}, denom: null, ws: 1, own: "", guide: "", metrics: TO_WRITE.map((b) => draftFor(b, TAG)), review: null, best: 0, tries: 0, prompt: "", runs: {},
 });
 
@@ -107,8 +120,10 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
         // metrics are now the four groups after the example; fill names and tags into older blank drafts
         const ms: MetricDraft[] = TO_WRITE.map((b, k) => { const m = d.state.metrics?.[k]; return m?.name?.trim() ? { ...EMPTY_METRIC, ...m } : { ...(m ?? EMPTY_METRIC), ...draftFor(b, TAG), ...(m ? { applies: m.applies, fails: m.fails, doesnt: m.doesnt, failEx: m.failEx, passEx: m.passEx, by: m.by, target: m.target, sev: m.sev } : {}) }; });
         const extra: MetricDraft[] = (d.state.metrics ?? []).slice(TO_WRITE.length).map((m: MetricDraft) => ({ ...EMPTY_METRIC, ...m }));
-        const mv = (n: number) => (d.state.v === 3 ? n : moveV2(d.state.v === 2 ? n : moveV1(n)));
-        setSaved({ ...blank(), ...d.state, v: 3, metrics: [...ms, ...extra], step: mv(d.state.step), max: d.state.max == null ? undefined : mv(d.state.max) });
+        const mv = (n: number) => (d.state.v >= 3 ? n : moveV2(d.state.v === 2 ? n : moveV1(n)));
+        // v4: the two tag tables became ten questions (table 1 → q1, table 2 → q6, results → after q10)
+        const tPh = (d.state.v ?? 0) >= 4 ? d.state.tPh : ({ 1: 1, 2: 6, 3: TQ + 1 } as Record<number, number>)[d.state.tPh] ?? 0;
+        setSaved({ ...blank(), ...d.state, tPh, v: 4, metrics: [...ms, ...extra], step: mv(d.state.step), max: d.state.max == null ? undefined : mv(d.state.max) });
       }
     }).catch(() => {}).finally(() => setLoaded(true));
   }, []);
@@ -147,20 +162,19 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
   }
 
   // ── game 2: tag the errors (match the table)
-  const table = s.tPh === 1 || s.tPh === 2 ? MATCH[s.tPh - 1] : null;
+  const tq = s.tPh >= 1 && s.tPh <= TQ ? TAG_QS[s.tPh - 1] : null;
   async function matchTag(code: string) {
-    const id = s.sel; if (!id || s.mt[id]?.tag) return;
+    const id = tq?.id; if (!id || s.mt[id]?.tag) return;
     setBusy(true); setErr("");
     try {
-      const res = await post<{ right: boolean; why: string }>("/api/play/larkbay/act2", { kind: "match", id, tag: code });
+      const res = await post<{ right: boolean; answer: string; why: string }>("/api/play/larkbay/act2", { kind: "match", id, tag: code });
       const prev = s.mt[id] ?? { tries: 0, tag: null, why: "", wrong: null };
-      const st: MatchSt = res.right ? { tries: prev.tries + 1, tag: code, why: res.why, wrong: null } : { ...prev, tries: prev.tries + 1, wrong: code };
-      up({ mt: { ...s.mt, [id]: st }, sel: res.right ? null : id });
-      if (res.right) boom(prev.tries === 0 ? 10 : 0, prev.tries === 0);
+      const st: MatchSt = { tries: prev.tries + 1, tag: res.answer, why: res.why, wrong: res.right ? null : code, ws: res.right ? [] : [code] };
+      up({ mt: { ...s.mt, [id]: st } });
+      boom(res.right && prev.tries === 0 ? 10 : 0, res.right);
     } catch (e) { setErr((e as Error).message); }
     setBusy(false);
   }
-  const tableDone = (t: (typeof MATCH)[number]) => t.errors.every((e) => s.mt[e.id]?.tag);
 
   // ── game 3: from metric to errors
   const bq = s.bPh >= 1 && s.bPh <= BQ ? BACKWARD[s.bPh - 1] : null;
@@ -196,7 +210,7 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
 
   // ── points
   const simPts = SIMILAR.reduce((t, q) => t + (s.sim[q.id]?.res?.points ?? 0), 0);
-  const tagFirst = MATCH.flatMap((t) => t.errors).filter((e) => s.mt[e.id]?.tag && s.mt[e.id].tries === 1).length;
+  const tagFirst = MATCH.flatMap((t) => t.errors).filter((e) => firstRight(s.mt[e.id])).length;
   const bwPts = BACKWARD.reduce((t, q) => t + (s.bw[q.id]?.res?.points ?? 0), 0);
   const pts = simPts + tagFirst * 10 + bwPts;
 
@@ -222,8 +236,9 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
       : sq ? (!sa?.res ? <Cta onClick={checkSim} disabled={sa?.pick == null || busy} className={sa?.pick != null ? "go" : ""}>{busy ? "Checking…" : sa?.pick == null ? "Pick the one with the same cause" : "Check my answer"}</Cta>
         : <Cta onClick={() => { up({ sPh: s.sPh + 1 }); scrollTop(); }}>{s.sPh < SQ ? `Next round (${s.sPh + 1} of ${SQ})` : "See how you did"}</Cta>)
       : <Cta onClick={next}>Next: tag the errors</Cta>)}
-    {screen === "tags" && (s.tPh === 0 ? <Cta onClick={() => { up({ tPh: 1 }); scrollTop(); }}>Open table 1</Cta>
-      : table ? <Cta onClick={() => { up({ tPh: s.tPh + 1, sel: null }); scrollTop(); }} disabled={!tableDone(table)}>{!tableDone(table) ? `Match all five (${table.errors.filter((e) => s.mt[e.id]?.tag).length} of 5)` : s.tPh === 1 ? "Open table 2" : "See how you did"}</Cta>
+    {screen === "tags" && (s.tPh === 0 ? <Cta onClick={() => { up({ tPh: 1 }); scrollTop(); }}>Start question 1</Cta>
+      : tq ? (s.mt[tq.id]?.tag ? <Cta onClick={() => { up({ tPh: s.tPh + 1 }); scrollTop(); }}>{s.tPh < TQ ? `Next question (${s.tPh + 1} of ${TQ})` : "See how you did"}</Cta>
+        : <Cta onClick={() => {}} disabled>Pick the tag that names the cause</Cta>)
       : <Cta onClick={next}>Next: from metric to errors</Cta>)}
     {screen === "backward" && (s.bPh === 0 ? <Cta onClick={() => { up({ bPh: 1 }); scrollTop(); }}>Start question 1</Cta>
       : bq ? (!ba?.res ? <Cta onClick={checkBw} disabled={!ba?.picks.length || busy} className={ba?.picks.length ? "go" : ""}>{busy ? "Checking…" : !ba?.picks.length ? (bq.pick > 1 ? `Pick ${bq.pick} outputs` : "Pick one output") : "Check my answer"}</Cta>
@@ -316,14 +331,9 @@ function Out({ query, did, tag, state }: { query: string; did: string; tag?: str
   );
 }
 
-function GameBar({ i, n, label }: { i: number; n: number; label: string }) {
-  return (
-    <div className="d2-gamebar" style={I(0)}>
-      <span>{label}</span>
-      <span className="track"><i style={{ width: `${(i / n) * 100}%` }} /></span>
-      <b>{i}<small>/{n}</small></b>
-    </div>
-  );
+/** The shell's bar already shows progress, so quiz screens carry no second bar. */
+function GameBar(_: { i: number; n: number; label: string }) {
+  return null;
 }
 
 function ResultRing({ got, of, label }: { got: number; of: number; label: string }) {
@@ -484,7 +494,7 @@ function Similar({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   return <>
     <GameBar i={s.sPh} n={SQ} label="Which errors are alike?" />
     <h1 className="pl-h1" style={{ ...I(1), fontSize: 22 }}>Which one has the same cause?</h1>
-    <div className="d2-anchor" style={I(2)}><small>THIS ERROR</small><Out {...q.anchor} /></div>
+    <ErrCard query={q.anchor.query} did={q.anchor.did} style={I(2)} />
     <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>Pick one. Cover the products, finish “The model…”.</p>
     <div className="d2-opts" style={I(3)}>
       {q.options.map((o, k) => {
@@ -508,15 +518,15 @@ function Tags({ s, up, matchTag, busy }: { s: State; up: (p: Partial<State>) => 
     <div className="d2-weak2" style={I(4)}>
       {[0, 2, 4].map((k) => WEAK_TAGS[k]).map((w, k) => <div key={w.weak} style={{ animationDelay: `${0.3 + k * 0.5}s` }}><s>{w.weak}</s><Arrow /><b>{w.better}</b><small>{w.wrong.split(".")[0]}</small></div>)}
     </div>
-    <p className="lb-rintro" style={I(5)}>Two tables of five · 10 points if right first time.</p>
+    <p className="lb-rintro" style={I(5)}>{TQ} questions · 10 points if right first time.</p>
   </>;
-  if (s.tPh === 3) {
-    const all = MATCH.flatMap((t) => t.errors), first = all.filter((e) => s.mt[e.id]?.tries === 1).length;
+  if (s.tPh > TQ) {
+    const all = TAG_QS, first = all.filter((e) => firstRight(s.mt[e.id])).length;
     return <>
       <Head t={`Tags: ${first} of 10 right first time`} />
       <ResultRing got={first} of={10} label="TAG THE ERRORS" />
       <div className="d2-review" style={I(3)}>
-        {all.map((e) => { const m = s.mt[e.id]; return <div key={e.id} className={m?.tries === 1 ? "ok" : "no"}><span>{m?.tries === 1 ? "✓" : "↻"}</span><div><b>“{e.query}” · {m?.tag ? TAG(m.tag) : "?"}</b><small>{m?.why}</small></div></div>; })}
+        {all.map((e) => { const m = s.mt[e.id]; return <div key={e.id} className={firstRight(m) ? "ok" : "no"}><span>{firstRight(m) ? "✓" : "✕"}</span><div><b>“{e.query}” · {m?.tag ? TAG(m.tag) : "?"}</b><small>{m?.why}</small></div></div>; })}
       </div>
       <div className="pl-card" style={{ ...I(4), display: "grid", gap: 8 }}>
         <Label style={{ marginBottom: 0 }}>THEN WRITE ONE · NOT SCORED</Label>
@@ -532,27 +542,20 @@ function Tags({ s, up, matchTag, busy }: { s: State; up: (p: Partial<State>) => 
       </div>
     </>;
   }
-  const t = MATCH[s.tPh - 1], sel = s.sel, cur = sel ? s.mt[sel] : null;
-  const done = t.errors.filter((e) => s.mt[e.id]?.tag).length;
+  const q = TAG_QS[s.tPh - 1], m = s.mt[q.id], got = !!m?.tag, ws = m?.ws ?? (m?.wrong ? [m.wrong] : []);
   return <>
-    <GameBar i={(s.tPh - 1) * 5 + done} n={10} label={`Tag the errors · table ${s.tPh} of 2`} />
-    <h1 className="pl-h1" style={{ ...I(1), fontSize: 22 }}>Match each error to its tag</h1>
-    <p className="pl-note" style={{ ...I(1), margin: 0, color: "var(--muted)" }}>1. Pick an error. 2. Pick its tag.</p>
-    <div className="d2-match" style={I(2)}>
-      <div className="errs" role="group" aria-label="Errors">
-        {t.errors.map((e) => { const m = s.mt[e.id]; return (
-          <button key={e.id} className={`${m?.tag ? "done" : ""} ${sel === e.id ? "on" : ""}`} disabled={!!m?.tag} aria-pressed={sel === e.id} onClick={() => up({ sel: e.id })}>
-            <span className="q">“{e.query}”</span><span className="did">{e.saw}</span>
-            {m?.tag && <em>{m.tries === 1 ? "✓ " : "↻ "}{TAG(m.tag)}</em>}
-          </button>
-        ); })}
+    <Head t="Which tag names the cause?" l={s.tPh === 1 ? "One tap. Read what the model did, then pick its tag." : undefined} />
+    <ErrCard query={q.query} did={q.saw} style={I(1)} />
+    <div className={`iq ${got ? (m!.wrong ? "is-no" : "is-ok") : ""}`} style={I(2)}>
+      <div className="iq-h"><span className="iq-ic" aria-hidden="true">?</span><span>Question {s.tPh} of {TQ}</span></div>
+      <div className="iq-opts" role="radiogroup">
+        {q.tags.map((code, k) => { const st = m?.tag === code ? "ok" : ws.includes(code) ? "no" : got ? "dim" : "";
+          return <button key={code} role="radio" aria-checked={m?.tag === code} className={`iq-opt ${st}`} disabled={got || busy} onClick={() => matchTag(code)} style={{ animationDelay: `${k * 50}ms` }}>
+            <span className="l">{st === "ok" ? "✓" : st === "no" ? "✕" : "ABCDE"[k]}</span><span className="t">{TAG(code)}</span>
+          </button>; })}
       </div>
-      <div className="tags" role="group" aria-label="Tags">
-        {t.tags.map((code) => <button key={code} disabled={!sel || busy} className={cur?.wrong === code ? "no" : t.errors.some((e) => s.mt[e.id]?.tag === code) ? "used" : ""} onClick={() => matchTag(code)}>{TAG(code)}</button>)}
-      </div>
+      {got && <div className="iq-why"><b>{m!.wrong ? `✕ It's ${TAG(m!.tag!)}` : firstRight(m) ? "✓ Right · +10" : "✓ Right"}</b><p>{m!.why}</p></div>}
     </div>
-    {sel && cur?.wrong && <div className="pl-card soft pl-note" style={{ animation: "plRise .3s both" }}><b style={{ color: "var(--red)" }}>Not that one.</b> {TAG(cur.wrong)} means: {PATTERN(cur.wrong)?.means} Try another tag.</div>}
-    {(() => { const last = t.errors.map((e) => s.mt[e.id]).filter((m) => m?.tag).pop(); return last && !sel ? <div className="pl-card soft pl-note" style={{ animation: "plRise .3s both" }}><b style={{ color: "var(--green)" }}>✓ {TAG(last.tag!)}.</b> {last.why}</div> : null; })()}
   </>;
 }
 
@@ -780,12 +783,12 @@ function Task1({ s, up, onNext }: { s: State; up: (p: Partial<State>) => void; o
   const doneN = s.metrics.slice(0, TO_WRITE.length).filter((m) => filled(m) === 4).length;
   const goTo = (k: number) => document.getElementById(`mform-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return <>
-    <Head t="Assignment 1: write four metrics" l="Metric 1 is done for you. Fill in the other four the same way." />
+    <Head t="Assignment 1: write four metrics" l="Constraint Fidelity is done for you as an example. Write the other four the same way." />
     <div className="d2-mstrip" style={I(2)}>
       {BUCKETS.map((b, k) => {
         const m = k ? s.metrics[k - 1] : null, n = m ? filled(m) : 4;
         const st = !k ? "ex" : n === 4 ? "done" : n ? "part" : "";
-        return <button key={b.f} className={st} onClick={() => goTo(k)} aria-label={`Metric ${k + 1}, ${b.name}: ${!k ? "example" : `${n} of 4 boxes`}`}>
+        return <button key={b.f} className={st} onClick={() => goTo(k)} aria-label={`${b.name}: ${!k ? "example" : `${n} of 4 boxes`}`}>
           <FamilyIcon f={b.f} size={24} /><b>{b.f === "D" ? "Limits" : b.name.split(" ")[0]}</b><em>{!k ? "Example" : n === 4 ? "✓ Done" : `${n}/4`}</em>
           <i style={{ width: `${(n / 4) * 100}%` }} />
         </button>;
@@ -794,7 +797,7 @@ function Task1({ s, up, onNext }: { s: State; up: (p: Partial<State>) => void; o
     <p className="d2-mcount" style={I(2)}><b>{doneN} of 4</b> written{s.tries ? ` · best review ${s.best}/100` : ""}</p>
 
     <details id="mform-0" className="pl-card d2-example d2-ex2" style={I(3)}>
-      <summary><span className="n">1</span><FamilyIcon f="D" size={28} /><div><small>Example · tap to read</small><b>{EXAMPLE_METRIC.name}</b></div></summary>
+      <summary><FamilyIcon f="D" size={28} /><div><small>Example · tap to read</small><b>{EXAMPLE_METRIC.name}</b></div></summary>
       <small className="tags"><b>Tags:</b> {EXAMPLE_METRIC.tags}</small>
       <FilledMetric m={EXAMPLE_METRIC} />
     </details>
@@ -804,7 +807,6 @@ function Task1({ s, up, onNext }: { s: State; up: (p: Partial<State>) => void; o
       return (
         <section key={k} id={`mform-${k + 1}`} className="pl-card soft lb-mform d2-mform d2-mform2" style={I(4)}>
           <header>
-            <span className="n">{k + 2}</span>
             {b && <FamilyIcon f={b.f} size={28} />}
             <div><h2>{b ? b.name : m.name.trim() || "Your own metric"}</h2>{b ? <p>{b.q}</p> : <p>Something the five don&apos;t measure. Name it and fill in the same parts.</p>}</div>
             {b && <em className={n === 4 ? "ok" : ""}>{n === 4 ? "✓" : `${n}/4`}</em>}

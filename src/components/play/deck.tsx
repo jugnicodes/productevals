@@ -10,7 +10,7 @@ export type DeckSpec = { items: Item[]; title: string; lead: string; part: strin
 export function Deck({ deck, i, item, a, setA, extra }: { deck: DeckSpec; i: number; item: Item; a: A; setA: (p: Partial<A>) => void; extra?: React.ReactNode }) {
   const n = deck.items.length;
   return <>
-    {n > 1 && <div className="d2-gamebar" style={I(0)}><span>Question</span><span className="track"><i style={{ width: `${((i + (a.res ? 1 : 0)) / n) * 100}%` }} /></span><b>{i + 1}<small>/{n}</small></b></div>}
+    {n > 1 && <div className="d2-gamebar" style={I(0)}><span>Question</span><b>{i + 1}<small>/{n}</small></b></div>}
     <h1 className="pl-h1" style={{ ...I(1), fontSize: 24 }}>{deck.title}</h1>
     {i === 0 && <p className="pl-lead" style={I(1)}>{deck.lead}</p>}
     {extra}

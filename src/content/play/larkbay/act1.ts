@@ -136,6 +136,14 @@ export const APPS = [
   { k: "hotel", app: "Hotel search", said: "hotel near disneyland, pet friendly, 2 nights from june 3", asked: [["near disneyland", "near: Disneyland"], ["pet friendly", "must allow: pets"], ["june 3", "check-in: June 3"], ["2 nights", "nights: 2"]], then: "Lists hotels that fit", risk: "“Pet friendly” is dropped, and the family arrives at a hotel that turns their dog away." },
 ];
 
+/** What breaks in each app, named with the tag the same mistake has in Ecomz. */
+export const APP_BREAK: Record<string, { tag: string; what: string }> = {
+  shop: { tag: "“No” turned into “yes”", what: "“no memory foam” lands in material, so memory foam ranks first." },
+  table: { tag: "Number misread", what: "the 7 lands in party size: a table for 7 at 4." },
+  food: { tag: "“No” turned into “yes”", what: "“no mushrooms” becomes a topping." },
+  hotel: { tag: "Limit lost", what: "“pet friendly” is dropped, and the dog is turned away." },
+};
+
 /** The mistakes from Ecomz, as they show up in other apps. */
 export const SAME_MISTAKES = [
   { name: "“No” turned into “yes”", ecomz: "no memory foam → memory foam ranked first", other: "no mushrooms → mushroom pizzas first", app: "food" },

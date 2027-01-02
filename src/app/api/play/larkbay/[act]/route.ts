@@ -75,7 +75,7 @@ function act2(b: Body) {
     const k = DEFINE_KEY.match[id]; if (!k) return bad("Unknown question.", 404);
     if (typeof b.tag !== "string" || !/^[A-Z]{2,6}$/.test(b.tag)) return bad("Pick a tag.");
     const right = b.tag === k.answer;
-    return Response.json({ right, answer: right ? k.answer : null, why: right ? k.why : "" });
+    return Response.json({ right, answer: k.answer, why: k.why }); // one tap: always show the right tag
   }
   if (b.kind === "backward") {
     const k = DEFINE_KEY.metric_to_error[id]; if (!k) return bad("Unknown question.", 404);
