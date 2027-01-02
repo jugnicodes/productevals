@@ -1,3 +1,4 @@
+import { sectionOff } from "@/lib/access";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppShell from "@/components/AppShell";
@@ -36,7 +37,7 @@ export default async function LearnModulePage({ params }: { params: Promise<{ id
             <div className={`notice ${hit ? "good" : ""} small row`} style={{ gap: 10 }}>
               <Icon name={hit ? "check" : "flask"} size={16} />
               {hit ? <span>You've reached this moment: {c.title}, Station {m.unlockAfter.station}, {m.unlockAfter.moment}.</span>
-                : <span>This comes up in <Link href={`/cases/${c.id}`}>{c.title}</Link>, Station {m.unlockAfter.station}, {m.unlockAfter.moment}. Reading it first is fine; it lands harder after you've hit the failure yourself.</span>}
+                : <span>This comes up in {sectionOff("/cases", user?.role) ? <b>{c.title}</b> : <Link href={`/cases/${c.id}`}>{c.title}</Link>}, Station {m.unlockAfter.station}, {m.unlockAfter.moment}. Reading it first is fine; it lands harder after you've hit the failure yourself.</span>}
             </div>
           )}
         </header>

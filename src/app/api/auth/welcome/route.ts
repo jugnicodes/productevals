@@ -2,6 +2,7 @@ import { q } from "@/lib/db";
 import { getUser } from "@/lib/auth";
 import { json, bad, body } from "@/lib/http";
 import { safeNext } from "@/lib/authflow";
+import { sectionOff } from "@/lib/access";
 
 export async function POST(req: Request) {
   const u = await getUser();
@@ -16,6 +17,7 @@ export async function POST(req: Request) {
   await q(`update users set job_role=coalesce($2, job_role), timezone=$3, onboarding=$4, confidence=$5, company=coalesce($6, company) where id=$1`, [
     u.id, (b.role ?? "").slice(0, 80) || null, tz, JSON.stringify(onboarding), JSON.stringify(confidence), (b.company ?? "").slice(0, 80) || null,
   ]);
-  const start = b.goal === "build" ? "/build" : b.goal === "watch" ? "/solved" : "/home";
+  const pick = b.goal === "build" ? "/build" : b.goal === "watch" ? "/solved" : "/home";
+  const start = sectionOff(pick, u.role) ? "/home" : pick;
   return json({ ok: true, redirect: safeNext(b.next && b.next !== "/home" ? b.next : start, "/home") });
 }

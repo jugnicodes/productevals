@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   if (r.length) {
     await sendMail(email, "You're on the Evals Lab founding beta list",
       "Thanks for joining. Invites go out in small batches, starting with the hero case (Photo to listing).\n\nWhile you wait, you can try Station 1 without an account: " +
-      (process.env.APP_URL ?? "http://localhost:3100") + "/cases/listing/s/1", "waitlist");
+      (process.env.APP_URL ?? "http://localhost:3100") + "/play", "waitlist");
   }
   const pos = await q<{ n: number }>(`select count(*)::int n from waitlist`);
   return json({ ok: true, already: r.length === 0, position: pos[0]?.n ?? 0 });

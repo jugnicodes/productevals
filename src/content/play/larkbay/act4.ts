@@ -1,4 +1,4 @@
-// Act 4 of Ask Ecomz ("Decide"): public content. Answers are in key.ts (server-only).
+// Step 4 of Ask Ecomz ("Decide"): public content. Answers are in key.ts (server-only).
 // Costs, days and launch outcomes are teaching assumptions, from the case workbook.
 import { DATA } from "./shared";
 import type { Item } from "./shared";

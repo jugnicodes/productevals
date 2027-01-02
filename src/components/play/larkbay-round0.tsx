@@ -1,16 +1,16 @@
 "use client";
 /**
- * Round 0 of Ask Ecomz Act 1: one search followed end to end, in up to three screens.
+ * Round 0 of Ask Ecomz Step 1: one search followed end to end, in up to three screens.
  * 1 · The page: a results river of product cards; pick every product that's wrong for the shopper.
  * 2 · Investigate: open Understand → Retrieve → Rank & show and name the layer that broke first.
  * 3 · What went wrong (only when Understand broke): the Round 1 question on the fields.
  * Grading happens on the server (/api/play/larkbay/act1 with kind items | layer | cause).
  */
 import type { ReactNode } from "react";
-import { LAYERS, R0, R0_RULES, r0Img, type Glyph, type R0Case, type R0Item, type R0Worked } from "@/content/play/larkbay/round0";
+import { LAYERS, R0, r0Img, type Glyph, type R0Case, type R0Item, type R0Worked } from "@/content/play/larkbay/round0";
 import type { View } from "@/content/play/larkbay/shared";
 import { I, Label } from "./kit";
-import { Fields, Nudge, QueryHead, ThinkCard, BreakNudge } from "./larkbay-kit";
+import { BreakHead, Fields, Learned, QueryHead } from "./larkbay-kit";
 import { PileDrop } from "./larkbay-scenes";
 
 export type ItemsRes = { right: boolean; answers: number[]; itemWhy: Record<string, string>; why: string; points: number };
@@ -99,39 +99,37 @@ function Stepper({ ph, a }: { ph: number; a: R0Ans }) {
   const n = r0Screens(a);
   const names = ["The page", "Which layer", "What went wrong"].slice(0, n);
   return (
-    <div className="r0-steps" aria-label={`Screen ${ph + 1} of ${n}`}>
-      {names.map((x, k) => <span key={x} className={k < ph ? "done" : k === ph ? "now" : ""}>{k < ph && <b>✓</b>}{x}</span>)}
-      {n === 3 && !a.layerRes && <small>Screen 3 only if Understand broke</small>}
+    <div className="r0-steps2" aria-label={`Part ${ph + 1} of ${n}: ${names[ph]}`}>
+      {names.map((x, k) => <i key={x} className={k < ph ? "done" : k === ph ? "now" : k === 2 && !a.layerRes ? "maybe" : ""} />)}
+      <span>{names[ph]}</span>
     </div>
   );
 }
 
 export function Round0({ i, ph, c, a, set, total = R0_TOTAL, intro = true }: { i: number; ph: number; c: R0Case; a: R0Ans; set: (p: Partial<R0Ans>) => void; total?: number; intro?: boolean }) {
   return <>
-    {intro && i === 0 && ph === 0 && !a.items && <div className="pl-card soft pl-note" style={{ ...I(1), display: "grid", gap: 4 }}>
-      <b>Round 0 · Ten searches, end to end.</b>
-      <ol style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 2, color: "var(--muted)" }}>{R0_RULES.map((r) => <li key={r}>{r}</li>)}</ol>
-    </div>}
+    {intro && i === 0 && ph === 0 && !a.items && <p className="lb-rintro" style={I(1)}><b>Round 0: 10 searches, end to end.</b> Page first, then the layers. Stop at the first one that broke.</p>}
     <div className="lb-qhead" style={I(1)}>
-      <h1 className="pl-h1" style={{ fontSize: 22, margin: 0 }}>{ph === 0 ? "What's wrong on this page?" : ph === 1 ? "Which layer broke first?" : "What went wrong in Understand?"}</h1>
+      <h1 className="pl-h1" style={{ fontSize: 22, margin: 0 }}>{ph === 0 ? "What's wrong with these search results?" : ph === 1 ? "Which layer broke first?" : "What went wrong in Understand?"}</h1>
       <span className="lb-count" aria-label={`${c.who ? "App" : "Search"} ${i + 1} of ${total}`}>{i + 1}<small>/{total}</small></span>
     </div>
     <Stepper ph={ph} a={a} />
-    <QueryHead query={c.query} group={c.group} english={ph >= 1 ? c.english : null} lang={c.lang} />
-    {ph === 0 && <Page c={c} a={a} set={set} />}
+    <QueryHead query={c.query} english={ph >= 1 ? c.english : null} lang={c.lang} />
+    {ph === 0 && <Page c={c} a={a} set={set} first={i === 0} hint={total <= 4 || i < total - 4} />}
     {ph === 1 && <Layers c={c} a={a} set={set} />}
     {ph === 2 && <Cause c={c} a={a} set={set} />}
   </>;
 }
 
-function Page({ c, a, set }: { c: R0Case; a: R0Ans; set: (p: Partial<R0Ans>) => void }) {
+function Page({ c, a, set, first = false, hint = true }: { c: R0Case; a: R0Ans; set: (p: Partial<R0Ans>) => void; first?: boolean; hint?: boolean }) {
   const r = a.items;
   const toggle = (k: number) => set({ picks: a.picks.includes(k) ? a.picks.filter((x) => x !== k) : [...a.picks, k] });
   return <>
     <div className="r0-bar" style={I(3)}>
       <span>{c.items.length} results</span><span>Sorted by: Best match</span>
     </div>
-    <div className="lb-multitag" style={I(3)}><b>{c.nBad === c.items.length ? `All ${c.nBad} of these are` : `${c.nBad} of these ${c.items.length} are`} wrong for this {c.who ?? "shopper"}.</b> Tap every one. Read what they typed, not just the titles.</div>
+    {first && <p className="lb-rintro" style={I(3)}>Tap the wrong ones. Read what they typed, not just the titles.</p>}
+    {hint && <div className="lb-hint" style={I(3)}><span>Hint</span>{c.nBad === c.items.length ? `All ${c.nBad}` : `${c.nBad} of ${c.items.length}`} are wrong.</div>}
     <div className="r0-river" role="group" aria-label="Search results" style={I(4)}>
       {c.items.map((it, k) => {
         const on = a.picks.includes(k), bad = !!r?.answers.includes(k);
@@ -139,7 +137,7 @@ function Page({ c, a, set }: { c: R0Case; a: R0Ans; set: (p: Partial<R0Ans>) => 
         return <ItemCard key={it.name} it={it} k={k} img={r0Img(c.id, k)} on={on} state={state} note={r?.itemWhy[k]} disabled={!!r} toggle={() => toggle(k)} />;
       })}
     </div>
-    {!r && <p className="pl-note" style={{ margin: 0, color: "var(--muted)" }}>{a.picks.length} picked of {c.nBad}.</p>}
+    {!r && <p className="pl-note" style={{ margin: 0, color: "var(--muted)" }}>{a.picks.length} picked{hint ? ` of ${c.nBad}` : ""}.</p>}
     {r && <div className={`pl-verdict ${r.right ? "ok" : "no"}`}>
       <h3><span>{r.right ? `✓ All ${c.nBad} found` : `✕ ${r.answers.filter((x) => a.picks.includes(x)).length} of ${c.nBad} found${a.picks.some((x) => !r.answers.includes(x)) ? ", plus some that were fine" : ""}`}</span><span className="pl-pts">+{r.points}</span></h3>
       <div className="k">WHAT THE SHOPPER SEES</div><p>{r.why}</p>
@@ -238,12 +236,13 @@ export function WorkedFlow({ w, shown, v, right, look, notes, cause, why }: { w:
   const ph = workedPhase(shown);
   const names = ["The page", "Which layer", "What went wrong"];
   return <>
-    <div className="r0-steps" aria-label={`Screen ${ph + 1} of 3`} style={I(2)}>
-      {names.map((x, k) => <span key={x} className={k < ph ? "done" : k === ph ? "now" : ""}>{k < ph && <b>✓</b>}{x}</span>)}
+    <div className="r0-steps2" aria-label={`Part ${ph + 1} of 3: ${names[ph]}`} style={I(2)}>
+      {names.map((x, k) => <i key={x} className={k < ph ? "done" : k === ph ? "now" : ""} />)}
+      <span>{names[ph]}</span>
     </div>
     {ph === 0 && <>
       <div className="r0-bar" style={I(3)}><span>{w.items.length} results</span><span>Sorted by: Best match</span></div>
-      <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>{shown === 1 ? "Look at the page first, like the shopper would. Which products are wrong for what they typed?" : `All ${w.bad.length} of ${w.items.length} are wrong.`}</p>
+      <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>{shown === 1 ? "Look at it like the shopper would." : `All ${w.bad.length} of ${w.items.length} are wrong.`}</p>
       <div className="r0-river" role="group" aria-label="Search results" style={I(4)}>
         {w.items.map((it, k) => { const bad = shown >= 2 && w.bad.includes(k);
           return <ItemCard key={it.name} it={it} k={k} img={r0Img(w.id, k)} on={bad} state={bad ? "found" : ""} note={w.itemWhy[k]} disabled toggle={() => {}} />; })}
@@ -296,30 +295,17 @@ export function Round0Break({ ans }: { ans: Record<string, R0Ans> }) {
   const pages = R0.filter((c) => ans[c.id]?.items?.right).length, layers = done.filter((c) => ans[c.id].layerRes!.right).length;
   const und = R0.filter((c) => ans[c.id]?.causeRes), causes = und.filter((c) => ans[c.id].causeRes!.right).length;
   return <>
-    <div className="pl-kicker" style={I(0)}>Round 0 done</div>
-    <h1 className="pl-h1" style={I(1)}>Same bad page, three different places to fix it</h1>
-    <p className="pl-lead" style={I(1)}>Take a short break. Your progress is saved.</p>
+    <BreakHead t="Round 0 done" />
     <div className="r0-score" style={I(2)}>
       <div><small>Pages read right</small><b>{pages}<span>/{R0_TOTAL}</span></b></div>
       <div><small>Layer found</small><b>{layers}<span>/{done.length || R0_TOTAL}</span></b></div>
       <div><small>Mistake named</small><b>{causes}<span>/{und.length || 6}</span></b></div>
     </div>
-    <div className="pl-card soft" style={I(3)}>
+    {done.length > 0 && <div className="pl-card soft" style={I(3)}>
       <Label>WHERE EACH SEARCH BROKE FIRST</Label>
       <PileDrop piles={byLayer.filter((p) => p.n > 0)} />
-      <p className="pl-note" style={{ margin: "6px 0 0", color: "var(--muted)" }}>Every page looked equally wrong to the shopper. The cause sat in a different layer, owned by a different team.</p>
-    </div>
-    <div className="pl-card pl-note" style={{ ...I(4), background: "var(--sage)", borderColor: "var(--green)" }}>
-      <Label style={{ color: "var(--green)" }}>WHAT YOU LEARNED</Label>
-      <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 4 }}>
-        <li>A results page shows <b>that</b> something is wrong, not <b>where</b>.</li>
-        <li>Read the layers in order and stop at the first one that went wrong. The later ones only did as told.</li>
-        <li>If the fields are right, the fix isn&apos;t the prompt: it&apos;s the catalog, the filters or the ranking.</li>
-        <li>Here, Understand broke first in 6 of 10. The same holds across Ecomz&apos;s data, so the next two rounds look only at the fields.</li>
-      </ul>
-    </div>
-    <BreakNudge text="Ten pages of products is a lot to take in. Stretch before Round 1." i={5} />
-    <ThinkCard items={["The ads in the birthday search were “working”: they got clicks. Who should decide whether an ad that ignores the shopper's age is a bug?", "If you could watch only one layer, which one would you watch, and what would you miss?"]} i={6} />
-    <Nudge icon="🔎" i={7}><b>Up next, Round 1:</b> fifteen searches where you skip the page and go straight to the fields, because that&apos;s where most mistakes start.</Nudge>
+      <p className="pl-note" style={{ margin: "6px 0 0", color: "var(--muted)" }}>Same bad page. Different layers to fix.</p>
+    </div>}
+    <Learned items={[<>A page shows <b>that</b> it&apos;s wrong, not <b>where</b>.</>, "Stop at the first layer that broke.", "Understand broke first in 6 of 10, so next rounds read only the fields."]} />
   </>;
 }

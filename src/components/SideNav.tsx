@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import Logo from "./Logo";
-import { isLimited, learnerCanOpen } from "@/lib/access";
+import { isLimited, learnerCanOpen, sectionOff } from "@/lib/access";
 
 const LEARN = [
   { href: "/home", label: "Home", icon: "home" },
@@ -49,11 +49,11 @@ export default function SideNav({ role, plan, guest, openDoubts, nextCall, tz }:
       <style>{`#nav-toggle:checked ~ .side{left:0}`}</style>
       <nav aria-label="Main" className="side" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) close(); }}>
         <div style={{ padding: "4px 10px 16px" }}><Logo href="/home" /></div>
-        {LEARN.map((n) => (
+        {LEARN.filter((n) => !sectionOff(n.href, role)).map((n) => (
           <Link key={n.href} href={n.href} className={`ni ${on(n.href) ? "on" : ""} ${n.href === "/build" && !locked(n.href) ? "ni-glow" : ""} ${locked(n.href) ? "ni-lock" : ""}`} title={locked(n.href) ? "Locked on your account" : undefined}><Icon name={n.icon} />{n.label}{(locked(n.href) || (n.href === "/build" && plan !== "pro")) && <Icon name="lock" size={13} style={{ marginLeft: "auto", opacity: .6 }} />}</Link>
         ))}
         <div className="sect">You</div>
-        {ME.map((n) => (
+        {ME.filter((n) => !sectionOff(n.href, role)).map((n) => (
           <Link key={n.href} href={n.href} className={`ni ${on(n.href) ? "on" : ""} ${locked(n.href) ? "ni-lock" : ""}`} title={locked(n.href) ? "Locked on your account" : undefined}><Icon name={n.icon} />{n.label}{locked(n.href) && <Icon name="lock" size={13} style={{ marginLeft: "auto", opacity: .6 }} />}</Link>
         ))}
         {(role === "mentor" || role === "admin") && (
@@ -79,9 +79,9 @@ export default function SideNav({ role, plan, guest, openDoubts, nextCall, tz }:
               {plan === "pro" ? (
                 <span className="small">{nextCall ? <>Next call: {callLabel}</> : "1 mentor call included this month"}</span>
               ) : (
-                <span className="small">{limited ? "Pro unlocks every story and mentor calls." : "4 cases free. Pro unlocks all 10, Build Studio and mentor calls."}</span>
+                <span className="small">{limited ? "Pro unlocks every story and mentor calls." : (sectionOff("/cases", role) ? "Pro unlocks every story and mentor calls." : "4 cases free. Pro unlocks all 10, Build Studio and mentor calls.")}</span>
               )}
-              <Link className="btn alt sm" href={plan === "pro" ? "/doubts/new" : "/pricing"}>{plan === "pro" ? "Ask a mentor" : "See Pro"}</Link>
+              {!(plan === "pro" && sectionOff("/doubts", role)) && <Link className="btn alt sm" href={plan === "pro" ? "/doubts/new" : "/pricing"}>{plan === "pro" ? "Ask a mentor" : "See Pro"}</Link>}
             </>
           )}
         </div>

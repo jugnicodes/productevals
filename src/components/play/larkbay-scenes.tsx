@@ -289,10 +289,8 @@ export function ReadScene() {
   const words = ["queen", "mattress", "firm", "under", "700", "no", "memory", "foam"];
   const fields: [string, string][] = [["size", "queen"], ["firmness", "firm"], ["price max", "$700"], ["exclude", "memory foam"]];
   return (
-    <svg viewBox="0 0 346 318" width="100%" style={font} role="img" aria-label="The same search, queen mattress firm, under $700, no memory foam, read two ways. Keyword search turns it into a bag of words and skips no, so a memory foam mattress ranks first. An LLM reads it as a request: size queen, firmness firm, price up to $700, exclude memory foam, so a firm hybrid mattress comes first.">
-      <rect x="20" y="4" width="306" height="34" rx="17" fill={NAVY} />
-      <text x="173" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill={CREAM}>“queen mattress firm, under $700, <tspan fill={PEACH}>no memory foam</tspan>”</text>
-      <path className="pl-svgwire" d="M120 40 L86 64 M226 40 L260 64" stroke={EDGE} strokeWidth="2" strokeDasharray="5 5" fill="none" />
+    <svg viewBox="0 30 346 288" width="100%" style={font} role="img" aria-label="The same search, queen mattress firm, under $700, no memory foam, read two ways. Keyword search turns it into a bag of words and skips no, so a memory foam mattress ranks first. An LLM reads it as a request: size queen, firmness firm, price up to $700, exclude memory foam, so a firm hybrid mattress comes first.">
+      <path className="pl-svgwire" d="M150 30 L86 64 M196 30 L260 64" stroke={EDGE} strokeWidth="2" strokeDasharray="5 5" fill="none" />
       {/* lanes */}
       <rect x="2" y="66" width="166" height="248" rx="16" fill={CREAM} stroke="#D5C9AF" strokeWidth="1.5" />
       <rect x="178" y="66" width="166" height="248" rx="16" fill={CREAM} stroke={GREEN} strokeWidth="2" />
@@ -353,9 +351,9 @@ export function TrapIcon({ k }: { k: string }) {
 /* ───────── What an eval is: test set → model → check against the answer key → score, every release ───────── */
 export function EvalScene({ right }: { right: number }) {
   const X = [8, 94, 180, 266], W = 72, pct = Math.round(right * 100), arc = 2 * Math.PI * 17;
-  const lab: [string, string][] = [["Test set", "500 real searches"], ["The model", "Ask Ecomz"], ["Check each", "vs the answer key"], ["Score", `${pct}% right`]];
+  const lab: [string, string][] = [["Test set", "500 real searches"], ["The model", "Ask Ecomz"], ["Check each", "by an LLM judge"], ["Score", `${pct}% right`]];
   return (
-    <svg viewBox="0 0 346 176" width="100%" style={font} role="img" aria-label={`How an eval runs: a test set of 500 real searches goes through the model, Ask Ecomz. Each output is checked against the answer key, pass or fail. The result is a score, ${pct}% right. Then it runs again on every release.`}>
+    <svg viewBox="0 0 346 176" width="100%" style={font} role="img" aria-label={`How an eval runs: a test set of 500 real searches goes through the model, Ask Ecomz. Each output is checked by an LLM judge, pass or fail. The result is a score, ${pct}% right. Then it runs again on every release.`}>
       {[0, 1, 2].map((k) => <path key={k} className="pl-svgwire" d={`M${X[k] + W + 1} 46 H${X[k + 1] - 1}`} stroke={EDGE} strokeWidth="1.4" strokeDasharray="3 4" fill="none" />)}
       {[0, 1, 2].map((k) => <Packet key={`p${k}`} path={`M${X[k] + W} 46 H${X[k + 1]}`} dur={1.4} delay={k * 0.45} r={3} />)}
       {X.map((x, k) => (
@@ -387,7 +385,7 @@ export function EvalScene({ right }: { right: number }) {
       {/* every release */}
       <path className="pl-svgwire" d="M302 120 V146 Q302 158 290 158 H142 Q130 158 130 146 V120" stroke="#C2703F" strokeWidth="1.4" strokeDasharray="3 4" fill="none" />
       <path d="M126 124 L130 118 L134 124" stroke="#C2703F" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="216" y="152" textAnchor="middle" fontSize="10" fontWeight="700" fill="#9A4A28">same exam, every new release</text>
+      <text x="216" y="152" textAnchor="middle" fontSize="10" fontWeight="700" fill="#9A4A28">same check, every new release</text>
     </svg>
   );
 }
@@ -473,8 +471,9 @@ export function ApproachArt({ k }: { k: "kw" | "rules" | "llm" }) {
   );
   return (
     <svg viewBox="-16 0 152 96" width="100%" style={box} role="img" aria-label="An LLM reads the whole sentence and writes fields: queen, firm, price up to 700 dollars, exclude memory foam.">
-      <rect x="-14" y="6" width="148" height="16" rx="8" fill={NAVY} />
-      <text x="60" y="17" textAnchor="middle" fontSize="7" fontWeight="700" fill={CREAM}>“queen, firm, under $700, <tspan fill={PEACH}>no memory foam</tspan>”</text>
+      <rect x="-14" y="5" width="148" height="18" rx="5" fill="#fff" stroke={NAVY} strokeOpacity=".35" />
+      <circle cx="-7" cy="13.5" r="2.6" fill="none" stroke={MUTED} strokeWidth="1" /><path d="M-5.2 15.4 -3.4 17.2" stroke={MUTED} strokeWidth="1" />
+      <text x="62" y="17" textAnchor="middle" fontSize="7" fontWeight="700" fill={NAVY}>queen, firm, under $700, <tspan fill={RED}>no memory foam</tspan></text>
       <path d="M60 24 V32" stroke={EDGE} strokeWidth="1" strokeDasharray="2 3" className="pl-svgwire" />
       <rect x="46" y="32" width="28" height="18" rx="5" fill={NAVY} style={d(0.3)} />
       <text x="60" y="44" textAnchor="middle" fontSize="7.5" fontWeight="800" fill={PEACH} style={d(0.3)}>LLM</text>

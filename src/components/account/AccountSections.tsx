@@ -177,7 +177,7 @@ export default function AccountSections(p: {
                 {p.purchases.map((x) => <tr key={x.id}><td className="small">{fmtDate(x.created_at)}</td><td className="small" style={{ textTransform: "capitalize" }}>{x.kind === "subscription" ? "Pro subscription" : x.kind === "topup" ? "Token top-up" : x.kind === "call" ? "Mentor call" : x.kind}</td><td className="num">${Number(x.amount_usd).toFixed(2)}</td><td>{x.refunded ? <span className="chip warn">refunded</span> : <span className="chip good">paid</span>}</td></tr>)}
               </tbody></table></div>
             )}
-            <p className="hint">Refunds within 14 days of a charge: <Link href="/doubts/new">ask us</Link>.</p>
+            <p className="hint">Refunds within 14 days of a charge: ask us from your account email.</p>
           </div>
         </Section>
 

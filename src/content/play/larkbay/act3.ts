@@ -1,4 +1,4 @@
-// Act 3 of Ask Ecomz ("Automate"): public content. Answers are in key.ts (server-only).
+// Step 3 of Ask Ecomz ("Automate"): public content. Answers are in key.ts (server-only).
 // Judge numbers come from the case workbook ("Judge results") and are simulated for teaching.
 import type { Item } from "./shared";
 

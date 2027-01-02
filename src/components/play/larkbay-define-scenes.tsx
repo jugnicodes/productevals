@@ -1,6 +1,6 @@
 "use client";
 /**
- * Illustrated scenes for Act 2 of the Ask Ecomz story (Define), in the same warm, thin-line language as Act 1:
+ * Illustrated scenes for Step 2 of the Ask Ecomz story (Define), in the same warm, thin-line language as Step 1:
  * cream paper, navy ink, terracotta accents, dashed live wires with small packets. Every scene says what it shows in aria-label.
  */
 import type { CSSProperties } from "react";
@@ -18,6 +18,39 @@ function Packet({ path, dur = 2.4, delay = 0, r = 3.5, colour = "#E08F68" }: { p
       <animateMotion dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" path={path} calcMode="linear" />
       <animate attributeName="opacity" dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1" />
     </circle>
+  );
+}
+
+
+/* ───────── Ten reviewers, ten verdicts → one rule → one verdict ───────── */
+const MIXED = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0];
+function Person({ x, y }: { x: number; y: number }) {
+  return <g><circle cx={x} cy={y} r="5.5" fill={SAND} stroke={NAVY} strokeWidth="1.3" /><path d={`M${x - 9} ${y + 17} C${x - 9} ${y + 8} ${x + 9} ${y + 8} ${x + 9} ${y + 17}`} fill={SAND} stroke={NAVY} strokeWidth="1.3" /></g>;
+}
+function Badge({ x, y, ok, delay }: { x: number; y: number; ok: boolean; delay: number }) {
+  return <g style={d(delay, "lbPop .4s")}>
+    <circle cx={x} cy={y} r="7" fill={ok ? "#E6F0E8" : "#F6DCD8"} stroke={ok ? GREEN : RED} strokeWidth="1.2" />
+    <path d={ok ? `M${x - 3} ${y} L${x - 0.5} ${y + 2.5} L${x + 3.5} ${y - 2.5}` : `M${x - 2.6} ${y - 2.6} L${x + 2.6} ${y + 2.6} M${x + 2.6} ${y - 2.6} L${x - 2.6} ${y + 2.6}`} stroke={ok ? GREEN : RED} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+  </g>;
+}
+export function VerdictScene() {
+  const xs = Array.from({ length: 10 }, (_, k) => 30 + k * 32);
+  return (
+    <svg viewBox="0 0 346 206" width="100%" style={font} role="img" aria-label="Ten reviewers judge the same answer and split between pass and fail. Then one rule is written: fail if a ruled-out item is asked for. With the rule, all ten give the same verdict.">
+      <text x="14" y="12" fontSize="9" fontWeight="800" letterSpacing=".08em" fill={MUTED}>WITHOUT A RULE</text>
+      <text x="332" y="12" textAnchor="end" fontSize="9.5" fontWeight="700" fill={RED} style={d(1.6)}>10 people, mixed answers</text>
+      {xs.map((x, k) => <g key={k} style={d(0.1 + k * 0.05)}><Person x={x} y={34} /><Badge x={x + 8} y={25} ok={!!MIXED[k]} delay={0.5 + k * 0.1} /></g>)}
+      <path className="pl-svgwire" d="M173 60 V78" stroke={EDGE} strokeWidth="1.4" strokeDasharray="3 4" fill="none" style={d(1.8)} />
+      <g style={d(2, "lbPop .5s")}>
+        <rect x="40" y="80" width="266" height="40" rx="12" fill={NAVY} />
+        <text x="173" y="96" textAnchor="middle" fontSize="8.5" fontWeight="800" letterSpacing=".1em" fill="#F4C9A8">ONE RULE</text>
+        <text x="173" y="111" textAnchor="middle" fontSize="11" fontWeight="600" fill={CREAM}>Fail if a ruled-out item is asked for</text>
+      </g>
+      <path className="pl-svgwire" d="M173 122 V140" stroke={EDGE} strokeWidth="1.4" strokeDasharray="3 4" fill="none" style={d(2.4)} />
+      {xs.map((x, k) => <g key={k} style={d(2.5 + k * 0.04)}><Person x={x} y={158} /><Badge x={x + 8} y={149} ok={false} delay={2.9 + k * 0.07} /></g>)}
+      <text x="14" y="200" fontSize="9" fontWeight="800" letterSpacing=".08em" fill={GREEN} style={d(3.2)}>WITH THE RULE</text>
+      <text x="332" y="200" textAnchor="end" fontSize="9.5" fontWeight="700" fill={GREEN} style={d(3.7)}>10 people, one answer</text>
+    </svg>
   );
 }
 
@@ -85,7 +118,7 @@ export function FamiliesScene({ names }: { names: Record<string, string> }) {
         return <rect key={k} x={x} y={y} width="22" height="10" rx="3" fill={f === 3 ? "#E8A39A" : [TERRA, "#E08F68", HONEY, RED, EDGE][f]} opacity={0.55 + h * 0.12} style={d(0.3 + k * 0.12, "plDropIn .5s")} />;
       })}
       <g style={d(0.1)}>
-        <text x="173" y="22" textAnchor="middle" fontSize="10" fontWeight="800" fill={NAVY}>165 mistakes → 14 tags → 5 families</text>
+        <text x="173" y="22" textAnchor="middle" fontSize="10" fontWeight="800" fill={NAVY}>mistakes → tags → 5 families</text>
         <path d="M173 30 V48" stroke={EDGE} strokeWidth="1.4" strokeDasharray="3 4" />
       </g>
     </svg>

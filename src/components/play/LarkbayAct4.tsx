@@ -1,6 +1,6 @@
 "use client";
 /**
- * Act 4 of case 13-0201 (Ask Ecomz): "Decide". Spend engineering days, set gates, make the launch call.
+ * Step 4 of case 13-0201 (Ask Ecomz): "Decide". Spend engineering days, set gates, make the launch call.
  * intro → spend 10 days → worst group → three kinds of gate → the shape of a call → Assignment 3: the launch call →
  * after launch → answers, data and research → end of the case.
  * Needs a free account. Answers are graded on the server; the call's consequences come from the server too.
@@ -28,7 +28,7 @@ type Draft = { groups: Record<string, number>; excl: number | null; gates: Recor
 type State = { max?: number; step: number; idx: Record<string, number>; ans: Record<string, A>; picks: string[]; sort: "n" | "week" | "day"; plan: PlanRes | null; opened: string[]; draft: Draft; call: Call | null; best: number };
 
 const STEPS: StepDef[] = [
-  { id: "intro", label: "Act 4 brief", part: "Start" },
+  { id: "intro", label: "Step 4 brief", part: "Start" },
   { id: "fix", label: "Spend 10 days", part: "Fix" },
   { id: "worst", label: "The average hides a group", part: "Gates" },
   { id: "gates", label: "Three kinds of gate", part: "Gates", mode: "quiz" },
@@ -122,7 +122,7 @@ export default function LarkbayAct4({ name, local = false }: { name: string; loc
   const cta = <>
     <div className="pl-fx"><Confetti fire={fx.ok ? fx.k : 0} /><FloatPts k={fx.k} value={fx.pts} />{screen === "end" && <Confetti fire={1} n={60} />}</div>
     {screen === "intro" && <Cta onClick={next}>Start: spend 10 days</Cta>}
-    {screen === "intro" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (step {saved.step + 1} of {SCREENS.length})</button>}
+    {screen === "intro" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (screen {saved.step + 1} of {SCREENS.length})</button>}
     {deck && item && (!a.res
       ? <Cta onClick={() => lockOne(item.id, a.pick)} disabled={a.pick === null || !!busy} className={a.pick !== null ? "go" : ""}>{busy ? "Checking…" : a.pick === null ? "Pick an answer" : "Check answer"}</Cta>
       : <Cta onClick={nextItem}>{di < deck.items.length - 1 ? "Next" : screen === "gates" ? "The shape of a good call" : "Answers, data and research"}</Cta>)}
@@ -139,9 +139,9 @@ export default function LarkbayAct4({ name, local = false }: { name: string; loc
     {screen === "answers" && <Cta onClick={next}>Finish the case</Cta>}
     {screen === "end" && <>
       <Link href="/play" className="pl-btn"><span className="pl-btn-in">Back to story mode <Arrow /></span></Link>
-      <FxButton className="ghost" onClick={() => setS(blank())}>Replay act 4</FxButton>
+      <FxButton className="ghost" onClick={() => setS(blank())}>Replay step 4</FxButton>
     </>}
-    {s.step > 0 && screen !== "end" && <button className="pl-link" onClick={() => {
+    {s.step > 0 && screen !== "end" && <button className="pl-link pl-back" onClick={() => {
       if (deck && di > 0) { up({ idx: { ...s.idx, [screen]: di - 1 } }); return; }
       go(s.step - 1);
     }}>Back</button>}
@@ -149,7 +149,7 @@ export default function LarkbayAct4({ name, local = false }: { name: string; loc
 
   return (
     <Shell act={4} steps={STEPS} step={s.step} max={s.max ?? s.step} jump={go} minutes={25} topRef={top}
-      mini={<><span>Round two · decide and launch</span><span>Eval Sense {pts}</span></>} cta={cta}>
+      cta={cta}>
       <div key={screen + (item?.id ?? "")} className="pl-body pl-rise" style={{ flex: 1 }}>
         {screen === "intro" && <Intro name={name} />}
         {deck && item && <Deck deck={deck} i={di} item={item} a={a} setA={setA} extra={screen === "after" && di === 0 ? <Routine /> : undefined} />}
@@ -169,7 +169,7 @@ export default function LarkbayAct4({ name, local = false }: { name: string; loc
 
 function Intro({ name }: { name: string }) {
   return <>
-    <Head k="Act 4 · Decide" t="Ship, hold, or ship to some?" l={`${name ? `${name.split(" ")[0]}, you` : "You"} can now measure Ask Ecomz on every release. The last part of the job: decide what to fix, and whether it goes out.`} />
+    <Head k="Step 4 · Decide" t="Ship, hold, or ship to some?" l={`${name ? `${name.split(" ")[0]}, you` : "You"} can now measure Ask Ecomz on every release. The last part of the job: decide what to fix, and whether it goes out.`} />
     <div className="pl-card soft" style={{ ...I(3), display: "grid", gap: 8 }}>
       <Label style={{ marginBottom: 0 }}>THIS ACT, IN THREE PARTS</Label>
       {[["A", "Choose what to fix", "10 engineering days, 11 kinds of mistake, a live total of money saved."], ["B", "Set gates", "Find the worst group, learn three kinds of gate, see the shape of a good call."], ["C", "Assignment 3", "Make the launch call for release candidate 2, and see what happens because of it."]].map(([k, t, dd]) => (
@@ -178,7 +178,7 @@ function Intro({ name }: { name: string }) {
     </div>
     <div className="pl-card soft pl-note" style={I(4)}>
       <Label>CFO ASKS</Label>
-      &ldquo;Misreads cost us money every week. Which fixes pay back first?&rdquo; Costs and days in this act are teaching assumptions.
+      &ldquo;Misreads cost us money every week. Which fixes pay back first?&rdquo; Costs and days in this step are teaching assumptions.
     </div>
   </>;
 }

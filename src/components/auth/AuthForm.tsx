@@ -120,7 +120,7 @@ export default function AuthForm({ mode, next = "/home", token, providers, error
         <button className="btn acc block" disabled={busy}>{busy ? <span className="spin" /> : null}{{ signin: "Sign in", signup: "Create account", forgot: "Email me a link", reset: "Save and sign in" }[mode]}</button>
       </form>
       {mode === "signup" && <p className="hint">By creating an account you agree to the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy notice</Link>. A verification email arrives in under a minute.</p>}
-      {mode === "signin" && <p className="small mut">New here? <Link href={`/signup?next=${encodeURIComponent(next)}`}>Create an account</Link> or <Link href="/cases/listing/s/1">try the first station</Link> without one.</p>}
+      {mode === "signin" && <p className="small mut">New here? <Link href={`/signup?next=${encodeURIComponent(next)}`}>Create an account</Link> or <Link href="/play">play Story mode</Link> without one.</p>}
     </div>
   );
 }

@@ -1,20 +1,20 @@
 "use client";
 /**
- * Act 1 of case 13-0201 (Ask Ecomz, US search): "Read".
- * The case: your job → why natural-language search is hard → why an LLM → how search works → why it's critical →
- * why evals → how evals work → your plan. Get ready: why read outputs by hand → worked example.
+ * Step 1 of case 13-0201 (Ask Ecomz, US search): "Read".
+ * The case: your job → why natural-language search is hard → why an LLM → how search works →
+ * why evals → how evals work → your plan. Get ready: why read outputs yourself → worked example.
  * Round 0 (10 searches end to end: the page → which layer broke → what went wrong) → break →
  * Round 1 (15 searches) → break + recap → round 2 (15 from the data, three of them "pick every wrong part") → break + recap → transfer check → result.
  * Answers are graded on the server (/api/play/larkbay/act1). Progress is kept in localStorage.
  */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { APPROACHES, APPS, SAME_MISTAKES, TREND, MULTI, CHECKERS, CHECKS, EVAL_ACTS, EXAM, HOOK, MINI_EVAL, LEADERS, LENGTHS, RESULTS, ROUNDS, TRACES, TRAPS } from "@/content/play/larkbay/act1";
+import { APPROACHES, APPS, SAME_MISTAKES, TREND, MULTI, CHECKS, EVAL_ACTS, HOOK, MINI_EVAL, LEADERS, LENGTHS, RESULTS, ROUNDS, TRACES, TRAPS } from "@/content/play/larkbay/act1";
 import { CONCEPTS, DASH, DATA, type LTrace, type View } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton, Roll } from "./fx";
 import { Arrow, ConceptCard, Cta, Flame, Head, I, Label, Replayable, toTop } from "./kit";
-import { BreakNudge, Fields, Nudge, QueryHead, ThinkCard } from "./larkbay-kit";
-import { AppIcon, PatternScene, CoachScene, GaugesScene, LarkHowScene, LeaderAvatar, ApproachArt, ByEyeScene, EvalScene, LoudQuietScene, SwapScene, PileDrop, ReadScene, TrapIcon } from "./larkbay-scenes";
+import { BreakHead, Fields, Learned, QueryHead } from "./larkbay-kit";
+import { AppIcon, PatternScene, CoachScene, GaugesScene, LarkHowScene, LeaderAvatar, ApproachArt, ByEyeScene, EvalScene, LoudQuietScene, ReadScene, PileDrop, TrapIcon } from "./larkbay-scenes";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
 import { R0, R0_WORKED, XAPPS } from "@/content/play/larkbay/round0";
 import { Round0, Round0Break, WorkedFlow, WORKED_STEPS, workedPhase, R0_BLANK, r0Points, type CauseRes, type ItemsRes, type LayerRes, type R0Ans } from "./larkbay-round0";
@@ -36,11 +36,9 @@ const STEPS: StepDef[] = [
   { id: "hard", label: "Why natural-language search is hard", part: "The case" },
   { id: "llm", label: "Why an LLM", part: "The case" },
   { id: "how", label: "How search works", part: "The case" },
-  { id: "critical", label: "Why it's critical", part: "The case" },
   { id: "whyevals", label: "Why evals", part: "The case" },
   { id: "evals", label: "What an eval is", part: "The case" },
   { id: "evaldo", label: "How it's done · your part", part: "The case" },
-  { id: "traces", label: "Read outputs yourself", part: "Get ready" },
   { id: "byeye", label: "Boring but critical", part: "Get ready" },
   { id: "worked", label: "Worked example", part: "Get ready" },
   { id: "r0", label: "Round 0 · 10 searches, end to end", part: "Round 0", mode: "quiz" },
@@ -55,7 +53,12 @@ const STEPS: StepDef[] = [
 ];
 const SCREENS = STEPS.map((x) => x.id);
 type Screen = string;
-const STORE = "evals-play:larkbay-act1:v3";
+const STORE = "evals-play:larkbay-act1:v5";
+/** Older saves: v3 had "Why it's critical" at index 4 (merged into "Why evals" in v4); v4 had "Read outputs yourself" at index 7 (removed in v5). */
+const OLD_STORES: [string, (n: number) => number][] = [
+  ["evals-play:larkbay-act1:v4", (n) => (n > 7 ? n - 1 : n)],
+  ["evals-play:larkbay-act1:v3", (n) => { const m = n > 4 ? n - 1 : n; return m > 7 ? m - 1 : m; }],
+];
 const BLANK: Ans = { pick: null, picks: [], res: null };
 const fresh = (): State => ({ step: 0, max: 0, hunch: null, hook: 0, bad: true, seen: [0], worked: 1, wi: 0, trap: 0, traps: [0], app: 0, howBad: false, ran: false, ri: { 1: 0, 2: 0 }, ans: {}, mcq: {}, r0i: 0, r0ph: 0, r0: {}, xi: 0, xph: 0 });
 const roundOf = (n: 1 | 2) => TRACES.filter((t) => t.round === n);
@@ -77,7 +80,15 @@ export default function LarkbayAct1() {
 
   // Always open on the first screen; saved progress is offered as "Continue", never auto-resumed.
   useEffect(() => {
-    try { const v = localStorage.getItem(STORE); if (v) { const p = { ...fresh(), ...JSON.parse(v) } as State; if (p.step > 0) setSaved(p); } } catch {}
+    try {
+      let raw = localStorage.getItem(STORE), move: ((n: number) => number) | null = null;
+      for (const [key, f] of OLD_STORES) { if (raw) break; raw = localStorage.getItem(key); if (raw) move = f; }
+      if (raw) {
+        const p = { ...fresh(), ...JSON.parse(raw) } as State;
+        if (move) { p.step = move(p.step); p.max = move(p.max); }
+        if (p.step > 0) setSaved(p);
+      }
+    } catch {}
     setLoaded(true);
   }, []);
   useEffect(() => { if (loaded && !saved) try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} }, [s, loaded, saved]);
@@ -146,15 +157,13 @@ export default function LarkbayAct1() {
   const cta = <>
     <div className="pl-fx"><Confetti fire={fx.ok ? fx.k : 0} /><FloatPts k={fx.k} value={fx.pts} />{screen === "end" && <Confetti fire={1} n={44} />}</div>
     {screen === "job" && <Cta onClick={next}>Why natural-language search is hard</Cta>}
-    {screen === "job" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (step {saved.step + 1} of {SCREENS.length})</button>}
+    {screen === "job" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (screen {saved.step + 1} of {SCREENS.length})</button>}
     {screen === "hard" && <Cta onClick={next}>Why an LLM</Cta>}
     {screen === "llm" && <Cta onClick={next}>See how search works</Cta>}
-    {screen === "how" && <Cta onClick={next} disabled={s.seen.length < 2}>{s.seen.length < 2 ? "Try another search below first" : "Why it's critical"}</Cta>}
-    {screen === "critical" && <Cta onClick={next}>Why evals</Cta>}
+    {screen === "how" && <Cta onClick={next}>Why evals</Cta>}
     {screen === "whyevals" && <Cta onClick={next}>What an eval is</Cta>}
     {screen === "evals" && <Cta onClick={next}>How it&apos;s done, and your part</Cta>}
     {screen === "evaldo" && <Cta onClick={next}>Get ready</Cta>}
-    {screen === "traces" && <Cta onClick={next}>Why it’s worth it</Cta>}
     {screen === "byeye" && <Cta onClick={next}>Watch one first</Cta>}
     {screen === "worked" && (s.worked < wSteps(s.wi)
       ? <Cta onClick={() => { up({ worked: s.worked + 1 }); if (wJump(s.wi, s.worked)) scrollTop(); }}>{wNext(s.wi, s.worked)}</Cta>
@@ -171,18 +180,18 @@ export default function LarkbayAct1() {
     {c0 && lph === 2 && (!a0.causeRes
       ? <Cta onClick={() => check0("cause")} disabled={a0.cause == null || busy} className={a0.cause != null ? "go" : ""}>{busy ? "Checking…" : a0.cause == null ? "Pick what broke first" : "Check my answer"}</Cta>
       : <Cta onClick={next0}>{next0Label}</Cta>)}
-    {screen === "b0" && <Cta onClick={next}>I&apos;m back · start round 1</Cta>}
+    {screen === "b0" && <Cta onClick={next}>Start Round 1: fields only</Cta>}
     {round > 0 && cur && (!a.res
       ? <Cta onClick={lock} disabled={!ready || busy} className={ready ? "go" : ""}>{busy ? "Checking…" : !ready ? (multi ? "Pick every wrong part" : "Pick what broke first") : "Check my answer"}</Cta>
       : <Cta onClick={nextTrace}>{last ? `Finish round ${round}` : "Next search"}</Cta>)}
-    {screen === "b1" && <Cta onClick={next}>I&apos;m back · start round 2</Cta>}
-    {screen === "b2" && <Cta onClick={next}>I&apos;m back · one more idea</Cta>}
-    {screen === "transfer" && <Cta onClick={next}>Try it on three new apps</Cta>}
+    {screen === "b1" && <Cta onClick={next}>Start Round 2</Cta>}
+    {screen === "b2" && <Cta onClick={next}>Next: same job, other apps</Cta>}
+    {screen === "transfer" && <Cta onClick={next}>Try three new apps</Cta>}
     {screen === "end" && <>
-      <Link href="/play/ask-larkbay/act-2" className="pl-btn"><span className="pl-btn-in">Next: Act 2, Define <Arrow /></span></Link>
-      <FxButton className="ghost" onClick={restart}>Replay act 1</FxButton>
+      <Link href="/play/ask-larkbay/act-2" className="pl-btn"><span className="pl-btn-in">Next: Step 2, Define <Arrow /></span></Link>
+      <FxButton className="ghost" onClick={restart}>Replay step 1</FxButton>
     </>}
-    {s.step > 0 && screen !== "end" && <button className="pl-link" onClick={() => {
+    {s.step > 0 && screen !== "end" && <button className="pl-link pl-back" onClick={() => {
       if (round && s.ri[round] > 0) { up({ ri: { ...s.ri, [round]: s.ri[round] - 1 } }); return; }
       if (lst && lph > 0) { upL(li, lph - 1); return; }
       if (lst && li > 0) { upL(li - 1, 0); return; }
@@ -194,17 +203,15 @@ export default function LarkbayAct1() {
 
   return (
     <Shell act={1} steps={STEPS} step={s.step} max={s.max} jump={go} minutes={70} topRef={top}
-      mini={<><span>Launch on hold</span><span>Eval Sense {pts}</span></>} cta={cta}>
+      cta={cta}>
       <div key={screen + (cur?.id ?? "") + (screen === "worked" ? s.wi : "") + (c0 ? c0.id + lph : "")} className="pl-body pl-rise" style={{ flex: 1 }}>
         {screen === "job" && <Job />}
         {screen === "hard" && <Hard s={s} up={up} />}
         {screen === "llm" && <Llm />}
         {screen === "how" && <How s={s} up={up} />}
-        {screen === "critical" && <Critical />}
         {screen === "whyevals" && <WhyEvals />}
         {screen === "evals" && <Evals ran={s.ran} run={() => up({ ran: true })} />}
         {screen === "evaldo" && <EvalDo />}
-        {screen === "traces" && <ByHand />}
         {screen === "byeye" && <ByEye />}
         {screen === "worked" && <Worked shown={s.worked} wi={s.wi} />}
         {c0 && isX && <XHead i={li} ph={lph} a={a0} />}
@@ -214,7 +221,7 @@ export default function LarkbayAct1() {
         {screen === "b1" && <RoundBreak n={1} s={s} />}
         {screen === "b2" && <RoundBreak n={2} s={s} />}
         {screen === "transfer" && <Transfer s={s} up={up} />}
-        {screen === "end" && <End s={s} pts={pts} />}
+        {screen === "end" && <End s={s} />}
         {err && <p role="alert" style={{ color: "var(--red)", fontSize: 13, margin: 0 }}>{err}</p>}
       </div>
     </Shell>
@@ -225,33 +232,30 @@ export default function LarkbayAct1() {
 
 function Job() {
   return <>
-    <Head k="Case 13-0201 · Ask Ecomz" t="Problem statement" l="You're the AI PM for search at Ecomz, a US marketplace that sells everything from sneakers to spark plugs, with about 2 million searches a week." />
+    <Head t="You're the AI PM for Ecomz search" l="Ecomz is a US shopping site. About 2 million searches a week." />
     <div className="lb-brief" style={I(3)}>
-      <div><Label style={{ marginBottom: 2 }}>THE PRODUCT</Label>
-        Ask Ecomz lets shoppers <mark className="lb-hl">search the way they talk</mark>: whole sentences with limits (“under $700”), exceptions (“no memory foam”) and things a product must fit (“for a 2014 Honda Accord”).</div>
-      <div><Label style={{ marginBottom: 4 }}>HOW IT WORKS</Label>
+      <div><Label style={{ marginBottom: 4 }}>HOW ASK ECOMZ WORKS</Label>
         <ol className="lb-how3">
-          <li><span><b>The shopper types</b> a sentence, the way they&apos;d ask a store clerk.</span></li>
-          <li><span><b>An LLM reads it</b> and fills in <mark className="lb-hl">17 fields</mark>: product, brand, model, price limit, exclusions and more.</span></li>
-          <li><span><b>The search engine</b> Ecomz already had finds, filters and ranks products using those fields.</span></li>
+          <li><span><b>The shopper types a sentence</b>, like “queen mattress, under $700, no memory foam”.</span></li>
+          <li><span><b>An LLM turns it into <mark className="lb-hl">17 fields</mark></b>: product, brand, price limit, what to leave out…</span></li>
+          <li><span><b>The search engine</b> uses those fields to find and rank products.</span></li>
         </ol></div>
-      <div><Label style={{ marginBottom: 2 }}>THE PROBLEM</Label>
-        The dashboard says <mark className="lb-hl">{Math.round(DASH.readable * 1000) / 10}%</mark> of outputs are fine. Experts who checked by hand found only <mark className="lb-hl red">{Math.round(DASH.right * 100)}% right</mark>. When the LLM misreads a search, the page still looks tidy, so <b>nobody notices</b>.</div>
     </div>
     <div className="pl-scene" style={I(4)}><CoachScene /></div>
-    <div className="pl-query" style={I(4)}>coach purse outlet brown leather crossbody</div>
-    <p className="pl-note" style={{ ...I(5), margin: 0 }}>The shopper wants a Coach bag. The model understood a <b>couch</b>, and every step after it faithfully showed sofas.</p>
-    <div className="pl-card pl-note" style={{ ...I(5), display: "grid", gap: 4 }}>
-      <Label style={{ marginBottom: 0 }}>THE ASK</Label>
-      <div>Leadership has put the launch <mark className="lb-hl">on hold</mark> until someone can answer three questions: <b>how often</b> is it wrong, <b>how bad</b> are the mistakes, and <b>is it safe to ship</b>? That someone is you.</div>
+    <p className="pl-note" style={{ ...I(4), margin: 0 }}>They wanted a <b>Coach bag</b>. The LLM read <b>couch</b>, so the page showed sofas.</p>
+    <div className="lb-brief" style={I(5)}>
+      <div><Label style={{ marginBottom: 2 }}>THE PROBLEM</Label>
+        The engineering dashboard shows a <mark className="lb-hl">{Math.round(DASH.readable * 1000) / 10}% success rate</mark>. It only checks that the LLM returned the 17 fields in a format the search engine can read.
+        <br />Experts checked whether the fields were actually right: only <mark className="lb-hl red">{Math.round(DASH.right * 100)}%</mark> were.</div>
     </div>
-    <div className="pl-card soft" style={{ ...I(6), display: "grid", gap: 8 }}>
-      <Label style={{ marginBottom: 0 }}>WHAT YOU&apos;LL HAND IN, OVER FOUR ACTS</Label>
-      {[["1", "Read", "Find the first mistake in real outputs."], ["2", "Guidelines and metrics", "So any reviewer gives the same verdict."], ["3", "An LLM judge", "Checked against expert verdicts."], ["4", "A launch call", "With gates and a plan to turn it off."]].map(([k, t, d]) => (
-        <div key={k} className="pl-step"><b>{k}</b><div><strong>{t}</strong><span>{d}</span></div></div>
+    <div className="pl-card pl-note" style={{ ...I(6), display: "grid", gap: 8 }}>
+      <Label style={{ marginBottom: 0 }}>YOUR JOB</Label>
+      <div>The launch is <mark className="lb-hl">on hold</mark>. Leadership wants three answers from you:</div>
+      {["How often is it wrong?", "How bad are the mistakes?", "Is it safe to ship?"].map((q, n) => (
+        <div key={q} className="pl-step"><b>{n + 1}</b><div><strong>{q}</strong></div></div>
       ))}
     </div>
-    <p className="pl-note" style={{ ...I(7), margin: 0, color: "var(--muted)", fontSize: 12 }}>Ecomz is invented for teaching. The 500 searches, outputs and expert verdicts are realistic and come from the case data.</p>
+    <p className="pl-note" style={{ ...I(7), margin: 0, color: "var(--muted)", fontSize: 12 }}>Ecomz is made up for teaching. The searches and expert verdicts come from realistic case data.</p>
   </>;
 }
 
@@ -259,7 +263,7 @@ function Hard({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   const t = TRAPS[s.trap], total = LENGTHS.reduce((x, l) => x + l.n, 0), long = total - LENGTHS[0].n, pct = Math.round((long / total) * 100);
   const pick = (k: number) => up({ trap: k, traps: s.traps.includes(k) ? s.traps : [...s.traps, k] });
   return <>
-    <Head k="Why natural-language search is hard" t="Shoppers have started talking to search" l="Search used to mean typing two or three keywords. Now people describe what they want in full sentences, and expect the store to understand." />
+    <Head t="Shoppers now search in full sentences" l="Search used to be two or three keywords. Now people say exactly what they want, and expect the store to get it." />
     <h2 className="lb-h2" style={I(3)}>The trend</h2>
     <div className="lb-trend" style={I(3)}>
       {TREND.map((x, k) => (
@@ -270,158 +274,88 @@ function Hard({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
         </div>
       ))}
     </div>
-    <h2 className="lb-h2" style={I(4)}>Ecomz sees the same</h2>
-    <div className="lb-len" style={I(4)} role="img" aria-label={`Of ${total} Ecomz test searches, ${100 - pct}% are 1 to 3 words and ${pct}% are 4 words or more.`}>
-      <div className="bar"><i className="short" style={{ width: `${100 - pct}%` }} /><i className="long" style={{ width: `${pct}%` }} /></div>
-      <div className="keys">
-        <div><b>{100 - pct}%</b><span>1 to 3 words</span><q>carhartt beanie</q></div>
-        <div className="r"><b>{pct}%</b><span>4 words or more</span><q>queen mattress firm, under $700, no memory foam</q></div>
-      </div>
-      <small className="src">Ecomz&apos;s {total} test searches</small>
-    </div>
+    <p className="pl-note" style={{ ...I(4), margin: 0 }}>At Ecomz, <mark className="lb-hl">{pct}% of searches</mark> are 4 words or more.</p>
     <h2 className="lb-h2" style={I(5)}>Why it&apos;s hard</h2>
-    <p className="pl-note" style={{ ...I(5), margin: "-6px 0 0", color: "var(--muted)" }}>A sentence carries meaning that single words don&apos;t. Six things trip search up. Tap each one ({s.traps.length} of 6 seen).</p>
+    <p className="pl-note" style={{ ...I(5), margin: "-6px 0 0", color: "var(--muted)" }}>Keyword search matches words, not meaning. Tap each trap ({s.traps.length} of 6 seen).</p>
     <div className="lb-traps" style={I(5)} role="group" aria-label="Pick a challenge">
       {TRAPS.map((x, k) => <button key={x.k} aria-pressed={s.trap === k} className={s.traps.includes(k) ? "seen" : ""} onClick={() => pick(k)}><TrapIcon k={x.k} /><span>{x.name}</span></button>)}
     </div>
     <div key={t.k} className="lb-trap" style={{ animation: "plRise .35s both" }}>
       <div className="q">“{t.query}”</div>
-      <div className="row no"><span>Keyword search</span>{t.keyword}</div>
-      <div className="row ok"><span>Should understand</span>{t.needs}</div>
+      <div className="row no"><span>Keyword search shows</span>{t.keyword}</div>
+      <div className="row ok"><span>The shopper meant</span>{t.needs}</div>
     </div>
-    <p className="pl-note" style={{ ...I(6), margin: 0, color: "var(--muted)", fontSize: 12.5 }}>And stores already struggle: <b style={{ color: "var(--navy)" }}>39%</b> of ecommerce sites have trouble with searches that name a feature, and <b style={{ color: "var(--navy)" }}>43%</b> with ones that describe a use (<a href="https://baymard.com/blog/ecommerce-search-query-types" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Baymard Institute, 2026</a>).</p>
   </>;
+}
+
+const LLM_Q = "queen mattress firm, under $700, no memory foam";
+
+/** A shop-style search bar that types the query once it's on screen. */
+function SearchBar({ q }: { q: string }) {
+  const [ref, on] = useInView<HTMLDivElement>();
+  return (
+    <div ref={ref} className="lb-sbar" role="img" aria-label={`A shopper searches: ${q}`}>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+      <span className="q"><Typed text={q} on={on} /></span>
+      <span className="go" aria-hidden="true">Search</span>
+    </div>
+  );
+}
+
+/** Three ways to read the search, played one after another. */
+function ThreeWays() {
+  const [t, setT] = useState(0);
+  const play = () => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setT(3); return; }
+    setT(1); setTimeout(() => setT(2), 1900); setTimeout(() => setT(3), 3800);
+  };
+  return (
+    <div className="pl-card lb-3w" style={I(4)}>
+      <Label style={{ marginBottom: 0 }}>THREE WAYS TO READ IT</Label>
+      {APPROACHES.map((x, k) => {
+        const shown = t > k;
+        return (
+          <div key={x.k} className={`row ${shown ? "in" : ""} ${x.ok ? "pick" : ""}`}>
+            <div className="h"><span className="n">{k + 1}</span><b>{x.name}</b>{shown && x.ok && <em>Ecomz picked this</em>}</div>
+            {shown
+              ? <>
+                  <div className="art"><ApproachArt k={x.k as "kw" | "rules" | "llm"} /></div>
+                  <p className={x.ok ? "g" : "b"}>{x.ok ? "✓" : "✕"} {x.line}</p>
+                </>
+              : <div className="wait" aria-hidden="true" />}
+          </div>
+        );
+      })}
+      {t === 0 && <button className="lb-run" onClick={play}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor" /></svg> Play all three</button>}
+    </div>
+  );
 }
 
 function Llm() {
   return <>
-    <Head k="Why an LLM" t="Read the request, not the words" l="Ecomz had three ways to understand a search. Watch each one handle the same kind of request." />
-    <div className="pl-scene" style={I(3)}><ReadScene /></div>
-    <h2 className="lb-h2" style={I(4)}>Three ways to understand a search</h2>
-    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>Ecomz could keep matching words, write rules, or let an LLM read the sentence.</p>
-    {APPROACHES.map((x, k) => (
-      <div key={x.k} className={`lb-opt3 ${x.k === "llm" ? "pick" : ""}`} style={I(4 + k)}>
-        <div className="art"><ApproachArt k={x.k as "kw" | "rules" | "llm"} /></div>
-        <div className="txt">
-          <div className="h"><span className="n">{k + 1}</span><b>{x.name}</b></div>
-          <span className="tag">{x.tag}</span>
-          <p>{x.how}</p>
-          <div className="g">✓ {x.good}</div>
-          <div className="b">✕ {x.bad}</div>
-        </div>
-      </div>
-    ))}
-    <div className="pl-card" style={{ ...I(7), display: "grid", gap: 10 }}>
-      <Label style={{ marginBottom: 0 }}>WHY THE PM CHOSE THE LLM</Label>
-      <SwapScene />
-      <div className="lb-why3">
-        <div><span aria-hidden="true">🎯</span><p><b>One small job.</b> Sentence in, 17 fields out. Nothing else in search changes.</p></div>
-        <div><span aria-hidden="true">🔍</span><p><b>Easy to check.</b> Each output can be compared field by field with the right answer.</p></div>
-        <div><span aria-hidden="true">🗣️</span><p><b>Fits how people talk.</b> Limits, “no”, “fits my car”, other languages, with no new rules to write.</p></div>
-      </div>
-    </div>
-    <div className="pl-card" style={{ ...I(8), display: "grid", gap: 8 }}>
+    <Head t="Why an LLM? It reads the request, not just the words" />
+    <div style={I(3)}><SearchBar q={LLM_Q} /></div>
+    <div className="pl-scene" style={{ ...I(3), marginTop: -8 }}><ReadScene /></div>
+    <ThreeWays />
+    <div className="pl-card" style={{ ...I(5), display: "grid", gap: 8 }}>
       <Label style={{ marginBottom: 0, color: "var(--red)" }}>THE CATCH</Label>
       <LoudQuietScene />
-      <p className="pl-note" style={{ margin: 0 }}>Keyword search fails <b>loudly</b>: a messy page anyone can see is wrong. An LLM fails <b>quietly</b>: a tidy, confident page of the wrong things. You can&apos;t see its mistakes unless you <mark className="lb-hl">measure them</mark>. That&apos;s what this case is about.</p>
+      <p className="pl-note" style={{ margin: 0 }}>When an LLM is wrong, the page still looks tidy. You only catch it if you <mark className="lb-hl">measure it</mark>.</p>
     </div>
   </>;
 }
 
 function WhyEvals() {
   return <>
-    <Head k="Why evals" t="“It looks fine” isn't an answer" l="Leadership needs a number they can trust. Here's how teams usually check a launch, and why each one misses." />
-    <div style={{ ...I(3), display: "grid", gap: 8 }}>
-      {CHECKS.map((c, k) => (
-        <div key={c.k} className="lb-approach" style={{ animation: `plRise .4s ${0.2 + k * 0.12}s both` }}>
-          <div className="h"><b>{c.name}</b></div>
-          <div style={{ fontStyle: "italic" }}>{c.says}</div>
-          <div className="b">✕ {c.miss}</div>
-        </div>
-      ))}
-    </div>
-    <div className="pl-scene" style={I(4)}><IcebergScene /></div>
-    <div className="pl-card pl-note" style={{ ...I(5), background: "var(--sage)", borderColor: "var(--green)", display: "grid", gap: 4 }}>
+    <Head t="Why evals? Most wrong answers go unnoticed" l="One shopper complains. Many more just leave. An eval finds those mistakes before launch." />
+    <div className="pl-scene" style={I(3)}><IcebergScene /></div>
+    <div className="pl-card pl-note" style={{ ...I(4), background: "var(--sage)", borderColor: "var(--green)", display: "grid", gap: 4 }}>
       <Label style={{ color: "var(--green)", marginBottom: 0 }}>AN EVAL INSTEAD</Label>
-      <div>The same 500 real searches, checked the same way, on every release. It turns “seems fine” into “{Math.round(DASH.right * 100)}% right, and here are the mistakes that hurt most”.</div>
-      <div>That number is what unblocks the launch, and what tells you if the next release got better or worse.</div>
-    </div>
-    <Nudge icon="📌">A demo shows what you thought to try. An eval shows what shoppers actually do. Leadership can sign off on the second one.</Nudge>
-  </>;
-}
-
-const FLOW = [
-  { t: "Read outputs by hand", d: "One by one. Name the first mistake in each, and the passes.", act: "Act 1" },
-  { t: "Name and count the mistakes", d: "Group them by the fix. Write metrics a team can apply.", act: "Act 2" },
-  { t: "Automate the checks", d: "Code for rules, an LLM judge for meaning. Test the judge against experts.", act: "Act 3" },
-  { t: "Gate the launch", d: "Rules every release must pass before it ships.", act: "Act 4" },
-];
-function EvalFlow() {
-  return (
-    <div className="lb-flowwrap" style={I(3)}>
-      <ol className="lb-flow" aria-label="How evals get built, in four stages">
-        {FLOW.map((f, k) => (
-          <li key={f.t} className={k === 0 ? "here" : ""} style={{ animationDelay: `${0.15 + k * 0.12}s` }}>
-            <span className="dot" aria-hidden="true">{k + 1}</span>
-            <div className="txt"><b>{f.t}</b><small>{f.d}</small></div>
-            <span className="act">{k === 0 ? "You are here" : f.act}</span>
-          </li>
-        ))}
-      </ol>
-      <div className="lb-flowloop"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" /></svg>After launch, new searches arrive. Read a fresh batch and the loop starts again.</div>
-    </div>
-  );
-}
-
-function ByEye() {
-  return <>
-    <Head k="Before you start" t="Yes, it’s boring. But reading traces yourself is critical." l="A quick check can say PASS while your shopper is annoyed. Only your eyes catch that." />
-    <div className="pl-scene" style={I(3)}><ByEyeScene /></div>
-    <p className="pl-note" style={{ ...I(4), margin: 0 }}>A quick check only asks what it was built to ask. Your eyes read what the shopper actually meant. That&apos;s where the mistakes you didn&apos;t plan for show up.</p>
-    <div className="pl-card soft" style={I(5)}>
-      <Replayable><SortScene counts={[7, 7, 9, 7]} labels={["Limits", "Wrong item", "Other", "Passed"]} caption="Read 30 searches, note the first mistake" fills={["#E08F68", "#C2703F", "#D9A441", "#8A7F6C"]} inks={["#9A4A28", "#9A4A28", "#8A6A1F", "#5C554A"]} /></Replayable>
-    </div>
-    <p className="pl-note" style={{ ...I(6), margin: 0 }}>PMs know what the shopper meant. Engineers know where it can break. Read together, start near 100 outputs, and stop when nothing new appears. In this act you&apos;ll read 30.</p>
-    <div className="pl-card pl-note" style={I(7)}><b>The one rule:</b> read the fields top to bottom and stop at the <b>first</b> thing that went wrong. What follows from it isn&apos;t a separate mistake.</div>
-    <Nudge icon="🧩" i={8}>The first few will feel slow. By the tenth you&apos;ll spot a lost “no” or a swapped brand in seconds.</Nudge>
-  </>;
-}
-
-function ByHand() {
-  return <>
-    <Head k="Before you start" t="Read the outputs yourself" l="Before any metric, judge or dashboard, someone has to look at real outputs, one by one. In this case, that's you." />
-    <EvalFlow />
-    <div className="pl-card soft pl-note" style={{ ...I(4), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>WHY BY HAND</Label>
-      <div><b>You can&apos;t measure a mistake you haven&apos;t named.</b> The categories in Act 2 come from reading, not from guessing.</div>
-      <div><b>Judges copy your understanding.</b> An LLM judge built before anyone read the outputs checks the wrong things, confidently.</div>
-      <div><b>Surprises live here.</b> In the {DATA.total}, {DATA.failures} outputs had a mistake, spread over many different kinds. You only see that spread by reading.</div>
-    </div>
-    <div className="lb-meter" style={I(5)} role="img" aria-label="How it feels: a bit boring. How much it matters: critical.">
-      <div><span>How it feels</span><span className="track"><i className="dull" style={{ width: "38%" }} /></span><b>a bit boring</b></div>
-      <div><span>How much it matters</span><span className="track"><i className="hot" style={{ width: "100%" }} /></span><b>critical</b></div>
-    </div>
-    <div className="lb-nudges" style={I(6)}>
-      <div><span aria-hidden="true">😐</span><p><b>Honest warning:</b> this part is slow, and it feels repetitive. That&apos;s normal.</p></div>
-      <div><span aria-hidden="true">🙈</span><p><b>Most teams skip it,</b> and then wonder why their evals miss the problems shoppers actually hit.</p></div>
-      <div><span aria-hidden="true">🔍</span><p><b>Every output you read</b> is one you understand. The judge in Act 3 is only as good as what you notice now.</p></div>
-      <div><span aria-hidden="true">☕</span><p><b>30 searches, two rounds of 15,</b> with a break in between. At work, aim for 50 to 100 before you write a single metric.</p></div>
-    </div>
-  </>;
-}
-
-function Critical() {
-  return <>
-    <Head k="Why it's critical" t={`The dashboard says ${Math.round(DASH.readable * 1000) / 10}%`} l="And leadership still won't launch." />
-    <div className="pl-scene" style={I(3)}><GaugesScene readable={DASH.readable} right={DASH.right} /></div>
-    <p className="pl-note" style={{ ...I(4), margin: 0 }}>The dashboard only counts outputs that can be <b>read</b>. Experts checked whether they were <b>right</b>.</p>
-    <div className="lb-num" style={I(4)}>
-      <Roll value={DASH.misreadsWeek} size={36} locale="en-US" />
-      <div><div style={{ fontWeight: 700, fontSize: 14 }}>misreads every week</div><div style={{ fontSize: 11.5, opacity: .75, marginTop: 3 }}>at 2 million searches a week</div></div>
+      <div>The same 500 real searches, checked the same way on every release. “Seems fine” becomes “{Math.round(DASH.right * 100)}% right, and here are the worst mistakes”.</div>
     </div>
     <div style={{ ...I(5), display: "grid", gap: 8 }}>
       <h2 className="lb-h2">Four leaders, four questions</h2>
-      <p className="pl-note" style={{ margin: "-4px 0 2px", color: "var(--muted)" }}>Each one needs a different number before saying yes.</p>
+      <p className="pl-note" style={{ margin: "-4px 0 2px", color: "var(--muted)" }}>Each needs a different number from the eval before saying yes.</p>
       <div className="lb-leaders">
         {LEADERS.map((l, k) => (
           <div key={l.who} style={{ animationDelay: `${0.2 + k * 0.12}s` }}>
@@ -431,7 +365,23 @@ function Critical() {
         ))}
       </div>
     </div>
-    <Nudge icon="🤔">Whenever you see a big success number, ask: <b>a percentage of what?</b> Readable isn&apos;t the same as right.</Nudge>
+  </>;
+}
+
+function ByEye() {
+  return <>
+    <Head t="Yes, it’s boring. But reading outputs yourself is critical." l="A quick check can say PASS while the shopper is annoyed. Your eyes catch it." />
+    <div className="pl-scene" style={I(3)}><ByEyeScene /></div>
+    <div className="pl-card soft" style={I(4)}>
+      <Replayable><SortScene counts={[7, 7, 9, 7]} labels={["Limits", "Wrong item", "Other", "Passed"]} caption="Read 30 searches, note the first mistake" fills={["#E08F68", "#C2703F", "#D9A441", "#8A7F6C"]} inks={["#9A4A28", "#9A4A28", "#8A6A1F", "#5C554A"]} /></Replayable>
+    </div>
+    <div className="lb-rule" style={I(5)}><span aria-hidden="true">1</span><div><b>Stop at the first mistake.</b><small>What follows from it isn&apos;t a separate one.</small></div></div>
+    <div className="lb-tips" style={I(6)}>
+      <div><span aria-hidden="true">🐢</span><p>Slow at first. That&apos;s normal.</p></div>
+      <div><span aria-hidden="true">🙈</span><p>Most teams skip it. Don&apos;t.</p></div>
+      <div><span aria-hidden="true">🤖</span><p>Your judge learns from this.</p></div>
+      <div><span aria-hidden="true">☕</span><p>30 searches, with a break.</p></div>
+    </div>
   </>;
 }
 
@@ -441,134 +391,223 @@ const diffOf = (w: View, r: View) => {
   return [...new Set([...a.keys(), ...b.keys()])].filter((k) => a.get(k) !== b.get(k)).map((k) => [k, a.get(k) ?? "", b.get(k) ?? ""] as const);
 };
 
-const HOW = HOOK.filter((h) => h.id === "q376" || h.id === "q357");
+const HOW = HOOK.filter((h) => h.id === "q357");
+
+/** True once the element has scrolled into view (stays true). */
+function useInView<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [on, set] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") { set(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { set(true); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, on] as const;
+}
+
+/** Types the text out once it's on screen. */
+function Typed({ text, on }: { text: string; on: boolean }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!on) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setN(text.length); return; }
+    const t = setInterval(() => setN((x) => (x >= text.length ? (clearInterval(t), x) : x + 1)), 28);
+    return () => clearInterval(t);
+  }, [on, text]);
+  return <span className="lb-typed" aria-label={text}><span aria-hidden="true">{text.slice(0, n)}</span>{n < text.length && <i className="caret" aria-hidden="true" />}</span>;
+}
+
+/** One real misread, in three parts that play as they scroll into view. */
+function Misread({ h }: { h: (typeof HOW)[number] }) {
+  const [r1, on1] = useInView<HTMLDivElement>();
+  const [r2, on2] = useInView<HTMLDivElement>();
+  const [r3, on3] = useInView<HTMLDivElement>();
+  const diff = diffOf(h.wrong, h.right);
+  return (
+    <div className="lb-mis" style={I(4)}>
+      <div className="lb-mis-h"><b>A real misread</b></div>
+      <div ref={r1} className={`lb-mis-sec ${on1 ? "in" : ""}`}>
+        <div className="lb-mis-step"><span>1</span>The shopper typed</div>
+        <div className="pl-query" style={{ margin: 0 }}><Typed text={h.query} on={on1} /></div>
+      </div>
+      <div ref={r2} className={`lb-mis-sec ${on2 ? "in" : ""}`}>
+        <div className="lb-mis-step"><span>2</span>The model misread <em className="pl-tag red" style={{ marginLeft: "auto" }}>{h.mistake}</em></div>
+        <div className="lb-diff" role="table" aria-label="Fields that went wrong">
+          <div className="hd" role="row"><span role="columnheader">Field</span><span role="columnheader">Model wrote</span><span role="columnheader">Should be</span></div>
+          {diff.map(([f, w, r], k) => (
+            <div key={f} className="r" role="row" style={{ ["--d" as string]: `${0.25 + k * 0.35}s` }}>
+              <span role="cell">{f}</span><span role="cell" className="w">{w || "missing"}</span><span role="cell" className="ok">{r || "none"}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div ref={r3} className={`lb-mis-sec ${on3 ? "in" : ""}`}>
+        <div className="lb-mis-step"><span>3</span>So the page showed</div>
+        <div className="lb-pages">
+          <div className="bad"><small>What they saw</small>{RESULTS[h.id].wrong.map((r, k) => <div key={r} style={{ ["--d" as string]: `${0.2 + k * 0.25}s` }}>{r}</div>)}</div>
+          <div className="good"><small>What they wanted</small>{RESULTS[h.id].right.map((r, k) => <div key={r} style={{ ["--d" as string]: `${1 + k * 0.25}s` }}>{r}</div>)}</div>
+        </div>
+        <p className="lb-mis-why">{h.reason}</p>
+      </div>
+    </div>
+  );
+}
 
 function How({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
-  const h = HOW[s.hook] ?? HOW[0];
-  const pick = (k: number) => up({ hook: k, bad: true, seen: s.seen.includes(k) ? s.seen : [...s.seen, k] });
   return <>
-    <Head k="How search works" t="Everything after step one trusts step one" l="Follow one search from the phone to the results page. Then break it." />
+    <Head t="How search works: one wrong field, one wrong page" l="Follow one search to the results page. Then tap “Read wrong”." />
     <div className="lb-toggle" style={I(2)} role="group" aria-label="Which reading">
       <button aria-pressed={!s.howBad} onClick={() => up({ howBad: false })}>Read right</button>
       <button className="bad" aria-pressed={s.howBad} onClick={() => up({ howBad: true })}>Read wrong</button>
     </div>
     <div key={String(s.howBad)} className="pl-scene lb-howscene" style={I(3)}><LarkHowScene bad={s.howBad} /></div>
     <p className="pl-note" style={{ ...I(3), margin: 0, color: s.howBad ? "var(--red)" : undefined, fontWeight: s.howBad ? 700 : undefined }}>
-      {s.howBad ? "One wrong field, and every later step does its job perfectly, on the wrong thing. The page looks normal." : "The LLM only writes the fields. Find, filter and rank are the same engine Ecomz already had."}
+      {s.howBad ? "One wrong field, and every later step works perfectly on the wrong thing. The page still looks normal." : "The LLM only writes the fields. Find, filter and rank are Ecomz's existing search engine."}
     </p>
-    <div className="lb-mis" style={I(4)}>
-      <div className="lb-mis-h">
-        <b>Two real misreads</b>
-        <span>{s.seen.length} of {HOW.length} tried</span>
-      </div>
-      <p className="lb-mis-sub">Tap a search to see what went wrong.</p>
-      <div className="lb-picks" role="group" aria-label="Pick a search">
-        {HOW.map((x, k) => (
-          <button key={x.id} aria-pressed={s.hook === k} className={s.seen.includes(k) ? "seen" : ""} onClick={() => pick(k)}>
-            <span className="n" aria-hidden="true">{s.seen.includes(k) && s.hook !== k ? "✓" : k + 1}</span>
-            <span className="t">{x.label}</span>
-            <span className="go" aria-hidden="true">{s.hook === k ? "Showing" : "Tap"} <Arrow /></span>
-          </button>
-        ))}
-      </div>
-      <div key={s.hook} className="lb-mis-body">
-        <div className="lb-mis-step"><span>1</span>The shopper typed</div>
-        <div className="pl-query" style={{ margin: 0 }}>{h.query}</div>
-        <div className="lb-mis-step"><span>2</span>The model misread <em className="pl-tag red" style={{ marginLeft: "auto" }}>{h.mistake}</em></div>
-        <div className="lb-diff" role="table" aria-label="Fields that went wrong">
-          <div className="hd" role="row"><span role="columnheader">Field</span><span role="columnheader">Model wrote</span><span role="columnheader">Should be</span></div>
-          {diffOf(h.wrong, h.right).map(([f, w, r]) => (
-            <div key={f} className="r" role="row"><span role="cell">{f}</span><span role="cell" className="w">{w || "missing"}</span><span role="cell" className="ok">{r || "none"}</span></div>
-          ))}
-        </div>
-        <div className="lb-mis-step"><span>3</span>So the page showed</div>
-        <div className="lb-pages">
-          <div className="bad"><small>What they saw</small>{RESULTS[h.id].wrong.map((r) => <div key={r}>{r}</div>)}</div>
-          <div className="good"><small>What they wanted</small>{RESULTS[h.id].right.map((r) => <div key={r}>{r}</div>)}</div>
-        </div>
-        <p className="lb-mis-why">{h.reason}</p>
-      </div>
-    </div>
+    <Misread h={HOW[0]} />
   </>;
+}
+
+/** Tiny vector icons for the four mini-eval searches. */
+function MeIcon({ k }: { k: number }) {
+  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    {k === 0 && <><path {...p} d="M6 21h8M10 21v-6l6-6" /><path {...p} d="M13 4l6 2-2 6-6-2z" /><path d="M14 12l1 3" {...p} stroke="#D9A441" /></>}
+    {k === 1 && <><path {...p} d="M5 9h14l-1 11H6z" /><path {...p} d="M9 9V7a3 3 0 0 1 6 0v2" /><rect x="10.5" y="12" width="3" height="2" rx=".5" fill="#D9A441" /></>}
+    {k === 2 && <><rect {...p} x="3" y="4" width="18" height="11" rx="1.5" /><path {...p} d="M12 15v3M8 21h8M12 18v3" /></>}
+    {k === 3 && <><path {...p} d="M2 15V9h10v6M12 11h5l3 3v1H2" /><circle {...p} cx="6.5" cy="16.5" r="2" /><circle {...p} cx="16.5" cy="16.5" r="2" /></>}
+  </svg>;
+}
+
+/** The mini eval: the fields Ask Ecomz wrote, and what the judge says about each search. */
+const JUDGE_RUN: { q: string; fields: [string, string, boolean][]; says: string; cause?: string }[] = [
+  { q: "desk lamp warm light dimmable", fields: [["product", "desk lamp", true], ["light", "warm, dimmable", true]], says: "Every field matches what they asked for." },
+  { q: "coach purse brown leather crossbody", fields: [["product", "couch", false], ["brand", "none", false], ["colour", "brown", true]], says: "“Coach” is a brand. It read it as “couch”.", cause: "Brand read as a word" },
+  { q: "lg c4 55 inch wall mount", fields: [["product", "TV wall mount", true], ["fits", "LG C4 55 inch", true]], says: "They want the mount, not the TV. Right." },
+  { q: "used toyota tacoma under 80k miles", fields: [["model", "Toyota Tacoma", true], ["price max", "$80,000", false]], says: "“80k miles” is mileage, not a price.", cause: "Number misread" },
+];
+/** Per search: show it, inspect each field, the judge speaks, the stamp, a short hold. */
+const JUDGE_SEQ = JUDGE_RUN.flatMap((x, i) => Array.from({ length: x.fields.length + 4 }, (_, r) => ({ i, r })));
+
+/** The LLM judge: a small robot that inspects and gives a verdict. */
+function JudgeBot({ mood }: { mood: "idle" | "look" | "ok" | "no" }) {
+  return (
+    <svg className={`bot ${mood}`} width="64" height="70" viewBox="0 0 64 70" aria-hidden="true">
+      <path d="M32 4v8" stroke="#1E2A44" strokeWidth="2.5" strokeLinecap="round" /><circle cx="32" cy="4" r="3.5" className="ant" />
+      <rect x="8" y="12" width="48" height="38" rx="12" fill="#1E2A44" />
+      <rect x="14" y="19" width="36" height="22" rx="8" fill="#FFFBF3" />
+      <g className="eyes"><circle cx="25" cy="29" r="3.6" fill="#1E2A44" /><circle cx="39" cy="29" r="3.6" fill="#1E2A44" /></g>
+      <path className="mouth" d={mood === "no" ? "M26 37 q6 -4 12 0" : "M26 35 q6 4 12 0"} fill="none" stroke={mood === "no" ? "#A8323E" : "#1E2A44"} strokeWidth="2" strokeLinecap="round" />
+      <rect x="20" y="52" width="24" height="12" rx="4" fill="#C2703F" />
+      <text x="32" y="61" textAnchor="middle" fontSize="7" fontWeight="800" fill="#FFFBF3" fontFamily="Inter, sans-serif">JUDGE</text>
+    </svg>
+  );
+}
+
+/** Run the eval: the LLM judge inspects each field Ask Ecomz wrote, explains what broke, and names the root cause. */
+function MiniEval({ ran, run, pct }: { ran: boolean; run: () => void; pct: number }) {
+  const [t, setT] = useState(-1);
+  const END = JUDGE_SEQ.length;
+  useEffect(() => {
+    if (!ran) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setT(END); return; }
+    setT(0);
+    const id = setInterval(() => setT((x) => (x >= END ? (clearInterval(id), x) : x + 1)), 750);
+    return () => clearInterval(id);
+  }, [ran, END]);
+  const done = t >= END;
+  const cur = !ran || t < 0 ? { i: 0, r: 0 } : done ? null : JUDGE_SEQ[t];
+  const it = cur ? JUDGE_RUN[cur.i] : null, n = it?.fields.length ?? 0;
+  // r: 0 shown · 1..n inspecting field r-1 · n+1 judge speaks · n+2 stamp · n+3 hold
+  const inspecting = !!cur && ran && cur.r >= 1 && cur.r <= n ? cur.r - 1 : -1;
+  const speaks = !!cur && ran && cur.r >= n + 1, stamp = !!cur && ran && cur.r >= n + 2;
+  const finished = done ? JUDGE_RUN.length : cur ? cur.i + (stamp ? 1 : 0) : 0;
+  const mood = !ran || !cur ? "idle" : stamp || speaks ? (it?.cause ? "no" : "ok") : inspecting >= 0 ? "look" : "idle";
+  const pass = JUDGE_RUN.filter((x) => !x.cause).length;
+  return (
+    <div className={`pl-card lb-jd ${ran ? "run" : ""}`} style={I(5)}>
+      <div className="top">
+        <Label style={{ marginBottom: 0 }}>TRY IT · RUN THE LLM JUDGE</Label>
+        <div className="dots" aria-hidden="true">{JUDGE_RUN.map((x, k) => <i key={k} className={k < finished ? (x.cause ? "no" : "ok") : cur && k === cur.i ? "now" : ""} />)}</div>
+      </div>
+      {it && (
+        <div key={cur?.i} className="item">
+          <div className="q"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>{it.q}</div>
+          <div className="flow" aria-hidden="true">↓ Ask Ecomz wrote</div>
+          <div className="stage">
+            <div className="out">
+              {it.fields.map(([f, v, ok], k) => {
+                const seen = ran && !!cur && (cur.r > k + 1 || speaks);
+                return (
+                  <div key={f} className={`fld ${inspecting === k ? "look" : ""} ${seen ? (ok ? "ok" : "no") : ""}`}>
+                    <small>{f}</small><b>{v}</b>
+                    {inspecting === k && <span className="lens" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2703F" strokeWidth="2.4" strokeLinecap="round"><circle cx="10" cy="10" r="6.5" fill="rgba(245,207,107,.35)" /><path d="M15 15 21 21" /></svg></span>}
+                    {seen && <i className="mk">{ok ? "✓" : "✕"}</i>}
+                  </div>
+                );
+              })}
+            </div>
+            <div className="judge"><JudgeBot mood={mood} /></div>
+          </div>
+          {speaks && <div className={`say ${it.cause ? "no" : "ok"}`}>{it.says}</div>}
+          {stamp && <div className={`vd ${it.cause ? "no" : "ok"}`}><b>{it.cause ? "✕ Fail" : "✓ Pass"}</b>{it.cause && <span>Root cause: <em>{it.cause}</em></span>}</div>}
+        </div>
+      )}
+      {!ran && <button className="lb-run" onClick={run}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor" /></svg> Run the judge</button>}
+      {done && (
+        <div className="sum" aria-live="polite">
+          <div className="line"><span className="track"><i style={{ width: `${(pass / JUDGE_RUN.length) * 100}%` }} /></span><b>{pass}/{JUDGE_RUN.length} pass</b></div>
+          <ul className="res">{JUDGE_RUN.map((x) => <li key={x.q} className={x.cause ? "no" : "ok"}><span>{x.q}</span><b>{x.cause ? `✕ ${x.cause}` : "✓ Pass"}</b></li>)}</ul>
+          <p>On all 500 searches the judge says <b>{pct}% right</b>, and groups every failure by its root cause.</p>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function Evals({ ran, run }: { ran: boolean; run: () => void }) {
-  const pass = MINI_EVAL.filter((m) => m.pass).length, pct = Math.round(DASH.right * 100);
+  const pct = Math.round(DASH.right * 100);
   return <>
-    <Head k="What an eval is" t="An exam your AI sits on every release" l="Fixed questions, an answer key, clear marking rules and a grade. Run it again after every change, and you can tell better from worse with a number instead of a feeling." />
+    <Head t="An eval checks every output, on every release" l="An LLM judge reads each answer, finds what broke, and names why." />
     <div className="pl-scene" style={I(3)}><EvalScene right={DASH.right} /></div>
-    <div className="lb-exam" style={I(4)}>
-      <div className="hd"><span>In a school exam</span><span>In an eval</span></div>
-      {EXAM.map(([a, b, c], k) => (
-        <div key={a} className="row" style={{ animationDelay: `${0.3 + k * 0.12}s` }}>
-          <span className="a">{a}</span>
-          <div><b>{b}</b><small>{c}</small></div>
-        </div>
-      ))}
-    </div>
-    <div className="pl-card" style={{ ...I(5), display: "grid", gap: 10 }}>
-      <div>
-        <Label style={{ marginBottom: 2 }}>TRY IT · A TINY EVAL OF FOUR SEARCHES</Label>
-        <p className="pl-note" style={{ margin: 0, color: "var(--muted)" }}>One check: do the fields match the answer key?</p>
-      </div>
-      <div className="lb-mini">
-        {MINI_EVAL.map((m, k) => (
-          <div key={m.q} className="row">
-            <div className="q">“{m.q}”</div>
-            <div className="cmp"><span><i>Wrote</i>{m.wrote}</span><span><i>Key</i>{m.key}</span></div>
-            {ran
-              ? <div className={`v ${m.pass ? "ok" : "no"}`} style={{ animationDelay: `${k * 0.45}s` }}><b>{m.pass ? "✓ Pass" : "✕ Fail"}</b><small>{m.why}</small></div>
-              : <div className="v wait"><b>?</b></div>}
-          </div>
-        ))}
-      </div>
-      {!ran
-        ? <button className="lb-run" onClick={run}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor" /></svg> Run the eval</button>
-        : <div className="lb-score" style={{ animationDelay: "1.9s" }}>
-            <div className="line"><b>{pass} of {MINI_EVAL.length} pass</b><span className="track"><i style={{ width: `${(pass / MINI_EVAL.length) * 100}%` }} /></span><b>{Math.round((pass / MINI_EVAL.length) * 100)}%</b></div>
-            <p>That&apos;s an eval. The real one runs 500 searches through nine checks on every release. For the current release it says <b>{pct}% right</b>.</p>
-          </div>}
-    </div>
-    <div style={{ ...I(6), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>WHO DOES THE CHECKING</Label>
-      <div className="lb-checkers">
-        {CHECKERS.map((c) => <div key={c.k}><b>{c.name}</b><span>{c.does}</span><small>{c.eg}</small></div>)}
-      </div>
-    </div>
-    <div className="pl-card pl-note" style={I(7)}>
-      <Label>ONE TRAP</Label>
-      Don&apos;t compare text letter by letter. Exact match with the answer key said <b>49.6%</b> right; the experts passed <b>{pct}%</b>. Good answers can be worded differently, so good checks look at meaning, field by field.
-    </div>
+    <MiniEval ran={ran} run={run} pct={pct} />
   </>;
 }
 
+/** Vector icons for the four steps: read, define, automate, decide. */
+function StepIcon({ k }: { k: number }) {
+  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+    {k === 0 && <><rect {...p} x="4" y="3" width="11" height="15" rx="1.5" /><path {...p} d="M7 7h5M7 10h5M7 13h3" /><circle {...p} cx="16" cy="16" r="3.2" /><path {...p} d="M18.4 18.4 21 21" /></>}
+    {k === 1 && <><path {...p} d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" /><path {...p} d="M11 15l2 2 4-4" /></>}
+    {k === 2 && <><rect {...p} x="5" y="8" width="14" height="11" rx="3" /><path {...p} d="M12 8V5M10 4h4" /><circle cx="9.5" cy="13" r="1.3" fill="currentColor" /><circle cx="14.5" cy="13" r="1.3" fill="currentColor" /><path {...p} d="M9.5 16.5h5M3 12v3M21 12v3" /></>}
+    {k === 3 && <><path {...p} d="M5 21V4" /><path {...p} d="M5 4h12l-2.5 4L17 12H5" /><path {...p} d="M14 18l2 2 4-4" /></>}
+  </svg>;
+}
+
 function EvalDo() {
+  const [ref, on] = useInView<HTMLOListElement>();
   let n = 0;
   return <>
-    <Head k="How it's done" t="Seven steps, four acts. You do every one." l="Building an eval is a sequence of seven steps. Each act of this case covers one or two of them, and ends with something you hand in." />
-    <ol className="lb-tl" style={I(4)}>
+    <Head t="How it's done: four steps, one eval" l="Each step ends with something you hand in." />
+    <ol ref={ref} className={`lb-sf ${on ? "in" : ""}`} style={I(3)} aria-label="The four steps">
       {EVAL_ACTS.map((a, k) => (
-        <li key={a.act} className={k === 0 ? "now" : ""} style={{ animationDelay: `${0.2 + k * 0.12}s` }}>
-          <span className="dot" aria-hidden="true" />
-          <div>
-            <div className="h"><span className="act">Act {a.act}</span><b>{a.name}</b>{k === 0 && <em>Starts now</em>}</div>
-            <div className="steps">{a.words.map((x) => <span key={x}><i>{++n}</i>{x}</span>)}</div>
-            <p>{a.you}</p>
-            <small>Hand in: {a.out.charAt(0).toLowerCase() + a.out.slice(1)}</small>
+        <li key={a.act} className={k === 0 ? "now" : ""} style={{ ["--d" as string]: `${k * 0.7}s` }}>
+          <span className="ic"><StepIcon k={k} /></span>
+          <div className="tx">
+            <div className="h"><span>Step {a.act}</span><b>{a.name}</b>{k === 0 && <em>You start here</em>}</div>
+            <div className="sk">{a.words.map((x) => <i key={x}><u>{++n}</u>{x}</i>)}</div>
+            <div className="out">→ {a.out}</div>
           </div>
         </li>
       ))}
+      <li className="loop" style={{ ["--d" as string]: `${EVAL_ACTS.length * 0.7}s` }}>
+        <span className="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" /></svg></span>
+        <div className="tx"><b>Run it again on every release</b></div>
+      </li>
     </ol>
-    <div style={{ ...I(4), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>FOUR WORDS YOU&apos;LL USE</Label>
-      <div className="lb-gloss">
-        <div><b>Golden dataset</b><span>500 real searches, each with the expert&apos;s right answer.</span></div>
-        <div><b>Metric</b><span>One pass-or-fail question, and what it&apos;s divided by.</span></div>
-        <div><b>LLM judge</b><span>A model that checks one thing and says pass or fail.</span></div>
-        <div><b>Release gate</b><span>A rule a release must pass before it ships.</span></div>
-      </div>
-    </div>
-    <div className="pl-card soft pl-note" style={I(5)}><b>Time:</b> about four hours across the four acts, in as many sittings as you like. Progress saves as you go, and the step list takes you back to any screen.</div>
   </>;
 }
 
@@ -596,17 +635,14 @@ function Worked({ shown, wi }: { shown: number; wi: number }) {
   if (w.flow) {
     const ph = workedPhase(shown);
     return <>
-      <Head k={`Worked example · ${wi + 1} of ${WORKED.length}`} t={ph === 0 ? "What's wrong on this page?" : ph === 1 ? "Which layer broke first?" : "What went wrong in Understand?"} l="Watch one search end to end, the way Round 0 works: the page, then the layers, then the mistake." />
-      <div className="lb-wdots" style={I(1)} aria-hidden="true">{WORKED.map((_, k) => <i key={k} className={k < wi ? "done" : k === wi ? "now" : ""} />)}</div>
-      <QueryHead query={w.query} group={w.group} />
+      <Head t={`Watch one: ${ph === 0 ? "what's wrong with these search results?" : ph === 1 ? "which layer broke first?" : "what went wrong in Understand?"}`} l={wi === 0 && ph === 0 ? "The page, then the layers, then the mistake. Just like Round 0." : undefined} />
+      <QueryHead query={w.query} />
       <WorkedFlow w={w.flow} shown={shown} v={w.v} right={w.right} look={w.look} notes={w.notes} cause={w.cause} why={w.why} />
-      <Nudge icon="🐢">Slow is fine here. Read the search first, then the page, then each layer. Speed comes on its own.</Nudge>
     </>;
   }
   return <>
-    <Head k={`Worked example · ${wi + 1} of ${WORKED.length}`} t={w.ok ? "Sometimes nothing broke" : "Find the first mistake"} l="Read the search, then each field against it. Stop at the first thing that broke." />
-    <div className="lb-wdots" style={I(1)} aria-hidden="true">{WORKED.map((_, k) => <i key={k} className={k < wi ? "done" : k === wi ? "now" : ""} />)}</div>
-    <QueryHead query={w.query} group={w.group} />
+    <Head t={w.ok ? "Watch one: sometimes nothing broke" : "Watch one: find the first mistake"} l="Read each field against the search." />
+    <QueryHead query={w.query} />
     <div style={I(3)}><Fields v={w.v} vs={shown >= 2 ? w.right : undefined} /></div>
     {shown >= 2 && <div className="pl-card pl-note" style={{ animation: "plRise .4s both", display: "grid", gap: 6 }}>
       <Label style={{ marginBottom: 0 }}>{w.look}</Label>
@@ -617,7 +653,6 @@ function Worked({ shown, wi }: { shown: number; wi: number }) {
       <div className="k">WHY</div>
       <p>{w.why}</p>
     </div>}
-    <Nudge icon="🐢">Slow is fine here. Read the search first, then each field against it. Speed comes on its own.</Nudge>
   </>;
 }
 
@@ -658,15 +693,13 @@ const streakOf = (s: State) => {
 function Round({ n, i, t, a, setA, s }: { n: 1 | 2; i: number; t: LTrace; a: Ans; setA: (p: Partial<Ans>) => void; s: State }) {
   const info = ROUNDS[n - 1], total = roundOf(n).length, streak = n === 2 ? streakOf(s) : 0, m = MULTI[t.id];
   return <>
-    {i === 0 && !a.res && <div className="pl-card soft pl-note" style={I(1)}><b>{info.blurb}</b><br /><span style={{ color: "var(--muted)" }}>{info.rule}</span></div>}
-    {i === Math.floor(total / 2) && !a.res && <div className="lb-nudge" style={I(1)}><span aria-hidden="true">{n === 1 ? "💪" : "🔍"}</span><p>{n === 1
-      ? <><b>Halfway.</b> Yes, it&apos;s repetitive. This is the part most teams skip, and why their evals miss what shoppers actually hit.</>
-      : <><b>Halfway through the real data.</b> Slow and careful beats fast here. Every search you read now makes the judge in Act 3 better.</>}</p></div>}
+    {i === 0 && !a.res && <p className="lb-rintro" style={I(1)}><b>{info.blurb}</b> {info.rule}</p>}
+    {i === Math.floor(total / 2) && !a.res && <p className="lb-rintro" style={I(1)}><span aria-hidden="true">{n === 1 ? "💪" : "🔍"}</span> <b>Halfway.</b> {n === 1 ? "This is the part most teams skip." : "Each one you read makes your Step 3 judge better."}</p>}
     <div className="lb-qhead" style={I(1)}>
       <h1 className="pl-h1" style={{ fontSize: 22, margin: 0 }}>{m ? "Which parts are wrong?" : "What broke first?"}</h1>
       <span className="lb-count" aria-label={`Search ${i + 1} of ${total}`}>{n === 2 && streak > 1 && <b className="pl-streak"><Flame /> {streak}</b>}{i + 1}<small>/{total}</small></span>
     </div>
-    <QueryHead query={t.query} group={t.group} english={t.out.english} lang={t.out.lang} />
+    <QueryHead query={t.query} english={t.out.english} lang={t.out.lang} />
     <div style={I(3)}><Fields v={t.out} vs={a.res?.correct} /></div>
     {t.broken && !a.res && <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>The search engine expects JSON: double quotes, null and false.</p>}
     {m && <div className="lb-multitag" style={I(3)}><b>{m.wrong} of these 4 are wrong.</b> Pick all that apply.</div>}
@@ -692,77 +725,69 @@ const pilesOf = (rs: Result[]) => {
   return [...m.entries()].sort((x, y) => (x[0] === "Nothing broke" ? 1 : y[0] === "Nothing broke" ? -1 : y[1] - x[1])).map(([name, n]) => ({ name: name === "Nothing broke" ? "Passed" : name, n, pass: name === "Nothing broke" }));
 };
 
-const RECAP: Record<1 | 2, { learned: string[]; think: string[]; next: string }> = {
-  1: {
-    learned: [
-      "Read the fields against the words the shopper typed, one field at a time.",
-      "Stop at the first mistake. Count the first cause once, even when two fields look wrong.",
-      "“Nothing broke” is a real answer. Passes tell you how often the model is right.",
-    ],
-    think: [
-      "Which of these mistakes would a shopper notice, and which would just make them leave?",
-      "If you could fix only one kind, which would you pick, and why?",
-    ],
-    next: "Round 2: fifteen searches straight from the 500. Three of them have more than one wrong part: pick them all.",
-  },
-  2: {
-    learned: [
-      "Real data is messier: noise, other languages, and searches that are fine.",
-      "Broken output is its own mistake: the search engine can't read it at all.",
-      "When several parts are wrong, they usually share one first cause. Fix that, and they all go.",
-      "Calling a pass a pass is as important as catching a mistake.",
-      "Some calls felt close. Two careful people could disagree on them.",
-    ],
-    think: [
-      "On the close calls, how would you get a teammate to land on the same answer as you?",
-      "If you checked 500 of these, how would you count them so the number means something?",
-    ],
-    next: "How this skill works in any app that turns a sentence into fields, then a quick try on three new apps. Act 2 answers the questions above: guidelines and metrics.",
-  },
+const RECAP: Record<1 | 2, string[]> = {
+  1: [
+    "Read each field against the words typed.",
+    "Stop at the first mistake. Count it once.",
+    "“Nothing broke” is a real answer.",
+  ],
+  2: [
+    "Real data has noise, broken outputs and passes.",
+    "Several wrong parts usually share one first cause.",
+    "Some calls are close. Two people can disagree.",
+  ],
 };
 
 function RoundBreak({ n, s }: { n: 1 | 2; s: State }) {
   const rs = roundOf(n).map((t) => s.ans[t.id]?.res).filter(Boolean) as Result[];
   const right = rs.filter((r) => r.right).length;
-  const r = RECAP[n];
+  const kinds = pilesOf(rs).filter((p) => !p.pass).length;
   const fresh = n === 1 ? CONCEPTS.filter((c) => c.act === 1 && c.at === "b1") : [];
   return <>
-    <Head k={`Round ${n} done`} t={`${right} of ${rs.length} right. Take a break.`} l="Stand up, get some water. Your progress is saved, and the step list brings you back here." />
-    <BreakNudge text="Reading outputs is tiring in a way that sneaks up on you. A short break keeps the next round sharp." />
-    <div className="pl-card soft" style={I(3)}>
-      <Label>YOUR SEARCHES, BY FIRST MISTAKE</Label>
+    <BreakHead t={rs.length ? `Round ${n} done: ${right} of ${rs.length} right` : `Round ${n} done`} />
+    {rs.length > 0 && <div className="pl-card soft" style={I(3)}>
+      <Label>BY FIRST MISTAKE</Label>
       <PileDrop piles={pilesOf(rs)} />
-      <p className="pl-note" style={{ margin: "6px 0 0", color: "var(--muted)" }}>{rs.length} searches, {pilesOf(rs).filter((p) => !p.pass).length} different first mistakes. That&apos;s why one fix never covers everything.</p>
-    </div>
-    <div className="pl-card pl-note" style={{ ...I(4), background: "var(--sage)", borderColor: "var(--green)" }}>
-      <Label style={{ color: "var(--green)" }}>WHAT YOU LEARNED</Label>
-      <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 4 }}>{r.learned.map((x) => <li key={x}>{x}</li>)}</ul>
-    </div>
-    <ThinkCard items={r.think} />
-    {fresh.length > 0 && <div style={{ ...I(6), display: "grid", gap: 8 }}>
-      <Label>NEW CONCEPT CARD</Label>
-      {fresh.map((c) => <ConceptCard key={c.id} c={c} fresh />)}
+      <p className="pl-note" style={{ margin: "6px 0 0", color: "var(--muted)" }}>{kinds} different first mistakes. One fix never covers them all.</p>
     </div>}
-    <p className="pl-note" style={{ ...I(7), margin: 0, color: "var(--muted)" }}><b>Up next:</b> {r.next}</p>
+    <Learned items={RECAP[n]} />
+    {fresh.map((c) => <div key={c.id} style={I(6)}><ConceptCard c={c} fresh /></div>)}
   </>;
 }
 
-const STEPS4 = [
-  { t: "List what they asked for", d: "Things, numbers, limits, every “no”, every name." },
-  { t: "Find each one in the fields", d: "Is it there, in the right field, with the right meaning?" },
-  { t: "Look for extras", d: "Anything the app added that nobody asked for." },
-  { t: "Name the first thing that broke", d: "Or say nothing broke. Everything after it follows from it." },
-];
+const STEPS4 = ["List what they asked for", "Find each in the fields", "Look for extras", "Name the first break"];
+
+/** "Same mistakes, new names": one mistake at a time, Ecomz beside another app, cycling on its own. */
+function SameSwap() {
+  const [k, setK] = useState(0);
+  const [ref, on] = useInView<HTMLDivElement>();
+  useEffect(() => {
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setK((x) => (x + 1) % SAME_MISTAKES.length), 2800);
+    return () => clearInterval(t);
+  }, [on]);
+  const m = SAME_MISTAKES[k];
+  return (
+    <div ref={ref} className="lb-swap" style={I(5)}>
+      <div key={k} className="card" aria-live="polite">
+        <b>{m.name}</b>
+        <span><AppIcon k="shop" size={22} />{m.ecomz}</span>
+        <span><AppIcon k={m.app} size={22} />{m.other}</span>
+      </div>
+      <div className="sw-dots" role="group" aria-label="Pick a mistake">{SAME_MISTAKES.map((x, j) => <button key={x.name} aria-label={x.name} aria-pressed={j === k} onClick={() => setK(j)} />)}</div>
+    </div>
+  );
+}
 
 function Transfer({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   const x = APPS[s.app] ?? APPS[0];
   return <>
-    <Head k="Beyond shopping" t="It's the same job in every app" l="Ask Ecomz turns a sentence into fields, and then a system acts on them. Booking apps, food apps, travel apps and assistants do exactly the same, so they break in the same ways." />
+    <Head t="Same job, every app: a sentence becomes fields" l="Shopping, bookings, food, hotels. An LLM reads the request, then the app acts on it." />
     <div className="pl-scene" style={I(3)}><PatternScene /></div>
-    <p className="pl-note" style={{ ...I(3), margin: 0 }}>This job has a name: <mark className="lb-hl">query understanding</mark>. Whenever an LLM reads what a person typed and fills in fields for another system, what you practised here applies.</p>
+    <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>This job is called <mark className="lb-hl">query understanding</mark>.</p>
 
     <h2 className="lb-h2" style={I(4)}>Where each word should land</h2>
-    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>Tap an app. Every part of the request needs a home in the fields.</p>
+    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>Tap an app.</p>
     <div className="lb-apps" role="group" aria-label="Pick an app" style={I(4)}>
       {APPS.map((a, k) => <button key={a.k} aria-pressed={s.app === k} onClick={() => up({ app: k })}><AppIcon k={a.k} size={30} /><span>{a.app}</span></button>)}
     </div>
@@ -782,26 +807,7 @@ function Transfer({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
     </div>
 
     <h2 className="lb-h2" style={I(5)}>Same mistakes, new names</h2>
-    <p className="pl-note" style={{ ...I(5), margin: "-6px 0 0", color: "var(--muted)" }}>The kinds of mistake you named in Ecomz show up everywhere.</p>
-    <div className="lb-same" style={I(5)}>
-      {SAME_MISTAKES.map((m, k) => (
-        <div key={m.name} style={{ animationDelay: `${0.2 + k * 0.1}s` }}>
-          <b>{m.name}</b>
-          <div className="pair">
-            <span><AppIcon k="shop" size={22} />{m.ecomz}</span>
-            <span><AppIcon k={m.app} size={22} />{m.other}</span>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <div className="pl-card" style={{ ...I(6), display: "grid", gap: 10 }}>
-      <Label style={{ marginBottom: 0 }}>READ ANY APP IN FOUR STEPS</Label>
-      <ol className="lb-four">
-        {STEPS4.map((x, k) => <li key={x.t}><span>{k + 1}</span><div><b>{x.t}</b><small>{x.d}</small></div></li>)}
-      </ol>
-    </div>
-    <Nudge icon="🧭" i={7}>The app changes, the fields change, the skill doesn&apos;t. Next: three apps you haven&apos;t seen, end to end like Round 0. The four steps are how you read the fields on the last screen.</Nudge>
+    <SameSwap />
   </>;
 }
 
@@ -809,22 +815,20 @@ function Transfer({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
 function XHead({ i, ph, a }: { i: number; ph: number; a: R0Ans }) {
   const x = XAPPS[i] ?? XAPPS[0];
   return <>
-    {i === 0 && ph === 0 && !a.items && <div className="pl-card soft pl-note" style={{ ...I(0), display: "grid", gap: 4 }}>
-      <b>Your turn · three new apps, end to end.</b>
-      <span style={{ color: "var(--muted)" }}>Same three screens as Round 0: spot what&apos;s wrong on the app&apos;s page, open the layers in order, then name the mistake in the fields. Nothing here is about shopping.</span>
-    </div>}
+    {i === 0 && ph === 0 && !a.items && <p className="lb-rintro" style={I(0)}><b>Your turn: three new apps.</b> Same steps as Round 0. Nothing here is about shopping.</p>}
     <div className="lb-xapp" style={I(0)}><AppIcon k={x.k} size={30} /><b>{x.app}</b><span>A new app</span></div>
+    {ph === 2 && <ol className="lb-four2" style={I(0)} aria-label="Read it in four steps">{STEPS4.map((t, k) => <li key={t}><span>{k + 1}</span>{t}</li>)}</ol>}
   </>;
 }
 
-function End({ s, pts }: { s: State; pts: number }) {
+function End({ s }: { s: State }) {
   const rs = TRACES.map((t) => s.ans[t.id]?.res).filter(Boolean) as Result[];
   const score = rs.filter((r) => r.right).length;
   const r2 = roundOf(2).filter((t) => s.ans[t.id]?.res?.right).length;
   const reader = score >= 22 && r2 >= 11;
   const cards = CONCEPTS.filter((c) => c.act === 1);
   return <>
-    <Head k="Act 1 complete" t={reader ? "You can read an output" : "You're getting the hang of it"} l={`${TRACES.length} searches read field by field, passes included.`} />
+    <Head t={reader ? "Step 1 done: you can read an output" : "Step 1 done: nearly there"} />
     <div className="pl-card" style={{ ...I(3), display: "flex", gap: 14, alignItems: "center" }}>
       <svg className="pl-ring" viewBox="0 0 80 80" width="84" height="84" aria-hidden="true">
         <circle cx="40" cy="40" r="34" fill="none" stroke="var(--soft)" strokeWidth="8" />
@@ -834,30 +838,23 @@ function End({ s, pts }: { s: State; pts: number }) {
       <div>
         <Label>RANK</Label>
         <div style={{ fontFamily: "var(--serif)", fontSize: 22, fontWeight: 600 }}>{reader ? "Output Reader" : "Output Reader in training"}</div>
-        <div className="pl-note" style={{ color: "var(--muted)" }}>Eval Sense <b style={{ color: "var(--navy)" }}>{pts}</b>{!reader && " · the rank needs 22 of 30 right, and 11 of 15 in round 2"}</div>
+        {!reader && <div className="pl-note" style={{ color: "var(--muted)" }}>The rank needs 22 of 30, and 11 of 15 in Round 2.</div>}
       </div>
     </div>
-    <div className="pl-card soft" style={I(4)}>
+    {rs.length > 0 && <div className="pl-card soft" style={I(4)}>
       <Label>EVERY SEARCH YOU READ</Label>
       <PileDrop piles={pilesOf(rs)} />
-    </div>
-    <div className="pl-card pl-note" style={{ ...I(5), background: "var(--sage)", borderColor: "var(--green)" }}>
-      <Label style={{ color: "var(--green)" }}>WHAT YOU CAN DO NOW</Label>
-      <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 4 }}>
-        <li>Read a structured output field by field against what the shopper typed.</li>
-        <li>Name the first cause once, even when two fields look wrong.</li>
-        <li>Spot broken outputs and noise, and say “nothing broke” when it&apos;s true.</li>
-        <li>Use the same four steps on any app that turns a sentence into fields: bookings, food orders, travel, assistants.</li>
-      </ul>
-    </div>
+    </div>}
+    <Label style={{ ...I(5), marginBottom: -6 }}>YOU CAN NOW</Label>
+    <Learned i={5} items={["Read an output field by field.", "Name the first cause, once.", "Do it in any app that turns a sentence into fields."]} />
     <details className="pl-card soft pl-note" style={I(7)}>
       <summary style={{ cursor: "pointer", fontWeight: 700 }}>Concept cards unlocked ({cards.length})</summary>
       <div style={{ display: "grid", gap: 8, marginTop: 8 }}>{cards.map((c) => <ConceptCard key={c.id} c={c} />)}</div>
     </details>
-    <div className="pl-card pl-note" style={I(8)}><b>This week at work:</b> pull 20 real outputs from your own model and read each one field by field with a teammate. Note the first cause, and count the passes.</div>
+    <p className="pl-note" style={{ ...I(8), margin: 0 }}><b>Try at work:</b> read 20 of your model&apos;s outputs with a teammate.</p>
     <Link href="/play/ask-larkbay/act-2" className="pl-node" style={{ ...I(9), textDecoration: "none", color: "inherit" }}>
       <span className="pl-ico" style={{ background: "var(--sage)" }}><Arrow /></span>
-      <div><b>Next · Act 2: Define</b><small>Group the mistakes, build metrics with the right denominator, write the guidelines.</small></div>
+      <div><b>Next · Step 2: Define</b><small>Turn mistakes into metrics and guidelines.</small></div>
       <span />
     </Link>
   </>;

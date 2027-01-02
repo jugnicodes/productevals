@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LarkbayAct2 from "@/components/play/LarkbayAct2";
 import { getUser } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Ask Ecomz · Act 2" };
+export const metadata: Metadata = { title: "Ask Ecomz · Step 2" };
 
 export default async function Page() {
   const u = await getUser();

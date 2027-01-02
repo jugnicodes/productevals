@@ -1,6 +1,6 @@
 "use client";
 /**
- * Act 3 of case 13-0201 (Ask Ecomz): "Automate". Turn metrics into an LLM judge, and test the judge like a product.
+ * Step 3 of case 13-0201 (Ask Ecomz): "Automate". Turn metrics into an LLM judge, and test the judge like a product.
  * intro → who checks it? → five parts of a judge prompt → three data sets → predict three judges → can you trust it? →
  * correct the number → Assignment 2: write the judge (run on practice and check; final once) → result.
  * Needs a free account. Questions are graded on the server; judge runs are scored there against expert verdicts.
@@ -30,7 +30,7 @@ const JM = DATA.judges as unknown as Record<string, Record<string, Matrix>>;
 const BYKIND = DATA.byKind as unknown as Record<string, Record<string, number>>;
 
 const STEPS: StepDef[] = [
-  { id: "intro", label: "Act 3 brief", part: "Start" },
+  { id: "intro", label: "Step 3 brief", part: "Start" },
   { id: "route", label: "Who checks what?", part: "Build", mode: "quiz" },
   { id: "anatomy", label: "Five parts of a judge", part: "Build" },
   { id: "sets", label: "Three data sets", part: "Build" },
@@ -121,7 +121,7 @@ export default function LarkbayAct3({ name, local = false }: { name: string; loc
   const cta = <>
     <div className="pl-fx"><Confetti fire={fx.ok ? fx.k : 0} /><FloatPts k={fx.k} value={fx.pts} />{screen === "end" && <Confetti fire={1} n={44} />}</div>
     {screen === "intro" && <Cta onClick={next}>Start: who checks what?</Cta>}
-    {screen === "intro" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (step {saved.step + 1} of {SCREENS.length})</button>}
+    {screen === "intro" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (screen {saved.step + 1} of {SCREENS.length})</button>}
     {deck && item && (!a.res
       ? <Cta onClick={() => lockOne(item.id, a.pick)} disabled={a.pick === null || !!busy} className={a.pick !== null ? "go" : ""}>{busy ? "Checking…" : a.pick === null ? "Pick an answer" : "Check answer"}</Cta>
       : <Cta onClick={nextItem}>{di < deck.items.length - 1 ? "Next" : screen === "route" ? "Five parts of a judge prompt" : "See how they did"}</Cta>)}
@@ -131,10 +131,10 @@ export default function LarkbayAct3({ name, local = false }: { name: string; loc
     {screen === "correct" && <Cta onClick={next} disabled={!inline("c1")?.res || !inline("n1")?.res}>{inline("c1")?.res && inline("n1")?.res ? "Assignment 2: write the judge" : "Answer both first"}</Cta>}
     {screen === "assign" && <Cta onClick={next} disabled={!final}>{final ? "See your result" : "Score on the final set to finish"}</Cta>}
     {screen === "end" && <>
-      <Link href="/play/ask-larkbay/act-4" className="pl-btn"><span className="pl-btn-in">Next: Act 4, Decide <Arrow /></span></Link>
-      <FxButton className="ghost" onClick={() => setS({ ...blank(), prompt: s.prompt, ex: s.ex })}>Replay act 3</FxButton>
+      <Link href="/play/ask-larkbay/act-4" className="pl-btn"><span className="pl-btn-in">Next: Step 4, Decide <Arrow /></span></Link>
+      <FxButton className="ghost" onClick={() => setS({ ...blank(), prompt: s.prompt, ex: s.ex })}>Replay step 3</FxButton>
     </>}
-    {s.step > 0 && screen !== "end" && <button className="pl-link" onClick={() => {
+    {s.step > 0 && screen !== "end" && <button className="pl-link pl-back" onClick={() => {
       if (deck && di > 0) { up({ idx: { ...s.idx, [screen]: di - 1 } }); return; }
       go(s.step - 1);
     }}>Back</button>}
@@ -142,7 +142,7 @@ export default function LarkbayAct3({ name, local = false }: { name: string; loc
 
   return (
     <Shell act={3} steps={STEPS} step={s.step} max={s.max ?? s.step} jump={go} minutes={25} topRef={top}
-      mini={<><span>Round one · automate the checks</span><span>Eval Sense {pts}</span></>} cta={cta}>
+      cta={cta}>
       <div key={screen + (item?.id ?? "")} className="pl-body pl-rise" style={{ flex: 1 }}>
         {screen === "intro" && <Intro name={name} />}
         {deck && item && <Deck deck={deck} i={di} item={item} a={a} setA={setA} />}
@@ -180,7 +180,7 @@ function MatrixCard({ m, name, tag, verdict, best }: { m: Matrix; name: string; 
 
 function Intro({ name }: { name: string }) {
   return <>
-    <Head k="Act 3 · Automate" t="Check every release, not once a quarter" l={`${name ? `${name.split(" ")[0]}, your` : "Your"} nine metrics took experts three weeks to apply to 500 searches. Releases ship every week. Now automate the checks, and find out whether to trust them.`} />
+    <Head k="Step 3 · Automate" t="Check every release, not once a quarter" l={`${name ? `${name.split(" ")[0]}, your` : "Your"} nine metrics took experts three weeks to apply to 500 searches. Releases ship every week. Now automate the checks, and find out whether to trust them.`} />
     <div className="pl-card soft" style={{ ...I(3), display: "grid", gap: 8 }}>
       <Label style={{ marginBottom: 0 }}>THIS ACT, IN THREE PARTS</Label>
       {[["A", "Automate", "Route each check to code, a judge or a person. Learn the five parts of a judge prompt."], ["B", "Can you trust the judge?", "Predict three judges, read their results by kind of mistake, correct their number."], ["C", "Assignment 2", "Write your own judge. Run it on practice and check as often as you like; final once."]].map(([k, t, d]) => (
@@ -372,7 +372,7 @@ function End({ s, final, pts }: { s: State; final: Run | null; pts: number }) {
   const cards = CONCEPTS.filter((c) => c.act === 3);
   const weak = final?.byKind[0];
   return <>
-    <Head k="Act 3 complete" t={builder ? "Your judge can stand in for experts" : "You're close to Judge Builder"} l="A judge with both numbers, a sealed final score, and a known blind spot." />
+    <Head k="Step 3 complete" t={builder ? "Your judge can stand in for experts" : "You're close to Judge Builder"} l="A judge with both numbers, a sealed final score, and a known blind spot." />
     <div className="pl-card" style={{ ...I(3), display: "grid", gap: 8 }}>
       <Label style={{ marginBottom: 0 }}>RANK</Label>
       <div style={{ fontFamily: "var(--serif)", fontSize: 24, fontWeight: 600 }}>{builder ? "Judge Builder" : "Judge Builder in training"}</div>
@@ -384,7 +384,7 @@ function End({ s, final, pts }: { s: State; final: Run | null; pts: number }) {
       <div className="pl-note" style={{ color: "var(--muted)" }}>Eval Sense <b style={{ color: "var(--navy)" }}>{pts}</b>{!builder && ` · the rank needs 3 routings, 2 predictions and ${PASS_BAR} on the final set`}</div>
     </div>
     {weak && <div className="pl-card soft pl-note" style={I(4)}><b>Your judge&apos;s blind spot:</b> {weak.name}, {weak.caught} of {weak.n} caught on the final set. Write it next to the number whenever you report it.</div>}
-    <BreakNudge title="Act 3 done. Take a break." text="You've built and tested a judge. Rest before the launch decision: it needs a fresh head." i={4} />
+    <BreakNudge title="Step 3 done. Take a break." text="You've built and tested a judge. Rest before the launch decision: it needs a fresh head." i={4} />
     <div className="pl-card pl-note" style={{ ...I(5), background: "var(--sage)", borderColor: "var(--green)" }}>
       <Label style={{ color: "var(--green)" }}>WHAT YOU CAN DO NOW</Label>
       <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 4 }}>
@@ -394,10 +394,10 @@ function End({ s, final, pts }: { s: State; final: Run | null; pts: number }) {
       </ul>
     </div>
     <ThinkCard items={["Your judge's number is good, not perfect. Is it good enough to block a launch on?", "Which mistakes cost Ecomz the most money, and which ones hurt people?"]} i={5} />
-    <p className="pl-note" style={{ ...I(5), margin: 0, color: "var(--muted)" }}><b>Up next:</b> Act 4: choose what to fix with 10 days, set gates, and make the launch call.</p>
+    <p className="pl-note" style={{ ...I(5), margin: 0, color: "var(--muted)" }}><b>Up next:</b> Step 4: choose what to fix with 10 days, set gates, and make the launch call.</p>
     <div className="pl-card soft pl-note" style={I(6)}>
       <Label>HEAD OF ENGINEERING · A NUMBER EVERY RELEASE?</Label>
-      Yes. The judge runs on all 500 searches in minutes. Report the corrected rate, the judge&apos;s blind spot, and send disagreements between two runs to a person. Act 4 uses it to make the launch call.
+      Yes. The judge runs on all 500 searches in minutes. Report the corrected rate, the judge&apos;s blind spot, and send disagreements between two runs to a person. Step 4 uses it to make the launch call.
     </div>
     <details className="pl-card soft pl-note" style={I(7)}>
       <summary style={{ cursor: "pointer", fontWeight: 700 }}>Concept cards unlocked ({cards.length})</summary>

@@ -1,4 +1,4 @@
-// Round 0 of Ask Ecomz Act 1: ten searches followed end to end. Results page → which layer broke → (if Understand) what went wrong.
+// Round 0 of Ask Ecomz Step 1: ten searches followed end to end. Results page → which layer broke → (if Understand) what went wrong.
 // Public content only: which items are wrong, which layer broke and why live in key.ts (server-only).
 // Brands are made up, except where the brand is the point of the case (Ring, Samsung, Honda).
 import type { View } from "./shared";

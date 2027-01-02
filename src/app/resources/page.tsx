@@ -1,3 +1,4 @@
+import { sectionOff } from "@/lib/access";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import Icon from "@/components/Icon";
@@ -57,7 +58,7 @@ export default async function Resources({ searchParams }: { searchParams: Promis
               <div className="row wrap" style={{ gap: 6 }}><LicenseChip c={d.commercial} /><span className="chip mono" title={d.source.license}>{(d.source.license ?? "").split(/[;(]/)[0].trim().slice(0, 34)}</span></div>
               <div className="row wrap" style={{ marginTop: "auto", paddingTop: 6 }}>
                 <Link className="btn alt sm" href={`/resources/datasets/${d.id}`}>Data card</Link>
-                <Link className="btn sm" href={`/build/new?dataset=${d.id}&name=${encodeURIComponent(d.ideas[0]?.name ?? "")}&idea=${encodeURIComponent(d.ideas[0]?.idea ?? "")}`}>Start a prototype</Link>
+                {!sectionOff("/build", user?.role) && <Link className="btn sm" href={`/build/new?dataset=${d.id}&name=${encodeURIComponent(d.ideas[0]?.name ?? "")}&idea=${encodeURIComponent(d.ideas[0]?.idea ?? "")}`}>Start a prototype</Link>}
               </div>
             </div>
           ))}
@@ -87,7 +88,7 @@ export default async function Resources({ searchParams }: { searchParams: Promis
                       <div className="col g4"><span className="lbl">Known failure modes</span><ul className="small" style={{ margin: 0, paddingLeft: 18 }}>{j.failureModes.map((f) => <li key={f}>{f}</li>)}</ul></div>
                       <div className="col g4"><span className="lbl">Run this code check first</span><p className="small">{j.pairWith}</p><span className="lbl" style={{ marginTop: 8 }}>Measured on</span><p className="xs mut">{j.measuredOn}</p></div>
                     </div>
-                    <div className="row wrap"><CopyButton text={j.prompt} label="Copy prompt" /><UseJudge prompt={j.prompt} protos={protos} pro={pro} /></div>
+                    <div className="row wrap"><CopyButton text={j.prompt} label="Copy prompt" />{!sectionOff("/build", user?.role) && <UseJudge prompt={j.prompt} protos={protos} pro={pro} />}</div>
                   </>
                 )}
               </div>

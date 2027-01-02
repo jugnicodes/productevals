@@ -1,3 +1,4 @@
+import { sectionOff } from "@/lib/access";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppShell from "@/components/AppShell";
@@ -125,7 +126,7 @@ export default async function CourseModulePage({ params }: { params: Promise<{ n
                   ))}
                 </div>
               )}
-              <div className="row wrap g8"><Link className="btn" href="/cases/listing">Open Photo-to-Listing</Link><span className="xs mut">Practised in: {meta.lab}</span></div>
+              <div className="row wrap g8">{!sectionOff("/cases", user?.role) && <Link className="btn" href="/cases/listing">Open Photo-to-Listing</Link>}<span className="xs mut">Practised in: {meta.lab}</span></div>
             </section>
 
             <nav className="cm-pn" aria-label="Modules">

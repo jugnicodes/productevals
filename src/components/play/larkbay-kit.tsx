@@ -1,5 +1,6 @@
 "use client";
 /** Building blocks for the Ask Ecomz story: the model's fields, with a diff against the correct reading. */
+import type { ReactNode } from "react";
 import type { View } from "@/content/play/larkbay/shared";
 import type { A } from "./deck";
 import { I, Label, SearchIcon } from "./kit";
@@ -51,10 +52,10 @@ export function InlineQ({ item, a, pick, lock, busy }: { item: { id: string; pro
   );
 }
 
-export function QueryHead({ query, group, english, lang }: { query: string; group: string; english?: string | null; lang?: string | null }) {
+export function QueryHead({ query, group, english, lang }: { query: string; group?: string; english?: string | null; lang?: string | null }) {
   const other = english && english.toLowerCase() !== query.toLowerCase();
   return <>
-    <div className="pl-tags" style={I(1)}><span>{group}</span>{lang && lang !== "en" && <span>{lang === "mixed" ? "mixed language" : lang.toUpperCase()}</span>}</div>
+    {(group || (lang && lang !== "en")) && <div className="pl-tags" style={I(1)}>{group && <span>{group}</span>}{lang && lang !== "en" && <span>{lang === "mixed" ? "mixed language" : lang.toUpperCase()}</span>}</div>}
     <div className="pl-query" style={I(2)} dir="auto"><SearchIcon /> {query}</div>
     {other && <div className="pl-gloss" style={I(2)}>Ask Ecomz&apos;s English: {english}</div>}
   </>;
@@ -88,3 +89,16 @@ export function ThinkCard({ items, i = 5 }: { items: string[]; i?: number }) {
 export function Nudge({ icon, children, i = 6 }: { icon: string; children: React.ReactNode; i?: number }) {
   return <div className="lb-nudge" style={I(i)}><span aria-hidden="true">{icon}</span><p>{children}</p></div>;
 }
+
+/** One break layout for every round: score in the title, a break chip, the pile chart, three learnings. */
+export function BreakHead({ t }: { t: string }) {
+  return <>
+    <h1 className="pl-h1" style={I(0)}>{t}</h1>
+    <p className="lb-brk" style={I(1)}><span aria-hidden="true">☕</span> Take 5. Your progress is saved.</p>
+  </>;
+}
+
+export function Learned({ items, i = 4 }: { items: ReactNode[]; i?: number }) {
+  return <ul className="lb-learned" style={I(i)}>{items.map((x, k) => <li key={k} style={{ animationDelay: `${0.35 + k * 0.15}s` }}>{x}</li>)}</ul>;
+}
+

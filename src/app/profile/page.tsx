@@ -1,3 +1,4 @@
+import { sectionOff } from "@/lib/access";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
@@ -82,6 +83,7 @@ export default async function Profile() {
       </div>
 
       <div className="row wrap top" style={{ gap: 16, alignItems: "stretch" }}>
+        {!sectionOff("/cases", u.role) && (
         <section className="card pad col g16" style={{ flex: "2 1 460px" }}>
           <div className="row between"><h2 style={{ fontSize: 20 }}>Cases</h2><Link className="small" href="/cases">Catalog</Link></div>
           {started.length === 0 ? <div className="empty">No case started yet. <Link href="/cases/listing">Start the hero case</Link>.</div> : (
@@ -103,6 +105,7 @@ export default async function Profile() {
             </div>
           )}
         </section>
+        )}
         <section className="card pad col g16" style={{ flex: "1 1 320px" }}>
           <h2 style={{ fontSize: 20 }}>Certificate</h2>
           {cert ? (

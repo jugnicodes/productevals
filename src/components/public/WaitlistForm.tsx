@@ -22,7 +22,7 @@ export default function WaitlistForm() {
         <span className="lbl">{already ? "Already on the list" : "You're on the list"}</span>
         <h3>{already ? "We already have you. Invites go out in batches." : "Thanks. Your invite comes by email."}</h3>
         <p className="mut small">Meanwhile, try Station 1 of the hero case. No account needed.</p>
-        <a className="btn acc" href="/cases/listing/s/1">Try station 1 now</a>
+        <a className="btn acc" href="/play">Play Story mode now</a>
       </div>
     );
   }

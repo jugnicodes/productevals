@@ -12,7 +12,7 @@ export default async function AuthFrame({ children, aside = true }: { children: 
     <div className="dots" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <header className="row between" style={{ padding: "18px 32px", borderBottom: "1px solid var(--line-2)", background: "var(--paper-2)" }}>
         <Logo />
-        <Link href="/cases/listing/s/1" className="small">Try station 1 without an account</Link>
+        <Link href="/play" className="small">Play Story mode without an account</Link>
       </header>
       <main style={{ flex: 1, display: "flex", flexWrap: "wrap", gap: 32, justifyContent: "center", alignItems: "flex-start", padding: "48px 20px" }}>
         <div className="card" style={{ flex: "0 1 440px", padding: 32, display: "flex", flexDirection: "column", gap: 20 }}>{children}</div>

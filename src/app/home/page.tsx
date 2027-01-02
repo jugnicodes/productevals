@@ -24,7 +24,7 @@ function greeting(tz: string) {
 export default async function Home() {
   const user = await getUser();
   if (!user) redirect("/signin?next=/home");
-  if (user.is_guest) redirect("/cases/listing");
+  if (user.is_guest) redirect("/play");
   const [streak, meter, prog, pos, reply, reviewsDue, daily, call] = await Promise.all([
     getStreak(user.id),
     getMeter(user.id),

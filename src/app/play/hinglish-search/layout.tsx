@@ -1,7 +1,6 @@
-import { lockedForMe } from "@/lib/access-server";
-import LockedScreen from "@/components/LockedScreen";
+import { redirect } from "next/navigation";
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
-  if (await lockedForMe()) return <LockedScreen label="Hinglish search" />;
-  return children;
+// Story mode has one story, Ask Ecomz. The Hinglish story is off for now; its code stays for the shared types.
+export default function Layout() {
+  redirect("/play");
 }

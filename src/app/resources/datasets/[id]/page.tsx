@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import { loadDataset } from "@/lib/datasets";
 import { caseMeta } from "@/content/catalog";
+import { getUser } from "@/lib/auth";
+import { sectionOff } from "@/lib/access";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -14,6 +16,8 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
   const d = loadDataset(id);
   if (!d) notFound();
   const c = caseMeta(id);
+  const role = (await getUser())?.role;
+  const casesOff = sectionOff("/cases", role), buildOff = sectionOff("/build", role);
   const lic = d.commercial === "yes" ? ["good", "Commercial use OK with attribution"] : d.commercial === "share-alike" ? ["warn", "Commercial use OK; derived data must keep the same license"] : ["bad", "Research and education only: not for commercial use"];
   return (
     <AppShell crumbs={[{ label: "Resources", href: "/resources" }, { label: "Datasets", href: "/resources?tab=datasets" }, { label: d.name }]}>
@@ -24,8 +28,8 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           <p className="mut">{d.short}</p>
         </div>
         <div className="row wrap">
-          {c && <Link className="btn alt" href={`/cases/${c.id}`}>Case {String(c.num).padStart(2, "0")}: {c.title}</Link>}
-          <Link className="btn acc" href={`/build/new?dataset=${d.id}&name=${encodeURIComponent(d.ideas[0]?.name ?? "")}&idea=${encodeURIComponent(d.ideas[0]?.idea ?? "")}`}>Start a prototype with this</Link>
+          {c && !casesOff && <Link className="btn alt" href={`/cases/${c.id}`}>Case {String(c.num).padStart(2, "0")}: {c.title}</Link>}
+          {!buildOff && <Link className="btn acc" href={`/build/new?dataset=${d.id}&name=${encodeURIComponent(d.ideas[0]?.name ?? "")}&idea=${encodeURIComponent(d.ideas[0]?.idea ?? "")}`}>Start a prototype with this</Link>}
         </div>
       </div>
 
@@ -76,9 +80,11 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
         <h3>Build ideas</h3>
         <div className="grid g2">
           {d.ideas.map((i) => (
-            <Link key={i.name} className="panel col g4" style={{ padding: 14, textDecoration: "none", color: "inherit" }} href={`/build/new?dataset=${d.id}&name=${encodeURIComponent(i.name)}&idea=${encodeURIComponent(i.idea)}`}>
-              <b>{i.name}</b><span className="small mut">{i.idea}</span>
-            </Link>
+            buildOff
+              ? <div key={i.name} className="panel col g4" style={{ padding: 14 }}><b>{i.name}</b><span className="small mut">{i.idea}</span></div>
+              : <Link key={i.name} className="panel col g4" style={{ padding: 14, textDecoration: "none", color: "inherit" }} href={`/build/new?dataset=${d.id}&name=${encodeURIComponent(i.name)}&idea=${encodeURIComponent(i.idea)}`}>
+                <b>{i.name}</b><span className="small mut">{i.idea}</span>
+              </Link>
           ))}
         </div>
         <span className="lbl" style={{ marginTop: 8 }}>Suggested test dimensions</span>

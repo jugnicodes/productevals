@@ -132,3 +132,13 @@ details.fq p { padding: 0 0 22px; color: var(--mut); max-width: 640px; }
   .slicebar { grid-template-columns: 1fr 1fr 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-ticker > div, .marq > div, .pk, .lp-road .ring, .hl, .type, .rise { animation: none !important; } .pk { display: none; } }
+
+/* highlighted start CTA in the hero */
+.lp-start { display: inline-flex; align-items: center; gap: 12px; background: #F5CF6B; color: #1E2A44; font-weight: 800; font-size: 17px; padding: 14px 18px 14px 26px; border-radius: 99px; text-decoration: none; border: 2px solid #1E2A44;
+  box-shadow: 0 0 0 6px rgba(245, 207, 107, .3), 0 10px 24px rgba(30, 42, 68, .25); animation: lpGlow 2.6s ease-in-out infinite; transition: transform .15s; }
+.lp-start span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1E2A44; color: #F5CF6B; }
+.lp-start:hover { transform: translateY(-2px); }
+@keyframes lpGlow { 50% { box-shadow: 0 0 0 12px rgba(245, 207, 107, .12), 0 10px 24px rgba(30, 42, 68, .25); } }
+.lp-pill-go { background: #F5CF6B; border: 2px solid #1E2A44; font-weight: 700; }
+.lp-pill-go b { font-weight: 700; opacity: .75; }
+@media (prefers-reduced-motion: reduce) { .lp-start { animation: none; } }

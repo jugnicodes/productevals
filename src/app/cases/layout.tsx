@@ -1,7 +1,7 @@
-import { lockedForMe } from "@/lib/access-server";
-import LockedScreen from "@/components/LockedScreen";
+import { guardSectionOff } from "@/lib/access-server";
 
+// Switched off for now (see SECTIONS_OFF in src/lib/access.ts); data and APIs stay.
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  if (await lockedForMe()) return <LockedScreen label="Case labs" />;
+  await guardSectionOff();
   return children;
 }

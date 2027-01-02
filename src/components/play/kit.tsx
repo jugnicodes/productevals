@@ -12,9 +12,10 @@ export function toTop() {
   requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior })));
 }
 
-export function Head({ k, t, l, i = 0 }: { k: string; t: string; l?: string; i?: number }) {
+/** A screen heading. Leave out k to show the title alone, with no small label above it. */
+export function Head({ k, t, l, i = 0 }: { k?: string; t: string; l?: string; i?: number }) {
   return <>
-    <div className="pl-kicker" style={I(i)}>{k}</div>
+    {k && <div className="pl-kicker" style={I(i)}>{k}</div>}
     <h1 className="pl-h1" style={I(i + 1)}>{t}</h1>
     {l && <p className="pl-lead" style={I(i + 2)}>{l}</p>}
   </>;

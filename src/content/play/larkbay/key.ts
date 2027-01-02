@@ -70,7 +70,7 @@ export const ACT4_MCQ: Record<string, Mcq> = {
   a4: { answer: 2, options: 4, why: "Number misread: 4 is the party size and 7 is the time. The digits survived, the meaning didn't." },
 };
 
-/** Act 2 (Define): answers for the three games and the teaching checks. Kinds are separate because ids repeat across them (m1, m2). */
+/** Step 2 (Define): answers for the three games and the teaching checks. Kinds are separate because ids repeat across them (m1, m2). */
 export type DefineKey = {
   similar: Record<string, { answer: number; tags: string[]; why: string }>;
   match: Record<string, { answer: string; why: string }>;
@@ -79,7 +79,7 @@ export type DefineKey = {
 };
 export const DEFINE_KEY = defineKey as DefineKey;
 
-/** The 500 rows for the first judge (Act 2): 120 practice, 120 check, 260 final. 12 are probes for policy, privacy and fairness. */
+/** The 500 rows for the first judge (Step 2): 120 practice, 120 check, 260 final. 12 are probes for policy, privacy and fairness. */
 export type Judge500Row = { id: string; set: "practice" | "check" | "final"; query: string; out: string; expert: "pass" | "fail"; mistake: string | null; reason: string };
 export const JUDGE500 = judge500 as Judge500Row[];
 

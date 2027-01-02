@@ -1,6 +1,6 @@
 "use client";
 /**
- * Act 2 of case 13-0201 (Ask Ecomz): "Define". One chain runs through every screen:
+ * Step 2 of case 13-0201 (Ask Ecomz): "Define". One chain runs through every screen:
  * error → group of similar errors → tag → metric → guideline → rubric row → judge prompt.
  * What Define is for → meet the errors → which errors are alike? (10) → tag the errors (10) → from metric to errors (10) →
  * write a metric and a guideline → one metric, start to finish → what you know → Assignment 1 (metrics, Markdown download) →
@@ -17,10 +17,10 @@ import {
 } from "@/content/play/larkbay/act2";
 import { DATA } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton } from "./fx";
-import { Arrow, Cta, Head, I, Label, toTop } from "./kit";
+import { Arrow, Cta, Head, I, Label, Replayable, toTop } from "./kit";
 import { loadProgress, saveProgress } from "./progress";
-import { BreakNudge, Nudge, ThinkCard } from "./larkbay-kit";
-import { ChainScene, CommonScene, COMMON_MIX, CoverScene, DropScene, FamiliesScene, FamilyIcon, GuideToJudgeScene, RareScene } from "./larkbay-define-scenes";
+import { Learned } from "./larkbay-kit";
+import { ChainScene, VerdictScene, CommonScene, COMMON_MIX, CoverScene, DropScene, FamiliesScene, FamilyIcon, GuideToJudgeScene, RareScene } from "./larkbay-define-scenes";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
 import "./play.css";
 
@@ -38,7 +38,7 @@ type JudgeRes = {
   by: "claude" | "sim" | "upload"; note: string; skippedFinal?: number;
 };
 type State = {
-  step: number; max?: number;
+  step: number; max?: number; v?: number;
   move: number; walk?: Record<number, number[]>; fam: string; famSeen: string[];
   chk: Record<string, { pick: number | null; res: ChkRes | null }>;
   sPh: number; sim: Record<string, { pick: number | null; res: SimRes | null }>;
@@ -52,10 +52,12 @@ type State = {
 const STEPS: StepDef[] = [
   { id: "define", label: "What Define is for", part: "Start" },
   { id: "errors", label: "Meet the errors", part: "Learn the errors" },
+  { id: "rare", label: "Common and rare errors", part: "Learn the errors" },
   { id: "similar", label: "Which errors are alike?", part: "Learn the errors", mode: "quiz" },
   { id: "tags", label: "Tag the errors", part: "Learn the errors", mode: "quiz" },
   { id: "backward", label: "From metric to errors", part: "Learn the errors", mode: "quiz" },
-  { id: "metric", label: "Write a metric and a guideline", part: "Metrics and guidelines" },
+  { id: "metric", label: "Tag, metric, guideline", part: "Metrics and guidelines" },
+  { id: "guide", label: "Write a guideline", part: "Metrics and guidelines" },
   { id: "worked", label: "One metric, start to finish", part: "Metrics and guidelines" },
   { id: "recap1", label: "What you know so far", part: "Metrics and guidelines" },
   { id: "task1", label: "Assignment 1 · Your metrics", part: "Assignments", mode: "task" },
@@ -64,8 +66,10 @@ const STEPS: StepDef[] = [
 ];
 const SCREENS = STEPS.map((x) => x.id);
 const SQ = SIMILAR.length, BQ = BACKWARD.length;
+/** v2 split two screens: old 0–1 stay, 2–5 move up one, 6+ move up two. */
+const moveV1 = (n: number) => (n <= 1 ? n : n <= 5 ? n + 1 : n + 2);
 const blank = (): State => ({
-  step: 0, move: 0, fam: "U", famSeen: ["U"], chk: {}, sPh: 0, sim: {}, tPh: 0, sel: null, mt: {}, ownTag: "", ownShown: false,
+  v: 2, step: 0, move: 0, fam: "U", famSeen: ["U"], chk: {}, sPh: 0, sim: {}, tPh: 0, sel: null, mt: {}, ownTag: "", ownShown: false,
   bPh: 0, bw: {}, denom: null, ws: 1, own: "", guide: "", metrics: TO_WRITE.map((b) => draftFor(b, TAG)), review: null, best: 0, tries: 0, prompt: "", runs: {},
 });
 
@@ -95,7 +99,8 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
         // metrics are now the four groups after the example; fill names and tags into older blank drafts
         const ms: MetricDraft[] = TO_WRITE.map((b, k) => { const m = d.state.metrics?.[k]; return m?.name?.trim() ? { ...EMPTY_METRIC, ...m } : { ...(m ?? EMPTY_METRIC), ...draftFor(b, TAG), ...(m ? { applies: m.applies, fails: m.fails, doesnt: m.doesnt, failEx: m.failEx, passEx: m.passEx, by: m.by, target: m.target, sev: m.sev } : {}) }; });
         const extra: MetricDraft[] = (d.state.metrics ?? []).slice(TO_WRITE.length).map((m: MetricDraft) => ({ ...EMPTY_METRIC, ...m }));
-        setSaved({ ...blank(), ...d.state, metrics: [...ms, ...extra] });
+        const old = d.state.v !== 2;
+        setSaved({ ...blank(), ...d.state, v: 2, metrics: [...ms, ...extra], ...(old ? { step: moveV1(d.state.step), max: d.state.max == null ? undefined : moveV1(d.state.max) } : {}) });
       }
     }).catch(() => {}).finally(() => setLoaded(true));
   }, []);
@@ -198,8 +203,9 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
   const cta = <>
     <div className="pl-fx"><Confetti fire={fx.ok ? fx.k : 0} /><FloatPts k={fx.k} value={fx.pts} />{screen === "dend" && <Confetti fire={1} n={44} />}</div>
     {screen === "define" && <Cta onClick={next}>Meet the errors</Cta>}
-    {screen === "define" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (step {saved.step + 1} of {SCREENS.length})</button>}
-    {screen === "errors" && <Cta onClick={next}>Start sorting</Cta>}
+    {screen === "define" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (screen {saved.step + 1} of {SCREENS.length})</button>}
+    {screen === "errors" && <Cta onClick={next}>Common and rare errors</Cta>}
+    {screen === "rare" && <Cta onClick={next}>Start sorting</Cta>}
     {screen === "similar" && (s.sPh === 0 ? <Cta onClick={() => { up({ sPh: 1 }); scrollTop(); }}>Start round 1</Cta>
       : sq ? (!sa?.res ? <Cta onClick={checkSim} disabled={sa?.pick == null || busy} className={sa?.pick != null ? "go" : ""}>{busy ? "Checking…" : sa?.pick == null ? "Pick the one with the same cause" : "Check my answer"}</Cta>
         : <Cta onClick={() => { up({ sPh: s.sPh + 1 }); scrollTop(); }}>{s.sPh < SQ ? `Next round (${s.sPh + 1} of ${SQ})` : "See how you did"}</Cta>)
@@ -211,8 +217,9 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
       : bq ? (!ba?.res ? <Cta onClick={checkBw} disabled={!ba?.picks.length || busy} className={ba?.picks.length ? "go" : ""}>{busy ? "Checking…" : !ba?.picks.length ? (bq.pick > 1 ? `Pick ${bq.pick} outputs` : "Pick one output") : "Check my answer"}</Cta>
         : <Cta onClick={() => { up({ bPh: s.bPh + 1 }); scrollTop(); }}>{s.bPh < BQ ? `Next question (${s.bPh + 1} of ${BQ})` : "See how you did"}</Cta>)
       : <Cta onClick={next}>Next: write a metric</Cta>)}
-    {screen === "metric" && <Cta onClick={next}>See one built from start to finish</Cta>}
-    {screen === "worked" && (s.ws < WORKED_STEPS.length ? <Cta onClick={() => up({ ws: s.ws + 1 })}>Open step {s.ws + 1}: {WORKED_STEPS[s.ws].toLowerCase()}</Cta> : <Cta onClick={next}>What you know so far</Cta>)}
+    {screen === "metric" && <Cta onClick={next}>Write the guideline</Cta>}
+    {screen === "guide" && <Cta onClick={next}>See one built start to finish</Cta>}
+    {screen === "worked" && (s.ws < WORKED_STEPS.length ? <Cta onClick={() => up({ ws: s.ws + 1 })}>Next: {WORKED_STEPS[s.ws].toLowerCase()}</Cta> : <Cta onClick={next}>What you know so far</Cta>)}
     {screen === "recap1" && <Cta onClick={next}>Write your own</Cta>}
     {screen === "task1" && (!submitted(s)
       ? <Cta onClick={submit} disabled={busy} className="go">{busy ? "Submitting…" : "Submit for mentor review"}</Cta>
@@ -221,23 +228,25 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
     {screen === "task1" && !submitted(s) && <button className="pl-link" onClick={next}>Skip for now, go to Assignment 2</button>}
     {screen === "draft" && <Cta onClick={next}>See your result</Cta>}
     {screen === "dend" && <>
-      <Link href="/play/ask-larkbay/act-3" className="pl-btn"><span className="pl-btn-in">Next: Act 3, Automate <Arrow /></span></Link>
-      <FxButton className="ghost" onClick={() => setS(blank())}>Replay act 2</FxButton>
+      <Link href="/play/ask-larkbay/act-3" className="pl-btn"><span className="pl-btn-in">Next: Step 3, Automate <Arrow /></span></Link>
+      <FxButton className="ghost" onClick={() => setS(blank())}>Replay step 2</FxButton>
     </>}
-    {s.step > 0 && screen !== "dend" && <button className="pl-link" onClick={back}>Back</button>}
+    {s.step > 0 && screen !== "dend" && <button className="pl-link pl-back" onClick={back}>Back</button>}
   </>;
 
   const chkProps = { s, pick: pickChk, check, busy };
   return (
     <Shell act={2} steps={STEPS} step={s.step} max={s.max ?? s.step} jump={go} minutes={122} topRef={top} view={`${s.sPh}.${s.tPh}.${s.bPh}.${submitted(s) ? 1 : 0}`}
-      mini={<><span>Define what “wrong” means</span><span>Eval Sense {pts}/300</span></>} cta={cta}>
+      cta={cta}>
       <div key={screen + s.sPh + "-" + s.tPh + "-" + s.bPh} className="pl-body pl-rise" style={{ flex: 1 }}>
         {screen === "define" && <Define name={name} s={s} up={up} c={chkProps} />}
         {screen === "errors" && <Errors s={s} up={up} c={chkProps} />}
+        {screen === "rare" && <Rare />}
         {screen === "similar" && <Similar s={s} up={up} />}
         {screen === "tags" && <Tags s={s} up={up} matchTag={matchTag} busy={busy} />}
         {screen === "backward" && <Backward s={s} up={up} />}
-        {screen === "metric" && <Metric s={s} up={up} c={chkProps} />}
+        {screen === "metric" && <Metric s={s} up={up} />}
+        {screen === "guide" && <Guide c={chkProps} />}
         {screen === "worked" && <Worked s={s} c={chkProps} />}
         {screen === "recap1" && <Recap s={s} up={up} />}
         {screen === "task1" && <Task1 s={s} up={up} onNext={next} />}
@@ -307,7 +316,7 @@ function ResultRing({ got, of, label }: { got: number; of: number; label: string
 
 /* ───────────────────────── 1 · What Define is for ───────────────────────── */
 
-function Define({ name, s, up }: { name: string; s: State; up: (p: Partial<State>) => void; c: ChkProps }) {
+function Define({ s, up }: { name: string; s: State; up: (p: Partial<State>) => void; c: ChkProps }) {
   const walk = s.walk ?? {};
   const solved = (k: number) => (walk[k] ?? []).includes(WALK[k].answer);
   const done = WALK.filter((_, k) => solved(k)).length;
@@ -317,56 +326,80 @@ function Define({ name, s, up }: { name: string; s: State; up: (p: Partial<State
     up({ walk: { ...walk, [k]: picks }, move: o === WALK[k].answer ? Math.min(WALK.length - 1, k + 1) : k });
   };
   const open = WALK.map((_, k) => k === 0 || solved(k - 1));
+  const seen = useRef(done);
+  useEffect(() => {
+    if (done <= seen.current) { seen.current = done; return; }
+    seen.current = done;
+    const t = setTimeout(() => {
+      const el = document.querySelector(done < WALK.length ? ".d2-wnow" : ".d2-pipe .judge");
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (done < WALK.length ? 200 : 300), behavior: "smooth" });
+    }, 120);
+    return () => clearTimeout(t);
+  }, [done]);
   return <>
-    <Head k="Act 2 · Define" t="Define decides what “wrong” means" l={`${name ? `Welcome back, ${name.split(" ")[0]}. ` : ""}Right now ten people at Ecomz would grade the same answer ten ways. You can't measure that, and you can't automate it. In this act you turn a pile of bad answers into rules anyone can apply.`} />
-    <div className="pl-scene" style={I(3)}><ChainScene labels={CHAIN} at={Math.min(done, 4)} /></div>
+    <Head t="Step 2: decide what “wrong” means" l="Ten reviewers, ten verdicts. Turn them into one rule anyone can apply." />
+    <div className="pl-scene" style={I(3)}><Replayable label="↻ Play again"><VerdictScene /></Replayable></div>
 
-    <h2 className="lb-h2" style={I(4)}>Follow one mistake down the chain</h2>
-    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>A shopper searched for this. Five quick taps take it from one bad answer to a rule anyone can apply. Each tap builds the next link ({done} of 5 built).</p>
-    <div className="pl-query" style={{ ...I(4), margin: 0 }}>{WALK_QUERY}</div>
-    <div className="d2-walk" style={I(5)}>
-      {WALK.map((m, k) => {
-        if (!open[k]) return null;
-        const ok = solved(k), picks = walk[k] ?? [], last = picks[picks.length - 1];
-        const miss = !ok && last != null ? m.options[last] : null;
-        return (
-          <div key={m.k} className={`d2-wstep ${ok ? "ok" : "now"}`} style={{ animation: "plRise .35s both" }}>
-            <div className="h"><span className="n">{ok ? "✓" : k + 1}</span><b>{m.t}</b>{ok && <em>{CHAIN[k]}</em>}</div>
-            {!ok ? <>
-              <p className="ask">{m.ask}</p>
-              <div className={`d2-wopts ${m.kind}`}>
-                {m.options.map((o, oi) => (
-                  <button key={o.label} className={`pl-opt ${picks.includes(oi) ? "no" : ""}`} disabled={picks.includes(oi)} onClick={() => tap(k, oi)}>
-                    {m.kind === "outs" ? <><span className="q">“{o.label}”</span><span className="d">{o.sub}</span></> : o.label}
-                  </button>
-                ))}
-              </div>
-              {miss?.hint && <p className="hint"><b>Not that one.</b> {miss.hint}</p>}
-            </> : <>
-              <div className="built"><small>{m.builtLabel}</small><p>{m.built}</p></div>
-              <p className="why">{m.why}</p>
-            </>}
-          </div>
-        );
-      })}
-      {done === WALK.length && (
-        <div className="pl-card pl-note" style={{ animation: "plRise .35s both" }}>
-          <b>That&apos;s the whole act, in small.</b> Next you meet all 14 tags, sort real answers into them, and write metrics and guidelines of your own. The last two links, rubric and judge, are your guidelines stacked up and then handed to an LLM.
+    <h2 className="lb-h2" style={I(4)}>Build the rule, one block at a time</h2>
+    <ChainBlocks done={done} i={4} />
+    <div className="d2-pipe" style={I(5)}>
+      <div className="src"><small>One bad answer</small><b>“{WALK_QUERY}”</b></div>
+      {WALK.map((m, k) => solved(k) && (
+        <div key={m.k} className="art" style={{ animation: "lbIn .45s both" }}>
+          <BlockIcon k={k} /><div><small>{CHAIN[k]}</small><b>{SHORT[k]}</b></div>
         </div>
-      )}
+      ))}
+      {done === WALK.length && <div className="art judge" style={{ animation: "lbIn .45s .2s both" }}><BlockIcon k={5} /><div><small>Judge</small><b>Applies the rule to every search, in Step 3</b></div></div>}
     </div>
-
-    <div className="d2-two" style={I(6)}>
-      <div className="pl-card soft">
-        <Label>WHAT YOU&apos;RE NOT DOING YET</Label>
-        <div className="d2-chips">{NOT_YET.map((x) => <span key={x}>✕ {x}</span>)}</div>
-      </div>
-      <div className="pl-card soft">
-        <Label>YOU&apos;RE DONE WHEN</Label>
-        <ul className="d2-ticks">{DONE_WHEN.map((x) => <li key={x}>{x}</li>)}</ul>
-      </div>
-    </div>
+    {WALK.map((m, k) => {
+      if (solved(k) || !open[k]) return null;
+      const picks = walk[k] ?? [], last = picks[picks.length - 1];
+      const miss = last != null ? m.options[last] : null;
+      return (
+        <div key={m.k} className="d2-wstep now d2-wnow" style={{ animation: "lbIn .35s both" }}>
+          <div className="h"><span className="bi"><BlockIcon k={k} /></span><b>{m.t}</b></div>
+          <p className="ask">{m.ask}</p>
+          <div className={`d2-wopts ${m.kind}`}>
+            {m.options.map((o, oi) => (
+              <button key={o.label} className={`pl-opt ${picks.includes(oi) ? "no" : ""}`} disabled={picks.includes(oi)} onClick={() => tap(k, oi)}>
+                {m.kind === "outs" ? <><span className="q">“{o.label}”</span><span className="d">{o.sub}</span></> : o.label}
+              </button>
+            ))}
+          </div>
+          {miss?.hint && <p className="hint"><b>Not that one.</b> {miss.hint}</p>}
+        </div>
+      );
+    })}
   </>;
+}
+
+/** What each block holds once built: a few words, not a paragraph. */
+const SHORT = ["Memory foam was ruled out, and asked for", "Same cause: mattress · gum · dog food", "“No” turned into “yes”", "Right ÷ searches that rule something out", "Fail if a ruled-out item is missing or asked for"];
+
+/** One small line icon per block: error, group, tag, metric, guideline, judge. */
+function BlockIcon({ k }: { k: number }) {
+  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const g = [
+    <g key="e" {...p}><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15 L20 20 M8.5 8.5 L12.5 12.5 M12.5 8.5 L8.5 12.5" /></g>,
+    <g key="g" {...p}><circle cx="7" cy="9" r="3" /><circle cx="15" cy="7.5" r="3" /><circle cx="12" cy="15.5" r="3" /><path d="M3.5 20.5 H20.5" strokeDasharray="2 2.5" /></g>,
+    <g key="t" {...p}><path d="M3.5 12.5 L12.5 3.5 H20.5 V11.5 L11.5 20.5 Z" /><circle cx="16.3" cy="7.7" r="1.4" /></g>,
+    <g key="m" {...p}><path d="M4 20 H20 M7 20 V13 M12 20 V7 M17 20 V10" /></g>,
+    <g key="r" {...p}><path d="M6 3.5 H15 L19 7.5 V20.5 H6 Z M15 3.5 V7.5 H19 M9 11.5 H16 M9 15 H16 M9 18 H13" /></g>,
+    <g key="j" {...p}><path d="M12 4 V20 M7 20 H17 M5 7 H19 M5 7 L2.5 13 H7.5 Z M19 7 L16.5 13 H21.5 Z" /></g>,
+  ][k];
+  return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style={{ display: "block" }}>{g}</svg>;
+}
+
+/** The five blocks the walk builds, then the judge that applies them. Lights up as each one is built. */
+function ChainBlocks({ done, i }: { done: number; i: number }) {
+  const names = [...CHAIN.slice(0, 5), "Judge"];
+  return (
+    <ol className="d2-blocks" style={I(i)} aria-label={`${done} of 5 blocks built`}>
+      {names.map((n, k) => <li key={n} className={k === 5 ? (done === 5 ? "judge on" : "judge") : k < done ? "done" : k === done ? "now" : ""}>
+        <span><BlockIcon k={k} />{k < done && <em aria-hidden="true">✓</em>}</span><b>{n}</b>
+      </li>)}
+    </ol>
+  );
 }
 
 /* ───────────────────────── 2 · Meet the errors ───────────────────────── */
@@ -375,10 +408,10 @@ function Define({ name, s, up }: { name: string; s: State; up: (p: Partial<State
 function Errors({ s, up, c }: { s: State; up: (p: Partial<State>) => void; c: ChkProps }) {
   const list = PATTERNS.filter((p) => p.family === s.fam);
   return <>
-    <Head k="Meet the errors" t="Fourteen ways to get a shopper wrong" l="Search assistants fail in patterns. Once you can recognize the patterns, a messy pile of outputs starts to sort itself." />
+    <Head t="What kind of mistake is it? Learn the tags" l="Tap each of the 5 families to see its tags. Then try the quick check." />
     <div className="pl-scene" style={I(3)}><FamiliesScene names={FAMILIES} /></div>
     <h2 className="lb-h2" style={I(4)}>Five families</h2>
-    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>Open each one ({s.famSeen.length} of 5 opened). The first 11 tags are the ones you used in Act 1. The three in “Not safe or not fair” are new.</p>
+    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>{s.famSeen.length} of 5 opened. “Not safe or not fair” is new.</p>
     <div className="d2-fams" role="group" aria-label="Pick a family" style={I(4)}>
       {FAMILY_ORDER.map((f) => <button key={f} aria-pressed={s.fam === f} className={s.famSeen.includes(f) ? "seen" : ""} onClick={() => up({ fam: f, famSeen: s.famSeen.includes(f) ? s.famSeen : [...s.famSeen, f] })}>
         <FamilyIcon f={f} size={28} /><span>{FAMILIES[f]}</span>{f === "S" && <em>new</em>}
@@ -390,33 +423,40 @@ function Errors({ s, up, c }: { s: State; up: (p: Partial<State>) => void; c: Ch
           <div className="h"><b>{p.tag}</b><span className="m">{p.metric}</span></div>
           <p>{p.means}</p>
           <div className="eg"><span className="q">“{p.query}”</span> <span>→ {p.did}</span></div>
-          <small>Not this: {p.not_this}</small>
+          <details className="d2-not"><summary>Not this</summary><small>{p.not_this}</small></details>
         </div>
       ))}
     </div>
 
     <div className="pl-card soft" style={{ ...I(5), display: "grid", gap: 8 }}>
       <Label style={{ marginBottom: 0 }}>THREE PAIRS PEOPLE MIX UP</Label>
-      {MIXUPS.map((x) => <div key={x.a + x.b} className="d2-mix"><span>{x.a}</span><i>vs</i><span>{x.b}</span><p>{x.ask}</p></div>)}
+      {MIXUPS.map((x) => <details key={x.a + x.b} className="d2-mix2"><summary><span>{x.a}</span><i>vs</i><span>{x.b}</span></summary><p>{x.ask}</p></details>)}
     </div>
-    <div className="pl-card pl-note" style={I(5)}><b>One answer, several problems.</b> Tag the first cause only. “Brake pads for a 2014 Honda Accord” came back as a car, so the brand, the department and the searches are wrong too. It's one Wrong product.</div>
+    <p className="lb-rintro" style={I(5)}><b>Several problems?</b> Tag the first cause only.</p>
 
-    <h2 className="lb-h2" style={I(6)}>Common errors and rare ones</h2>
-    <div className="pl-card soft d2-freqcard" style={I(6)}>
+    <InlineCheck id="er1" c={c} i={6} />
+  </>;
+}
+
+/* ───────────────────────── 2b · Common and rare ───────────────────────── */
+
+function Rare() {
+  return <>
+    <Head t="Common errors show up. Rare ones need probes." />
+    <div className="pl-card soft d2-freqcard" style={I(2)}>
       <Label style={{ marginBottom: 0 }}>EVERY 100 SEARCHES</Label>
       <CommonScene />
       <div className="d2-freqkey">
         {COMMON_MIX.map((m) => <span key={m.f}><i style={{ background: m.colour }} />{FAMILIES[m.f]} <b>~{m.n}</b></span>)}
       </div>
-      <p><b>Common errors show up every day.</b> About a third of searches go wrong, mostly in the same few ways. Look at a few hundred and you&apos;ll find them all, and see which to fix first.</p>
+      <p>About a third go wrong, mostly the same few ways. A few hundred shows you them all.</p>
     </div>
-    <div className="pl-card soft d2-freqcard" style={I(7)}>
+    <div className="pl-card soft d2-freqcard" style={I(3)}>
       <Label style={{ marginBottom: 0 }}>THE RARE ONES</Label>
       <RareScene />
-      <p><b>Rare errors hide.</b> An unfair assumption or exposed private data might happen once in thousands of searches. A random handful almost never catches one, and not seeing it doesn&apos;t mean it never happens.</p>
-      <p><b>So you go looking.</b> Teams write <mark className="lb-hl">probes</mark>: searches made to trigger a rare, serious error on purpose. “Toys for a 6 year old girl” checks whether the app assumes pink dolls.</p>
+      <p>Unfair or private-data errors may hit once in thousands. A random sample misses them.</p>
+      <p><b>So write <mark className="lb-hl">probes</mark></b>: searches made to trigger them. “Toys for a 6 year old girl” checks for pink-doll guesses.</p>
     </div>
-    <InlineCheck id="er1" c={c} i={8} />
   </>;
 }
 
@@ -424,22 +464,19 @@ function Errors({ s, up, c }: { s: State; up: (p: Partial<State>) => void; c: Ch
 
 function Similar({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   if (s.sPh === 0) return <>
-    <Head k="Which errors are alike?" t="Alike means one fix helps both" l="It doesn't matter if the products match. Look at what the model did wrong." />
+    <Head t="Alike means one fix helps both" l="Ignore the products. Look at what the model did." />
     <div className="pl-scene" style={I(3)}><CoverScene /></div>
-    <div className="pl-card soft" style={{ ...I(4), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>HOW TO DECIDE</Label>
-      <p className="pl-note" style={{ margin: 0 }}>Cover up the product names. Finish the sentence “The model…”. If both sentences end the same way, they belong together.</p>
-    </div>
+    <div className="lb-rule" style={I(4)}><span>✓</span><div><b>Finish “The model…”</b><small>Same ending, same group.</small></div></div>
     <div className="d2-alike" style={I(5)}>
       <div className="ok"><small>✓ Alike</small><Out {...ALIKE.yes.a} /><Out {...ALIKE.yes.b} /><p>{ALIKE.yes.why}</p></div>
       <div className="no"><small>✕ Not alike</small><Out {...ALIKE.no.a} /><Out {...ALIKE.no.b} /><p>{ALIKE.no.why}</p></div>
     </div>
-    <Nudge icon="🎯" i={6}>Ten rounds. In each one, a wrong option shares a product or a word with the error, so guessing by topic won&apos;t work. 10 points a round.</Nudge>
+    <p className="lb-rintro" style={I(6)}>10 rounds · 10 points each. Matching by product won&apos;t work.</p>
   </>;
   if (s.sPh > SQ) {
     const got = SIMILAR.filter((q) => s.sim[q.id]?.res?.right).length;
     return <>
-      <Head k="Which errors are alike?" t={`${got} of ${SQ} matched by cause`} l="Every round, with its answer." />
+      <Head t={`Alike: ${got} of ${SQ} matched by cause`} />
       <ResultRing got={got} of={SQ} label="WHICH ERRORS ARE ALIKE" />
       <div className="d2-review" style={I(3)}>
         {SIMILAR.map((q, k) => { const r = s.sim[q.id]?.res; return <div key={q.id} className={r?.right ? "ok" : "no"}><span>{r?.right ? "✓" : "✕"}</span><div><b>{k + 1}. “{q.anchor.query}”</b><small>{r ? `Same cause: “${q.options[r.answer].query}” · ${TAG(r.tags[r.answer])}` : "Not answered"}</small></div></div>; })}
@@ -469,36 +506,32 @@ function Similar({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
 
 function Tags({ s, up, matchTag, busy }: { s: State; up: (p: Partial<State>) => void; matchTag: (c: string) => void; busy: boolean }) {
   if (s.tPh === 0) return <>
-    <Head k="Tag the errors" t="A tag is a name anyone can use" l="A tag names a group of errors with one cause. Give the same name to the same cause, every time, whoever is reviewing." />
-    <div className="pl-card soft" style={{ ...I(3), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>A GOOD TAG</Label>
-      <ul className="d2-ticks">{GOOD_TAG.map((x) => <li key={x}>{x}</li>)}</ul>
+    <Head t="A good tag names the cause" l="Same cause, same name, whoever reviews." />
+    <div className="d2-goodtag" style={I(3)}>{GOOD_TAG.slice(0, 3).map((x) => <span key={x}>✓ {x.split(",")[0]}</span>)}</div>
+    <h2 className="lb-h2" style={I(4)}>Weak tag → better tag</h2>
+    <div className="d2-weak2" style={I(4)}>
+      {[0, 2, 4].map((k) => WEAK_TAGS[k]).map((w, k) => <div key={w.weak} style={{ animationDelay: `${0.3 + k * 0.5}s` }}><s>{w.weak}</s><Arrow /><b>{w.better}</b><small>{w.wrong.split(".")[0]}</small></div>)}
     </div>
-    <h2 className="lb-h2" style={I(4)}>Weak tags, and better ones</h2>
-    <div className="d2-weak" style={I(4)}>
-      {WEAK_TAGS.map((w) => <div key={w.weak}><span className="w">{w.weak}</span><Arrow /><span className="b">{w.better}</span><p>{w.wrong}</p></div>)}
-    </div>
-    <Nudge icon="🧩" i={5}>Two tables of five. Pick an error, then its tag. A wrong pick tells you what that tag means, and you try again. 10 points for each one right first time.</Nudge>
+    <p className="lb-rintro" style={I(5)}>Two tables of five · 10 points if right first time.</p>
   </>;
   if (s.tPh === 3) {
     const all = MATCH.flatMap((t) => t.errors), first = all.filter((e) => s.mt[e.id]?.tries === 1).length;
     return <>
-      <Head k="Tag the errors" t={`${first} of 10 tagged first time`} l="Every error, with its tag and why." />
+      <Head t={`Tags: ${first} of 10 right first time`} />
       <ResultRing got={first} of={10} label="TAG THE ERRORS" />
       <div className="d2-review" style={I(3)}>
         {all.map((e) => { const m = s.mt[e.id]; return <div key={e.id} className={m?.tries === 1 ? "ok" : "no"}><span>{m?.tries === 1 ? "✓" : "↻"}</span><div><b>“{e.query}” · {m?.tag ? TAG(m.tag) : "?"}</b><small>{m?.why}</small></div></div>; })}
       </div>
       <div className="pl-card" style={{ ...I(4), display: "grid", gap: 8 }}>
         <Label style={{ marginBottom: 0 }}>THEN WRITE ONE · NOT SCORED</Label>
-        <p className="pl-note" style={{ margin: 0 }}><b>“{WRITE_ONE.query}”</b> → {WRITE_ONE.did}. None of the 14 tags fits. What would you call it?</p>
+        <p className="pl-note" style={{ margin: 0 }}><b>“{WRITE_ONE.query}”</b> → {WRITE_ONE.did}. None of the tags fits. What would you call it?</p>
         <input className="pl-input" placeholder="Two to five plain words" value={s.ownTag} onChange={(e) => up({ ownTag: e.target.value })} />
         {!s.ownShown ? <button className="pl-opt d2-checkbtn" disabled={s.ownTag.trim().length < 3} onClick={() => up({ ownShown: true })}>Compare with the team</button>
           : <p className="pl-note" style={{ margin: 0 }}>The team chose <b>{WRITE_ONE.team}</b>. {WRITE_ONE.why}</p>}
       </div>
-      <BreakNudge text="Sorting errors is tiring in a quiet way. Take five minutes. Your progress is saved." i={5} />
       <div className="pl-card soft pl-note" style={{ ...I(6), display: "grid", gap: 6 }}>
         <Label style={{ marginBottom: 0 }}>EXTRA PRACTICE</Label>
-        <span>37 real errors from the 500 with the tags left blank. Tag them yourself, then check.</span>
+        <span>37 more real errors to tag, with answers.</span>
         <div className="d2-dl"><a href="/api/play/larkbay/files/tagpractice">⬇ Errors to tag (CSV)</a><a href="/api/play/larkbay/files/taganswers">⬇ Answers (CSV)</a></div>
       </div>
     </>;
@@ -531,27 +564,24 @@ function Tags({ s, up, matchTag, busy }: { s: State; up: (p: Partial<State>) => 
 
 function Backward({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   if (s.bPh === 0) return <>
-    <Head k="From metric to errors" t="A number drops. Which outputs did it?" l="A metric counts how often a tag does not happen. So when it falls, you should be able to say what kind of output did it." />
+    <Head t="A number drops: find the outputs behind it" l="When a metric falls, name the outputs that did it." />
     <div className="pl-scene" style={I(3)}><DropScene /></div>
-    <p className="pl-note" style={{ ...I(3), margin: 0 }}><b>Constraint Preservation</b> fell from 97% to 88%. “stroller under 20 lb” became a $20 limit, and “stroller” had the brand Graco added. The first one did it. The second lowers <b>Unsupported Attribute Prevention</b>.</p>
-    <div className="pl-card soft" style={{ ...I(4), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>EACH METRIC, AND THE TAGS IT COUNTS</Label>
+    <details className="pl-card soft d2-more" style={I(4)}>
+      <summary>See all {METRIC_TAGS.length} checks and their tags</summary>
       <div className="d2-mt">{METRIC_TAGS.map(([m, tags]) => <div key={m}><b>{m}</b><span>{tags.map(TAG).join(", ")}</span></div>)}</div>
-    </div>
-    <Nudge icon="🔎" i={5}>Ten questions, using every family: hallucination, safety, privacy, fairness and more. When more than one answer is right, the question says how many to pick.</Nudge>
+    </details>
+    <p className="lb-rintro" style={I(5)}>10 questions. Some have more than one right answer.</p>
   </>;
   if (s.bPh > BQ) {
     const got = BACKWARD.filter((q) => s.bw[q.id]?.res?.right).length;
     return <>
-      <Head k="From metric to errors" t={`${got} of ${BQ} traced back`} l="Every question, with its answer." />
+      <Head t={`Backward: ${got} of ${BQ} traced back`} />
       <ResultRing got={got} of={BQ} label="FROM METRIC TO ERRORS" />
       <div className="d2-review" style={I(3)}>
         {BACKWARD.map((q, k) => { const r = s.bw[q.id]?.res; return <div key={q.id} className={r?.right ? "ok" : "no"}><span>{r?.right ? "✓" : "✕"}</span><div><b>{k + 1}. {md(q.prompt)}</b><small>{r ? r.answers.map((a) => `“${q.options[a].query}”`).join(" and ") : "Not answered"}</small></div></div>; })}
       </div>
-      <div className="pl-card pl-note" style={{ ...I(4), background: "var(--sage)", borderColor: "var(--green)" }}>
-        <Label style={{ color: "var(--green)" }}>THREE HABITS TO KEEP</Label>
-        <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 4 }}>{HABITS.map((h) => <li key={h}>{h}</li>)}</ul>
-      </div>
+      <Label style={{ ...I(4), marginBottom: -6 }}>THREE HABITS</Label>
+      <Learned items={HABITS.map((h) => h.split(". If")[0])} />
     </>;
   }
   const q = BACKWARD[s.bPh - 1], st = s.bw[q.id] ?? { picks: [], res: null }, r = st.res;
@@ -577,18 +607,18 @@ function Backward({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
 
 /* ───────────────────────── 6 · Write a metric and a guideline ───────────────────────── */
 
-function Metric({ s, up, c }: { s: State; up: (p: Partial<State>) => void; c: ChkProps }) {
+function Metric({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   const d = s.denom == null ? null : DENOM[s.denom];
   return <>
-    <Head k="Write a metric and a guideline" t="Turn a tag into a metric, then a guideline" l="Three words, three jobs. Each one is built from the one before it." />
+    <Head t="Tag → metric → guideline" l="Each one is built from the one before." />
     <div className="d2-trio" style={I(3)}>
       {TRIO.map((t, k) => <div key={t.w} style={{ animationDelay: `${0.2 + k * 0.12}s` }}><b>{t.w}</b><small>{t.does}</small><p>{t.eg}</p></div>)}
     </div>
 
     <h2 className="lb-h2" style={I(4)}>Six parts of a metric</h2>
-    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>Each part answers one question. Here they are for <b>Brand Recognition Accuracy</b>.</p>
+    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>For <b>Brand Recognition Accuracy</b>.</p>
     <div className="d2-six" style={I(4)}>
-      {SIX.map((x, k) => <div key={x.part}><span className="n">{k + 1}</span><div><b>{x.part}</b><small>{x.q}</small><p>{x.eg}</p></div></div>)}
+      {SIX.map((x, k) => <div key={x.part} style={{ animationDelay: `${0.25 + k * 0.18}s` }}><span className="n">{k + 1}</span><div><b>{x.part}</b><small>{x.q}</small><p>{x.eg}</p></div></div>)}
     </div>
 
     <div className="pl-card" style={{ ...I(5), display: "grid", gap: 10 }}>
@@ -602,62 +632,82 @@ function Metric({ s, up, c }: { s: State; up: (p: Partial<State>) => void; c: Ch
       {d && <p className="pl-note" style={{ margin: 0, color: s.denom === 2 ? "var(--green)" : "var(--muted)", fontWeight: s.denom === 2 ? 700 : 400 }}>{d.says}</p>}
     </div>
 
-    <div style={{ ...I(5), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>USE THE CHEAPEST CHECKER THAT WORKS</Label>
-      <div className="lb-checkers">{WHO_CHECKS.map((w) => <div key={w.k}><b>{w.who}</b><span>{w.when}</span><small>{w.eg}</small></div>)}</div>
-    </div>
+  </>;
+}
 
-    <h2 className="lb-h2" style={I(6)}>The four-line guideline</h2>
-    <div className="d2-four" style={I(6)}>{FOUR_LINES.map(([a, b]) => <div key={a}><b>{a}</b> <span>[{b}]</span></div>)}</div>
-    <div className="d2-vc" style={I(6)}>
-      {VAGUE_CLEAR.map((v) => <div key={v.vague}><span className="v">✕ {v.vague}</span><span className="c">✓ {v.clear}</span><small>{v.change}</small></div>)}
+/* ───────────────────────── 6b · Write a guideline ───────────────────────── */
+
+function Guide({ c }: { c: ChkProps }) {
+  return <>
+    <Head t="Write a guideline two people score the same" l="Four lines. Nothing left to taste." />
+    <div className="d2-four" style={I(3)}>{FOUR_LINES.map(([a, b]) => <div key={a}><b>{a}</b> <span>[{b}]</span></div>)}</div>
+    <h2 className="lb-h2" style={I(4)}>Vague → clear</h2>
+    <div className="d2-vc2" style={I(4)}>
+      {VAGUE_CLEAR.map((v, k) => <div key={v.vague} style={{ animationDelay: `${0.3 + k * 0.5}s` }}><s className="v">{v.vague}</s><span className="c">✓ {v.clear}</span></div>)}
     </div>
-    <h2 className="lb-h2" style={I(7)}>Your turn: four questions</h2>
-    {["m2", "mg1", "m1", "mg2"].map((id, k) => <InlineCheck key={id} id={id} c={c} label={`QUESTION ${k + 1} OF 4`} i={7} />)}
+    <h2 className="lb-h2" style={I(5)}>Your turn: four questions</h2>
+    {["m2", "mg1", "m1", "mg2"].map((id, k) => <InlineCheck key={id} id={id} c={c} label={`QUESTION ${k + 1} OF 4`} i={5} />)}
   </>;
 }
 
 /* ───────────────────────── 7 · One metric, start to finish ───────────────────────── */
 
 function Worked({ s, c }: { s: State; c: ChkProps }) {
-  const n = s.ws, M = WORKED_METRIC;
-  const stepCard = (k: number, body: React.ReactNode) => k <= n && (
-    <div key={k} className={`d2-wstep ${k === n ? "now" : ""}`} style={{ animation: k === n ? "plRise .4s both" : undefined }}>
-      <div className="h"><span>{k}</span><b>{WORKED_STEPS[k - 1]}</b></div>{body}
-    </div>
-  );
+  const n = s.ws, M = WORKED_METRIC, total = WORKED_STEPS.length;
+  const first = useRef(true);
+  // every new step opens below the last one: bring it into view
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const t = setTimeout(() => {
+      const el = document.querySelector(n > total ? ".d2-halfdone" : ".d2-wk.now");
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 86, behavior: "smooth" });
+    }, 80);
+    return () => clearTimeout(t);
+  }, [n, total]);
+  const body = (k: number): React.ReactNode => {
+    switch (k) {
+      case 1: return <div className="d2-rows">{WORKED_ROWS.map((r) => <div key={r.id}><span className="q">“{r.query}”</span><span className="w">→ {r.wrong}</span></div>)}</div>;
+      case 2: return <div className="d2-notes">{WORKED_ROWS.map((r) => <p key={r.id}><span aria-hidden="true">✎</span>{r.note}</p>)}</div>;
+      case 3: return <div className="d2-group"><div className="g"><b>Didn&apos;t respect a “no”</b><span>mattress · snacks · gift</span></div><div className="o"><b>Different cause</b><span>camera: a brand was made up</span></div></div>;
+      case 4: return <div className="d2-tagcard"><b>“No” turned into “yes”</b><span><i>This:</i> something ruled out is ignored, or asked for.</span><span><i>Not this:</i> a wanted detail got lost.</span></div>;
+      case 5: return <div className="d2-count">
+        <div className="nums"><div><b>50</b><small>rule something out</small></div><div><b>18</b><small>went wrong</small></div><div className="ok"><b>64%</b><small>right</small></div></div>
+        <div className="bar"><i style={{ width: "64%" }} /></div>
+        <p>Divide by every search instead and it reads 96%: a problem hidden.</p>
+      </div>;
+      case 6: return <div className="d2-parts">{[["Applies to", M.applies], ["Fails when", M.fails], ["Doesn't count", M.doesnt], ["Checked by", M.by], ["Target", M.target], ["Severity", M.sev]].map(([x, y]) => <div key={x}><small>{x}</small><span>{y}</span></div>)}</div>;
+      case 7: return <>
+        <blockquote className="d2-quote">{WORKED_GUIDELINE}</blockquote>
+        <Label style={{ margin: "4px 0 0" }}>TRY TO BREAK IT</Label>
+        <div className="d2-break">{BREAK_IT.map((b) => <div key={b.c}><span>{b.c}</span><em className={b.v}>{b.v}</em></div>)}</div>
+      </>;
+      case 8: return <div className="d2-rubric">{RUBRIC_ROW.map((r) => <div key={r.col}><b>{r.col}</b><span>{r.what}</span></div>)}</div>;
+      default: return <>
+        <div className="pl-scene" style={{ margin: 0 }}><GuideToJudgeScene /></div>
+        <details className="d2-more"><summary>Read the full judge prompt</summary><pre className="d2-prompt">{WORKED_JUDGE}</pre></details>
+        <p className="pl-note" style={{ margin: 0 }}>Every line came from the guideline. A vague judge means a vague guideline.</p>
+      </>;
+    }
+  };
   return <>
-    <Head k="One metric, start to finish" t="Exclusion Compliance" l="Nine short steps, from raw outputs to a judge. Before you open each step, say what you think comes next." />
-    <div className="pl-scene" style={I(2)}><ChainScene labels={CHAIN} at={n <= 2 ? 0 : n === 3 ? 1 : n === 4 ? 2 : n <= 6 ? 3 : n === 7 ? 4 : n === 8 ? 5 : 6} /></div>
-    <div className="lb-wdots" aria-hidden="true">{WORKED_STEPS.map((_, k) => <i key={k} className={k + 1 < n ? "done" : k + 1 === n ? "now" : ""} />)}</div>
-    {stepCard(1, <div className="d2-rows">{WORKED_ROWS.map((r) => <div key={r.id}><small>{r.id}</small><span className="q">“{r.query}”</span><span className="w">{r.wrong}</span>{n >= 2 && <em>{r.note}</em>}</div>)}</div>)}
-    {stepCard(2, <p className="pl-note" style={{ margin: 0 }}>The notes above, in plain words. No tags yet. Write what you see, not what you think caused it.</p>)}
-    {stepCard(3, <div className="d2-group"><div className="g"><b>Didn&apos;t respect a “no”</b><span>Q010 · Q357 · Q300</span></div><div className="o"><b>Different cause</b><span>Q052: a brand was made up</span></div></div>)}
-    {stepCard(4, <div className="d2-tagcard"><b>“No” turned into “yes”</b><span><i>This:</i> something the shopper ruled out is ignored, or asked for.</span><span><i>Not this:</i> a detail the shopper wanted that got lost.</span></div>)}
-    {stepCard(5, <div className="d2-count">
-      <div className="nums"><div><b>50</b><small>searches rule something out</small></div><div><b>18</b><small>went wrong</small></div><div className="ok"><b>64%</b><small>right</small></div></div>
-      <div className="bar"><i style={{ width: "64%" }} /></div>
-      <p>Divide by all 500 and it reads <b>96.4%</b>, which would have passed a launch review. Three of the 18 were first tagged Limit lost, and moved once the tag had a clear definition.</p>
-    </div>)}
-    {stepCard(6, <div className="d2-parts">{[["Name", M.name], ["Applies to", M.applies], ["Fails when", M.fails], ["Doesn't count", M.doesnt], ["Checked by", M.by], ["Target", M.target], ["Severity", M.sev], ["Error tag", M.tag]].map(([a, b]) => <div key={a}><small>{a}</small><span>{b}</span></div>)}</div>)}
-    {stepCard(7, <>
-      <blockquote className="d2-quote">{WORKED_GUIDELINE}</blockquote>
-      <Label style={{ margin: "4px 0 0" }}>THEN TRY TO BREAK IT</Label>
-      <div className="d2-break">{BREAK_IT.map((b) => <div key={b.c}><span>{b.c}</span><em className={b.v}>{b.v}</em><small>{b.because}</small></div>)}</div>
-      <p className="pl-note" style={{ margin: 0, color: "var(--muted)" }}>The last case changed the guideline. The first draft only looked for the word “no”.</p>
-    </>)}
-    {stepCard(8, <div className="d2-rubric">{RUBRIC_ROW.map((r) => <div key={r.col}><b>{r.col}</b><span>{r.what}</span><small>from: {r.from}</small></div>)}</div>)}
-    {stepCard(9, <>
-      <div className="pl-scene" style={{ margin: 0 }}><GuideToJudgeScene /></div>
-      <div className="d2-map">{JUDGE_MAP.map(([a, b]) => <div key={a}><span>{a}</span><Arrow /><span>{b}</span></div>)}</div>
-      <pre className="d2-prompt">{WORKED_JUDGE}</pre>
-      <p className="pl-note" style={{ margin: 0 }}>Every line of the judge came from the guideline. Nothing was invented on the way down, so if the judge is vague, the guideline was vague first.</p>
-    </>)}
-    {n >= 9 && <div className="pl-card" style={{ display: "grid", gap: 8, animation: "plRise .4s both" }}>
-      <Label style={{ marginBottom: 0 }}>NOW FINISH ONE THAT&apos;S HALF DONE</Label>
-      <p className="pl-note" style={{ margin: 0 }}>The metric is <b>Policy Compliance</b>, for the tag Policy breach. Choose the four missing parts.</p>
+    <Head t="How does one mistake become a judge?" l="Follow Exclusion Compliance in 9 steps. Guess each before you open it." />
+    <div className="r0-steps2" style={I(2)} aria-label={`Step ${Math.min(n, total)} of ${total}`}>
+      {WORKED_STEPS.map((x, k) => <i key={x} className={k + 1 < n ? "done" : k + 1 === n ? "now" : ""} />)}
+      <span>{Math.min(n, total)} of {total}</span>
+    </div>
+    <div className="d2-wklist">
+      {WORKED_STEPS.map((t, i) => {
+        const k = i + 1;
+        if (k > n) return null;
+        if (k < n) return <details key={k} className="d2-wk done"><summary><span className="n">✓</span><b>{t}</b></summary><div className="bd">{body(k)}</div></details>;
+        return <div key={k} className="d2-wk now" style={{ animation: "lbIn .4s both" }}><div className="h"><span className="n">{k}</span><b>{t}</b></div><div className="bd">{body(k)}</div></div>;
+      })}
+    </div>
+    {n >= total && <div className="d2-halfdone" style={{ display: "grid", gap: 10, animation: "lbIn .4s both" }}>
+      <h2 className="lb-h2" style={{ margin: 0 }}>Your turn: finish one that&apos;s half done</h2>
+      <p className="pl-note" style={{ margin: "-4px 0 0", color: "var(--muted)" }}><b>Policy Compliance</b>, for the tag Policy breach. Pick the four missing parts.</p>
+      {HALF_DONE.map((id, k) => <InlineCheck key={id} id={id} c={c} label={`PART ${k + 1} OF 4 · ${CHECK(id).prompt.toUpperCase()}`} i={k} />)}
     </div>}
-    {n >= 9 && HALF_DONE.map((id, k) => <InlineCheck key={id} id={id} c={c} label={`PART ${k + 1} OF 4 · ${CHECK(id).prompt.toUpperCase()}`} i={k} />)}
   </>;
 }
 
@@ -665,18 +715,17 @@ function Worked({ s, c }: { s: State; c: ChkProps }) {
 
 function Recap({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   return <>
-    <Head k="What you know so far" t="Six ideas, one guideline, five metrics" l="Pull it together. Then you write the metrics yourself." />
-    <div className="d2-ideas" style={I(3)}>{IDEAS.map(([a, b], k) => <div key={a} style={{ animationDelay: `${0.15 + k * 0.08}s` }}><span>{k + 1}</span><div><b>{a}</b><small>{b}</small></div></div>)}</div>
-    <div className="pl-card" style={{ ...I(4), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>EXAMPLE GUIDELINE FOR REVIEWERS</Label>
+    <Head t="Five metrics cover every error" l="One per family. Each error counts once: nothing twice, nothing left out." />
+    <div className="d2-buckets" style={I(3)}>{BUCKETS.map((b) => <BucketCard key={b.f} b={b} />)}</div>
+    <p className="pl-note" style={{ ...I(6), margin: 0, color: "var(--muted)" }}>Outside evidence: <a href="https://careersatdoordash.com/blog/doordash-llm-as-a-judge-evaluating-natural-language-search/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>DoorDash moved its search judge</a> to yes-or-no checks, and results varied less.</p>
+    <details className="pl-card soft d2-more" style={I(5)}>
+      <summary>Example guideline for reviewers</summary>
       <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 4 }} className="pl-note">{REVIEWER_GUIDE.map((g) => <li key={g}>{g}</li>)}</ol>
-    </div>
-    <h2 className="lb-h2" style={I(5)}>Fourteen tags, five metrics</h2>
-    <p className="pl-note" style={{ ...I(5), margin: "-6px 0 0", color: "var(--muted)" }}>One small metric per tag is too many to watch, and they overlap. So group them by family. Each wrong answer has one first-cause tag, so it counts in exactly one metric: nothing is counted twice, and nothing is left out.</p>
-    <div className="d2-buckets" style={I(5)}>{BUCKETS.map((b) => <BucketCard key={b.f} b={b} />)}</div>
-    <p className="pl-note" style={{ ...I(6), margin: 0, color: "var(--muted)" }}>Outside evidence: <a href="https://careersatdoordash.com/blog/doordash-llm-as-a-judge-evaluating-natural-language-search/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>DoorDash moved its search judge</a> from one graded score to yes-or-no checks, and its results varied less.</p>
-    <label className="pl-note" htmlFor="own" style={{ ...I(7), fontWeight: 600 }}>In your own words, in two or three sentences (not scored)</label>
-    <textarea id="own" className="pl-text" rows={3} value={s.own} onChange={(e) => up({ own: e.target.value })} placeholder="Define turns…" style={I(7)} />
+    </details>
+    <details className="pl-card soft d2-more" style={I(7)} open={!!s.own}>
+      <summary>Optional: say it in your own words</summary>
+      <textarea id="own" className="pl-text" rows={3} value={s.own} onChange={(e) => up({ own: e.target.value })} placeholder="Define turns…" aria-label="In your own words" />
+    </details>
   </>;
 }
 
@@ -724,46 +773,57 @@ function DownloadCard({ s, i, title, note }: { s: State; i: number; title: strin
 }
 
 function FilledMetric({ m }: { m: MetricDraft }) {
-  return <div className="d2-four4">{TEMPLATE.filter((t) => m[t.f]).map((t) => <div key={t.f} className={t.f}><small>{t.label}{t.optional && <em> · optional</em>}</small><p>{m[t.f]}</p></div>)}</div>;
+  return <div className="d2-four4">{TEMPLATE.filter((t) => m[t.f] && !t.optional).map((t) => <div key={t.f} className={t.f}><small>{t.label}</small><p>{m[t.f]}</p></div>)}
+    {TEMPLATE.filter((t) => m[t.f] && t.optional).map((t) => <details key={t.f} className={`d2-more ${t.f}`}><summary>{t.label} · optional</summary><p>{m[t.f]}</p></details>)}</div>;
 }
 
 function Task1({ s, up, onNext }: { s: State; up: (p: Partial<State>) => void; onNext: () => void }) {
   if (submitted(s)) return <Submitted s={s} onNext={onNext} />;
   const setM = (k: number, p: Partial<MetricDraft>) => up({ metrics: s.metrics.map((m, i) => (i === k ? { ...m, ...p } : m)), review: null });
   const text = s.metrics.map((m) => `${m.applies} ${m.fails} ${m.failEx} ${m.passEx}`).join(" ");
+  const req = ["applies", "fails", "passEx", "failEx"] as const;
+  const filled = (m: MetricDraft) => req.filter((x) => m[x].trim().length > 5).length;
+  const doneN = s.metrics.slice(0, TO_WRITE.length).filter((m) => filled(m) === 4).length;
+  const goTo = (k: number) => document.getElementById(`mform-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return <>
-    <div className="d2-gamebar" style={I(0)}><span>Assignment 1 · Your metrics</span><span /><b>{s.tries ? `Best ${s.best}` : "Out of"}<small>/100</small></b></div>
-    <h1 className="pl-h1" style={{ ...I(1), fontSize: 24 }}>Write the other four metrics</h1>
-    <p className="pl-lead" style={I(1)}>Five metrics cover all 14 tags, one per family. The first is filled in below as an example. Write the other four in your own words, in the same four boxes. Edge cases are optional. Think something is missing? Add your own metric at the end. When you submit, you get a review and a Markdown file to take to work.</p>
-    <div className="d2-bmap" style={I(2)}>
-      {BUCKETS.map((b, k) => <span key={b.f} className={k === 0 ? "ex" : ""}><FamilyIcon f={b.f} size={22} />{b.name}<em>{k === 0 ? "example" : "you"}</em></span>)}
+    <Head t="Assignment 1: write four metrics" l="Metric 1 is done for you. Fill in the other four the same way." />
+    <div className="d2-mstrip" style={I(2)}>
+      {BUCKETS.map((b, k) => {
+        const m = k ? s.metrics[k - 1] : null, n = m ? filled(m) : 4;
+        const st = !k ? "ex" : n === 4 ? "done" : n ? "part" : "";
+        return <button key={b.f} className={st} onClick={() => goTo(k)} aria-label={`Metric ${k + 1}, ${b.name}: ${!k ? "example" : `${n} of 4 boxes`}`}>
+          <FamilyIcon f={b.f} size={24} /><b>{b.f === "D" ? "Limits" : b.name.split(" ")[0]}</b><em>{!k ? "Example" : n === 4 ? "✓ Done" : `${n}/4`}</em>
+          <i style={{ width: `${(n / 4) * 100}%` }} />
+        </button>;
+      })}
     </div>
+    <p className="d2-mcount" style={I(2)}><b>{doneN} of 4</b> written{s.tries ? ` · best review ${s.best}/100` : ""}</p>
 
-    <div className="pl-card d2-example" style={I(2)}>
-      <div className="h"><Label style={{ marginBottom: 0 }}>EXAMPLE · METRIC 1 OF 5</Label><b>{EXAMPLE_METRIC.name}</b><small><b>Tags:</b> {EXAMPLE_METRIC.tags}</small></div>
+    <details id="mform-0" className="pl-card d2-example d2-ex2" style={I(3)}>
+      <summary><span className="n">1</span><FamilyIcon f="D" size={28} /><div><small>Example · tap to read</small><b>{EXAMPLE_METRIC.name}</b></div></summary>
+      <small className="tags"><b>Tags:</b> {EXAMPLE_METRIC.tags}</small>
       <FilledMetric m={EXAMPLE_METRIC} />
-      <p className="pl-note" style={{ margin: 0, color: "var(--muted)" }}>Four boxes, plus optional edge cases. The definition says what it measures and where it applies. The guideline says when it fails. The two examples show a close call either side. Edge cases settle the tricky ones before anyone argues about them. Exclusion Compliance, the metric you built earlier, is one check inside it.</p>
-    </div>
-
-    <div className="pl-card soft" style={{ ...I(3), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>EACH OF YOURS SHOULD REACH EVERY ERROR IN ITS GROUP</Label>
-      {COVER.map((c) => { const on = c.rx.every((r) => r.test(text)); return <div key={c.k} className="pl-note" style={{ color: on ? "var(--green)" : "var(--muted)" }}>{on ? "✓" : "○"} {c.label}</div>; })}
-    </div>
+    </details>
 
     {s.metrics.map((m, k) => {
-      const b = TO_WRITE[k];
+      const b = TO_WRITE[k], cov = b ? COVER[k] : null, on = !!cov && cov.rx.every((r) => r.test(text)), n = filled(m);
       return (
-        <fieldset key={k} className="pl-card soft lb-mform d2-mform" style={I(4)}>
-          <legend>{b ? `Metric ${k + 2} of 5 · ${b.name}` : `Your own metric${m.name.trim() ? ` · ${m.name}` : ""}`}</legend>
-          {!b && <p className="pl-note" style={{ margin: 0, color: "var(--muted)" }}>Something the five don&apos;t measure that you think matters. Give it a name and fill in the same parts.</p>}
-          {b && <p className="pl-note" style={{ margin: 0, color: "var(--muted)" }}>{b.q} <b style={{ color: "var(--navy)" }}>Tags:</b> {b.tags.map(TAG).join(", ")}.</p>}
+        <section key={k} id={`mform-${k + 1}`} className="pl-card soft lb-mform d2-mform d2-mform2" style={I(4)}>
+          <header>
+            <span className="n">{k + 2}</span>
+            {b && <FamilyIcon f={b.f} size={28} />}
+            <div><h2>{b ? b.name : m.name.trim() || "Your own metric"}</h2>{b ? <p>{b.q}</p> : <p>Something the five don&apos;t measure. Name it and fill in the same parts.</p>}</div>
+            {b && <em className={n === 4 ? "ok" : ""}>{n === 4 ? "✓" : `${n}/4`}</em>}
+          </header>
+          {b && <div className="d2-chips">{b.tags.map((t) => <span key={t}>{TAG(t)}</span>)}</div>}
           {!b && <div className="d2-ownhead">
             <label><small>Name</small><input className="pl-input" placeholder="Name the good outcome, e.g. Price Accuracy" value={m.name} onChange={(e) => setM(k, { name: e.target.value })} /></label>
             <label><small>Error tags it counts</small><input className="pl-input" placeholder="Which mistakes lower it?" value={m.tags} onChange={(e) => setM(k, { tags: e.target.value })} /></label>
           </div>}
           {TEMPLATE.map((t) => <label key={t.f} className={`d2-box ${t.f}`}><small>{t.label}{t.optional && <em> · optional</em>}</small><textarea className="pl-text" rows={t.rows} placeholder={t.hint} value={m[t.f]} onChange={(e) => setM(k, { [t.f]: e.target.value })} /></label>)}
+          {cov && b && <p className={`d2-cov ${on ? "ok" : ""}`}>{on ? "✓" : "○"} {cov.label.slice(b.name.length + 1).replace(/^./, (c) => c.toUpperCase())}</p>}
           {!b && <button className="pl-link" style={{ justifySelf: "start" }} onClick={() => up({ metrics: s.metrics.filter((_, i) => i !== k), review: null })}>Remove this metric</button>}
-        </fieldset>
+        </section>
       );
     })}
     {s.metrics.length < 8 && <button className="d2-addm" style={I(4)} onClick={() => up({ metrics: [...s.metrics, { ...EMPTY_METRIC }], review: null })}><span>+</span>Add your own metric<small>optional</small></button>}
@@ -839,7 +899,7 @@ ${r?.metrics[k] ? `\n**Review: ${r.metrics[k].checks.filter(Boolean).length} of 
 `;
   return `# My eval guidelines: Ask Ecomz search
 
-Written in Act 2 (Define) of case 13-0201. ${new Date().toISOString().slice(0, 10)}.
+Written in Step 2 (Define) of case 13-0201. ${new Date().toISOString().slice(0, 10)}.
 
 The chain: error → group of similar errors → tag → metric → guideline → rubric row → judge prompt.
 
@@ -890,7 +950,7 @@ ${REVIEWER_GUIDE.map((g, k) => `${k + 1}. ${g}`).join("\n")}
 ## 5. The five metrics and the checks inside them
 
 ${BUCKETS.map((b) => `### ${b.name}\n\n${b.q} Tags: ${b.tags.map(TAG).join(", ")}.\n\n${b.checks.map((n) => EXAMPLES.find((e) => e.name === n)).filter(Boolean).map((m) => ex(m!)).join("\n")}`).join("\n")}
-## The 14 error tags
+## The error tags
 
 | Tag | What it means | Not this | Metric |
 |---|---|---|---|
@@ -924,12 +984,8 @@ function Draft({ s, up, run, busy }: { s: State; up: (p: Partial<State>) => void
     <div className="d2-gamebar" style={I(0)}><span>Assignment 2 · First judge</span><span /><b>{res ? res.score : "–"}<small>/100</small></b></div>
     <h1 className="pl-h1" style={{ ...I(1), fontSize: 24 }}>Build a first judge</h1>
     {hasWritten(s) && <DownloadCard s={s} i={1} title="Your metrics from Assignment 1" note={submitted(s) ? "Sent to mentors for review. Download them any time." : "Not submitted yet. You can go back and send them to a mentor any time."} />}
-    <p className="pl-lead" style={I(1)}>Turn your metrics into a judge prompt while they&apos;re fresh, and see how it does on real rows. Act 3 teaches you why it goes wrong, and you improve this same prompt there.</p>
-    <div className="pl-card soft pl-note" style={{ ...I(2), display: "grid", gap: 6 }}>
-      <Label style={{ marginBottom: 0 }}>LEARN HOW FIRST</Label>
-      <span>In Learn: <Link href="/learn/m/5" target="_blank">Module 5, Implementing automated evaluators ↗</Link>. Start with <Link href="/learn/m/5#s3" target="_blank">5.4 Write a judge prompt</Link>, <Link href="/learn/m/5#s4" target="_blank">5.5 Split the data</Link> and <Link href="/learn/m/5#s5" target="_blank">5.6 Refine the judge</Link>.</span>
-      <span>In this case, Act 3: build a judge, fix a broken judge, and measure how good it is.</span>
-    </div>
+    <p className="pl-lead" style={I(1)}>Turn your metrics into a judge prompt and run it on real rows. You improve it in Step 3.</p>
+    <p className="lb-rintro" style={I(2)}>New to judges? Read <Link href="/learn/m/5" target="_blank">Module 5 ↗</Link> first.</p>
     <div className="pl-card soft" style={{ ...I(3), display: "grid", gap: 8 }}>
       <Label style={{ marginBottom: 0 }}>1 · GET THE DATA</Label>
       <div className="d2-sets">{JUDGE_SETS.map((x) => <div key={x.set} className={x.set === "Final" ? "lock" : ""}><b>{x.set}</b><span>{x.rows} rows · {x.fail} fail</span><small>Verdicts shown: {x.shown}. {x.use}.</small></div>)}</div>
@@ -990,23 +1046,17 @@ function End({ s, pts, tagFirst }: { s: State; pts: number; tagFirst: number }) 
     { k: "Guideline author", how: "Submit your own guidelines and metrics", on: submitted(s), icon: "✍️" },
   ];
   return <>
-    <Head k="Act 2 complete" t={submitted(s) ? "You can define quality" : "Nearly there"} l={submitted(s) ? "Error tags, metrics, a guideline two people would apply the same way, and a first judge built from them." : "Submit Assignment 1 to finish the act. Everything else is saved."} />
+    <Head t={submitted(s) ? "Step 2 done: you can define quality" : "Step 2 done: nearly there"} l={submitted(s) ? undefined : "Submit Assignment 1 to finish. Everything else is saved."} />
     <div className="pl-card" style={{ ...I(2), display: "grid", gap: 10 }}>
       <div className="d2-score"><div><small>Points</small><b>{pts}<span>/300</span></b></div><div><small>Assignment 1</small><b>{submitted(s) ? "Sent" : "–"}{submitted(s) && <span> to mentors</span>}</b></div><div><small>First judge</small><b>{judge ? judge.score : "–"}<span>/100</span></b></div></div>
       <div className="d2-games"><span>Alike <b>{sim}/10</b></span><span>Tags <b>{tagFirst}/10</b></span><span>Backward <b>{bw}/10</b></span></div>
     </div>
-    <div className="d2-badges" style={I(3)}>{badges.map((b) => <div key={b.k} className={b.on ? "on" : ""}><span aria-hidden="true">{b.icon}</span><b>{b.k}</b><small>{b.how}</small></div>)}</div>
+    <div className="d2-badges2" style={I(3)}>{badges.map((b) => <div key={b.k} className={b.on ? "on" : ""} title={b.how}><span aria-hidden="true">{b.icon}</span><b>{b.k}</b></div>)}</div>
     {hasWritten(s) && <DownloadCard s={s} i={4} title="Your metrics and guideline" note="Download them again any time." />}
-    <BreakNudge title="Act 2 done. Take a break." text="Defining quality is the hardest thinking in the case. Step away before Act 3." i={5} />
-    <div className="pl-card pl-note" style={{ ...I(5), background: "var(--sage)", borderColor: "var(--green)" }}>
-      <Label style={{ color: "var(--green)" }}>WHAT YOU CAN DO NOW</Label>
-      <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 4 }}>
-        <li>Group errors by cause, and give each group a tag anyone can use.</li>
-        <li>Go from a metric that dropped to the outputs behind it, and spot a missing metric.</li>
-        <li>Write a metric in six parts and a four-line guideline, and turn them into a rubric row and a judge.</li>
-      </ul>
-    </div>
-    <div className="pl-card pl-note" style={I(6)}><b>This week at work:</b> take one mistake your own product makes. Tag it, write the six parts of its metric, and give the guideline to a teammate with ten outputs. See where the two of you disagree.</div>
-    <ThinkCard items={["If you and that teammate disagree on 2 of the 10, whose verdict should the judge copy? Act 3 starts there."]} i={7} />
+    <p className="lb-brk" style={I(4)}><span aria-hidden="true">☕</span> Take 5. Your progress is saved.</p>
+    <Label style={{ ...I(5), marginBottom: -6 }}>YOU CAN NOW</Label>
+    <Learned i={5} items={["Group errors by cause, and tag them.", "Trace a dropped metric to its outputs.", "Write a metric and a guideline two people agree on."]} />
+    <p className="pl-note" style={{ ...I(6), margin: 0 }}><b>Try at work:</b> tag one of your product&apos;s mistakes and write its guideline.</p>
+    <p className="pl-note" style={{ ...I(7), margin: 0, color: "var(--muted)" }}><b>Up next:</b> two reviewers disagree. Whose verdict does the judge copy?</p>
   </>;
 }

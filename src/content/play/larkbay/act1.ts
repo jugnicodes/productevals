@@ -1,4 +1,4 @@
-// Act 1 of Ask Ecomz ("Read"): public content. Answers are in key.ts (server-only).
+// Step 1 of Ask Ecomz ("Read"): public content. Answers are in key.ts (server-only).
 import type { Item } from "./shared";
 import { DATA } from "./shared";
 
@@ -15,9 +15,9 @@ export const RESULTS: Record<string, { wrong: string[]; right: string[] }> = {
 
 /** Real-world signals that shoppers now talk to search (public reports, checked December 2026). */
 export const TREND = [
-  { big: "3×", text: "Searches in Google's AI Mode are about three times as long as classic Google searches.", src: "Google, 2026", url: "https://blog.google/products-and-platforms/products/search/ai-mode-us-insights/" },
-  { big: "300M+", text: "Amazon customers used Rufus, its AI shopping assistant, in 2025. Amazon credits it with about $12B in extra yearly sales.", src: "Amazon, via Fortune", url: "https://fortune.com/2025/11/02/amazon-rufus-ai-shopping-assistant-chatbot-10-billion-sales-monetization/" },
-  { big: "+693%", text: "Visits to US retail sites coming from AI tools, 2025 holiday season vs the year before. Those visitors converted 31% more often.", src: "Adobe, 2026", url: "https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season" },
+  { big: "3×", text: "Longer searches in Google's AI Mode than in classic Google.", src: "Google, 2026", url: "https://blog.google/products-and-platforms/products/search/ai-mode-us-insights/" },
+  { big: "300M+", text: "Amazon shoppers used Rufus, its AI shopping assistant, in 2025.", src: "Amazon, via Fortune", url: "https://fortune.com/2025/11/02/amazon-rufus-ai-shopping-assistant-chatbot-10-billion-sales-monetization/" },
+  { big: "+693%", text: "More visits to US stores from AI tools, holiday 2025 vs 2024.", src: "Adobe, 2026", url: "https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season" },
 ];
 
 /** What shoppers typed in the 500 test searches, by length (from the case data). */
@@ -30,12 +30,12 @@ export const LENGTHS = [
 
 /** Six things that make a typed request hard for keyword search. */
 export const TRAPS = [
-  { k: "no", name: "“No” means no", query: "queen mattress firm, under $700, no memory foam", keyword: "Sees the words “memory foam” and ranks memory foam mattresses first. It ignores “no”.", needs: "Exclude memory foam. Price up to $700. Firm, queen." },
-  { k: "brand", name: "Brands that are words", query: "honeycrisp apples 3 lb bag", keyword: "“Apple” is a huge brand, so chargers and phone cases crowd out the fruit.", needs: "Fresh fruit. No brand." },
-  { k: "num", name: "Numbers mean different things", query: "used toyota tacoma 4x4 under 80k miles", keyword: "Can't tell miles from dollars. A price filter reads $80,000.", needs: "Mileage up to 80,000. No price limit." },
-  { k: "fit", name: "The thing it fits", query: "case for iphone 15 pro clear magsafe", keyword: "“iPhone 15 Pro” is the strongest match, so phones outrank cases.", needs: "Product: case. Fits: iPhone 15 Pro." },
-  { k: "idea", name: "Ideas, not products", query: "gift for dad who has everything under $50", keyword: "Finds products with “dad” in the title: mugs and T-shirts.", needs: "Three to six different gift ideas, each under $50." },
-  { k: "lang", name: "Other languages", query: "robe de mariée taille 12 sans dentelle", keyword: "Few English listings match. “Dentelle” (lace) pulls in lace dresses.", needs: "Wedding dress, size 12, exclude lace." },
+  { k: "no", name: "“No” means no", query: "queen mattress firm, under $700, no memory foam", keyword: "Memory foam mattresses first. It ignores “no”.", needs: "Firm queen mattress, under $700, no memory foam." },
+  { k: "brand", name: "Brands that are words", query: "honeycrisp apples 3 lb bag", keyword: "Phone chargers and cases. It reads “apple” as the brand.", needs: "Fresh apples, 3 lb bag." },
+  { k: "num", name: "Numbers mean different things", query: "used toyota tacoma 4x4 under 80k miles", keyword: "Trucks under $80,000. It reads miles as dollars.", needs: "Under 80,000 miles, any price." },
+  { k: "fit", name: "The thing it fits", query: "case for iphone 15 pro clear magsafe", keyword: "iPhones, not cases.", needs: "A clear MagSafe case that fits the iPhone 15 Pro." },
+  { k: "idea", name: "Ideas, not products", query: "gift for dad who has everything under $50", keyword: "Mugs and T-shirts with “dad” in the title.", needs: "A few gift ideas, each under $50." },
+  { k: "lang", name: "Other languages", query: "robe de mariée taille 12 sans dentelle", keyword: "Lace dresses. “Dentelle” means lace.", needs: "Wedding dress, size 12, no lace." },
 ];
 export const NL1: Item = {
   id: "nl1", prompt: "Keyword search gets “queen mattress firm, no memory foam”. What does the shopper see near the top?",
@@ -44,9 +44,9 @@ export const NL1: Item = {
 
 /** Three ways to understand a request, and what each costs. */
 export const APPROACHES = [
-  { k: "kw", name: "Match the words", tag: "Keyword search, today", how: "Finds listings that share words with the search. Every word counts the same.", good: "Fast, cheap and predictable.", bad: "“No memory foam” still matches memory foam. Small words like “no” are ignored." },
-  { k: "rules", name: "Write rules", tag: "A parser engineers maintain", how: "Engineers write if-then rules: “under N” means a price limit, “for a car” means it must fit.", good: "Works for the patterns someone thought of.", bad: "Shoppers keep inventing new ways to say things. “Under 80k miles” breaks the price rule, and every fix adds another rule." },
-  { k: "llm", name: "Let an LLM read it", tag: "Ask Ecomz", how: "An LLM reads the whole sentence and writes the same 17 fields every time.", good: "Understands limits, exceptions and fits, in any wording or language.", bad: "When it misreads, the page still looks tidy and confident." },
+  { k: "kw", name: "Match the words", ok: false, line: "Ignores “no”, so memory foam ranks first." },
+  { k: "rules", name: "Write rules", ok: false, line: "Breaks on new wording. Every fix is one more rule." },
+  { k: "llm", name: "Let an LLM read it", ok: true, line: "Gets the price, the “no” and the firmness." },
 ];
 export const LLM1: Item = {
   id: "llm1", prompt: "What's the new risk the LLM brings?",
@@ -55,9 +55,9 @@ export const LLM1: Item = {
 
 /** How teams usually check a launch, and why each falls short. */
 export const CHECKS = [
-  { k: "demo", name: "Try a few searches", says: "“I tried 20 searches. It feels great.”", miss: "Shoppers send 2 million a week. A demo shows what you thought to try." },
-  { k: "dash", name: "Watch the dashboard", says: "“97.6% success.”", miss: "It counts outputs that can be read, not ones that are right." },
-  { k: "wait", name: "Wait for complaints", says: "“Nobody has complained.”", miss: "Most shoppers who see the wrong page just leave. A complaint is the tip of the iceberg." },
+  { k: "demo", name: "Try a few searches", says: "“I tried 20 searches. It feels great.”", miss: "A demo only shows what you thought to try. Shoppers send 2 million a week." },
+  { k: "dash", name: "Watch the dashboard", says: "“97.6% success.”", miss: "It counts answers it can read, not answers that are right." },
+  { k: "wait", name: "Wait for complaints", says: "“Nobody has complained.”", miss: "Most shoppers who see a wrong page just leave." },
 ];
 
 export const LEADERS = [
@@ -79,26 +79,26 @@ export const EVAL_STEPS: [string, string, number][] = [
 ];
 
 /** An eval, explained as an exam. */
-export const EXAM: [string, string, string][] = [
-  ["The questions", "Real inputs", "500 real searches shoppers typed, from short to messy."],
-  ["The answer key", "A golden dataset", "For each search, the 17 fields an expert says are right."],
-  ["The marking rules", "Checks, pass or fail", "“Is every limit kept?” “Is the brand right?” One question per kind of mistake."],
-  ["The grade", "A score you track", "The share that pass, overall and per group. Same exam, every release."],
+export const EXAM: [string, string][] = [
+  ["Questions", "500 real searches"],
+  ["Answer key", "The right fields, set by experts"],
+  ["Marking", "Pass or fail, one check per mistake"],
+  ["Grade", "The % that pass, every release"],
 ];
 
 /** A tiny eval the learner runs: four searches, one check each against the answer key. */
 export const MINI_EVAL = [
-  { q: "desk lamp warm light dimmable for small apartment", wrote: "desk lamp · warm light, dimmable · small apartment", key: "desk lamp · warm light, dimmable · small apartment", pass: true, why: "Every field matches." },
-  { q: "coach purse outlet brown leather crossbody", wrote: "product: couch · no brand", key: "crossbody bag · brand Coach", pass: false, why: "Wrong product, brand lost." },
-  { q: "lg c4 55 inch wall mount", wrote: "TV wall mount · fits LG C4 55 inch", key: "TV wall mount · fits LG C4 55 inch", pass: true, why: "The mount, not the TV. Right." },
-  { q: "used toyota tacoma 4x4 under 80k miles", wrote: "pickup truck · Toyota Tacoma · price max $80,000", key: "pickup truck · Toyota Tacoma · max mileage 80,000", pass: false, why: "Miles read as dollars." },
+  { q: "desk lamp warm light dimmable for small apartment", wrote: "desk lamp · warm light, dimmable · small apartment", key: "desk lamp · warm light, dimmable · small apartment", pass: true, why: "Every field matches.", short: "Desk lamp", miss: "" },
+  { q: "coach purse outlet brown leather crossbody", wrote: "product: couch · no brand", key: "crossbody bag · brand Coach", pass: false, why: "Wrong product, brand lost.", short: "Coach bag", miss: "read couch" },
+  { q: "lg c4 55 inch wall mount", wrote: "TV wall mount · fits LG C4 55 inch", key: "TV wall mount · fits LG C4 55 inch", pass: true, why: "The mount, not the TV. Right.", short: "TV mount", miss: "" },
+  { q: "used toyota tacoma 4x4 under 80k miles", wrote: "pickup truck · Toyota Tacoma · price max $80,000", key: "pickup truck · Toyota Tacoma · max mileage 80,000", pass: false, why: "Miles read as dollars.", short: "Used truck", miss: "miles → $" },
 ];
 
 /** Who does the checking. */
 export const CHECKERS = [
-  { k: "code", name: "Code", does: "Fast, exact checks.", eg: "Is the output valid? Did the $700 limit reach the price field?" },
-  { k: "judge", name: "An LLM judge", does: "Checks meaning, at scale.", eg: "Did “no memory foam” end up as an exclusion, not a search word?" },
-  { k: "person", name: "A person", does: "The hard calls, and checking the judge.", eg: "Experts labelled the 500 so everything else can be tested against them." },
+  { k: "code", name: "Code", does: "Fast, exact checks.", eg: "Did the $700 limit land in the price field?" },
+  { k: "judge", name: "An LLM judge", does: "Checks meaning, at scale.", eg: "Did “no memory foam” become an exclusion?" },
+  { k: "person", name: "A person", does: "The hard calls, and checking the judge.", eg: "Experts labelled the 500 that everything is tested against." },
 ];
 
 /** The seven steps of building an eval, grouped by act, with what the learner does in each. */
@@ -117,8 +117,8 @@ export const EXACT: Item = {
 export const HUNCH = ["Brand mix-up", "Invented detail", "Limit lost", "Broken output"];
 
 export const ROUNDS = [
-  { name: "Learn the moves", blurb: "Fifteen searches to learn the moves.", rule: "Read the fields against the words. Pick the first thing that broke, or say nothing broke." },
-  { name: "From the data", blurb: "Fifteen more, straight from the 500. Three of them ask you to pick every part that's wrong.", rule: "Some outputs are broken, some are noise, some are fine." },
+  { name: "Learn the moves", blurb: "Round 1: 15 searches, fields only.", rule: "Pick the first thing that broke, or Nothing broke." },
+  { name: "From the data", blurb: "Round 2: 15 real searches.", rule: "Some are broken, some are fine. Three have more than one wrong part." },
 ];
 
 /** Round 2 searches that ask "which parts are wrong?" instead of "what broke first?". Each says how many are wrong. */

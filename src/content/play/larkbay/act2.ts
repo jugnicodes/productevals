@@ -1,5 +1,5 @@
-// Act 2 of Ask Ecomz ("Define"): public content. Answers are in define-key.json (server-only, via key.ts).
-// The chain this act teaches: error → group of similar errors → tag → metric → guideline → rubric row → judge prompt.
+// Step 2 of Ask Ecomz ("Define"): public content. Answers are in define-key.json (server-only, via key.ts).
+// The chain this step teaches: error → group of similar errors → tag → metric → guideline → rubric row → judge prompt.
 import content from "./define-content.json";
 
 type Pattern = { code: string; family: string; tag: string; means: string; not_this: string; query: string; did: string; metric: string };
@@ -51,7 +51,7 @@ export const WALK: WalkMove[] = [
       { label: "coach purse", sub: "→ searched for a couch", hint: "A brand was read as a word. Different cause." },
     ],
     answer: 1, builtLabel: "The group",
-    built: "3 answers so far: the mattress, the gum, and “dog food without chicken” that came back as chicken dog food.",
+    built: "The mattress, the gum, and “dog food without chicken” that came back as chicken dog food.",
     why: "Errors belong together when one fix would cure all of them.",
   },
   {
@@ -68,14 +68,14 @@ export const WALK: WalkMove[] = [
   },
   {
     k: "metric", t: "Build a metric that counts it", kind: "chips",
-    ask: "16 of the 500 answers have this tag. What should the metric divide by?",
+    ask: "Some answers have this tag. What should the metric divide by?",
     options: [
-      { label: "All 500 searches", hint: "16 of 500 is 3.2%. It looks tiny, because most searches never say “no” at all." },
-      { label: "The 50 searches where the shopper ruled something out" },
-      { label: "The 16 tagged answers", hint: "That's always 100% wrong. It tells you nothing." },
+      { label: "All searches", hint: "The rate looks tiny, because most searches never say “no” at all." },
+      { label: "Only searches where the shopper ruled something out" },
+      { label: "Only the tagged answers", hint: "That's always 100% wrong. It tells you nothing." },
     ],
     answer: 1, builtLabel: "The metric",
-    built: "Exclusion Compliance: 32 of 50 right (64%).",
+    built: "Exclusion Compliance: right answers ÷ searches that rule something out.",
     why: "Count only the searches where the error could happen. Now the number means something.",
   },
   {
@@ -87,7 +87,7 @@ export const WALK: WalkMove[] = [
     ],
     answer: 1, builtLabel: "The guideline",
     built: "Fail if anything the shopper ruled out is missing, or is being asked for.",
-    why: "A guideline is good when two people applying it reach the same verdict. In Act 3 a judge applies it to all 500.",
+    why: "A guideline is good when two people applying it reach the same verdict. In Step 3 a judge applies it to every search.",
   },
 ];
 export const CHAIN = ["Error", "Group", "Tag", "Metric", "Guideline", "Rubric", "Judge"];
@@ -362,5 +362,5 @@ export const JUDGE_PARTS = [
 export const JUDGE_SETS = [
   { set: "Practice", rows: 120, pass: 83, fail: 37, shown: "Yes", use: "Pick examples and see where the judge goes wrong" },
   { set: "Check", rows: 120, pass: 83, fail: 37, shown: "No", use: "Score as often as you like" },
-  { set: "Final", rows: 260, pass: 174, fail: 86, shown: "No", use: "Leave alone until the end of Act 3" },
+  { set: "Final", rows: 260, pass: 174, fail: 86, shown: "No", use: "Leave alone until the end of Step 3" },
 ];

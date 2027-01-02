@@ -1,79 +1,96 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import AppShell from "@/components/AppShell";
-import Icon from "@/components/Icon";
 import { getUser } from "@/lib/auth";
 import { STORIES } from "@/content/play/stories";
-import { isLimited } from "@/lib/access";
-
-const OPEN_STORY = "ask-larkbay";
+import { CaseCard, PathCard, StepArt } from "./story-art";
+import "./story.css";
 
 export const metadata: Metadata = { title: "Story mode" };
 
-const NAVY = "#1E2A44", MUTED = "#5C554A", SERIF = "'Fraunces', Georgia, serif";
-
-// Public: story acts are playable without an account.
+// Public: every step of Ask Ecomz plays without an account.
 export default async function StoryMode() {
   const user = await getUser();
-  const limited = !!user && isLimited(user.role, user.is_guest);
-  // Ask Ecomz leads; on limited accounts every other story is locked.
-  const live = STORIES.filter((s) => s.acts).sort((a, b) => Number(b.id === OPEN_STORY) - Number(a.id === OPEN_STORY));
-  const rest = STORIES.filter((s) => !s.acts);
+  const story = STORIES[0];
+  const steps = story.acts ?? [];
+  const total = steps.reduce((t, a) => t + (a.minutes ?? 0), 0);
   return (
-    <AppShell crumbs={[{ label: "Story mode" }]} user={user}>
-      <div className="col g4">
-        <span className="lbl">Play the cases · new</span>
-        <h1>Story mode</h1>
-        <p className="mut" style={{ maxWidth: 680 }}>The case labs as short illustrated stories. Each case plays in four acts: read traces, name the failures, automate the checks, make the launch call. You learn evals by doing them, on realistic examples. Act 1 needs no sign-up.</p>
-      </div>
-
-      {live.map((lead) => {
-      const shut = limited && lead.id !== OPEN_STORY;
-      return (
-      <section key={lead.id} className="card" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 16, background: shut ? "#F6F3EC" : "radial-gradient(circle at 95% -20%, #FFFBF3, #F3EADA 60%)", borderColor: shut ? undefined : NAVY, opacity: shut ? 0.8 : 1 }}>
-        <div className="col g4">
-          <div className="row between wrap" style={{ gap: 8 }}>
-            <span className="mono xs" style={{ color: MUTED, letterSpacing: ".1em" }}>{shut ? "LOCKED" : "NOW PLAYING"} · CASE {lead.caseNo}</span>
-            {shut && <span className="chip"><Icon name="lock" size={11} />Locked on your account</span>}
+    <AppShell crumbs={[{ label: "Story mode" }]} user={user} flush>
+      <div className="sm">
+        <section className="sm-band sm-top">
+          <div className="sm-head">
+            <h1>Learn by doing: your first case study</h1>
+            <p>Ecomz is a shopping site. Its AI reads what a shopper types and turns it into a search. One shopper typed “coach purse outlet brown leather crossbody”. The AI read <b>couch</b>.</p>
+            <p className="sm-q">The dashboard says the AI is right <b>97.6%</b> of the time. Experts checked the same searches and found <b>67%</b>. Which number do you trust, and how would you prove it?</p>
+            <div className="sm-lists">
+              <div>
+                <h3>What&apos;s inside</h3>
+                <ul>
+                  <li>30 real AI answers to read, field by field</li>
+                  <li>500 searches already checked by experts</li>
+                  <li>Four steps, about {Math.round(total / 60)} hours, in short sittings</li>
+                </ul>
+              </div>
+              <div>
+                <h3>What you&apos;ll learn</h3>
+                <ul>
+                  <li>Spot where an AI answer goes wrong</li>
+                  <li>Turn mistakes into clear pass-or-fail metrics</li>
+                  <li>Build an LLM judge and check it against experts</li>
+                  <li>Make a launch call you can defend</li>
+                </ul>
+              </div>
+            </div>
+            <div className="sm-cta">
+              <Link href={steps[0]?.href ?? "/play"} className="sm-btn">Start step 1<span className="sm-btn-ar" aria-hidden="true">→</span></Link>
+              <span>No sign-up · progress saves as you go</span>
+            </div>
           </div>
-          <h2 style={{ fontFamily: SERIF, fontSize: 26, color: NAVY }}>{lead.title}</h2>
-          <span className="small" style={{ color: MUTED, maxWidth: 640 }}>{lead.product}</span>
-        </div>
-        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 12 }}>
-          {lead.acts!.map((a) => {
-            const href = shut ? undefined : a.href;
-            const body = (
-              <>
-                <div className="row between">
-                  <span className="mono xs" style={{ color: MUTED }}>ACT {a.n}</span>
-                  {href ? <span className="chip free">{a.account ? "Free account · " : ""}{a.minutes} min</span> : <span className="chip"><Icon name="lock" size={11} />{shut ? "Locked" : "Coming soon"}</span>}
-                </div>
-                <h3 style={{ fontFamily: SERIF, fontSize: 19, color: NAVY }}>{a.name}</h3>
-                <span className="small" style={{ color: MUTED }}>{a.blurb}</span>
-                {href && <span className="btn acc sm" style={{ marginTop: "auto", alignSelf: "flex-start" }}>Play act {a.n} <Icon name="arrow" size={13} /></span>}
-              </>
-            );
-            const style = { padding: 16, display: "flex", flexDirection: "column" as const, gap: 8, background: href ? "#FFFBF3" : "rgba(255,251,243,.5)", opacity: href ? 1 : 0.75 };
-            return href
-              ? <Link key={a.n} href={href} className="card cbh" style={{ ...style, borderColor: NAVY }}>{body}</Link>
-              : <div key={a.n} className="card" style={style}>{body}</div>;
-          })}
-        </div>
-      </section>
-      );
-      })}
-
-      <div className="col g4">
-        <h3>More stories on the way</h3>
-        <span className="mut small">Every case lab will get its own story.</span>
-      </div>
-      <div className="grid g3">
-        {rest.map((s) => (
-          <div key={s.id} className="card" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
-            <div className="row between"><h3 style={{ fontSize: 18 }}>{s.title}</h3><span className="chip">{limited && <Icon name="lock" size={11} />}{limited ? "Locked" : "Coming soon"}</span></div>
-            <span className="mut small">{s.product}</span>
+          <div className="sm-grid">
+            <CaseCard />
+            <PathCard steps={steps.map((a) => ({ n: a.n, name: a.name }))} />
           </div>
-        ))}
+        </section>
+
+        <section className="sm-band sm-gold">
+          <div className="sm-head">
+            <h2>The four steps</h2>
+            <p>Each step teaches one part of an eval, then asks you to build it on real Ask Ecomz outputs.</p>
+          </div>
+          <div className="sm-grid">
+            {steps.map((a) => (
+              <Link key={a.n} href={a.href ?? "/play"} className={`sm-card sm-step t${a.n}`} aria-label={`Step ${a.n}: ${a.name}. ${a.sub ?? ""}`}>
+                <div className="sm-meta"><span className="sm-num">Step {a.n}</span><span>About {a.minutes} min</span></div>
+                <h3>{a.name}</h3>
+                <p className="sm-sub">{a.sub}</p>
+                <div className="sm-art"><StepArt n={a.n} /></div>
+                <ul className="sm-does">{(a.does ?? []).map((d) => <li key={d}><span aria-hidden="true">✓</span>{d}</li>)}</ul>
+                <div className="sm-why"><b>Why it matters:</b> {a.why}</div>
+                <span className="sm-go">Play step {a.n} <span aria-hidden="true">→</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="sm-band sm-blue">
+          <div className="sm-head">
+            <h2>What you take home</h2>
+            <p>Every step ends with something you made, the way you would hand it to a team.</p>
+          </div>
+          <ol className="sm-outs">
+            {steps.map((a) => (
+              <li key={a.n}><span className="sm-num">Step {a.n}</span><b>{a.out}</b><small>{a.name}</small></li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="sm-band sm-top sm-end">
+          <div className="sm-head">
+            <h2>Ready to read the first search?</h2>
+            <p>Step 1 takes about {steps[0]?.minutes} minutes. No sign-up, and your progress saves as you go.</p>
+          </div>
+          <Link href={steps[0]?.href ?? "/play"} className="sm-btn">Start step 1<span className="sm-btn-ar" aria-hidden="true">→</span></Link>
+        </section>
       </div>
     </AppShell>
   );
