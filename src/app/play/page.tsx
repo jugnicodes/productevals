@@ -21,7 +21,6 @@ export default async function StoryMode() {
           <div className="sm-head">
             <h1>Learn by doing: your first case study</h1>
             <p>Ecomz is a shopping site. Its AI reads what a shopper types and turns it into a search. One shopper typed “coach purse outlet brown leather crossbody”. The AI read <b>couch</b>.</p>
-            <p className="sm-q">The dashboard says the AI is right <b>97.6%</b> of the time. Experts checked the same searches and found <b>67%</b>. Which number do you trust, and how would you prove it?</p>
             <div className="sm-lists">
               <div>
                 <h3>What&apos;s inside</h3>

@@ -43,6 +43,16 @@ export const ACT2_MCQ: Record<string, Mcq> = {
 };
 
 export const ACT3_MCQ: Record<string, Mcq> = {
+  mq1: { answer: 1, options: 4, why: "A real mistake the judge let through: a false negative. These are the ones that reach shoppers, so the catch rate counts them." },
+  mq2: { answer: 2, options: 4, why: "A good answer failed by mistake: a false positive. It costs a reviewer's time, not a shopper's trust, so the pass rate counts them." },
+  mq3: { answer: 0, options: 4, why: "Caught ÷ all real mistakes = 40 ÷ (40 + 10) = 80%. 89% is 40 ÷ 45, which is precision: it divides by the judge's fails, not by the real mistakes." },
+  mq4: { answer: 2, options: 4, why: "Passed ÷ all good answers = 145 ÷ (145 + 5) = 96.7%, about 97%. 93% is plain accuracy, (40 + 145) ÷ 200." },
+  mq5: { answer: 1, options: 4, why: "(80% + 96.7%) ÷ 2 ≈ 88. Plain accuracy says 93 because the 150 good answers outweigh the 50 mistakes." },
+  mq6: { answer: 2, options: 4, why: "It's right on all 475 good answers: 475 ÷ 500 = 95%, and it caught nothing. When mistakes are rare, accuracy flatters a useless judge." },
+  mq7: { answer: 0, options: 4, why: "Catch rate 0 ÷ 25 = 0%. Pass rate 475 ÷ 475 = 100%. Score (0 + 100) ÷ 2 = 50. The score gives it away; accuracy (95%) didn't." },
+  mq8: { answer: 1, options: 4, why: "Caught ÷ everything it failed = 30 ÷ (30 + 30) = 50%: half of what the team reviews is a false alarm. 60% is the catch rate (30 ÷ 50) and 80% the pass rate (120 ÷ 150)." },
+  mq9: { answer: 3, options: 4, why: "B scores 87 to A's 84, but it lets 1 in 4 safety problems reach shoppers. For a never rule a miss costs far more than a false alarm, so read the catch rate first, then the score." },
+  mq10: { answer: 2, options: 4, why: "It fails 90 real mistakes (90% of 100) plus 18 good answers (2% of 900) = 108. It reports 10.8% failing when the truth is 10%: the judge's own mistakes sit inside its number." },
   r1: { answer: 0, options: 3, why: "Code. Valid JSON and required fields are a yes-or-no a parser answers in microseconds, for free, every time." },
   r2: { answer: 0, options: 3, why: "Code. An exact identifier is a string match. A judge might call “WH-1000XM4” close enough; code never will." },
   r3: { answer: 1, options: 3, why: "An LLM judge. Whether a detail was typed or invented is about meaning: “cheap” is not a price limit, “warm light” is not a colour." },
@@ -54,6 +64,10 @@ export const ACT3_MCQ: Record<string, Mcq> = {
   b1: { answer: 1, options: 4, why: "Reversed “no”s first. They're rarer, but each one can hurt someone, and they cost the most per mistake. Severity beats frequency." },
   c1: { answer: 2, options: 4, why: "67.4%. The judge lets 10% of real mistakes through as passes and wrongly flags 2% of good ones. Taking those out: (69.4% − 10%) ÷ (98% − 10%) ≈ 67.4%. The experts said 67.9%." },
   n1: { answer: 1, options: 4, why: "Run it twice and send the 4% where runs disagree to a person. Disagreement marks the hard cases; averaging hides them." },
+  j0: { answer: 1, options: 4, why: "Agreement with experts, on searches it never saw while you tuned it. Model size, confident reasons and fine-grained scores don't tell you whether it is right." },
+  g1: { answer: 2, options: 4, why: "The guideline decides, not the loudest expert. A disagreement usually means the guideline left a gap, so fix the gap and every later label gets better." },
+  g2: { answer: 1, options: 4, why: "The judge is wrong and the expert is right. A reversed “without” is a clear Fail if, so name it in the prompt and re-score." },
+  g3: { answer: 0, options: 4, why: "The judge is too strict. No budget was typed, so none can be lost. Say so in Do not fail for. Adding examples alone rarely fixes a missing rule." },
 };
 
 export type JudgeRow = { id: string; set: "practice" | "check" | "final"; query: string; out: string; expert: "pass" | "fail"; mistake: string | null };

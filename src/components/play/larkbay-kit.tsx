@@ -2,7 +2,8 @@
 /** Building blocks for the Ask Ecomz story: the model's fields, with a diff against the correct reading. */
 import type { ReactNode } from "react";
 import type { View } from "@/content/play/larkbay/shared";
-import type { A } from "./deck";
+import { IqOptions, type A } from "./deck";
+export { IqOptions };
 import { I, Label, SearchIcon } from "./kit";
 
 const same = (a: [string, string], b: [string, string]) => a[0] === b[0] && a[1].toLowerCase() === b[1].toLowerCase();
@@ -38,19 +39,16 @@ export function Fields({ v, vs, mode = "model", label }: { v: View; vs?: View; m
 export function InlineQ({ item, a, pick, lock, busy }: { item: { id: string; prompt: string; options: string[] }; a?: A; pick: (k: number) => void; lock: () => void; busy: boolean }) {
   const res = a?.res;
   return (
-    <div className="pl-card soft" style={{ display: "grid", gap: 8 }}>
-      <p className="pl-note" style={{ margin: 0, fontWeight: 700 }}>{item.prompt}</p>
-      <div className="pl-opts col">
-        {item.options.map((o, k) => {
-          const ok = !!res && k === res.answer, no = !!res && k === a?.pick && !res.right;
-          return <button key={o} className={`pl-opt ${ok ? "ok" : no ? "no" : ""}`} aria-pressed={a?.pick === k} disabled={!!res} onClick={() => pick(k)}>{ok ? "✓ " : no ? "✕ " : ""}{o}</button>;
-        })}
-      </div>
-      {!res ? <button className="pl-opt" style={{ justifySelf: "start" }} disabled={a?.pick == null || busy} onClick={lock}>{busy ? "Checking…" : a?.pick == null ? "Pick an answer" : "Check answer"}</button>
-        : <p className="pl-note pl-why" style={{ margin: 0 }}><b style={{ color: res.right ? "var(--green)" : "var(--red)" }}>{res.right ? "✓ Right. " : "✕ Not quite. "}</b>{res.why}</p>}
+    <div className={`iq ${res ? (res.right ? "is-ok" : "is-no") : ""}`}>
+      <div className="iq-h"><span className="iq-ic" aria-hidden="true">?</span><span>Quick check</span></div>
+      <p className="iq-q">{item.prompt}</p>
+      <IqOptions options={item.options} pick={a?.pick ?? null} answer={res?.answer} right={res?.right} onPick={pick} />
+      {!res ? <button className="iq-go" disabled={a?.pick == null || busy} onClick={lock}>{busy ? "Checking…" : a?.pick == null ? "Pick an answer" : "Check answer"}</button>
+        : <div className="iq-why"><b>{res.right ? "✓ Right" : "✕ Not quite"}</b><p>{res.why}</p></div>}
     </div>
   );
 }
+
 
 export function QueryHead({ query, group, english, lang }: { query: string; group?: string; english?: string | null; lang?: string | null }) {
   const other = english && english.toLowerCase() !== query.toLowerCase();

@@ -13,13 +13,15 @@ import {
   ALIKE, BACKWARD, BREAK_IT, JUDGE_EXAMPLE_M1, JUDGE_PARTS, BUCKETS, BUCKET_TOTAL, EXAMPLE_METRIC, TO_WRITE, draftFor, CHAIN, CHECK, COVER, DENOM, DONE_WHEN, EMPTY_METRIC, EXAMPLES, FAMILIES, FAMILY_ORDER, FOUR_LINES,
   GOOD_TAG, HABITS, HALF_DONE, IDEAS, JUDGE_MAP, JUDGE_SETS, MATCH, METRIC_TAGS, MIXUPS, NOT_YET, PATTERN, PATTERNS, QUALITY_CHECKS, REVIEWER_GUIDE,
   RUBRIC_ROW, SIMILAR, SIX, TAG, TEMPLATE, TRIO, VAGUE_CLEAR, WEAK_TAGS, WHO_CHECKS, WORKED_GUIDELINE, WORKED_JUDGE, WORKED_METRIC,
-  WALK, WALK_QUERY, WORKED_ROWS, WORKED_STEPS, WRITE_ONE, type MetricDraft,
+  SORT_CAPS, SORT_EX, SORT_GROUPS, SORT_STEPS, WORKED_ROWS, WORKED_STEPS, WRITE_ONE, type MetricDraft,
 } from "@/content/play/larkbay/act2";
 import { DATA } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton } from "./fx";
-import { Arrow, Cta, Head, I, Label, Replayable, toTop } from "./kit";
+import { Arrow, Cta, Head, I, Label, Replayable, toBottom, toTop } from "./kit";
 import { loadProgress, saveProgress } from "./progress";
 import { Learned } from "./larkbay-kit";
+import { IqOptions } from "./deck";
+import { SortArt, TagMovesArt } from "./judge-art";
 import { ChainScene, VerdictScene, CommonScene, COMMON_MIX, CoverScene, DropScene, FamiliesScene, FamilyIcon, GuideToJudgeScene, RareScene } from "./larkbay-define-scenes";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
 import "./play.css";
@@ -47,6 +49,7 @@ type State = {
   denom: number | null; ws: number; own: string;
   guide: string; metrics: MetricDraft[]; review: Review | null; best: number; tries: number; sent?: string | null;
   prompt: string; runs: Record<string, JudgeRes>;
+  dg?: number; gq?: number; hq?: number;
 };
 
 const STEPS: StepDef[] = [
@@ -58,7 +61,9 @@ const STEPS: StepDef[] = [
   { id: "backward", label: "From metric to errors", part: "Learn the errors", mode: "quiz" },
   { id: "metric", label: "Tag, metric, guideline", part: "Metrics and guidelines" },
   { id: "guide", label: "Write a guideline", part: "Metrics and guidelines" },
+  { id: "guideq", label: "Guideline checks", part: "Metrics and guidelines", mode: "quiz" },
   { id: "worked", label: "One metric, start to finish", part: "Metrics and guidelines" },
+  { id: "half", label: "Your turn: finish one", part: "Metrics and guidelines", mode: "quiz" },
   { id: "recap1", label: "What you know so far", part: "Metrics and guidelines" },
   { id: "task1", label: "Assignment 1 · Your metrics", part: "Assignments", mode: "task" },
   { id: "draft", label: "Assignment 2 · First judge", part: "Assignments", mode: "task" },
@@ -68,8 +73,11 @@ const SCREENS = STEPS.map((x) => x.id);
 const SQ = SIMILAR.length, BQ = BACKWARD.length;
 /** v2 split two screens: old 0–1 stay, 2–5 move up one, 6+ move up two. */
 const moveV1 = (n: number) => (n <= 1 ? n : n <= 5 ? n + 1 : n + 2);
+/** v3 added "guideq" after "guide" (7) and "half" after "worked" (8). */
+const moveV2 = (n: number) => (n <= 7 ? n : n === 8 ? 9 : n + 2);
+const GUIDE_Q = ["m2", "mg1", "m1", "mg2"];
 const blank = (): State => ({
-  v: 2, step: 0, move: 0, fam: "U", famSeen: ["U"], chk: {}, sPh: 0, sim: {}, tPh: 0, sel: null, mt: {}, ownTag: "", ownShown: false,
+  v: 3, dg: 1, gq: 0, hq: 0, step: 0, move: 0, fam: "U", famSeen: ["U"], chk: {}, sPh: 0, sim: {}, tPh: 0, sel: null, mt: {}, ownTag: "", ownShown: false,
   bPh: 0, bw: {}, denom: null, ws: 1, own: "", guide: "", metrics: TO_WRITE.map((b) => draftFor(b, TAG)), review: null, best: 0, tries: 0, prompt: "", runs: {},
 });
 
@@ -99,8 +107,8 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
         // metrics are now the four groups after the example; fill names and tags into older blank drafts
         const ms: MetricDraft[] = TO_WRITE.map((b, k) => { const m = d.state.metrics?.[k]; return m?.name?.trim() ? { ...EMPTY_METRIC, ...m } : { ...(m ?? EMPTY_METRIC), ...draftFor(b, TAG), ...(m ? { applies: m.applies, fails: m.fails, doesnt: m.doesnt, failEx: m.failEx, passEx: m.passEx, by: m.by, target: m.target, sev: m.sev } : {}) }; });
         const extra: MetricDraft[] = (d.state.metrics ?? []).slice(TO_WRITE.length).map((m: MetricDraft) => ({ ...EMPTY_METRIC, ...m }));
-        const old = d.state.v !== 2;
-        setSaved({ ...blank(), ...d.state, v: 2, metrics: [...ms, ...extra], ...(old ? { step: moveV1(d.state.step), max: d.state.max == null ? undefined : moveV1(d.state.max) } : {}) });
+        const mv = (n: number) => (d.state.v === 3 ? n : moveV2(d.state.v === 2 ? n : moveV1(n)));
+        setSaved({ ...blank(), ...d.state, v: 3, metrics: [...ms, ...extra], step: mv(d.state.step), max: d.state.max == null ? undefined : mv(d.state.max) });
       }
     }).catch(() => {}).finally(() => setLoaded(true));
   }, []);
@@ -121,7 +129,7 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
   async function check(id: string) {
     const c = s.chk[id]; if (c?.pick == null) return;
     setBusy(true); setErr("");
-    try { const res = await post<ChkRes>("/api/play/larkbay/act2", { kind: "check", id, pick: c.pick }); setS((x) => ({ ...x, chk: { ...x.chk, [id]: { pick: c.pick, res } } })); }
+    try { const res = await post<ChkRes>("/api/play/larkbay/act2", { kind: "check", id, pick: c.pick }); setS((x) => ({ ...x, chk: { ...x.chk, [id]: { pick: c.pick, res } } })); toBottom(); }
     catch (e) { setErr((e as Error).message); }
     setBusy(false);
   }
@@ -133,7 +141,7 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
   async function checkSim() {
     if (!sq || sa?.pick == null) return;
     setBusy(true); setErr("");
-    try { const res = await post<SimRes>("/api/play/larkbay/act2", { kind: "similar", id: sq.id, pick: sa.pick }); up({ sim: { ...s.sim, [sq.id]: { pick: sa.pick, res } } }); boom(res.points, res.right); }
+    try { const res = await post<SimRes>("/api/play/larkbay/act2", { kind: "similar", id: sq.id, pick: sa.pick }); up({ sim: { ...s.sim, [sq.id]: { pick: sa.pick, res } } }); boom(res.points, res.right); toBottom(); }
     catch (e) { setErr((e as Error).message); }
     setBusy(false);
   }
@@ -160,7 +168,7 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
   async function checkBw() {
     if (!bq || !ba?.picks.length) return;
     setBusy(true); setErr("");
-    try { const res = await post<BwRes>("/api/play/larkbay/act2", { kind: "backward", id: bq.id, picks: ba.picks }); up({ bw: { ...s.bw, [bq.id]: { picks: ba.picks, res } } }); boom(res.points, res.right); }
+    try { const res = await post<BwRes>("/api/play/larkbay/act2", { kind: "backward", id: bq.id, picks: ba.picks }); up({ bw: { ...s.bw, [bq.id]: { picks: ba.picks, res } } }); boom(res.points, res.right); toBottom(); }
     catch (e) { setErr((e as Error).message); }
     setBusy(false);
   }
@@ -197,12 +205,16 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
     if (screen === "tags" && s.tPh > 0) return up({ tPh: s.tPh - 1, sel: null });
     if (screen === "backward" && s.bPh > 0) return up({ bPh: s.bPh - 1 });
     if (screen === "worked" && s.ws > 1) return up({ ws: s.ws - 1 });
+    if (screen === "guideq" && (s.gq ?? 0) > 0) return up({ gq: (s.gq ?? 0) - 1 });
+    if (screen === "half" && (s.hq ?? 0) > 0) return up({ hq: (s.hq ?? 0) - 1 });
     go(s.step - 1);
   };
 
   const cta = <>
     <div className="pl-fx"><Confetti fire={fx.ok ? fx.k : 0} /><FloatPts k={fx.k} value={fx.pts} />{screen === "dend" && <Confetti fire={1} n={44} />}</div>
-    {screen === "define" && <Cta onClick={next}>Meet the errors</Cta>}
+    {screen === "define" && ((s.dg ?? 1) < SORT_STEPS.length
+      ? <Cta onClick={() => up({ dg: (s.dg ?? 1) + 1 })}>Show step {(s.dg ?? 1) + 1} of {SORT_STEPS.length}</Cta>
+      : <Cta onClick={next}>Meet the five families</Cta>)}
     {screen === "define" && saved && <button className="pl-link" onClick={() => { const v = saved; setSaved(null); setS(v); }}>Continue where you left off (screen {saved.step + 1} of {SCREENS.length})</button>}
     {screen === "errors" && <Cta onClick={next}>Common and rare errors</Cta>}
     {screen === "rare" && <Cta onClick={next}>Start sorting</Cta>}
@@ -218,8 +230,14 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
         : <Cta onClick={() => { up({ bPh: s.bPh + 1 }); scrollTop(); }}>{s.bPh < BQ ? `Next question (${s.bPh + 1} of ${BQ})` : "See how you did"}</Cta>)
       : <Cta onClick={next}>Next: write a metric</Cta>)}
     {screen === "metric" && <Cta onClick={next}>Write the guideline</Cta>}
-    {screen === "guide" && <Cta onClick={next}>See one built start to finish</Cta>}
-    {screen === "worked" && (s.ws < WORKED_STEPS.length ? <Cta onClick={() => up({ ws: s.ws + 1 })}>Next: {WORKED_STEPS[s.ws].toLowerCase()}</Cta> : <Cta onClick={next}>What you know so far</Cta>)}
+    {screen === "guide" && <Cta onClick={next}>Four quick checks</Cta>}
+    {screen === "guideq" && (() => { const i = s.gq ?? 0, r = s.chk[GUIDE_Q[i]]?.res;
+      if (!r) return <Cta onClick={() => {}} disabled>Answer first</Cta>;
+      return i < GUIDE_Q.length - 1 ? <Cta onClick={() => { up({ gq: i + 1 }); scrollTop(); }}>Next question</Cta> : <Cta onClick={next}>See one built start to finish</Cta>; })()}
+    {screen === "half" && (() => { const i = s.hq ?? 0, r = s.chk[HALF_DONE[i]]?.res;
+      if (!r) return <Cta onClick={() => {}} disabled>Answer first</Cta>;
+      return i < HALF_DONE.length - 1 ? <Cta onClick={() => { up({ hq: i + 1 }); scrollTop(); }}>Next part</Cta> : <Cta onClick={next}>What you know so far</Cta>; })()}
+    {screen === "worked" && (s.ws < WORKED_STEPS.length ? <Cta onClick={() => up({ ws: s.ws + 1 })}>Next: {WORKED_STEPS[s.ws].toLowerCase()}</Cta> : <Cta onClick={next}>Your turn: finish one</Cta>)}
     {screen === "recap1" && <Cta onClick={next}>Write your own</Cta>}
     {screen === "task1" && (!submitted(s)
       ? <Cta onClick={submit} disabled={busy} className="go">{busy ? "Submitting…" : "Submit for mentor review"}</Cta>
@@ -239,14 +257,16 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
     <Shell act={2} steps={STEPS} step={s.step} max={s.max ?? s.step} jump={go} minutes={122} topRef={top} view={`${s.sPh}.${s.tPh}.${s.bPh}.${submitted(s) ? 1 : 0}`}
       cta={cta}>
       <div key={screen + s.sPh + "-" + s.tPh + "-" + s.bPh} className="pl-body pl-rise" style={{ flex: 1 }}>
-        {screen === "define" && <Define name={name} s={s} up={up} c={chkProps} />}
-        {screen === "errors" && <Errors s={s} up={up} c={chkProps} />}
+        {screen === "define" && <Define n={s.dg ?? 1} />}
+        {screen === "errors" && <Errors s={s} up={up} />}
         {screen === "rare" && <Rare />}
         {screen === "similar" && <Similar s={s} up={up} />}
         {screen === "tags" && <Tags s={s} up={up} matchTag={matchTag} busy={busy} />}
         {screen === "backward" && <Backward s={s} up={up} />}
         {screen === "metric" && <Metric s={s} up={up} />}
-        {screen === "guide" && <Guide c={chkProps} />}
+        {screen === "guide" && <Guide />}
+        {screen === "guideq" && <CheckSet ids={GUIDE_Q} i={s.gq ?? 0} c={chkProps} title="Guideline checks" lead="Four questions on writing rules two people score the same." />}
+        {screen === "half" && <CheckSet ids={HALF_DONE} i={s.hq ?? 0} c={chkProps} title="Your turn: finish one" lead="Policy Compliance, for the tag Policy breach. Pick each missing part." part />}
         {screen === "worked" && <Worked s={s} c={chkProps} />}
         {screen === "recap1" && <Recap s={s} up={up} />}
         {screen === "task1" && <Task1 s={s} up={up} onNext={next} />}
@@ -263,22 +283,27 @@ export default function LarkbayAct2({ name, local = false }: { name: string; loc
 type ChkProps = { s: State; pick: (id: string, k: number) => void; check: (id: string) => void; busy: boolean };
 
 /** A short check inside a teaching screen: pick, check, see why. No points. */
-function InlineCheck({ id, c, label = "QUICK CHECK", i = 6 }: { id: string; c: ChkProps; label?: string; i?: number }) {
-  const q = CHECK(id), st = c.s.chk[id] ?? { pick: null, res: null };
+function InlineCheck({ id, c, label = "Quick check" }: { id: string; c: ChkProps; label?: string; i?: number }) {
+  const q = CHECK(id), st = c.s.chk[id] ?? { pick: null, res: null }, r = st.res;
   return (
-    <div className="pl-card soft d2-check" style={I(i)}>
-      <Label style={{ marginBottom: 2 }}>{label}</Label>
-      <p className="q">{md(q.prompt)}</p>
-      <div className="pl-opts col">
-        {q.options.map((o, k) => {
-          const ok = !!st.res && k === st.res.answer, no = !!st.res && k === st.pick && !st.res.right;
-          return <button key={o} className={`pl-opt ${ok ? "ok" : no ? "no" : ""}`} aria-pressed={st.pick === k} disabled={!!st.res} onClick={() => c.pick(id, k)}>{ok ? "✓ " : no ? "✕ " : ""}{o}</button>;
-        })}
-      </div>
-      {!st.res ? <button className="pl-opt d2-checkbtn" disabled={st.pick == null || c.busy} onClick={() => c.check(id)}>{c.busy ? "Checking…" : "Check answer"}</button>
-        : <p className="why"><b className={st.res.right ? "ok" : "no"}>{st.res.right ? "Right." : "Not quite."}</b> {st.res.why}</p>}
+    <div className={`iq ${r ? (r.right ? "is-ok" : "is-no") : ""}`}>
+      <div className="iq-h"><span className="iq-ic" aria-hidden="true">?</span><span>{label}</span></div>
+      <p className="iq-q">{md(q.prompt)}</p>
+      <IqOptions options={q.options} pick={st.pick} answer={r?.answer} right={r?.right} onPick={(k) => c.pick(id, k)} />
+      {!r ? <button className="iq-go" disabled={st.pick == null || c.busy} onClick={() => c.check(id)}>{c.busy ? "Checking…" : st.pick == null ? "Pick an answer" : "Check answer"}</button>
+        : <div className="iq-why"><b>{r.right ? "✓ Right" : "✕ Not quite"}</b><p>{r.why}</p></div>}
     </div>
   );
+}
+
+/** Several questions, one screen each: a progress line, then one quick check at a time. */
+function CheckSet({ ids, i, c, title, lead, part }: { ids: string[]; i: number; c: ChkProps; title: string; lead: string; part?: boolean }) {
+  const id = ids[Math.min(i, ids.length - 1)];
+  return <>
+    <GameBar i={i + 1} n={ids.length} label={title} />
+    <Head t={title} l={i === 0 ? lead : undefined} />
+    <div key={id} style={{ animation: "plRise .35s both" }}><InlineCheck id={id} c={c} label={part ? `Part ${i + 1} of ${ids.length}` : `Question ${i + 1} of ${ids.length}`} /></div>
+  </>;
 }
 
 function Out({ query, did, tag, state }: { query: string; did: string; tag?: string; state?: "ok" | "no" | "miss" | "" }) {
@@ -316,60 +341,38 @@ function ResultRing({ got, of, label }: { got: number; of: number; label: string
 
 /* ───────────────────────── 1 · What Define is for ───────────────────────── */
 
-function Define({ s, up }: { name: string; s: State; up: (p: Partial<State>) => void; c: ChkProps }) {
-  const walk = s.walk ?? {};
-  const solved = (k: number) => (walk[k] ?? []).includes(WALK[k].answer);
-  const done = WALK.filter((_, k) => solved(k)).length;
-  const tap = (k: number, o: number) => {
-    if (solved(k)) return;
-    const picks = [...(walk[k] ?? []), o];
-    up({ walk: { ...walk, [k]: picks }, move: o === WALK[k].answer ? Math.min(WALK.length - 1, k + 1) : k });
+function Define({ n }: { n: number }) {
+  const [view, setView] = useState(n);
+  useEffect(() => { setView(n); }, [n]);
+  const G = SORT_GROUPS, k = view;
+  const card = (r: (typeof SORT_EX)[number], i: number) => {
+    const grp = G[r.g];
+    return <div key={r.q} className={`sb-card ${k >= 2 ? "tint" : ""}`} style={{ "--c": grp.c, animationDelay: `${i * 60}ms` } as React.CSSProperties}>
+      <b>“{r.q}”</b>
+      {k === 1 ? <span className="did">{r.did}</span> : <span className="say">The model {grp.note}</span>}
+    </div>;
   };
-  const open = WALK.map((_, k) => k === 0 || solved(k - 1));
-  const seen = useRef(done);
-  useEffect(() => {
-    if (done <= seen.current) { seen.current = done; return; }
-    seen.current = done;
-    const t = setTimeout(() => {
-      const el = document.querySelector(done < WALK.length ? ".d2-wnow" : ".d2-pipe .judge");
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (done < WALK.length ? 200 : 300), behavior: "smooth" });
-    }, 120);
-    return () => clearTimeout(t);
-  }, [done]);
   return <>
-    <Head t="Step 2: decide what “wrong” means" l="Ten reviewers, ten verdicts. Turn them into one rule anyone can apply." />
-    <div className="pl-scene" style={I(3)}><Replayable label="↻ Play again"><VerdictScene /></Replayable></div>
-
-    <h2 className="lb-h2" style={I(4)}>Build the rule, one block at a time</h2>
-    <ChainBlocks done={done} i={4} />
-    <div className="d2-pipe" style={I(5)}>
-      <div className="src"><small>One bad answer</small><b>“{WALK_QUERY}”</b></div>
-      {WALK.map((m, k) => solved(k) && (
-        <div key={m.k} className="art" style={{ animation: "lbIn .45s both" }}>
-          <BlockIcon k={k} /><div><small>{CHAIN[k]}</small><b>{SHORT[k]}</b></div>
-        </div>
-      ))}
-      {done === WALK.length && <div className="art judge" style={{ animation: "lbIn .45s .2s both" }}><BlockIcon k={5} /><div><small>Judge</small><b>Applies the rule to every search, in Step 3</b></div></div>}
+    <Head t="Step 2: decide what “wrong” means" l="Sort a pile of bad answers into a few groups you can name and count." />
+    <div className="ja-wrap" style={I(2)}><SortArt groups={SORT_GROUPS} /><p className="ja-cap">Same cause → one group → one tag → a family</p></div>
+    <h2 className="lb-h2" style={I(3)}>Solved example: sort six bad answers</h2>
+    <div className="sb" style={I(4)}>
+      <nav className="sb-steps" aria-label="Steps">
+        {SORT_STEPS.map((t, j) => <button key={t} disabled={j + 1 > n} aria-current={j + 1 === k} className={`${j + 1 === k ? "on" : ""} ${j + 1 < n ? "ok" : ""}`} onClick={() => setView(j + 1)}><i>{j + 1 < n && j + 1 !== k ? "✓" : j + 1}</i><span>{t}</span></button>)}
+      </nav>
+      <p key={"c" + k} className="sb-cap">{SORT_CAPS[k - 1]}</p>
+      <div key={"b" + k} className="sb-board">
+        {k <= 2 && <div className="sb-grid">{SORT_EX.map(card)}</div>}
+        {k === 3 && <div className="sb-cols">{G.map((grp, gi) => <div key={grp.tag} className="sb-col" style={{ "--c": grp.c, animationDelay: `${gi * 120}ms` } as React.CSSProperties}>
+          <span className="hd">The model {grp.note}</span>
+          {SORT_EX.filter((r) => r.g === gi).map((r) => <span key={r.q} className="q">“{r.q}”</span>)}
+        </div>)}</div>}
+        {k === 4 && <div className="sb-fams">{(["D", "U"] as const).map((f, fi) => <div key={f} className="sb-fam" style={{ animationDelay: `${fi * 150}ms` }}>
+          <small>Family</small><b>{FAMILIES[f]}</b>
+          <div className="tags">{G.map((grp, gi) => grp.fam === f && <span key={grp.tag} style={{ "--c": grp.c } as React.CSSProperties}><em>Tag</em>{grp.tag}<small>{SORT_EX.filter((r) => r.g === gi).length} answers</small></span>)}</div>
+        </div>)}</div>}
+      </div>
     </div>
-    {WALK.map((m, k) => {
-      if (solved(k) || !open[k]) return null;
-      const picks = walk[k] ?? [], last = picks[picks.length - 1];
-      const miss = last != null ? m.options[last] : null;
-      return (
-        <div key={m.k} className="d2-wstep now d2-wnow" style={{ animation: "lbIn .35s both" }}>
-          <div className="h"><span className="bi"><BlockIcon k={k} /></span><b>{m.t}</b></div>
-          <p className="ask">{m.ask}</p>
-          <div className={`d2-wopts ${m.kind}`}>
-            {m.options.map((o, oi) => (
-              <button key={o.label} className={`pl-opt ${picks.includes(oi) ? "no" : ""}`} disabled={picks.includes(oi)} onClick={() => tap(k, oi)}>
-                {m.kind === "outs" ? <><span className="q">“{o.label}”</span><span className="d">{o.sub}</span></> : o.label}
-              </button>
-            ))}
-          </div>
-          {miss?.hint && <p className="hint"><b>Not that one.</b> {miss.hint}</p>}
-        </div>
-      );
-    })}
   </>;
 }
 
@@ -405,36 +408,29 @@ function ChainBlocks({ done, i }: { done: number; i: number }) {
 /* ───────────────────────── 2 · Meet the errors ───────────────────────── */
 
 
-function Errors({ s, up, c }: { s: State; up: (p: Partial<State>) => void; c: ChkProps }) {
+function Errors({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
   const list = PATTERNS.filter((p) => p.family === s.fam);
   return <>
-    <Head t="What kind of mistake is it? Learn the tags" l="Tap each of the 5 families to see its tags. Then try the quick check." />
-    <div className="pl-scene" style={I(3)}><FamiliesScene names={FAMILIES} /></div>
-    <h2 className="lb-h2" style={I(4)}>Five families</h2>
-    <p className="pl-note" style={{ ...I(4), margin: "-6px 0 0", color: "var(--muted)" }}>{s.famSeen.length} of 5 opened. “Not safe or not fair” is new.</p>
-    <div className="d2-fams" role="group" aria-label="Pick a family" style={I(4)}>
+    <Head t="Five families of mistakes" l="Every tag sits in one family. Tap a family to see its tags." />
+    <div className="pl-scene" style={I(2)}><FamiliesScene names={FAMILIES} /></div>
+    <div className="d2-fams" role="group" aria-label="Pick a family" style={I(3)}>
       {FAMILY_ORDER.map((f) => <button key={f} aria-pressed={s.fam === f} className={s.famSeen.includes(f) ? "seen" : ""} onClick={() => up({ fam: f, famSeen: s.famSeen.includes(f) ? s.famSeen : [...s.famSeen, f] })}>
         <FamilyIcon f={f} size={28} /><span>{FAMILIES[f]}</span>{f === "S" && <em>new</em>}
       </button>)}
     </div>
-    <div key={s.fam} className="d2-pats" style={{ animation: "plRise .35s both" }}>
-      {list.map((p) => (
-        <div key={p.code} className={`d2-pat ${p.family === "S" ? "safe" : ""}`}>
-          <div className="h"><b>{p.tag}</b><span className="m">{p.metric}</span></div>
-          <p>{p.means}</p>
-          <div className="eg"><span className="q">“{p.query}”</span> <span>→ {p.did}</span></div>
-          <details className="d2-not"><summary>Not this</summary><small>{p.not_this}</small></details>
+    <div key={s.fam} className="d2-tags2">
+      {list.map((p, k) => (
+        <div key={p.code} className={`d2-tg ${p.family === "S" ? "safe" : ""}`} style={{ animationDelay: `${k * .06}s` }}>
+          <b>{p.tag}</b><span className="q">“{p.query}”</span><span className="d">→ {p.did}</span>
         </div>
       ))}
     </div>
-
-    <div className="pl-card soft" style={{ ...I(5), display: "grid", gap: 8 }}>
-      <Label style={{ marginBottom: 0 }}>THREE PAIRS PEOPLE MIX UP</Label>
-      {MIXUPS.map((x) => <details key={x.a + x.b} className="d2-mix2"><summary><span>{x.a}</span><i>vs</i><span>{x.b}</span></summary><p>{x.ask}</p></details>)}
+    <h2 className="lb-h2" style={I(4)}>Solved example: tag one in three moves</h2>
+    <div className="ja-wrap" style={I(4)}><TagMovesArt /></div>
+    <div className="d2-rules2" style={I(5)}>
+      <div><i>1</i><span>Cover the product. Look only at what the model did.</span></div>
+      <div><i>2</i><span>Several problems? Tag the first cause only.</span></div>
     </div>
-    <p className="lb-rintro" style={I(5)}><b>Several problems?</b> Tag the first cause only.</p>
-
-    <InlineCheck id="er1" c={c} i={6} />
   </>;
 }
 
@@ -621,23 +617,28 @@ function Metric({ s, up }: { s: State; up: (p: Partial<State>) => void }) {
       {SIX.map((x, k) => <div key={x.part} style={{ animationDelay: `${0.25 + k * 0.18}s` }}><span className="n">{k + 1}</span><div><b>{x.part}</b><small>{x.q}</small><p>{x.eg}</p></div></div>)}
     </div>
 
-    <div className="pl-card" style={{ ...I(5), display: "grid", gap: 10 }}>
-      <Label style={{ marginBottom: 0 }}>CHOOSE WHAT YOU DIVIDE BY · TAP EACH</Label>
+    <div className={`iq ${d ? (s.denom === 2 ? "is-ok" : "is-no") : ""}`} style={I(5)}>
+      <div className="iq-h"><span className="iq-ic" aria-hidden="true">?</span><span>Quick check · try each</span></div>
+      <p className="iq-q">22 brand mix-ups. What should you divide by?</p>
       <div className="d2-denom">
         <div className="frac"><b>22</b><small>brand mix-ups</small><i /><b>{d ? d.n : "?"}</b><small>{d ? d.by.toLowerCase() : "divide by…"}</small></div>
         <div className="eq">=</div>
         <div className={`rate ${s.denom === 2 ? "ok" : ""}`} key={s.denom ?? -1}>{d ? pctTxt(22 / d.n) : "?"}</div>
       </div>
-      <div className="pl-opts col">{DENOM.map((x, k) => <button key={x.by} className={`pl-opt ${s.denom === k ? (k === 2 ? "ok" : "") : ""}`} aria-pressed={s.denom === k} onClick={() => up({ denom: k })}>Divide by {x.by.toLowerCase()}</button>)}</div>
-      {d && <p className="pl-note" style={{ margin: 0, color: s.denom === 2 ? "var(--green)" : "var(--muted)", fontWeight: s.denom === 2 ? 700 : 400 }}>{d.says}</p>}
+      <div className="iq-opts" role="radiogroup">
+        {DENOM.map((x, k) => { const st = s.denom === k ? (k === 2 ? "ok" : "no") : "";
+          return <button key={x.by} role="radio" aria-checked={s.denom === k} className={`iq-opt ${st}`} onClick={() => up({ denom: k })} style={{ animationDelay: `${k * 50}ms` }}>
+            <span className="l">{st === "ok" ? "✓" : st === "no" ? "✕" : "ABC"[k]}</span><span className="t">{x.by}</span>
+          </button>; })}
+      </div>
+      {d && <div key={s.denom} className="iq-why"><b>{s.denom === 2 ? "✓ Right" : "✕ Not this one"}</b><p>{d.says}</p></div>}
     </div>
-
   </>;
 }
 
 /* ───────────────────────── 6b · Write a guideline ───────────────────────── */
 
-function Guide({ c }: { c: ChkProps }) {
+function Guide() {
   return <>
     <Head t="Write a guideline two people score the same" l="Four lines. Nothing left to taste." />
     <div className="d2-four" style={I(3)}>{FOUR_LINES.map(([a, b]) => <div key={a}><b>{a}</b> <span>[{b}]</span></div>)}</div>
@@ -645,8 +646,6 @@ function Guide({ c }: { c: ChkProps }) {
     <div className="d2-vc2" style={I(4)}>
       {VAGUE_CLEAR.map((v, k) => <div key={v.vague} style={{ animationDelay: `${0.3 + k * 0.5}s` }}><s className="v">{v.vague}</s><span className="c">✓ {v.clear}</span></div>)}
     </div>
-    <h2 className="lb-h2" style={I(5)}>Your turn: four questions</h2>
-    {["m2", "mg1", "m1", "mg2"].map((id, k) => <InlineCheck key={id} id={id} c={c} label={`QUESTION ${k + 1} OF 4`} i={5} />)}
   </>;
 }
 
@@ -703,11 +702,6 @@ function Worked({ s, c }: { s: State; c: ChkProps }) {
         return <div key={k} className="d2-wk now" style={{ animation: "lbIn .4s both" }}><div className="h"><span className="n">{k}</span><b>{t}</b></div><div className="bd">{body(k)}</div></div>;
       })}
     </div>
-    {n >= total && <div className="d2-halfdone" style={{ display: "grid", gap: 10, animation: "lbIn .4s both" }}>
-      <h2 className="lb-h2" style={{ margin: 0 }}>Your turn: finish one that&apos;s half done</h2>
-      <p className="pl-note" style={{ margin: "-4px 0 0", color: "var(--muted)" }}><b>Policy Compliance</b>, for the tag Policy breach. Pick the four missing parts.</p>
-      {HALF_DONE.map((id, k) => <InlineCheck key={id} id={id} c={c} label={`PART ${k + 1} OF 4 · ${CHECK(id).prompt.toUpperCase()}`} i={k} />)}
-    </div>}
   </>;
 }
 

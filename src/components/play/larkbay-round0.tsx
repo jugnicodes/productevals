@@ -95,17 +95,6 @@ function ItemCard({ it, k, img, on, state, note, disabled, toggle }: { it: R0Ite
 
 /* ───────────────────────── one search ───────────────────────── */
 
-function Stepper({ ph, a }: { ph: number; a: R0Ans }) {
-  const n = r0Screens(a);
-  const names = ["The page", "Which layer", "What went wrong"].slice(0, n);
-  return (
-    <div className="r0-steps2" aria-label={`Part ${ph + 1} of ${n}: ${names[ph]}`}>
-      {names.map((x, k) => <i key={x} className={k < ph ? "done" : k === ph ? "now" : k === 2 && !a.layerRes ? "maybe" : ""} />)}
-      <span>{names[ph]}</span>
-    </div>
-  );
-}
-
 export function Round0({ i, ph, c, a, set, total = R0_TOTAL, intro = true }: { i: number; ph: number; c: R0Case; a: R0Ans; set: (p: Partial<R0Ans>) => void; total?: number; intro?: boolean }) {
   return <>
     {intro && i === 0 && ph === 0 && !a.items && <p className="lb-rintro" style={I(1)}><b>Round 0: 10 searches, end to end.</b> Page first, then the layers. Stop at the first one that broke.</p>}
@@ -113,7 +102,6 @@ export function Round0({ i, ph, c, a, set, total = R0_TOTAL, intro = true }: { i
       <h1 className="pl-h1" style={{ fontSize: 22, margin: 0 }}>{ph === 0 ? "What's wrong with these search results?" : ph === 1 ? "Which layer broke first?" : "What went wrong in Understand?"}</h1>
       <span className="lb-count" aria-label={`${c.who ? "App" : "Search"} ${i + 1} of ${total}`}>{i + 1}<small>/{total}</small></span>
     </div>
-    <Stepper ph={ph} a={a} />
     <QueryHead query={c.query} english={ph >= 1 ? c.english : null} lang={c.lang} />
     {ph === 0 && <Page c={c} a={a} set={set} first={i === 0} hint={total <= 4 || i < total - 4} />}
     {ph === 1 && <Layers c={c} a={a} set={set} />}
@@ -234,15 +222,10 @@ export const workedPhase = (shown: number) => (shown <= 2 ? 0 : shown === 3 ? 1 
 
 export function WorkedFlow({ w, shown, v, right, look, notes, cause, why }: { w: R0Worked; shown: number; v: View; right?: View; look: string; notes: string[][]; cause: string; why: string }) {
   const ph = workedPhase(shown);
-  const names = ["The page", "Which layer", "What went wrong"];
   return <>
-    <div className="r0-steps2" aria-label={`Part ${ph + 1} of 3: ${names[ph]}`} style={I(2)}>
-      {names.map((x, k) => <i key={x} className={k < ph ? "done" : k === ph ? "now" : ""} />)}
-      <span>{names[ph]}</span>
-    </div>
     {ph === 0 && <>
       <div className="r0-bar" style={I(3)}><span>{w.items.length} results</span><span>Sorted by: Best match</span></div>
-      <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>{shown === 1 ? "Look at it like the shopper would." : `All ${w.bad.length} of ${w.items.length} are wrong.`}</p>
+      <p className="pl-note" style={{ ...I(3), margin: 0, color: "var(--muted)" }}>{shown === 1 ? "Look at it like the shopper would." : `${w.bad.length === w.items.length ? "All " : ""}${w.bad.length} of ${w.items.length} are wrong.`}</p>
       <div className="r0-river" role="group" aria-label="Search results" style={I(4)}>
         {w.items.map((it, k) => { const bad = shown >= 2 && w.bad.includes(k);
           return <ItemCard key={it.name} it={it} k={k} img={r0Img(w.id, k)} on={bad} state={bad ? "found" : ""} note={w.itemWhy[k]} disabled toggle={() => {}} />; })}

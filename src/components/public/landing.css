@@ -142,3 +142,11 @@ details.fq p { padding: 0 0 22px; color: var(--mut); max-width: 640px; }
 .lp-pill-go { background: #F5CF6B; border: 2px solid #1E2A44; font-weight: 700; }
 .lp-pill-go b { font-weight: 700; opacity: .75; }
 @media (prefers-reduced-motion: reduce) { .lp-start { animation: none; } }
+
+/* Phones: the stream runs top to bottom behind the hero, so the words sit between its two gates */
+@media (max-width: 759px) {
+  .lp-hero { display: block; }
+  .lp-art { position: absolute; inset: 0; }
+  .lp-art .lp-stream { height: 100% !important; }
+  .lp-words { position: relative; padding: 236px 18px 236px; gap: 18px; }
+}

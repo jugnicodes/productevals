@@ -27,6 +27,15 @@ export const CALL = [
   { k: "mind", label: "What would change my mind", text: "Every group at 95% or more, and zero reversed exclusions on the final set.", why: "Your gates, written down before the results come in, so nobody moves the line." },
 ];
 
+/** The launch call, as one short line per part, and what goes wrong without each part. */
+export const CALL_SHORT: Record<string, { say: string; without: string }> = {
+  decision: { say: "Hold release candidate 1. Keep keyword search for everyone.", without: "Leaders stop reading before they find your answer." },
+  evidence: { say: "Experts found 67% right, not the dashboard's 97.6%.", without: "Nine numbers and no denominators convince nobody." },
+  worst: { say: "16 in 500 reverse a “no”: a peanut allergy is shown peanuts.", without: "The risk stays abstract and gets waved through." },
+  next: { say: "Two sprints on five fixes worth $195,833 a week, then re-test.", without: "A hold reads as “never”." },
+  mind: { say: "Every group at 95% or more, and zero reversed “no”s.", without: "The line moves after the results come in." },
+};
+
 export const RC2 = {
   right: DATA.rc2Right,
   setup: "Two sprints later, release candidate 2 is 92.8% right. Two exclusions are still reversed (latex and peanuts), and three searches that used to pass now fail.",
@@ -38,10 +47,10 @@ export const EXCL: Item = {
   options: ["Ship them with the rest: 2 in 500 is rare", "Show a warning under the results", "Keep them on keyword search until none are reversed", "Block those searches"],
 };
 export const GATE_ROWS = [
-  { k: "readable", name: "Output Schema Compliance" },
-  { k: "limits", name: "Constraint Preservation" },
-  { k: "brand", name: "Brand Recognition Accuracy" },
-  { k: "invented", name: "Unsupported Attribute Prevention" },
+  { k: "readable", name: "Search Readiness: readable output" },
+  { k: "limits", name: "Constraint Fidelity" },
+  { k: "brand", name: "Intent Accuracy: brand" },
+  { k: "invented", name: "Grounding & Faithfulness" },
 ];
 export const GATE_LEVELS = ["80% or more", "90% or more", "95% to 99%", "100%, or near it"];
 export const STOPS = [
@@ -59,7 +68,7 @@ export const AFTER: Item[] = [
   { id: "a3", prompt: "You have two hours of human review a week. What do people read?", options: ["The judge's passes, to be safe", "Only the searches with the most traffic", "Mostly random, plus judge failures and retyped searches", "Whatever the newest team member picks"] },
   { id: "a4", prompt: "Transfer check: a restaurant app booked “table for 4, Friday at 7” for 7 people. Which mistake is it?", options: ["Limit lost", "Invented detail", "Number misread", "Wrong product"] },
 ];
-export const ROUTINE = ["Test every release on the golden set", "Judge a live sample every day", "Read 50 searches every week", "Refresh the test set every month"];
+export const ROUTINE = ["Test every release on the golden set", "Judge a live sample every day", "Read 50 searches every week", "Re-check the judge against experts every month", "Add new failures to the golden set"];
 
 export const RESEARCH: { group: string; items: { t: string; href?: string }[] }[] = [
   { group: "How search reads a request", items: [{ t: "Baymard Institute: e-commerce search usability", href: "https://baymard.com/research/ecommerce-search" }, { t: "Amazon: query understanding for product search (two papers)" }, { t: "Instacart: search query understanding" }, { t: "Taobao: query rewriting" }, { t: "QueryNER: segmenting e-commerce queries" }, { t: "Conversational product search" }] },

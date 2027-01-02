@@ -140,6 +140,32 @@ Typography: **Inter** (body), **Inter Tight** (display), **JetBrains Mono** (lab
 
 The design came from the v6/v7 design canvases in `design/v7/` (HTML mockups and screenshots).
 
+### 5.1 Story mode (`/play`) patterns
+
+Story mode has a warmer look of its own (cream paper, navy ink, gold highlight) and a set of patterns that came out of several rounds of user review. Styles live in `src/components/play/play.css`; every rule is scoped under `.pl`.
+
+| Token | Value | Use |
+|---|---|---|
+| Navy | `#1E2A44` | Text, dark cards, active tab |
+| Cream | `#FFFBF3` / `#FBF7EE` | Cards, rows |
+| Blue | `#3552C8` | Selection, links |
+| Gold | `#F5CF6B` | Highlight on dark, "current" marker |
+| Green / red | `#2F6B4F` / `#A8323E` | Right or safe / wrong or harmful |
+| Part colours | `#DCE6F6` `#F8E3A6` `#F4CDB6` `#D3E8D6` `#DCD3F2` | One colour per part of a thing, reused wherever that part shows up again |
+
+**Rules**
+1. **Short text.** A title, at most one lead line, then visuals. No kicker above the title. One idea per line; if a card needs a paragraph, it's the wrong card.
+2. **One question per screen.** A screen with several questions becomes a deck: a "Question i/n" bar and one question at a time. A single question uses the **quick-check card** (`.iq`: header, serif question, lettered options, a "why" box, and a top strip that turns green or red).
+3. **Tap-to-learn is obvious.** The explorer (`parts-explorer.tsx`) shows a dark hint bar ("Tap each coloured part to open it", with dots and n/5), a pulsing "Tap" chip on unopened parts and a ✓ on opened ones. The detail panel shows one line of what the part says and one "Without it:" line, with no icons or crosses. Used for the judge prompt (Step 3) and the launch call (Step 4).
+4. **Solved examples are one board.** Don't stack a text list for each step. One board with numbered step tabs keeps the same items on screen as they change (plain → coloured label → grouped → named), so the learner watches the idea happen (Step 2 sorting board, `.sb-*`).
+5. **Multi-part assignments are a builder.** Tabs with points and ticks, one part per pane, then Back/Next. Use chips, segmented buttons and scales, not dropdowns (Assignment 4, `.lc-*`).
+6. **Never a dead end.** The main button is always pressable. Until the work is complete, it names the next unfinished part and jumps there ("Next: Groups (2/4 done)"). Optional panes list what's left as buttons.
+7. **Results show, not list.** A dark score panel with a ring and one bar per part, consequences as coloured cards with an icon, then "you vs the experts" rows (✓/✕, your pick struck through when wrong, the expert's pick next to it) (`.cr-*`).
+8. **Drawn diagrams, not GIFs.** Inline SVG with thin lines (1.3px) and small arrowheads. Moving dots run behind boxes, never over text. Motion stops under `prefers-reduced-motion` (`judge-art.tsx`).
+9. **Colour means the same thing everywhere.** Green is ship or right, gold is canary or the current item, red is hold, wrong or harm. A part's colour follows it from screen to screen.
+
+**Gotcha:** `.pl button { color: inherit }` beats single-class button rules, so button colours must be written as `.pl .class`.
+
 ## 6. Key trade-offs
 
 | Decision | Alternative | Reasoning |

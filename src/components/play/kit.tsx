@@ -12,6 +12,12 @@ export function toTop() {
   requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior })));
 }
 
+/** After an answer is graded, glide down so the feedback and the next button are in view. */
+export function toBottom() {
+  if (typeof window === "undefined") return;
+  window.setTimeout(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }), 120);
+}
+
 /** A screen heading. Leave out k to show the title alone, with no small label above it. */
 export function Head({ k, t, l, i = 0 }: { k?: string; t: string; l?: string; i?: number }) {
   return <>

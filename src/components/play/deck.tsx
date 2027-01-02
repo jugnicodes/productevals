@@ -9,29 +9,33 @@ export type DeckSpec = { items: Item[]; title: string; lead: string; part: strin
 
 export function Deck({ deck, i, item, a, setA, extra }: { deck: DeckSpec; i: number; item: Item; a: A; setA: (p: Partial<A>) => void; extra?: React.ReactNode }) {
   const n = deck.items.length;
-  const long = item.options.some((o) => o.length > 26) || item.options.length > 4;
   return <>
-    <div className="pl-roundbar" style={I(0)}><span>{deck.part}</span>{n > 1 && <span>{i + 1} of {n}</span>}</div>
-    {n > 1 && <div className="pl-progress" style={I(0)}><i style={{ width: `${((i + (a.res ? 1 : 0)) / n) * 100}%` }} /></div>}
+    {n > 1 && <div className="d2-gamebar" style={I(0)}><span>Question</span><span className="track"><i style={{ width: `${((i + (a.res ? 1 : 0)) / n) * 100}%` }} /></span><b>{i + 1}<small>/{n}</small></b></div>}
     <h1 className="pl-h1" style={{ ...I(1), fontSize: 24 }}>{deck.title}</h1>
     {i === 0 && <p className="pl-lead" style={I(1)}>{deck.lead}</p>}
     {extra}
     {item.ctx && <div style={I(2)}><Context ctx={item.ctx} pick={a.pick} res={a.res} options={item.options} set={(k) => !a.res && setA({ pick: k })} /></div>}
-    <p className="pl-note" style={{ ...I(3), margin: 0, fontWeight: 700 }}>{item.prompt}</p>
-    {item.ctx?.type !== "query" && (
-      <div className={`pl-opts ${long ? "col" : ""}`} style={I(4)}>
-        {item.options.map((o, k) => {
-          const ok = !!a.res && k === a.res.answer, no = !!a.res && k === a.pick && !a.res.right;
-          return <button key={o} className={`pl-opt ${ok ? "ok" : no ? "no" : ""}`} aria-pressed={a.pick === k} disabled={!!a.res} onClick={() => setA({ pick: k })}>{ok ? "✓ " : no ? "✕ " : ""}{o}</button>;
-        })}
-      </div>
-    )}
-    {a.res && <div className={`pl-verdict ${a.res.right ? "ok" : "no"}`}>
-      <h3><span>{a.res.right ? "✓ Right" : "✕ Not quite"}</span><span className="pl-pts">{a.res.points > 0 ? "+" : ""}{a.res.points}</span></h3>
-      {!a.res.right && <><div className="k">THE ANSWER</div><p>{item.options[a.res.answer]}</p></>}
-      <div className="k">WHY</div><p>{a.res.why}</p>
-    </div>}
+    <div className={`iq ${a.res ? (a.res.right ? "is-ok" : "is-no") : ""}`} style={I(3)}>
+      <p className="iq-q">{item.prompt}</p>
+      {item.ctx?.type !== "query" && <IqOptions options={item.options} pick={a.pick} answer={a.res?.answer} right={a.res?.right} onPick={(k) => setA({ pick: k })} />}
+      {a.res && <div className="iq-why"><b>{a.res.right ? "✓ Right" : "✕ Not quite"}{a.res.points > 0 ? ` · +${a.res.points}` : ""}</b>{!a.res.right && item.ctx?.type === "query" && <p><b>The answer:</b> {item.options[a.res.answer]}</p>}<p>{a.res.why}</p></div>}
+    </div>
   </>;
+}
+
+/** Lettered answer rows, shared by quick checks and quizzes. After checking: the answer turns green, a wrong pick red, the rest fade. */
+export function IqOptions({ options, pick, answer, right, onPick }: { options: string[]; pick: number | null; answer?: number; right?: boolean; onPick: (k: number) => void }) {
+  const done = answer !== undefined;
+  return (
+    <div className="iq-opts" role="radiogroup">
+      {options.map((o, k) => {
+        const st = done ? (k === answer ? "ok" : k === pick && !right ? "no" : "dim") : pick === k ? "on" : "";
+        return <button key={o} role="radio" aria-checked={pick === k} className={`iq-opt ${st}`} disabled={done} onClick={() => onPick(k)} style={{ animationDelay: `${k * 50}ms` }}>
+          <span className="l">{st === "ok" ? "✓" : st === "no" ? "✕" : "ABCDEF"[k]}</span><span className="t">{o}</span>
+        </button>;
+      })}
+    </div>
+  );
 }
 
 export function Context({ ctx, pick, res, options, set }: { ctx: Ctx; pick: number | null; res: Res | null; options: string[]; set: (k: number) => void }) {

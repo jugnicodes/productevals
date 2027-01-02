@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { APPROACHES, APPS, SAME_MISTAKES, TREND, MULTI, CHECKS, EVAL_ACTS, HOOK, MINI_EVAL, LEADERS, LENGTHS, RESULTS, ROUNDS, TRACES, TRAPS } from "@/content/play/larkbay/act1";
 import { CONCEPTS, DASH, DATA, type LTrace, type View } from "@/content/play/larkbay/shared";
 import { Confetti, FloatPts, FxButton, Roll } from "./fx";
-import { Arrow, ConceptCard, Cta, Flame, Head, I, Label, Replayable, toTop } from "./kit";
+import { Arrow, ConceptCard, Cta, Flame, Head, I, Label, Replayable, toBottom, toTop } from "./kit";
 import { BreakHead, Fields, Learned, QueryHead } from "./larkbay-kit";
 import { AppIcon, PatternScene, CoachScene, GaugesScene, LarkHowScene, LeaderAvatar, ApproachArt, ByEyeScene, EvalScene, LoudQuietScene, ReadScene, PileDrop, TrapIcon } from "./larkbay-scenes";
 import { reach, Shell, type StepDef } from "./larkbay-shell";
@@ -119,7 +119,7 @@ export default function LarkbayAct1() {
       const body = kind === "items" ? { id: c0.id, kind, picks: a0.picks } : { id: c0.id, kind, pick: kind === "layer" ? a0.layer : a0.cause };
       const res = await post<ItemsRes & LayerRes & CauseRes>(body);
       set0(kind === "items" ? { items: res } : kind === "layer" ? { layerRes: res } : { causeRes: res });
-      setFx({ k: Date.now(), pts: res.points, ok: res.right });
+      setFx({ k: Date.now(), pts: res.points, ok: res.right }); toBottom();
     } catch (e) { setErr((e as Error).message); }
     setBusy(false);
   }
@@ -140,7 +140,7 @@ export default function LarkbayAct1() {
   async function lock() {
     if (!cur || !ready) return;
     setBusy(true); setErr("");
-    try { const res = await post<Result>(multi ? { id: cur.id, picks: a.picks } : { id: cur.id, pick: a.pick }); setA({ res }); setFx({ k: Date.now(), pts: res.points, ok: res.right }); }
+    try { const res = await post<Result>(multi ? { id: cur.id, picks: a.picks } : { id: cur.id, pick: a.pick }); setA({ res }); setFx({ k: Date.now(), pts: res.points, ok: res.right }); toBottom(); }
     catch (e) { setErr((e as Error).message); }
     setBusy(false);
   }
@@ -210,7 +210,7 @@ export default function LarkbayAct1() {
         {screen === "llm" && <Llm />}
         {screen === "how" && <How s={s} up={up} />}
         {screen === "whyevals" && <WhyEvals />}
-        {screen === "evals" && <Evals ran={s.ran} run={() => up({ ran: true })} />}
+        {screen === "evals" && <Evals ran={s.ran} run={() => { up({ ran: true }); toBottom(); }} />}
         {screen === "evaldo" && <EvalDo />}
         {screen === "byeye" && <ByEye />}
         {screen === "worked" && <Worked shown={s.worked} wi={s.wi} />}
@@ -518,6 +518,7 @@ function MiniEval({ ran, run, pct }: { ran: boolean; run: () => void; pct: numbe
     return () => clearInterval(id);
   }, [ran, END]);
   const done = t >= END;
+  useEffect(() => { if (ran && done) toBottom(); }, [ran, done]);
   const cur = !ran || t < 0 ? { i: 0, r: 0 } : done ? null : JUDGE_SEQ[t];
   const it = cur ? JUDGE_RUN[cur.i] : null, n = it?.fields.length ?? 0;
   // r: 0 shown · 1..n inspecting field r-1 · n+1 judge speaks · n+2 stamp · n+3 hold
@@ -532,27 +533,37 @@ function MiniEval({ ran, run, pct }: { ran: boolean; run: () => void; pct: numbe
         <Label style={{ marginBottom: 0 }}>TRY IT · RUN THE LLM JUDGE</Label>
         <div className="dots" aria-hidden="true">{JUDGE_RUN.map((x, k) => <i key={k} className={k < finished ? (x.cause ? "no" : "ok") : cur && k === cur.i ? "now" : ""} />)}</div>
       </div>
-      {it && (
-        <div key={cur?.i} className="item">
-          <div className="q"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>{it.q}</div>
-          <div className="flow" aria-hidden="true">↓ Ask Ecomz wrote</div>
-          <div className="stage">
-            <div className="out">
-              {it.fields.map(([f, v, ok], k) => {
-                const seen = ran && !!cur && (cur.r > k + 1 || speaks);
-                return (
-                  <div key={f} className={`fld ${inspecting === k ? "look" : ""} ${seen ? (ok ? "ok" : "no") : ""}`}>
-                    <small>{f}</small><b>{v}</b>
-                    {inspecting === k && <span className="lens" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2703F" strokeWidth="2.4" strokeLinecap="round"><circle cx="10" cy="10" r="6.5" fill="rgba(245,207,107,.35)" /><path d="M15 15 21 21" /></svg></span>}
-                    {seen && <i className="mk">{ok ? "✓" : "✕"}</i>}
+      {/* Every example sits in the same grid cell; the finished versions of the others stay invisible,
+          so the card keeps the height of the tallest one and the page never jumps while the judge runs. */}
+      {!done && (
+        <div className="items">
+          {JUDGE_RUN.map((x, k) => {
+            const live = !!cur && k === cur.i;
+            const sp = live ? speaks : true, st = live ? stamp : true;
+            return (
+              <div key={live ? `live-${k}` : `ghost-${k}`} className={`item ${live ? "" : "ghost"}`} aria-hidden={!live}>
+                <div className="q"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>{x.q}</div>
+                <div className="flow" aria-hidden="true">↓ Ask Ecomz wrote</div>
+                <div className="stage">
+                  <div className="out">
+                    {x.fields.map(([f, v, ok], j) => {
+                      const seen = live ? ran && (cur.r > j + 1 || speaks) : false;
+                      return (
+                        <div key={f} className={`fld ${live && inspecting === j ? "look" : ""} ${seen ? (ok ? "ok" : "no") : ""}`}>
+                          <small>{f}</small><b>{v}</b>
+                          {live && inspecting === j && <span className="lens" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2703F" strokeWidth="2.4" strokeLinecap="round"><circle cx="10" cy="10" r="6.5" fill="rgba(245,207,107,.35)" /><path d="M15 15 21 21" /></svg></span>}
+                          {seen && <i className="mk">{ok ? "✓" : "✕"}</i>}
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
-            </div>
-            <div className="judge"><JudgeBot mood={mood} /></div>
-          </div>
-          {speaks && <div className={`say ${it.cause ? "no" : "ok"}`}>{it.says}</div>}
-          {stamp && <div className={`vd ${it.cause ? "no" : "ok"}`}><b>{it.cause ? "✕ Fail" : "✓ Pass"}</b>{it.cause && <span>Root cause: <em>{it.cause}</em></span>}</div>}
+                  <div className="judge">{live ? <JudgeBot mood={mood} /> : null}</div>
+                </div>
+                <div className={`say ${x.cause ? "no" : "ok"} ${sp ? "" : "wait"}`}>{x.says}</div>
+                <div className={`vd ${x.cause ? "no" : "ok"} ${st ? "" : "wait"}`}><b>{x.cause ? "✕ Fail" : "✓ Pass"}</b>{x.cause && <span>Root cause: <em>{x.cause}</em></span>}</div>
+              </div>
+            );
+          })}
         </div>
       )}
       {!ran && <button className="lb-run" onClick={run}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor" /></svg> Run the judge</button>}
@@ -617,9 +628,9 @@ const WORKED = [
   { query: HOOK[0].query, group: HOOK[0].group, v: HOOK[0].wrong, right: HOOK[0].right as View | undefined, look: "TWO THINGS LOOK WRONG",
     notes: [["Brand", "missing. “Coach” is a handbag brand."], ["Product type", "couch, not a crossbody bag."]],
     flow: R0_WORKED[0], ok: false, cause: "Brand mix-up", why: "The model read the brand “Coach” as the word “couch”. The wrong product type follows from that. Count the first cause once: fixing it fixes both." },
-  { query: HOOK[3].query, group: HOOK[3].group, v: HOOK[3].wrong, right: HOOK[3].right as View | undefined, look: "ONE THING LOOKS WRONG",
-    notes: [["Price max", "$2. The shopper typed “under 2k”, which means $2,000."]],
-    flow: R0_WORKED[1], ok: false, cause: "Number misread", why: "The number kept its digit but lost its meaning. With a $2 limit, every real signed jersey is filtered out. Everything else in the output is right, so this is the first and only cause." },
+  { query: HOOK[3].query, group: HOOK[3].group, v: { ...HOOK[3].wrong, fields: HOOK[3].wrong.fields.map(([k, x]) => [k, k === "price max" ? "$20,000" : x] as [string, string]) }, right: HOOK[3].right as View | undefined, look: "ONE THING LOOKS WRONG",
+    notes: [["Price max", "$20,000. The shopper typed “under 2k”, which means $2,000."]],
+    flow: R0_WORKED[1], ok: false, cause: "Number misread", why: "The number got the wrong size: “2k” became $20,000, not $2,000. Jerseys the shopper can't afford stay on the page next to the ones they can. Everything else in the output is right, so this is the first and only cause." },
   { query: WP.query, group: WP.group, v: WP.out, right: undefined as View | undefined, look: "CHECK EACH FIELD",
     notes: WP.out.fields.map(([k, v]) => [k.charAt(0).toUpperCase() + k.slice(1), `${v} ✓`]),
     flow: undefined, ok: true, cause: "Nothing broke", why: "Every field matches the words. The product is the brush heads, and the Oral-B toothbrush is what they fit, not what they're buying. Saying “nothing broke” when it's true is a skill too: passes tell you how often the model is right." },

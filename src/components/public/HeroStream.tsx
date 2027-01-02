@@ -35,8 +35,11 @@ export default function HeroStream({ height = 770, hole = 0.335 }: { height?: nu
     const draw = (time: number) => {
       const r = devicePixelRatio || 1;
       x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
-      const small = W < 820, mid = H / 2 + (small ? 8 : 0), N = small ? 9 : 15, gap = Math.min(27, (H - 130) / N), half = ((N - 1) * gap) / 2 + 16;
-      const tz = small ? W * 0.16 : Math.min(470, W * hole), x0 = small ? 6 : Math.max(10, W * 0.015), x1 = W - x0, xl = W / 2 - tz, xr = W / 2 + tz;
+      // Phones: the same scene flows top to bottom (drawn transposed), so the headline sits between the two gates.
+      const vert = W < 760, LW = vert ? H : W, LH = vert ? W : H;
+      if (vert) x.setTransform(0, r, r, 0, 0, 0);
+      const small = LW < 820 || vert, mid = LH / 2 + (small && !vert ? 8 : 0), N = small ? 9 : 15, gap = vert ? Math.min(30, (LH - 60) / N) : Math.min(27, (LH - 130) / N), half = ((N - 1) * gap) / 2 + 16;
+      const tz = vert ? LW / 2 - 170 : small ? LW * 0.16 : Math.min(470, LW * hole), x0 = small ? 6 : Math.max(10, LW * 0.015), x1 = LW - x0, xl = LW / 2 - tz, xr = LW / 2 + tz;
       const off = (l: number) => (l - (N - 1) / 2) * gap;
       const at = (l: number, px: number) => mid + off(l) * (px < xl ? smooth(clamp((px - x0) / (xl - x0 - 26))) : px > xr ? smooth(clamp((x1 - px) / (x1 - xr - 26))) : 1);
 
@@ -50,10 +53,10 @@ export default function HeroStream({ height = 770, hole = 0.335 }: { height?: nu
 
       // Runs
       const hit: [number[], (string | undefined)[]][] = [[Array(N).fill(0), []], [Array(N).fill(0), []]];
-      const span = x1 - x0 + 140, M = small ? 16 : 38;
+      const span = x1 - x0 + 140, M = vert ? 24 : small ? 16 : 38;
       let caught = 0;
       for (let k = 0; k < M; k++) {
-        const v = (0.075 + chance(k) * 0.05) * (W / 1200 + 0.25), d = time * v + chance(k + 90) * span, turn = Math.floor(d / span), px = x0 + (d % span);
+        const v = (0.075 + chance(k) * 0.05) * (LW / 1200 + 0.25), d = time * v + chance(k + 90) * span, turn = Math.floor(d / span), px = x0 + (d % span);
         const l = Math.floor(chance(k * 7.3 + turn * 1.7) * N), bad = chance(k * 3.1 + turn * 5.9) < 0.26, past = px - xr;
         if (bad && past > 0) caught++;
         for (let q = 0; q < turn; q++) if (chance(k * 3.1 + q * 5.9) < 0.26) caught++;
@@ -61,7 +64,7 @@ export default function HeroStream({ height = 770, hole = 0.335 }: { height?: nu
         const tone = fell ? RED : px < xl ? EDGE : EM, mids = smooth(clamp(Math.min(px - xl, xr - px) / (tz * 0.3)));
         if (px > x1 || (fell && y > floor)) continue;
         for (const [g, gx] of [[0, xl], [1, xr]] as const) { const near = 1 - Math.abs(px - gx) / 30; if (near > hit[g][0][l]) { hit[g][0][l] = near; hit[g][1][l] = g && bad ? RED : EM; } }
-        x.globalAlpha = fell ? 1 - clamp((y - floor + 30) / 30) * 0.8 : 1 - mids * (small ? 0.5 : 0.93);
+        x.globalAlpha = fell ? 1 - clamp((y - floor + 30) / 30) * 0.8 : 1 - mids * (vert ? 1 : small ? 0.5 : 0.93);
         if (!fell) {
           x.lineWidth = 2; x.strokeStyle = tone; const a0 = x.globalAlpha;
           for (let i = 0; i < 7; i++) { const a = px - 52 + i * 7.4; if (a < x0) continue; x.globalAlpha = a0 * ((i + 1) / 8) * 0.75; x.beginPath(); x.moveTo(a, at(l, a)); x.lineTo(a + 7.4, at(l, a + 7.4)); x.stroke(); }
@@ -92,8 +95,15 @@ export default function HeroStream({ height = 770, hole = 0.335 }: { height?: nu
       x.textAlign = "center";
       const ls = x as CanvasRenderingContext2D & { letterSpacing?: string };
       const T = (s: string, px: number, yy: number, col: string, big = false) => { x.font = `500 ${big ? 13 : small ? 9 : 10}px ${MONO}`; ls.letterSpacing = big ? "0px" : "1.2px"; x.fillStyle = col; x.fillText(s, px, yy); };
-      T("[ TEAM’S CHECKS ]", xl, mid - half - 46, "#8a8f99"); T("94% pass", xl, mid - half - 22, EMT, true);
-      T("[ YOU READ THEM ]", xr + (small ? 4 : 0), mid - half - 46, "#8a8f99"); T(`${caught % 1000} failures caught`, xr, mid + half + 44, REDT, true);
+      if (vert) {
+        // upright labels: the first gate's above it, the second gate's below it
+        x.setTransform(r, 0, 0, r, 0, 0);
+        T("[ TEAM’S CHECKS ]", W / 2, xl - 42, "#8a8f99"); T("94% pass", W / 2, xl - 22, EMT, true);
+        T("[ YOU READ THEM ]", W / 2, xr + 40, "#8a8f99"); T(`${caught % 1000} failures caught`, W / 2, xr + 60, REDT, true);
+      } else {
+        T("[ TEAM’S CHECKS ]", xl, mid - half - 46, "#8a8f99"); T("94% pass", xl, mid - half - 22, EMT, true);
+        T("[ YOU READ THEM ]", xr + (small ? 4 : 0), mid - half - 46, "#8a8f99"); T(`${caught % 1000} failures caught`, xr, mid + half + 44, REDT, true);
+      }
       if (!small) {
         // Two quiet run logs in the empty top corners: four airy lines, older ones fading out
         x.font = `10px ${MONO}`; ls.letterSpacing = "0.6px";

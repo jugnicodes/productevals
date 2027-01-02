@@ -364,3 +364,26 @@ export const JUDGE_SETS = [
   { set: "Check", rows: 120, pass: 83, fail: 37, shown: "No", use: "Score as often as you like" },
   { set: "Final", rows: 260, pass: 174, fail: 86, shown: "No", use: "Leave alone until the end of Step 3" },
 ];
+
+/* ───────── Screen 1: sorting bad answers into groups (the solved example) ───────── */
+export const SORT_GROUPS = [
+  { tag: "“No” turned into “yes”", note: "turned a “no” into a “yes”", fam: "D", c: "#C2703F" },
+  { tag: "Number misread", note: "misread a number", fam: "D", c: "#3552C8" },
+  { tag: "Wrong product", note: "searched for what they already own", fam: "U", c: "#2F6B4F" },
+];
+export const SORT_EX = [
+  { q: "queen mattress, no memory foam", did: "asked for memory foam", g: 0 },
+  { q: "tacoma under 80k miles", did: "set a price limit of $80,000", g: 1 },
+  { q: "iphone 15 pro case clear magsafe", did: "searched for the phone", g: 2 },
+  { q: "dog food without chicken", did: "asked for chicken", g: 0 },
+  { q: "ps5 controller charger", did: "searched for the PS5", g: 2 },
+  { q: "running shoes under $80", did: "set the limit to $800", g: 1 },
+];
+export const SORT_STEPS = ["Read them", "Say what the model did", "Group the same sentences", "Name each group"];
+/** One short line under each step of the sorting board. */
+export const SORT_CAPS = [
+  "Six searches the model got wrong.",
+  "Finish one sentence for each: “The model…”. Same sentence, same colour.",
+  "Mattress and dog food land together. Group by what the model did, not by the product.",
+  "Three tags, two families. Each tag becomes one metric later.",
+];

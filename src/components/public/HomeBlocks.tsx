@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CASES, GATES, LOOP, QUOTES, RESEARCH } from "@/content/home-cases";
 import CaseStage, { Ico } from "./CaseStage";
+import BandFx from "./BandFx";
+import Hi from "./Hi";
 import "./home.css";
 
 /* Home page below the hero: concept blocks, four checks, 19 real failures, research, quotes, the loop. */
@@ -13,21 +15,28 @@ const Arrow = ({ cls = "hm-ar" }: { cls?: string }) => (
 
 /* ---------- concept scenes (animate once the card scrolls into view) ---------- */
 function SceneAverage() {
-  const rows: [string, number, boolean][] = [["Everyday searches", 97, false], ["Gift searches", 95, false], ["“No” or “without”", 54, true]];
+  // One headline score splits into slices; the rare, risky slice is the one that fails.
+  const rows: [string, number, boolean][] = [["Simple requests", 98, false], ["Multi-step tasks", 92, false], ["Rare but risky", 54, true]];
   return (
     <svg viewBox="0 0 300 150" className="hm-sc" aria-hidden="true">
-      <text x="14" y="24" className="t-l">All searches</text>
-      <rect x="14" y="32" width="272" height="16" rx="8" className="trk" />
-      <rect x="14" y="32" width="256" height="16" rx="8" className="bar ok" style={{ animationDelay: ".1s" }} />
-      <text x="286" y="26" textAnchor="end" className="t-n ok">94%</text>
-      {rows.map(([l, v, bad], i) => (
-        <g key={l}>
-          <text x="14" y={76 + i * 26} className="t-s">{l}</text>
-          <rect x="150" y={67 + i * 26} width="110" height="10" rx="5" className="trk" />
-          <rect x="150" y={67 + i * 26} width={110 * v / 100} height="10" rx="5" className={`bar ${bad ? "bad" : "ok"}`} style={{ animationDelay: `${.6 + i * .3}s` }} />
-          <text x="286" y={76 + i * 26} textAnchor="end" className={`t-s b ${bad ? "bad" : ""}`}>{v}%</text>
-        </g>
-      ))}
+      <rect x="6" y="44" width="84" height="62" rx="10" style={{ fill: "#1E2A44" }} />
+      <text x="48" y="64" textAnchor="middle" className="t-s inv">Overall</text>
+      <text x="48" y="90" textAnchor="middle" className="t-n inv" style={{ fontSize: 22 }}>94%</text>
+      {rows.map(([l, v, bad], i) => {
+        const y = 22 + i * 46;
+        return (
+          <g key={l}>
+            <path d={`M90 75 C104 75 104 ${y + 6} 118 ${y + 6}`} fill="none" stroke={bad ? "#A8323E" : "#B9B0A0"} strokeWidth={bad ? 2 : 1.5} strokeDasharray={bad ? "none" : "3 3"} className="pop" style={{ animationDelay: `${.3 + i * .25}s` }} />
+            {bad && <rect x="114" y={y - 12} width="182" height="31" rx="8" fill="rgba(168,50,62,.07)" stroke="#A8323E" strokeDasharray="4 3" className="pop" style={{ animationDelay: "1.6s" }} />}
+            <text x="124" y={y + 2} className={`t-s b ${bad ? "bad" : ""}`}>{l}</text>
+            <text x="288" y={y + 2} textAnchor="end" className={`t-s b ${bad ? "bad" : "ok"}`}>{v}%</text>
+            <rect x="124" y={y + 8} width="164" height="8" rx="4" className="trk" />
+            <rect x="124" y={y + 8} width={164 * v / 100} height="8" rx="4" className={`bar ${bad ? "bad" : "ok"}`} style={{ animationDelay: `${.5 + i * .3}s` }} />
+          </g>
+        );
+      })}
+      <text x="48" y="124" textAnchor="middle" className="t-s mut pop" style={{ animationDelay: "1.9s" }}>looks fine</text>
+      <text x="205" y="148" textAnchor="middle" className="t-s b bad pop" style={{ animationDelay: "1.9s" }}>the average hides this</text>
     </svg>
   );
 }
@@ -52,11 +61,11 @@ function SceneMetric() {
   return (
     <svg viewBox="0 0 300 150" className="hm-sc" aria-hidden="true">
       <rect x="20" y="18" width="260" height="34" rx="10" className="card-b" />
-      <text x="150" y="40" textAnchor="middle" className="t-s b">Fail if a ruled-out item is shown</text>
+      <text x="150" y="40" textAnchor="middle" className="t-s b">Fail if the answer breaks the rule</text>
       <text x="150" y="82" textAnchor="middle" className="t-n pop" style={{ animationDelay: ".4s" }}>Right answers</text>
       <rect x="60" y="92" width="180" height="3" rx="1.5" className="line grow" style={{ animationDelay: ".8s" }} />
-      <text x="150" y="122" textAnchor="middle" className="t-n pop" style={{ animationDelay: "1.1s" }}>Searches the rule applies to</text>
-      <text x="150" y="144" textAnchor="middle" className="t-s pop mut" style={{ animationDelay: "1.5s" }}>not every search</text>
+      <text x="150" y="122" textAnchor="middle" className="t-n pop" style={{ animationDelay: "1.1s" }}>Cases the rule applies to</text>
+      <text x="150" y="144" textAnchor="middle" className="t-s pop mut" style={{ animationDelay: "1.5s" }}>not every case</text>
     </svg>
   );
 }
@@ -109,12 +118,12 @@ function SceneLoop() {
 }
 
 const CONCEPTS = [
-  { step: 1, q: "Does 94% mean it works?", d: "An average hides the group that fails. Read the outputs, group by group.", S: SceneAverage },
-  { step: 2, q: "What kind of mistake is it?", d: "Give each error a tag. Tags group into a few families.", S: SceneTags },
-  { step: 2, q: "What counts as wrong?", d: "One rule anyone applies the same way. Then a metric built on it.", S: SceneMetric },
-  { step: 3, q: "Can an LLM grade it?", d: "A judge is a prompt plus your rule. Trust it once it agrees with people.", S: SceneJudge },
-  { step: 4, q: "Ship, canary or hold?", d: "Every release passes the same gate. One failing group can hold it.", S: SceneGate },
-  { step: 4, q: "Is it still good live?", d: "Sample real answers. Every new failure becomes a test.", S: SceneLoop },
+  { q: "Does a high score mean it works?", d: "An [r:average hides] the group that fails. Split results [m:by type of request] and read each one.", S: SceneAverage },
+  { q: "What kind of mistake is it?", d: "Read the failures and give each [u:a tag]. Tags group into [m:a few families] you can fix.", S: SceneTags },
+  { q: "What counts as wrong?", d: "[m:One rule anyone applies the same way.] Then a [b:metric] built on it.", S: SceneMetric },
+  { q: "Can an LLM grade it?", d: "A judge is [u:a prompt plus your rule]. Trust it [m:once it agrees with people].", S: SceneJudge },
+  { q: "Ship, canary or hold?", d: "Every release passes [m:the same gate]. [r:One failing group] can hold it.", S: SceneGate },
+  { q: "Is it still good live?", d: "Sample [u:real answers]. Every new failure [m:becomes a test].", S: SceneLoop },
 ];
 
 export default function HomeBlocks() {
@@ -138,15 +147,16 @@ export default function HomeBlocks() {
     <div className="hm" ref={root}>
       {/* 3. Famous cases */}
       <section className="hm-band hm-sand" id="cases">
+        <BandFx kind="flow" />
         <div className="hm-head">
           <h2>Six famous AI failures, and the check that could have caught each</h2>
-          <p>Watch each one break, then watch the check stop it.</p>
+          <p><Hi t="Watch each one [r:break], then watch the check [g:stop it]." /></p>
         </div>
         <CaseStage pick={pick} onPick={setPick} />
         <details className="hm-note">
           <summary>How to read these</summary>
           <ul>
-            <li>The check and the better outcome are our analysis. Sources report the failures, not that an eval would have prevented them.</li>
+            <li><Hi t="The first half of each story [b:comes from the sources]." /> The “How robust evals could have captured this?” half is <span className="hl-m">our illustration</span>, and its scores are made up to show how the check works. Sources report the failures, not that an eval would have prevented them.</li>
             <li>Share-price drops are what the market did after the failure. Other news can move a share price too.</li>
             <li>Air Canada’s bad advice was in 2022. The ruling came in 2024.</li>
           </ul>
@@ -155,15 +165,16 @@ export default function HomeBlocks() {
 
       {/* 4. Research */}
       <section className="hm-band hm-blue">
+        <BandFx kind="rise" />
         <div className="hm-head">
           <h2>Why this matters more every year</h2>
-          <p>AI is moving from answering to acting. The same mistake now costs more.</p>
+          <p><Hi t="AI is moving from [u:answering] to [m:acting]. The same mistake now [r:costs more]." /></p>
         </div>
         <ul className="hm-why">
           {RESEARCH.map((r, i) => (
             <li key={r.num} className="hm-io" style={{ transitionDelay: `${(i % 4) * .08}s` }}>
               <span className="hm-num">{r.num}</span>
-              <p>{r.t}</p>
+              <p><Hi t={r.t} /></p>
               <a className="hm-src" href={r.src[1]} target="_blank" rel="noreferrer">{r.src[0]}</a>
             </li>
           ))}
@@ -172,9 +183,10 @@ export default function HomeBlocks() {
 
       {/* 5. Quotes */}
       <section className="hm-band hm-navy">
+        <BandFx kind="log" dark />
         <div className="hm-head">
           <h2>What AI companies say about evals</h2>
-          <p>OpenAI and Anthropic have both published cases where their own tests missed a problem.</p>
+          <p><Hi t="OpenAI, Anthropic and Google have each admitted [m:their own tests missed a problem]. An independent report warns [u:a passed test is not proof]." /></p>
         </div>
         <ul className="hm-quotes">
           {QUOTES.map((q) => (
@@ -187,11 +199,50 @@ export default function HomeBlocks() {
         </ul>
       </section>
 
-      {/* 2. Four checks */}
+      {/* 1. Concept blocks */}
+      <section className="hm-band hm-blue" id="how">
+        <BandFx kind="graph" />
+        <div className="hm-head">
+          <h2>Evals, one block at a time</h2>
+          <p><Hi t="[b:Six ideas] behind every eval that [m:catches real failures], for any AI product." /></p>
+        </div>
+        <div className="hm-grid3">
+          {CONCEPTS.map(({ q, d, S }) => (
+            <article key={q} className="hm-card hm-io">
+              <div className="hm-art"><S /></div>
+              <div className="hm-cbody">
+                <h3>{q}</h3>
+                <p><Hi t={d} /></p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="hm-cta"><Link className="hm-btn" href="/play">Play Ask Ecomz <span className="hm-btn-ar" aria-hidden="true">→</span></Link><span><Hi t="[g:No sign-up.] About [u:20 minutes] a step." /></span></div>
+      </section>
+
+      {/* 6. The loop + CTA */}
       <section className="hm-band hm-gold">
+        <BandFx kind="orbit" />
+        <div className="hm-head">
+          <h2>Every failure becomes a test</h2>
+          <p><Hi t="That is [m:the whole habit]. Ask Ecomz walks you through it on [u:one real shopping app]." /></p>
+        </div>
+        <div className="hm-loop hm-io">
+          {LOOP.map((s, i) => (
+            <div key={s.t} className="hm-gwrap">
+              {i > 0 && <Arrow />}
+              <div className="hm-lstep" style={{ animationDelay: `${i * .15}s` }}><span className="hm-gn">{i + 1}</span><b>{s.t}</b><span><Hi t={s.d} /></span></div>
+            </div>
+          ))}
+        </div>
+        <div className="hm-cta"><Link className="hm-btn dark" href="/play">Start Step 1 <span className="hm-btn-ar" aria-hidden="true">→</span></Link></div>
+      </section>
+      {/* 2. Four checks */}
+      <section className="hm-band hm-blue">
+        <BandFx kind="gates" />
         <div className="hm-head">
           <h2>Four checks between the AI and the public</h2>
-          <p>The failures above did not need a smarter model. They needed one of these. Tap a case to see it again.</p>
+          <p><Hi t="The failures above [u:did not need a smarter model]. They needed [m:one of these]. Tap a case to see it again." /></p>
         </div>
         <div className="hm-gates hm-io">
           {GATES.map((g, i) => (
@@ -200,7 +251,7 @@ export default function HomeBlocks() {
               <div className="hm-gate" style={{ animationDelay: `${i * .15}s` }}>
                 <span className="hm-gn">{i + 1}</span>
                 <b>{g.t}</b>
-                <span className="hm-gd">{g.d}</span>
+                <span className="hm-gd"><Hi t={g.d} /></span>
                 <span className="hm-gc">
                   {CASES.filter((c) => c.gate === i).map((c) => <button key={c.id} type="button" onClick={() => openCase(c.id)}><Ico n={c.icon} size={16} />{c.name}</button>)}
                 </span>
@@ -208,44 +259,6 @@ export default function HomeBlocks() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* 1. Concept blocks */}
-      <section className="hm-band hm-blue" id="how">
-        <div className="hm-head">
-          <h2>Evals, one block at a time</h2>
-          <p>Six ideas. Each one is a step you play in Ask Ecomz.</p>
-        </div>
-        <div className="hm-grid3">
-          {CONCEPTS.map(({ step, q, d, S }) => (
-            <article key={q} className="hm-card hm-io">
-              <div className="hm-art"><S /></div>
-              <div className="hm-cbody">
-                <span className="hm-step">Step {step}</span>
-                <h3>{q}</h3>
-                <p>{d}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="hm-cta"><Link className="hm-btn" href="/play">Play Ask Ecomz <span className="hm-btn-ar" aria-hidden="true">→</span></Link><span>No sign-up. About 20 minutes a step.</span></div>
-      </section>
-
-      {/* 6. The loop + CTA */}
-      <section className="hm-band hm-gold">
-        <div className="hm-head">
-          <h2>Every failure becomes a test</h2>
-          <p>That is the whole habit. Ask Ecomz walks you through it on one real shopping app.</p>
-        </div>
-        <div className="hm-loop hm-io">
-          {LOOP.map((s, i) => (
-            <div key={s.t} className="hm-gwrap">
-              {i > 0 && <Arrow />}
-              <div className="hm-lstep" style={{ animationDelay: `${i * .15}s` }}><span className="hm-gn">{i + 1}</span><b>{s.t}</b><span>{s.d}</span></div>
-            </div>
-          ))}
-        </div>
-        <div className="hm-cta"><Link className="hm-btn dark" href="/play">Start Step 1 <span className="hm-btn-ar" aria-hidden="true">→</span></Link></div>
       </section>
     </div>
   );
